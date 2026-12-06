@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.35.0
+  FLUTTER_SUPPRESS_ANALYTICS: 'true'
+
+jobs:
+  content:
+    name: Content checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild deterministic assets and check for a clean diff
+        run: |
+          python3 tools/build_content.py
+          git diff --exit-code assets/
+      - name: Verify content and exam templates
+        run: python3 tools/verify_content.py
+      - name: Content unit tests
+        run: python3 -m unittest discover -s tools -p 'test_content.py' -v
+
+  analyze:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the Flutter SDK
+        id: sdk
+        uses: actions/cache@v4
+        with:
+          path: ~/flutter
+          key: flutter-sdk-linux-${{ env.FLUTTER_VERSION }}
+      - name: Install the official Flutter ${{ env.FLUTTER_VERSION }} SDK
+        if: steps.sdk.outputs.cache-hit != 'true'
+        run: |
+          curl -fL --retry 3 -o /tmp/flutter.tar.xz \
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+          tar xf /tmp/flutter.tar.xz -C "$HOME"
+      - name: Put Flutter on the PATH
+        run: |
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+          git config --global --add safe.directory "$HOME/flutter"
+      - name: Resolve the dependencies
+        run: flutter pub get
+      - name: Static analysis
+        run: |
+          set +e
+          dart analyze --format=machine --fatal-infos > /tmp/analyze.txt 2>&1
+          status=$?
+          # SEVERITY|TYPE|CODE|FILE|LINE|COL|LEN|MESSAGE -> workflow annotations
+          awk -F'|' -v root="$PWD/" 'NF>=8 {
+            level = ($1 == "ERROR") ? "error" : "warning";
+            file = $4; sub(root, "", file);
+            msg = $8; for (i = 9; i <= NF; i++) msg = msg "|" $i;
+            printf "::%s file=%s,line=%s,col=%s::[%s] %s\n", level, file, $5, $6, $3, msg
+          }' /tmp/analyze.txt
+          grep -v '|' /tmp/analyze.txt || true
+          exit $status
+      - name: Unit, widget and OOXML tests
+        if: success() || failure()
+        run: |
+          set +e
+          flutter test -j 1 --reporter expanded > /tmp/test.txt 2>&1
+          status=$?
+          cat /tmp/test.txt
+          if [ $status -ne 0 ]; then
+            grep -nE 'Error|error:|Expected|Actual|Which|FAILED|\.dart:[0-9]+' /tmp/test.txt | head -40 |
+              while IFS= read -r line; do echo "::error title=flutter test::${line}"; done
+          fi
+          exit $status
+      - name: Upload sample exports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-exports
+          path: build/samples
+          if-no-files-found: ignore
+
+  android:
+    name: Android APK
+    needs: analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Configure the Gradle plugin repositories
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cp .github/gradle/plugin-repositories.init.gradle.kts "$HOME/.gradle/init.d/"
+      - name: Restore the Flutter SDK
+        id: sdk
+        uses: actions/cache@v4
+        with:
+          path: ~/flutter
+          key: flutter-sdk-linux-${{ env.FLUTTER_VERSION }}
+      - name: Install the official Flutter ${{ env.FLUTTER_VERSION }} SDK
+        if: steps.sdk.outputs.cache-hit != 'true'
+        run: |
+          curl -fL --retry 3 -o /tmp/flutter.tar.xz \
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+          tar xf /tmp/flutter.tar.xz -C "$HOME"
+      - name: Put Flutter on the PATH
+        run: |
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+          git config --global --add safe.directory "$HOME/flutter"
+      - run: flutter pub get
+      - name: Build the APK
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-int-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

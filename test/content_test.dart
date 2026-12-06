@@ -1,0 +1,158 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:archive/archive.dart';
+import 'package:first_int/data/docx/exam_docx_builder.dart';
+import 'package:first_int/data/docx/plan_docx_builder.dart';
+import 'package:first_int/data/local/stores.dart';
+import 'package:first_int/domain/models/curriculum.dart';
+import 'package:first_int/domain/models/exam.dart';
+import 'package:first_int/domain/models/plan.dart';
+import 'package:first_int/domain/models/progress.dart';
+import 'package:first_int/domain/services/exam_generator.dart';
+import 'package:first_int/domain/services/exam_layout.dart';
+import 'package:first_int/domain/services/quiz_builder.dart';
+import 'package:first_int/domain/services/search_engine.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Map<String, dynamic> _json(String name) =>
+    jsonDecode(File('assets/content/$name').readAsStringSync()) as Map<String, dynamic>;
+
+void main() {
+  late Curriculum curriculum;
+  late ExamBank bank;
+  late PlanBook plans;
+
+  setUpAll(() {
+    curriculum = Curriculum.fromJson(
+      curriculum: _json('curriculum.json'),
+      glossary: _json('glossary.json'),
+      grammar: _json('grammar.json'),
+    );
+    bank = ExamBank.fromJson(_json('exam_bank.json'));
+    plans = PlanBook.fromJson(_json('plans.json'));
+    Directory('build/samples').createSync(recursive: true);
+  });
+
+  group('content', () {
+    test('curriculum has the eight units of the 2021 book', () {
+      expect(curriculum.units.map((u) => u.number), <int>[1, 2, 3, 4, 5, 6, 7, 8]);
+      expect(curriculum.units.where((u) => u.isReview).map((u) => u.number), <int>[4, 8]);
+      for (final unit in curriculum.units) {
+        final lessons = unit.lessons.where((l) => l.kind == LessonKind.lesson).length;
+        expect(lessons, unit.isReview ? 4 : 8, reason: unit.displayTitle);
+      }
+    });
+
+    test('every lesson has a daily plan', () {
+      for (final unit in curriculum.units) {
+        for (final lesson in unit.lessons) {
+          final plan = plans.dailyFor(lesson.id);
+          expect(plan, isNotNull, reason: lesson.id);
+          expect(plan!.steps.fold<int>(0, (s, step) => s + step.minutes), 45);
+        }
+      }
+      expect(plans.annual, hasLength(8));
+    });
+
+    test('glossary has Arabic meanings', () {
+      expect(curriculum.glossary.length, greaterThan(500));
+      expect(curriculum.glossary.every((t) => t.arabic.isNotEmpty), isTrue);
+    });
+
+    test('search finds lessons and words', () {
+      final engine = CurriculumSearchEngine(curriculum);
+      expect(engine.search('flamingo'), isNotEmpty);
+      expect(engine.search('chopsticks'), isNotEmpty);
+    });
+
+    test('quiz builder produces questions', () {
+      final questions = QuizBuilder.build(curriculum: curriculum, bank: bank, units: const <int>[1], count: 10, random: Random(1));
+      expect(questions, isNotEmpty);
+    });
+  });
+
+  group('exam', () {
+    test('official template reproduces the 2023–2024 paper', () {
+      final template = bank.template('final')!;
+      final paper = template.paper;
+      expect(paper.questions, hasLength(7));
+      expect(paper.totalDegree, 70);
+      expect(paper.questions.map((q) => q.parts.first.items.length).toList(), <int>[6, 6, 11, 5, 5, 6, 2]);
+      expect(paper.questions[4].parts.map((p) => p.degree).toList(), <int>[5, 5]);
+    });
+
+    test('generator keeps the layout and fills from the chosen units', () {
+      final layout = bank.template('final')!.paper;
+      for (final units in <List<int>>[
+        <int>[1, 2, 3, 4],
+        <int>[5, 6, 7, 8],
+        <int>[1, 2, 3, 4, 5, 6, 7, 8],
+      ]) {
+        final paper = ExamGenerator.generate(layout: layout, bank: bank, units: units, random: Random(7));
+        expect(paper.totalDegree, 70);
+        for (var qi = 0; qi < layout.questions.length; qi++) {
+          for (var pi = 0; pi < layout.questions[qi].parts.length; pi++) {
+            expect(
+              paper.questions[qi].parts[pi].items.length,
+              layout.questions[qi].parts[pi].items.length,
+              reason: 'Q${qi + 1} part $pi for $units',
+            );
+          }
+        }
+        final ids = paper.questions
+            .expand((q) => q.parts)
+            .expand((p) => p.items)
+            .map((i) => i.bankId)
+            .where((id) => id.isNotEmpty)
+            .toList();
+        expect(ids.toSet().length, ids.length, reason: 'no duplicates');
+      }
+    });
+
+    test('layout and docx export', () {
+      final paper = ExamGenerator.generate(
+        layout: bank.template('final')!.paper,
+        bank: bank,
+        units: const <int>[1, 2, 3, 4, 5, 6, 7, 8],
+        random: Random(3),
+      );
+      expect(ExamLayout.blocks(paper, withAnswers: true), isNotEmpty);
+      for (final answers in <bool>[false, true]) {
+        final bytes = ExamDocxBuilder.build(paper, withAnswers: answers);
+        final archive = ZipDecoder().decodeBytes(bytes);
+        final names = archive.files.map((f) => f.name).toSet();
+        expect(names, containsAll(<String>['[Content_Types].xml', 'word/document.xml', 'word/styles.xml']));
+        final xml = utf8.decode(archive.findFile('word/document.xml')!.content as List<int>);
+        expect(xml, contains('Good Luck'));
+        File('build/samples/exam${answers ? '_answers' : ''}.docx').writeAsBytesSync(bytes);
+      }
+    });
+
+    test('plan docx export', () {
+      final daily = PlanDocxBuilder.daily(plans.daily.take(3).toList(), const PlanHeader(school: 'Test'));
+      final annual = PlanDocxBuilder.annual(plans.annual, const PlanHeader(), plans.annualNotes);
+      for (final bytes in <List<int>>[daily, annual]) {
+        expect(ZipDecoder().decodeBytes(bytes).findFile('word/document.xml'), isNotNull);
+      }
+      File('build/samples/daily_plans.docx').writeAsBytesSync(daily);
+      File('build/samples/annual_plan.docx').writeAsBytesSync(annual);
+    });
+
+    test('xml escaping', () {
+      expect(ExamDocxBuilder.xmlEscape('a < b & "c"'), isNot(contains('<')));
+    });
+  });
+
+  group('stores', () {
+    test('progress round-trips through the key/value store', () async {
+      final kv = MemoryKeyValueStore();
+      final store = ProgressStore(kv);
+      final progress = store.read().copyWith(completedLessons: <String>{'u1l1'});
+      await store.write(progress);
+      expect(ProgressStore(kv).read().completedLessons, contains('u1l1'));
+      expect(StudyProgress.decode(null).completedLessons, isEmpty);
+    });
+  });
+}

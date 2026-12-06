@@ -1,0 +1,218 @@
+name: Release
+
+on:
+  push:
+    tags: ['first-int-v*', 'v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish a GitHub Release from this run'
+        type: boolean
+        default: false
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: 3.35.0
+  FLUTTER_SUPPRESS_ANALYTICS: 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          # Restores ~/.gradle/caches and the wrapper keyed on the Gradle files.
+          cache: gradle
+      - name: Configure the Gradle plugin repositories
+        # Lets Flutter's included Gradle build resolve its plugins from Google's
+        # Maven repository and Maven Central, not the Plugin Portal alone.
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cp .github/gradle/plugin-repositories.init.gradle.kts "$HOME/.gradle/init.d/"
+      - name: Restore the Flutter SDK
+        id: sdk
+        uses: actions/cache@v4
+        with:
+          path: ~/flutter
+          key: flutter-sdk-linux-${{ env.FLUTTER_VERSION }}
+      - name: Install the official Flutter ${{ env.FLUTTER_VERSION }} SDK
+        if: steps.sdk.outputs.cache-hit != 'true'
+        run: |
+          curl -fL --retry 3 -o /tmp/flutter.tar.xz \
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+          tar xf /tmp/flutter.tar.xz -C "$HOME"
+      - name: Put Flutter on the PATH
+        run: |
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+          git config --global --add safe.directory "$HOME/flutter"
+      - name: Resolve the dependencies
+        run: flutter pub get
+      - name: Configure release signing (optional)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/release.jks
+            {
+              echo "storePassword=${ANDROID_STORE_PASSWORD}"
+              echo "keyPassword=${ANDROID_KEY_PASSWORD}"
+              echo "keyAlias=${ANDROID_KEY_ALIAS}"
+              echo "storeFile=release.jks"
+            } > android/key.properties
+            echo "::notice::release signing configured from secrets"
+          else
+            echo "::warning::no ANDROID_KEYSTORE_BASE64 secret; the APK will use the debug key"
+          fi
+      - name: Build the release APK
+        run: flutter build apk --release
+      - name: Stage the release files
+        run: |
+          mkdir -p dist
+          VERSION="$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)"
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/first-int-android-${VERSION}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk dist/first-int-android.apk
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-int-android-apk
+          path: dist
+          if-no-files-found: error
+
+  windows:
+    name: Windows package
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the Flutter SDK
+        id: sdk
+        uses: actions/cache@v4
+        with:
+          path: C:\flutter
+          key: flutter-sdk-windows-${{ env.FLUTTER_VERSION }}
+      - name: Install the official Flutter ${{ env.FLUTTER_VERSION }} SDK
+        if: steps.sdk.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $version = $env:FLUTTER_VERSION
+          $manifestUrl = 'https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json'
+          $archivePath = "stable/windows/flutter_windows_$version-stable.zip"
+          $listed = $false
+          try {
+            $manifest = Invoke-RestMethod -Uri $manifestUrl -UseBasicParsing
+            $release = $manifest.releases |
+              Where-Object { $_.version -eq $version -and $_.channel -eq 'stable' } |
+              Select-Object -First 1
+            if ($release) {
+              $archivePath = $release.archive
+              $listed = $true
+            }
+          } catch {}
+          $archive = Join-Path $env:RUNNER_TEMP 'flutter.zip'
+          $downloaded = $false
+          if ($listed) {
+            $url = "https://storage.googleapis.com/flutter_infra_release/releases/$archivePath"
+            curl.exe -fL --retry 3 --retry-delay 5 --retry-all-errors -o $archive $url
+            if (Test-Path $archive) {
+              $downloaded = (Get-Item $archive).Length -gt 100MB
+            }
+          }
+          if (-not $downloaded) {
+            if (Test-Path 'C:\flutter') { Remove-Item -Recurse -Force 'C:\flutter' }
+            git clone --depth 1 --branch $version https://github.com/flutter/flutter.git C:\flutter
+          } else {
+            Expand-Archive -Path $archive -DestinationPath 'C:\' -Force
+          }
+          if (-not (Test-Path 'C:\flutter\bin\flutter.bat')) { throw 'Flutter SDK layout unexpected' }
+      - name: Put Flutter on the PATH
+        shell: pwsh
+        run: |
+          echo "C:\flutter\bin" >> $env:GITHUB_PATH
+          git config --global --add safe.directory C:/flutter
+      - name: Build the Windows application
+        shell: pwsh
+        run: |
+          flutter config --enable-windows-desktop
+          flutter pub get
+          flutter precache --windows
+          flutter build windows --release
+      - name: Package the complete distribution folder
+        shell: pwsh
+        run: |
+          $out = 'build\windows\x64\runner\Release'
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
+          $base = $version -replace '\+.*', ''
+          Compress-Archive -Path "$out\*" -DestinationPath "dist\first-int-windows-$base-x64.zip" -Force
+          Copy-Item "dist\first-int-windows-$base-x64.zip" -Destination "dist\first-int-windows-x64.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-int-windows-x64
+          path: dist
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: [android, windows]
+    if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Resolve the version
+        id: version
+        run: |
+          VERSION="$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=first-int-v${VERSION}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum first-int-android-*.apk first-int-android.apk \
+                    first-int-windows-*-x64.zip first-int-windows-x64.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: 1st Int · English 1st Intermediate ${{ steps.version.outputs.version }}
+          body: |
+            ## 1st Int — اللغة الإنكليزية للصف الأول المتوسط (English for Iraq)
+
+            تطبيق تعليمي يعمل دون إنترنت على Android وWindows: المنهج كاملاً مع أجوبة دليل المدرس، معجم بالترجمة العربية، بحث، اختبارات، خطط يومية وسنوية بالعربية، ومولّد أسئلة بنمط الامتحان الوزاري مع تصدير Word وPDF.
+
+            | الملف | الوصف |
+            | --- | --- |
+            | `first-int-android-${{ steps.version.outputs.version }}.apk` | حزمة أندرويد (APK) |
+            | `first-int-android.apk` | أحدث إصدار أندرويد (رابط ثابت) |
+            | `first-int-windows-${{ steps.version.outputs.version }}-x64.zip` | حزمة ويندوز المحمولة (64-bit) |
+            | `first-int-windows-x64.zip` | أحدث إصدار ويندوز (رابط ثابت) |
+            | `SHA256SUMS.txt` | بصمات SHA-256 للتحقق |
+          files: |
+            dist/first-int-android-*.apk
+            dist/first-int-android.apk
+            dist/first-int-windows-*-x64.zip
+            dist/first-int-windows-x64.zip
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true

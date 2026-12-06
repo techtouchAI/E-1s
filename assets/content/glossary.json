@@ -1,0 +1,4310 @@
+{
+ "terms": [
+  {
+   "word": "accidents",
+   "arabic": "حوادث",
+   "unit": 7,
+   "lesson": 3
+  },
+  {
+   "word": "adapt",
+   "arabic": "يتكيّف",
+   "unit": 2,
+   "lesson": 5,
+   "pos": "(v)"
+  },
+  {
+   "word": "add",
+   "arabic": "يُضيف",
+   "unit": 7,
+   "lesson": 1
+  },
+  {
+   "word": "advantage",
+   "arabic": "ميزة / فائدة",
+   "unit": 3,
+   "lesson": 2
+  },
+  {
+   "word": "advertise",
+   "arabic": "يُعلن",
+   "unit": 6,
+   "lesson": 1,
+   "pos": "(v)"
+  },
+  {
+   "word": "afraid",
+   "arabic": "خائف",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "ago",
+   "arabic": "منذ",
+   "unit": 7,
+   "lesson": 7
+  },
+  {
+   "word": "agony",
+   "arabic": "ألم شديد",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "agree",
+   "arabic": "يوافق",
+   "unit": 8,
+   "lesson": 3
+  },
+  {
+   "word": "agriculture",
+   "arabic": "الزراعة",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "airport",
+   "arabic": "مطار",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "alive",
+   "arabic": "حيّ",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "all kinds of",
+   "arabic": "كل أنواع",
+   "unit": 5,
+   "lesson": 6
+  },
+  {
+   "word": "all the rest",
+   "arabic": "كل البقية",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "Allah",
+   "arabic": "الله",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "alone",
+   "arabic": "وحيد / بمفرده",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "alone",
+   "arabic": "وحيد / بمفرده",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "aloud",
+   "arabic": "بصوت عالٍ",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "also",
+   "arabic": "أيضاً",
+   "unit": 5,
+   "lesson": 4
+  },
+  {
+   "word": "always",
+   "arabic": "دائماً",
+   "unit": 1,
+   "lesson": 5
+  },
+  {
+   "word": "amazing",
+   "arabic": "مدهش",
+   "unit": 1,
+   "lesson": 2
+  },
+  {
+   "word": "Amazon",
+   "arabic": "الأمازون (نهر)",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "ambulance",
+   "arabic": "سيارة إسعاف",
+   "unit": 7,
+   "lesson": 5
+  },
+  {
+   "word": "American",
+   "arabic": "أمريكي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "ancient",
+   "arabic": "قديم / أثري",
+   "unit": 1,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "angrily",
+   "arabic": "بغضب",
+   "unit": 3,
+   "lesson": 7
+  },
+  {
+   "word": "anxious",
+   "arabic": "قلق",
+   "unit": 3,
+   "lesson": 6
+  },
+  {
+   "word": "anyone",
+   "arabic": "أي شخص",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "anywhere",
+   "arabic": "أي مكان",
+   "unit": 8,
+   "lesson": 2
+  },
+  {
+   "word": "ape",
+   "arabic": "قرد كبير (إنسان الغاب)",
+   "unit": 5,
+   "lesson": 8,
+   "testable": false
+  },
+  {
+   "word": "April",
+   "arabic": "نيسان",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "area",
+   "arabic": "مساحة / منطقة",
+   "unit": 5,
+   "lesson": 5,
+   "testable": false
+  },
+  {
+   "word": "around",
+   "arabic": "حول",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "arrivals",
+   "arabic": "صالة الوصول",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "artist",
+   "arabic": "فنان / رسام",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "as well as",
+   "arabic": "بالإضافة إلى",
+   "unit": 6,
+   "lesson": 2
+  },
+  {
+   "word": "Asia",
+   "arabic": "آسيا",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "asleep",
+   "arabic": "نائم",
+   "unit": 2,
+   "lesson": 2
+  },
+  {
+   "word": "atlas",
+   "arabic": "أطلس",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "August",
+   "arabic": "آب",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "Australia",
+   "arabic": "أستراليا",
+   "unit": 1,
+   "lesson": 8,
+   "testable": false
+  },
+  {
+   "word": "autumn",
+   "arabic": "الخريف",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "back",
+   "arabic": "عائد / الخلف",
+   "unit": 1,
+   "lesson": 3
+  },
+  {
+   "word": "badly",
+   "arabic": "بشكل سيئ",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "Bahrain",
+   "arabic": "البحرين",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "Bahraini",
+   "arabic": "بحريني",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "balloon",
+   "arabic": "منطاد / بالون",
+   "unit": 8,
+   "lesson": 1
+  },
+  {
+   "word": "barbecue",
+   "arabic": "شواء",
+   "unit": 1,
+   "lesson": 8
+  },
+  {
+   "word": "bark",
+   "arabic": "ينبح",
+   "unit": 8,
+   "lesson": 0,
+   "pos": "(v)"
+  },
+  {
+   "word": "barking",
+   "arabic": "نباح",
+   "unit": 8,
+   "lesson": 4
+  },
+  {
+   "word": "base form",
+   "arabic": "صيغة المصدر",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "baseball",
+   "arabic": "البيسبول",
+   "unit": 6,
+   "lesson": 1
+  },
+  {
+   "word": "basketball",
+   "arabic": "كرة السلة",
+   "unit": 8,
+   "lesson": 1
+  },
+  {
+   "word": "bath",
+   "arabic": "حوض الاستحمام",
+   "unit": 7,
+   "lesson": 7
+  },
+  {
+   "word": "battery",
+   "arabic": "بطارية",
+   "unit": 2,
+   "lesson": 5
+  },
+  {
+   "word": "beak",
+   "arabic": "منقار",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "beautifully",
+   "arabic": "بشكل جميل",
+   "unit": 3,
+   "lesson": 7
+  },
+  {
+   "word": "because",
+   "arabic": "لأن",
+   "unit": 6,
+   "lesson": 2
+  },
+  {
+   "word": "been",
+   "arabic": "التصريف الثالث لـ be (كان / ذهب)",
+   "unit": 5,
+   "lesson": 2,
+   "pos": "(pp)"
+  },
+  {
+   "word": "believe",
+   "arabic": "يُصدّق",
+   "unit": 3,
+   "lesson": 7
+  },
+  {
+   "word": "bill (=beak)",
+   "arabic": "منقار",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "binoculars",
+   "arabic": "منظار",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "bird of paradise",
+   "arabic": "طائر الجنة",
+   "unit": 5,
+   "lesson": 8,
+   "testable": false
+  },
+  {
+   "word": "birthplace",
+   "arabic": "مسقط الرأس",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "blankets",
+   "arabic": "بطانيات",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "bobsleigh",
+   "arabic": "زلّاجة جماعية",
+   "unit": 2,
+   "lesson": 7
+  },
+  {
+   "word": "boots (football ~)",
+   "arabic": "حذاء كرة القدم",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "bored",
+   "arabic": "يشعر بالملل",
+   "unit": 3,
+   "lesson": 8
+  },
+  {
+   "word": "boring",
+   "arabic": "مُمل",
+   "unit": 1,
+   "lesson": 2
+  },
+  {
+   "word": "bought",
+   "arabic": "اشترى (التصريف الثالث لـ buy)",
+   "unit": 3,
+   "lesson": 5,
+   "pos": "(pp)"
+  },
+  {
+   "word": "brake",
+   "arabic": "مكابح (فرامل)",
+   "unit": 2,
+   "lesson": 7
+  },
+  {
+   "word": "branch",
+   "arabic": "غصن",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "break (a fast)",
+   "arabic": "يُفطر (بعد الصيام)",
+   "unit": 2,
+   "lesson": 8,
+   "pos": "(v)"
+  },
+  {
+   "word": "brightly",
+   "arabic": "بإشراق / بلمعان",
+   "unit": 8,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "burn",
+   "arabic": "يحرق / حرق",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "bus stop",
+   "arabic": "موقف الحافلة",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "bushes",
+   "arabic": "شجيرات",
+   "unit": 1,
+   "lesson": 0
+  },
+  {
+   "word": "busy (street)",
+   "arabic": "مزدحم",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "by (the river)",
+   "arabic": "بجانب (النهر)",
+   "unit": 1,
+   "lesson": 1
+  },
+  {
+   "word": "cabin",
+   "arabic": "مقصورة",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "calendar",
+   "arabic": "تقويم",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "California",
+   "arabic": "كاليفورنيا",
+   "unit": 8,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "calm",
+   "arabic": "هادئ",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "calm down",
+   "arabic": "يهدأ / يُهدّئ",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "camel",
+   "arabic": "جمل",
+   "unit": 8,
+   "lesson": 1
+  },
+  {
+   "word": "camera",
+   "arabic": "كاميرا",
+   "unit": 6,
+   "lesson": 8
+  },
+  {
+   "word": "camping",
+   "arabic": "التخييم",
+   "unit": 1,
+   "lesson": 1
+  },
+  {
+   "word": "Canada",
+   "arabic": "كندا",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "Canadian",
+   "arabic": "كندي",
+   "unit": 6,
+   "lesson": 3
+  },
+  {
+   "word": "cannot wait",
+   "arabic": "لا يستطيع الانتظار (متشوق)",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "capital (city)",
+   "arabic": "العاصمة",
+   "unit": 8,
+   "lesson": 2
+  },
+  {
+   "word": "cardboard",
+   "arabic": "ورق مقوّى (كارتون)",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "carefully",
+   "arabic": "بعناية",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "catch/caught",
+   "arabic": "يمسك / أمسك",
+   "unit": 3,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "CD (compact disc) player",
+   "arabic": "مشغّل أقراص مدمجة",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "century",
+   "arabic": "قرن",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "chase",
+   "arabic": "يطارد",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "cheap",
+   "arabic": "رخيص",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "children",
+   "arabic": "أطفال",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "China",
+   "arabic": "الصين",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "choice",
+   "arabic": "اختيار",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "choking",
+   "arabic": "اختناق",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "chopsticks",
+   "arabic": "عيدان الأكل",
+   "unit": 6,
+   "lesson": 6
+  },
+  {
+   "word": "chores",
+   "arabic": "الأعمال المنزلية",
+   "unit": 3,
+   "lesson": 2
+  },
+  {
+   "word": "Christmas",
+   "arabic": "عيد الميلاد",
+   "unit": 2,
+   "lesson": 6
+  },
+  {
+   "word": "Citadel",
+   "arabic": "القلعة",
+   "unit": 1,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "city (pl. -ies)",
+   "arabic": "مدينة",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "civilization",
+   "arabic": "حضارة",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "clause",
+   "arabic": "جملة فرعية (شبه جملة)",
+   "unit": 7,
+   "lesson": 5,
+   "testable": false
+  },
+  {
+   "word": "cleaned",
+   "arabic": "نظّف (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(pp)"
+  },
+  {
+   "word": "clear",
+   "arabic": "صافٍ / واضح",
+   "unit": 2,
+   "lesson": 4,
+   "testable": false
+  },
+  {
+   "word": "clear",
+   "arabic": "صافٍ / واضح",
+   "unit": 6,
+   "lesson": 0,
+   "pos": "(adj)",
+   "testable": false
+  },
+  {
+   "word": "click (computer)",
+   "arabic": "ينقر (بالفأرة)",
+   "unit": 5,
+   "lesson": 0,
+   "pos": "(v)",
+   "testable": false
+  },
+  {
+   "word": "climbed",
+   "arabic": "تسلّق (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 0,
+   "pos": "(pp)"
+  },
+  {
+   "word": "closed",
+   "arabic": "مغلق",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "cloudy",
+   "arabic": "غائم",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "clue",
+   "arabic": "دليل / قرينة",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "coast",
+   "arabic": "ساحل",
+   "unit": 5,
+   "lesson": 8,
+   "testable": false
+  },
+  {
+   "word": "coastguards",
+   "arabic": "خفر السواحل",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "collect",
+   "arabic": "يجمع",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "combine",
+   "arabic": "يجمع بين",
+   "unit": 3,
+   "lesson": 4,
+   "pos": "(v)"
+  },
+  {
+   "word": "compass",
+   "arabic": "بوصلة",
+   "unit": 7,
+   "lesson": 4
+  },
+  {
+   "word": "complain",
+   "arabic": "يشتكي",
+   "unit": 3,
+   "lesson": 2,
+   "pos": "(v)"
+  },
+  {
+   "word": "complicated",
+   "arabic": "معقّد",
+   "unit": 2,
+   "lesson": 5
+  },
+  {
+   "word": "congratulations",
+   "arabic": "تهانينا",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "container",
+   "arabic": "وعاء / حاوية",
+   "unit": 3,
+   "lesson": 4
+  },
+  {
+   "word": "contribution",
+   "arabic": "إسهام",
+   "unit": 3,
+   "lesson": 6
+  },
+  {
+   "word": "cooked",
+   "arabic": "طبخ (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 3,
+   "pos": "(pp)"
+  },
+  {
+   "word": "cool",
+   "arabic": "بارد قليلاً / لطيف",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "copy",
+   "arabic": "نسخة",
+   "unit": 6,
+   "lesson": 0,
+   "pos": "(n)"
+  },
+  {
+   "word": "cotton",
+   "arabic": "قطن",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "country (pl. -ies)",
+   "arabic": "بلد / ريف",
+   "unit": 1,
+   "lesson": 0
+  },
+  {
+   "word": "country (pl. -ies)",
+   "arabic": "بلد / ريف",
+   "unit": 5,
+   "lesson": 1
+  },
+  {
+   "word": "cover (book ~)",
+   "arabic": "غلاف الكتاب",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "crash",
+   "arabic": "حادث تحطم / اصطدام",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "crash helmet",
+   "arabic": "خوذة واقية",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "crossing (zebra ~)",
+   "arabic": "ممر المشاة",
+   "unit": 7,
+   "lesson": 8
+  },
+  {
+   "word": "cruel",
+   "arabic": "قاسٍ",
+   "unit": 7,
+   "lesson": 5
+  },
+  {
+   "word": "culture",
+   "arabic": "ثقافة",
+   "unit": 5,
+   "lesson": 7
+  },
+  {
+   "word": "curiously",
+   "arabic": "بفضول",
+   "unit": 5,
+   "lesson": 3
+  },
+  {
+   "word": "cyclist",
+   "arabic": "راكب الدراجة",
+   "unit": 7,
+   "lesson": 8
+  },
+  {
+   "word": "daily",
+   "arabic": "يومي",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "dark (colour)",
+   "arabic": "غامق (لون)",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "dawn",
+   "arabic": "الفجر",
+   "unit": 2,
+   "lesson": 8
+  },
+  {
+   "word": "dead",
+   "arabic": "ميت",
+   "unit": 3,
+   "lesson": 8
+  },
+  {
+   "word": "December",
+   "arabic": "كانون الأول",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "degrees",
+   "arabic": "درجات",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "delicious",
+   "arabic": "لذيذ",
+   "unit": 6,
+   "lesson": 8
+  },
+  {
+   "word": "delighted",
+   "arabic": "مسرور جداً",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "desert",
+   "arabic": "صحراء",
+   "unit": 4,
+   "lesson": 4
+  },
+  {
+   "word": "different from",
+   "arabic": "مختلف عن",
+   "unit": 6,
+   "lesson": 7
+  },
+  {
+   "word": "directions",
+   "arabic": "إرشادات الطريق",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "disk (computer)",
+   "arabic": "قرص (حاسوب)",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "Disneyland",
+   "arabic": "ديزني لاند",
+   "unit": 6,
+   "lesson": 1,
+   "testable": false
+  },
+  {
+   "word": "done",
+   "arabic": "فعل (التصريف الثالث لـ do)",
+   "unit": 3,
+   "lesson": 2,
+   "pos": "(pp)"
+  },
+  {
+   "word": "draft",
+   "arabic": "مسودة",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "drown",
+   "arabic": "يغرق",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "drunk",
+   "arabic": "شرب (التصريف الثالث لـ drink)",
+   "unit": 3,
+   "lesson": 5,
+   "pos": "(pp)"
+  },
+  {
+   "word": "dry",
+   "arabic": "جاف",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "duck",
+   "arabic": "بطة",
+   "unit": 5,
+   "lesson": 7
+  },
+  {
+   "word": "dusk",
+   "arabic": "الغسق (وقت الغروب)",
+   "unit": 2,
+   "lesson": 8
+  },
+  {
+   "word": "Dutch",
+   "arabic": "هولندي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "eagles",
+   "arabic": "نسور",
+   "unit": 5,
+   "lesson": 7
+  },
+  {
+   "word": "Earth",
+   "arabic": "الأرض (الكوكب)",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "easily",
+   "arabic": "بسهولة",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "eaten",
+   "arabic": "أكل (التصريف الثالث لـ eat)",
+   "unit": 3,
+   "lesson": 5,
+   "pos": "(pp)"
+  },
+  {
+   "word": "economy",
+   "arabic": "الاقتصاد",
+   "unit": 5,
+   "lesson": 5,
+   "testable": false
+  },
+  {
+   "word": "Eid al-Fitr",
+   "arabic": "عيد الفطر",
+   "unit": 2,
+   "lesson": 6
+  },
+  {
+   "word": "Eiffel Tower",
+   "arabic": "برج إيفل",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "eighteenth",
+   "arabic": "الثامن عشر",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "electric",
+   "arabic": "كهربائي",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "electricity",
+   "arabic": "الكهرباء",
+   "unit": 5,
+   "lesson": 7
+  },
+  {
+   "word": "electronic",
+   "arabic": "إلكتروني",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "eleventh",
+   "arabic": "الحادي عشر",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "email",
+   "arabic": "بريد إلكتروني",
+   "unit": 8,
+   "lesson": 2
+  },
+  {
+   "word": "embarrassed",
+   "arabic": "محرج",
+   "unit": 1,
+   "lesson": 3
+  },
+  {
+   "word": "Emile",
+   "arabic": "إميل (اسم)",
+   "unit": 5,
+   "lesson": 1,
+   "testable": false
+  },
+  {
+   "word": "engine",
+   "arabic": "محرك",
+   "unit": 2,
+   "lesson": 5
+  },
+  {
+   "word": "enjoy",
+   "arabic": "يستمتع",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "escape",
+   "arabic": "يهرب",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "Europe",
+   "arabic": "أوروبا",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "ever",
+   "arabic": "في أي وقت مضى",
+   "unit": 5,
+   "lesson": 2
+  },
+  {
+   "word": "everywhere",
+   "arabic": "في كل مكان",
+   "unit": 5,
+   "lesson": 4
+  },
+  {
+   "word": "except",
+   "arabic": "ما عدا",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "excited",
+   "arabic": "متحمس",
+   "unit": 3,
+   "lesson": 5
+  },
+  {
+   "word": "exciting",
+   "arabic": "مثير",
+   "unit": 1,
+   "lesson": 2
+  },
+  {
+   "word": "exclamation mark",
+   "arabic": "علامة التعجب",
+   "unit": 4,
+   "lesson": 2
+  },
+  {
+   "word": "excuses",
+   "arabic": "أعذار",
+   "unit": 3,
+   "lesson": 2
+  },
+  {
+   "word": "exhausted",
+   "arabic": "منهك جداً",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "explain",
+   "arabic": "يشرح",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "famous (for)",
+   "arabic": "مشهور (بـ)",
+   "unit": 5,
+   "lesson": 6
+  },
+  {
+   "word": "fantastic",
+   "arabic": "رائع",
+   "unit": 1,
+   "lesson": 2
+  },
+  {
+   "word": "farmers",
+   "arabic": "مزارعون",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "farther",
+   "arabic": "أبعد",
+   "unit": 3,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "fast",
+   "arabic": "يصوم",
+   "unit": 2,
+   "lesson": 7,
+   "pos": "(v)"
+  },
+  {
+   "word": "feathers",
+   "arabic": "ريش",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "February",
+   "arabic": "شباط",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "fed up",
+   "arabic": "ضَجِر / سئم",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "feel sick",
+   "arabic": "يشعر بالغثيان",
+   "unit": 3,
+   "lesson": 5
+  },
+  {
+   "word": "festival",
+   "arabic": "مهرجان / عيد",
+   "unit": 2,
+   "lesson": 8
+  },
+  {
+   "word": "field",
+   "arabic": "حقل",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "fifteenth",
+   "arabic": "الخامس عشر",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "fill",
+   "arabic": "يملأ",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "final",
+   "arabic": "نهائي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "fine",
+   "arabic": "جميل (طقس) / بخير",
+   "unit": 2,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "finished",
+   "arabic": "أنهى (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(pp)"
+  },
+  {
+   "word": "fishermen",
+   "arabic": "صيادو السمك",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "fishing",
+   "arabic": "صيد السمك",
+   "unit": 1,
+   "lesson": 1
+  },
+  {
+   "word": "flamingo",
+   "arabic": "طائر النحام (الفلامنغو)",
+   "unit": 1,
+   "lesson": 3,
+   "testable": false
+  },
+  {
+   "word": "flight",
+   "arabic": "رحلة جوية",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "flour",
+   "arabic": "طحين",
+   "unit": 7,
+   "lesson": 1
+  },
+  {
+   "word": "flowers",
+   "arabic": "زهور",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "follow",
+   "arabic": "يتبع",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "for example",
+   "arabic": "على سبيل المثال",
+   "unit": 2,
+   "lesson": 6
+  },
+  {
+   "word": "for example",
+   "arabic": "على سبيل المثال",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "forecast",
+   "arabic": "نشرة / توقعات (الطقس)",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "forest",
+   "arabic": "غابة",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "forget all about something",
+   "arabic": "ينسى شيئاً تماماً",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "forgotten",
+   "arabic": "نسي (التصريف الثالث لـ forget)",
+   "unit": 3,
+   "lesson": 5,
+   "pos": "(pp)"
+  },
+  {
+   "word": "fork",
+   "arabic": "شوكة",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "fort",
+   "arabic": "حصن / قلعة",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "found",
+   "arabic": "وجد (التصريف الثالث لـ find)",
+   "unit": 3,
+   "lesson": 6,
+   "pos": "(pp)",
+   "testable": false
+  },
+  {
+   "word": "fourteenth",
+   "arabic": "الرابع عشر",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "fox",
+   "arabic": "ثعلب",
+   "unit": 3,
+   "lesson": 7
+  },
+  {
+   "word": "France",
+   "arabic": "فرنسا",
+   "unit": 5,
+   "lesson": 1
+  },
+  {
+   "word": "free (=for no money)",
+   "arabic": "مجاناً",
+   "unit": 7,
+   "lesson": 4,
+   "pos": "(adj)"
+  },
+  {
+   "word": "freeze",
+   "arabic": "يتجمد",
+   "unit": 2,
+   "lesson": 5,
+   "pos": "(v)"
+  },
+  {
+   "word": "freezing",
+   "arabic": "شديد البرودة / متجمد",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "French",
+   "arabic": "فرنسي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "friendliest",
+   "arabic": "الأكثر لطفاً",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "friendly",
+   "arabic": "ودود",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "frightened",
+   "arabic": "خائف",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "frog's legs",
+   "arabic": "أرجل الضفادع",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "fun",
+   "arabic": "متعة",
+   "unit": 2,
+   "lesson": 3,
+   "testable": false
+  },
+  {
+   "word": "funny",
+   "arabic": "مضحك",
+   "unit": 3,
+   "lesson": 8
+  },
+  {
+   "word": "furious",
+   "arabic": "غاضب جداً",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "gadget",
+   "arabic": "أداة / جهاز صغير",
+   "unit": 3,
+   "lesson": 4
+  },
+  {
+   "word": "Ganges",
+   "arabic": "نهر الغانج",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "gas",
+   "arabic": "غاز",
+   "unit": 5,
+   "lesson": 8
+  },
+  {
+   "word": "German",
+   "arabic": "ألماني",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "Germany",
+   "arabic": "ألمانيا",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "get dressed",
+   "arabic": "يرتدي ملابسه",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "get lost",
+   "arabic": "يضيع / يتوه",
+   "unit": 7,
+   "lesson": 4
+  },
+  {
+   "word": "ghost story",
+   "arabic": "قصة أشباح",
+   "unit": 3,
+   "lesson": 5
+  },
+  {
+   "word": "given",
+   "arabic": "أعطى (التصريف الثالث لـ give)",
+   "unit": 3,
+   "lesson": 5,
+   "pos": "(pp)"
+  },
+  {
+   "word": "glasses",
+   "arabic": "نظارات",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "gone",
+   "arabic": "ذهب (التصريف الثالث لـ go)",
+   "unit": 3,
+   "lesson": 5,
+   "pos": "(pp)"
+  },
+  {
+   "word": "good (= well-behaved)",
+   "arabic": "مؤدب / حسن السلوك",
+   "unit": 3,
+   "lesson": 2
+  },
+  {
+   "word": "Good luck",
+   "arabic": "حظاً سعيداً",
+   "unit": 4,
+   "lesson": 3,
+   "testable": false
+  },
+  {
+   "word": "grab",
+   "arabic": "يخطف / يمسك بسرعة",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "gravity",
+   "arabic": "الجاذبية",
+   "unit": 2,
+   "lesson": 7
+  },
+  {
+   "word": "great",
+   "arabic": "عظيم / رائع",
+   "unit": 1,
+   "lesson": 2
+  },
+  {
+   "word": "grey",
+   "arabic": "رمادي",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "grow",
+   "arabic": "يزرع / ينمو",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "half-term",
+   "arabic": "عطلة منتصف الفصل",
+   "unit": 2,
+   "lesson": 6
+  },
+  {
+   "word": "handlebars",
+   "arabic": "مقود الدراجة",
+   "unit": 7,
+   "lesson": 8
+  },
+  {
+   "word": "Hang on",
+   "arabic": "انتظر / تمسّك",
+   "unit": 3,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "hang on",
+   "arabic": "تمسّك",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "happiest",
+   "arabic": "الأسعد",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "happily",
+   "arabic": "بسعادة",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "harm",
+   "arabic": "ضرر / أذى",
+   "unit": 7,
+   "lesson": 5
+  },
+  {
+   "word": "hate",
+   "arabic": "يكره",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "have a rest",
+   "arabic": "يأخذ قسطاً من الراحة",
+   "unit": 1,
+   "lesson": 5
+  },
+  {
+   "word": "heard",
+   "arabic": "سمع (التصريف الثالث لـ hear)",
+   "unit": 3,
+   "lesson": 7,
+   "pos": "(pp)"
+  },
+  {
+   "word": "heavy",
+   "arabic": "ثقيل",
+   "unit": 3,
+   "lesson": 4
+  },
+  {
+   "word": "helicopter",
+   "arabic": "طائرة مروحية",
+   "unit": 4,
+   "lesson": 4
+  },
+  {
+   "word": "helmet",
+   "arabic": "خوذة",
+   "unit": 2,
+   "lesson": 7
+  },
+  {
+   "word": "helped",
+   "arabic": "ساعد (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 3,
+   "pos": "(pp)"
+  },
+  {
+   "word": "heron",
+   "arabic": "طائر مالك الحزين",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "herself",
+   "arabic": "نفسها",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "hillside",
+   "arabic": "سفح التل",
+   "unit": 8,
+   "lesson": 4,
+   "testable": false
+  },
+  {
+   "word": "himself",
+   "arabic": "نفسه",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "hire",
+   "arabic": "يستأجر",
+   "unit": 7,
+   "lesson": 4
+  },
+  {
+   "word": "Holland",
+   "arabic": "هولندا",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "hope",
+   "arabic": "يأمل",
+   "unit": 6,
+   "lesson": 1,
+   "pos": "(v)"
+  },
+  {
+   "word": "huge",
+   "arabic": "ضخم",
+   "unit": 1,
+   "lesson": 2
+  },
+  {
+   "word": "hurry",
+   "arabic": "يُسرع / يستعجل",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "hurt",
+   "arabic": "يؤذي / يجرح",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "I'd rather (+ infinitive)",
+   "arabic": "أُفضّل أن",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "imagine",
+   "arabic": "يتخيّل",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "imperative",
+   "arabic": "صيغة الأمر",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "important",
+   "arabic": "مهم",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "include",
+   "arabic": "يتضمّن",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "incredible",
+   "arabic": "لا يُصدَّق",
+   "unit": 1,
+   "lesson": 0
+  },
+  {
+   "word": "India",
+   "arabic": "الهند",
+   "unit": 5,
+   "lesson": 1
+  },
+  {
+   "word": "Indian",
+   "arabic": "هندي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "Indonesia",
+   "arabic": "إندونيسيا",
+   "unit": 5,
+   "lesson": 8
+  },
+  {
+   "word": "industry",
+   "arabic": "الصناعة",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "ink",
+   "arabic": "حبر",
+   "unit": 2,
+   "lesson": 5
+  },
+  {
+   "word": "insects",
+   "arabic": "حشرات",
+   "unit": 1,
+   "lesson": 0
+  },
+  {
+   "word": "instead",
+   "arabic": "بدلاً من ذلك",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "instructions",
+   "arabic": "تعليمات",
+   "unit": 7,
+   "lesson": 1
+  },
+  {
+   "word": "interested in",
+   "arabic": "مهتم بـ",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "interesting",
+   "arabic": "ممتع / مثير للاهتمام",
+   "unit": 4,
+   "lesson": 4
+  },
+  {
+   "word": "intonation",
+   "arabic": "التنغيم",
+   "unit": 8,
+   "lesson": 1
+  },
+  {
+   "word": "introduce",
+   "arabic": "يُعرّف (شخصاً بآخر)",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "introduction",
+   "arabic": "تعارف / مقدمة",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "invent",
+   "arabic": "يخترع",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "invention",
+   "arabic": "اختراع",
+   "unit": 3,
+   "lesson": 4
+  },
+  {
+   "word": "inventor",
+   "arabic": "مخترع",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "Iraqi",
+   "arabic": "عراقي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "Iraqi Airways",
+   "arabic": "الخطوط الجوية العراقية",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "Irish",
+   "arabic": "أيرلندي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "island",
+   "arabic": "جزيرة",
+   "unit": 5,
+   "lesson": 8
+  },
+  {
+   "word": "It's a pleasure",
+   "arabic": "بكل سرور",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "Italian",
+   "arabic": "إيطالي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "Italy",
+   "arabic": "إيطاليا",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "January",
+   "arabic": "كانون الثاني",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "Japan",
+   "arabic": "اليابان",
+   "unit": 5,
+   "lesson": 1
+  },
+  {
+   "word": "Japanese",
+   "arabic": "ياباني",
+   "unit": 6,
+   "lesson": 1
+  },
+  {
+   "word": "jet ski",
+   "arabic": "دراجة مائية",
+   "unit": 8,
+   "lesson": 1
+  },
+  {
+   "word": "jewellery",
+   "arabic": "مجوهرات",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "journey",
+   "arabic": "رحلة",
+   "unit": 5,
+   "lesson": 4
+  },
+  {
+   "word": "judo",
+   "arabic": "الجودو",
+   "unit": 6,
+   "lesson": 1
+  },
+  {
+   "word": "July",
+   "arabic": "تموز",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "June",
+   "arabic": "حزيران",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "jungle",
+   "arabic": "غابة استوائية",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "just",
+   "arabic": "للتو / فقط",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(adv)"
+  },
+  {
+   "word": "keep",
+   "arabic": "يحتفظ",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "keep away from",
+   "arabic": "يبتعد عن / يُبعد عن",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "keep off",
+   "arabic": "ابتعد عن / لا تقترب",
+   "unit": 7,
+   "lesson": 1
+  },
+  {
+   "word": "key ring",
+   "arabic": "ميدالية مفاتيح",
+   "unit": 5,
+   "lesson": 3
+  },
+  {
+   "word": "keyboard (computer)",
+   "arabic": "لوحة المفاتيح",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "kill",
+   "arabic": "يقتل",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "kimono",
+   "arabic": "الكيمونو (زي ياباني)",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "kneel",
+   "arabic": "يجثو على ركبتيه",
+   "unit": 6,
+   "lesson": 6
+  },
+  {
+   "word": "knife (pl. knives)",
+   "arabic": "سكين",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "label",
+   "arabic": "يضع اسماً / يُسمّي",
+   "unit": 6,
+   "lesson": 0,
+   "pos": "(v)"
+  },
+  {
+   "word": "land (plane)",
+   "arabic": "تهبط (الطائرة)",
+   "unit": 5,
+   "lesson": 0,
+   "pos": "(v)",
+   "testable": false
+  },
+  {
+   "word": "large",
+   "arabic": "كبير",
+   "unit": 5,
+   "lesson": 6
+  },
+  {
+   "word": "laugh at somebody",
+   "arabic": "يسخر من شخص",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "lazy",
+   "arabic": "كسول",
+   "unit": 3,
+   "lesson": 3
+  },
+  {
+   "word": "leap",
+   "arabic": "يقفز",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "leap year",
+   "arabic": "سنة كبيسة",
+   "unit": 2,
+   "lesson": 4,
+   "testable": false
+  },
+  {
+   "word": "learn about",
+   "arabic": "يتعلم عن",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "Lebanon",
+   "arabic": "لبنان",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "left",
+   "arabic": "غادر / ترك (التصريف الثالث لـ leave)",
+   "unit": 3,
+   "lesson": 0,
+   "pos": "(pp)"
+  },
+  {
+   "word": "lens",
+   "arabic": "عدسة",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "let (= allow)",
+   "arabic": "يسمح",
+   "unit": 7,
+   "lesson": 3
+  },
+  {
+   "word": "life",
+   "arabic": "حياة",
+   "unit": 7,
+   "lesson": 4,
+   "testable": false
+  },
+  {
+   "word": "life jacket",
+   "arabic": "سترة النجاة",
+   "unit": 7,
+   "lesson": 4
+  },
+  {
+   "word": "lifeguard",
+   "arabic": "منقذ",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "link",
+   "arabic": "رابط / يربط",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "look forward to something",
+   "arabic": "يتطلع إلى شيء",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "lose/lost",
+   "arabic": "يفقد / فقد",
+   "unit": 3,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "lost",
+   "arabic": "فقد / ضائع",
+   "unit": 3,
+   "lesson": 0,
+   "pos": "(pp)"
+  },
+  {
+   "word": "loudly",
+   "arabic": "بصوت عالٍ",
+   "unit": 3,
+   "lesson": 7
+  },
+  {
+   "word": "luckiest",
+   "arabic": "الأكثر حظاً",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "luckily",
+   "arabic": "لحسن الحظ",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "mad",
+   "arabic": "مجنون",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "madam",
+   "arabic": "سيدتي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "magazine",
+   "arabic": "مجلة",
+   "unit": 6,
+   "lesson": 1
+  },
+  {
+   "word": "magnificent",
+   "arabic": "رائع / فخم",
+   "unit": 8,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "main",
+   "arabic": "رئيسي",
+   "unit": 8,
+   "lesson": 2
+  },
+  {
+   "word": "mainly",
+   "arabic": "بشكل رئيسي",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "mall",
+   "arabic": "مركز تسوّق",
+   "unit": 4,
+   "lesson": 2
+  },
+  {
+   "word": "maple tree",
+   "arabic": "شجرة القيقب",
+   "unit": 5,
+   "lesson": 3
+  },
+  {
+   "word": "March",
+   "arabic": "آذار",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "marsh",
+   "arabic": "هور / مستنقع",
+   "unit": 1,
+   "lesson": 2
+  },
+  {
+   "word": "masgouf",
+   "arabic": "السمك المسگوف",
+   "unit": 5,
+   "lesson": 7
+  },
+  {
+   "word": "matches",
+   "arabic": "أعواد الثقاب",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "May",
+   "arabic": "أيار",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "may (modal)",
+   "arabic": "قد / ربما",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "maybe",
+   "arabic": "ربما",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "meaning",
+   "arabic": "معنى",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "medal",
+   "arabic": "ميدالية",
+   "unit": 3,
+   "lesson": 6
+  },
+  {
+   "word": "medicine",
+   "arabic": "دواء",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "melt",
+   "arabic": "يذوب",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "memories",
+   "arabic": "ذكريات",
+   "unit": 5,
+   "lesson": 3
+  },
+  {
+   "word": "mess",
+   "arabic": "فوضى",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "metal",
+   "arabic": "معدن",
+   "unit": 2,
+   "lesson": 5
+  },
+  {
+   "word": "meteor",
+   "arabic": "نيزك",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "midnight",
+   "arabic": "منتصف الليل",
+   "unit": 2,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "midnight",
+   "arabic": "منتصف الليل",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "mild",
+   "arabic": "معتدل",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "million",
+   "arabic": "مليون",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "miss (bus)",
+   "arabic": "يفوته (الباص)",
+   "unit": 7,
+   "lesson": 5
+  },
+  {
+   "word": "miss (not see)",
+   "arabic": "لا يرى / يفوته",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "mixed",
+   "arabic": "خلط (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 0,
+   "pos": "(pp)"
+  },
+  {
+   "word": "mobile (phone)",
+   "arabic": "هاتف محمول",
+   "unit": 4,
+   "lesson": 4
+  },
+  {
+   "word": "modern",
+   "arabic": "حديث",
+   "unit": 5,
+   "lesson": 6
+  },
+  {
+   "word": "month",
+   "arabic": "شهر",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "monument",
+   "arabic": "نُصب / أثر تاريخي",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "more (+ adj)",
+   "arabic": "أكثر",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "most (+ adj)",
+   "arabic": "الأكثر",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "motor (engine)",
+   "arabic": "محرك",
+   "unit": 7,
+   "lesson": 4
+  },
+  {
+   "word": "motor bike",
+   "arabic": "دراجة نارية",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "motorway",
+   "arabic": "طريق سريع",
+   "unit": 2,
+   "lesson": 7
+  },
+  {
+   "word": "mouse (computer)",
+   "arabic": "فأرة الحاسوب",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "move house",
+   "arabic": "ينتقل إلى بيت جديد",
+   "unit": 5,
+   "lesson": 3
+  },
+  {
+   "word": "mud",
+   "arabic": "طين",
+   "unit": 1,
+   "lesson": 3
+  },
+  {
+   "word": "Munich",
+   "arabic": "ميونخ",
+   "unit": 8,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "museum",
+   "arabic": "متحف",
+   "unit": 1,
+   "lesson": 1
+  },
+  {
+   "word": "Muslim",
+   "arabic": "مسلم",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "must be",
+   "arabic": "لا بد أنه",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "nationality",
+   "arabic": "الجنسية",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "neck",
+   "arabic": "رقبة",
+   "unit": 3,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "nervous",
+   "arabic": "متوتر",
+   "unit": 3,
+   "lesson": 6
+  },
+  {
+   "word": "net (=Internet)",
+   "arabic": "الإنترنت",
+   "unit": 8,
+   "lesson": 2
+  },
+  {
+   "word": "never",
+   "arabic": "أبداً / لم يسبق",
+   "unit": 1,
+   "lesson": 5
+  },
+  {
+   "word": "Never mind",
+   "arabic": "لا يهم",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "New Year's Day",
+   "arabic": "يوم رأس السنة",
+   "unit": 2,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "New Year's Eve",
+   "arabic": "ليلة رأس السنة",
+   "unit": 2,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "nicely",
+   "arabic": "بلطف / بشكل جميل",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "Nile",
+   "arabic": "نهر النيل",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "nineteenth",
+   "arabic": "التاسع عشر",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "No problem",
+   "arabic": "لا مشكلة",
+   "unit": 4,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "nobody",
+   "arabic": "لا أحد",
+   "unit": 2,
+   "lesson": 5
+  },
+  {
+   "word": "noisiest",
+   "arabic": "الأكثر ضجيجاً",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "noisily",
+   "arabic": "بضجيج",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "North / South America",
+   "arabic": "أمريكا الشمالية / الجنوبية",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "notice",
+   "arabic": "يلاحظ",
+   "unit": 6,
+   "lesson": 0,
+   "pos": "(v)"
+  },
+  {
+   "word": "November",
+   "arabic": "تشرين الثاني",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "nurse",
+   "arabic": "ممرض / ممرضة",
+   "unit": 8,
+   "lesson": 0,
+   "pos": "(n)",
+   "testable": false
+  },
+  {
+   "word": "oar",
+   "arabic": "مجداف",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "October",
+   "arabic": "تشرين الأول",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "of course",
+   "arabic": "بالطبع",
+   "unit": 6,
+   "lesson": 3
+  },
+  {
+   "word": "off (the road)",
+   "arabic": "بعيداً عن (الطريق)",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "often",
+   "arabic": "غالباً",
+   "unit": 1,
+   "lesson": 5
+  },
+  {
+   "word": "oil",
+   "arabic": "نفط / زيت",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "Omani",
+   "arabic": "عُماني",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "on the way",
+   "arabic": "في الطريق",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "once upon a time",
+   "arabic": "كان يا ما كان",
+   "unit": 3,
+   "lesson": 8
+  },
+  {
+   "word": "only",
+   "arabic": "الوحيد",
+   "unit": 8,
+   "lesson": 2,
+   "pos": "(adj)"
+  },
+  {
+   "word": "opposite",
+   "arabic": "عكس / نقيض",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "order",
+   "arabic": "ترتيب / طلب",
+   "unit": 4,
+   "lesson": 2,
+   "pos": "(n)"
+  },
+  {
+   "word": "ourselves",
+   "arabic": "أنفسنا",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "out of the reach of",
+   "arabic": "بعيداً عن متناول",
+   "unit": 7,
+   "lesson": 3
+  },
+  {
+   "word": "overnight",
+   "arabic": "طوال الليل",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "pack",
+   "arabic": "يحزم (الأمتعة)",
+   "unit": 2,
+   "lesson": 2,
+   "pos": "(v)"
+  },
+  {
+   "word": "painted",
+   "arabic": "طلى / رسم (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(pp)"
+  },
+  {
+   "word": "Pakistan",
+   "arabic": "باكستان",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "Pakistani",
+   "arabic": "باكستاني",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "Palestinian",
+   "arabic": "فلسطيني",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "parents",
+   "arabic": "الوالدان",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "parking place",
+   "arabic": "موقف سيارات",
+   "unit": 8,
+   "lesson": 4,
+   "testable": false
+  },
+  {
+   "word": "participle",
+   "arabic": "اسم المفعول (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 1,
+   "testable": false
+  },
+  {
+   "word": "pastimes",
+   "arabic": "هوايات",
+   "unit": 6,
+   "lesson": 1
+  },
+  {
+   "word": "patiently",
+   "arabic": "بصبر",
+   "unit": 3,
+   "lesson": 6
+  },
+  {
+   "word": "patterns",
+   "arabic": "أنماط / نقوش",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "pavement",
+   "arabic": "رصيف المشاة",
+   "unit": 7,
+   "lesson": 8
+  },
+  {
+   "word": "pelican",
+   "arabic": "طائر البجع",
+   "unit": 1,
+   "lesson": 3
+  },
+  {
+   "word": "pen-friend",
+   "arabic": "صديق بالمراسلة",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "pepper",
+   "arabic": "فلفل",
+   "unit": 5,
+   "lesson": 8
+  },
+  {
+   "word": "petrol",
+   "arabic": "بنزين",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "picnic",
+   "arabic": "نزهة",
+   "unit": 1,
+   "lesson": 7
+  },
+  {
+   "word": "pill",
+   "arabic": "حبة دواء",
+   "unit": 7,
+   "lesson": 5
+  },
+  {
+   "word": "pilot",
+   "arabic": "طيّار",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "plane crash",
+   "arabic": "تحطم طائرة",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "plastic",
+   "arabic": "بلاستيك",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "play",
+   "arabic": "مسرحية",
+   "unit": 6,
+   "lesson": 1,
+   "pos": "(n)"
+  },
+  {
+   "word": "pleased",
+   "arabic": "مسرور",
+   "unit": 3,
+   "lesson": 0,
+   "pos": "(adj)",
+   "testable": false
+  },
+  {
+   "word": "plenty of",
+   "arabic": "الكثير من",
+   "unit": 7,
+   "lesson": 1
+  },
+  {
+   "word": "plump",
+   "arabic": "ممتلئ الجسم",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "pocket money",
+   "arabic": "مصروف الجيب",
+   "unit": 3,
+   "lesson": 3
+  },
+  {
+   "word": "poem",
+   "arabic": "قصيدة",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "point (= idea)",
+   "arabic": "فكرة / نقطة",
+   "unit": 8,
+   "lesson": 0,
+   "pos": "(n)"
+  },
+  {
+   "word": "poisoning",
+   "arabic": "تسمّم",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "polar bear",
+   "arabic": "دب قطبي",
+   "unit": 8,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "politely",
+   "arabic": "بأدب",
+   "unit": 3,
+   "lesson": 7
+  },
+  {
+   "word": "pomegranate",
+   "arabic": "رمّان",
+   "unit": 5,
+   "lesson": 7
+  },
+  {
+   "word": "poor",
+   "arabic": "فقير / مسكين",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "popular",
+   "arabic": "شائع / محبوب",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "population",
+   "arabic": "عدد السكان",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "postcard",
+   "arabic": "بطاقة بريدية",
+   "unit": 6,
+   "lesson": 8
+  },
+  {
+   "word": "pray",
+   "arabic": "يصلّي",
+   "unit": 2,
+   "lesson": 8
+  },
+  {
+   "word": "pretend",
+   "arabic": "يتظاهر",
+   "unit": 1,
+   "lesson": 0,
+   "pos": "(v)"
+  },
+  {
+   "word": "print",
+   "arabic": "يطبع",
+   "unit": 8,
+   "lesson": 2
+  },
+  {
+   "word": "problem",
+   "arabic": "مشكلة",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "produce",
+   "arabic": "يُنتج",
+   "unit": 5,
+   "lesson": 7,
+   "pos": "(v)"
+  },
+  {
+   "word": "province",
+   "arabic": "محافظة",
+   "unit": 8,
+   "lesson": 4
+  },
+  {
+   "word": "punch (hole ~)",
+   "arabic": "يثقب",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "purse",
+   "arabic": "محفظة نقود",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "puzzle",
+   "arabic": "لغز",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "Qatari",
+   "arabic": "قطري",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "quickly",
+   "arabic": "بسرعة",
+   "unit": 3,
+   "lesson": 2
+  },
+  {
+   "word": "quiet",
+   "arabic": "هدوء / هادئ",
+   "unit": 8,
+   "lesson": 4,
+   "pos": "(n)",
+   "testable": false
+  },
+  {
+   "word": "quietly",
+   "arabic": "بهدوء",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "radiation",
+   "arabic": "إشعاع",
+   "unit": 8,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "rain",
+   "arabic": "تمطر / مطر",
+   "unit": 2,
+   "lesson": 1,
+   "pos": "(v)"
+  },
+  {
+   "word": "rainforest",
+   "arabic": "غابة مطيرة",
+   "unit": 5,
+   "lesson": 8
+  },
+  {
+   "word": "Raji",
+   "arabic": "راجي (اسم)",
+   "unit": 5,
+   "lesson": 1,
+   "testable": false
+  },
+  {
+   "word": "Ramadan",
+   "arabic": "رمضان",
+   "unit": 2,
+   "lesson": 8
+  },
+  {
+   "word": "raw",
+   "arabic": "نيء",
+   "unit": 6,
+   "lesson": 7
+  },
+  {
+   "word": "reached",
+   "arabic": "وصل (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 0,
+   "pos": "(pp)"
+  },
+  {
+   "word": "read",
+   "arabic": "قرأ (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 2,
+   "pos": "(pp)"
+  },
+  {
+   "word": "Really!",
+   "arabic": "حقاً!",
+   "unit": 6,
+   "lesson": 7
+  },
+  {
+   "word": "recognize",
+   "arabic": "يتعرّف على",
+   "unit": 6,
+   "lesson": 4
+  },
+  {
+   "word": "relatives",
+   "arabic": "أقارب",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "reply",
+   "arabic": "رد / يرد",
+   "unit": 6,
+   "lesson": 0,
+   "pos": "(n)"
+  },
+  {
+   "word": "reply (replied)",
+   "arabic": "يرد (رد)",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "responsible",
+   "arabic": "مسؤول",
+   "unit": 3,
+   "lesson": 2
+  },
+  {
+   "word": "restaurant",
+   "arabic": "مطعم",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "result",
+   "arabic": "نتيجة",
+   "unit": 7,
+   "lesson": 5,
+   "testable": false
+  },
+  {
+   "word": "ridden",
+   "arabic": "ركب (التصريف الثالث لـ ride)",
+   "unit": 5,
+   "lesson": 0,
+   "pos": "(pp)"
+  },
+  {
+   "word": "rise (sun)",
+   "arabic": "تشرق (الشمس)",
+   "unit": 2,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "robot",
+   "arabic": "إنسان آلي",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "rock",
+   "arabic": "صخرة",
+   "unit": 8,
+   "lesson": 0,
+   "pos": "(n)",
+   "testable": false
+  },
+  {
+   "word": "rocket",
+   "arabic": "صاروخ",
+   "unit": 5,
+   "lesson": 4
+  },
+  {
+   "word": "roll",
+   "arabic": "يتدحرج",
+   "unit": 8,
+   "lesson": 4,
+   "pos": "(v)",
+   "testable": false
+  },
+  {
+   "word": "row",
+   "arabic": "يجدّف",
+   "unit": 7,
+   "lesson": 4,
+   "pos": "(v)"
+  },
+  {
+   "word": "rubber",
+   "arabic": "مطاط",
+   "unit": 5,
+   "lesson": 8
+  },
+  {
+   "word": "rubbish",
+   "arabic": "قمامة",
+   "unit": 3,
+   "lesson": 2
+  },
+  {
+   "word": "ruins",
+   "arabic": "آثار / أطلال",
+   "unit": 1,
+   "lesson": 6
+  },
+  {
+   "word": "run after",
+   "arabic": "يركض خلف",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "run out of",
+   "arabic": "ينفد منه",
+   "unit": 7,
+   "lesson": 6
+  },
+  {
+   "word": "rush",
+   "arabic": "يندفع",
+   "unit": 8,
+   "lesson": 0,
+   "pos": "(v)"
+  },
+  {
+   "word": "Russia",
+   "arabic": "روسيا",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "sadly",
+   "arabic": "بحزن",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "safe",
+   "arabic": "آمن",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "safety",
+   "arabic": "السلامة",
+   "unit": 7,
+   "lesson": 8
+  },
+  {
+   "word": "sail",
+   "arabic": "يُبحر",
+   "unit": 1,
+   "lesson": 3,
+   "pos": "(v)"
+  },
+  {
+   "word": "sauce",
+   "arabic": "صلصة",
+   "unit": 6,
+   "lesson": 7
+  },
+  {
+   "word": "Saudi Arabia",
+   "arabic": "السعودية",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "save",
+   "arabic": "يُنقذ",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "scald",
+   "arabic": "يسلق / حرق بسائل ساخن",
+   "unit": 7,
+   "lesson": 2
+  },
+  {
+   "word": "scared",
+   "arabic": "خائف",
+   "unit": 1,
+   "lesson": 3
+  },
+  {
+   "word": "scary",
+   "arabic": "مخيف",
+   "unit": 5,
+   "lesson": 3
+  },
+  {
+   "word": "scenery",
+   "arabic": "المناظر الطبيعية",
+   "unit": 8,
+   "lesson": 4
+  },
+  {
+   "word": "Scotland",
+   "arabic": "اسكتلندا",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "Scottish",
+   "arabic": "اسكتلندي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "scrapbook",
+   "arabic": "دفتر قصاصات وصور",
+   "unit": 1,
+   "lesson": 2
+  },
+  {
+   "word": "scratch",
+   "arabic": "خدش / حكّ",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "scream",
+   "arabic": "يصرخ",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "sea shells",
+   "arabic": "أصداف البحر",
+   "unit": 1,
+   "lesson": 0
+  },
+  {
+   "word": "sea shore",
+   "arabic": "شاطئ البحر",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "season",
+   "arabic": "فصل (من السنة)",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "seat belt",
+   "arabic": "حزام الأمان",
+   "unit": 7,
+   "lesson": 8
+  },
+  {
+   "word": "seen",
+   "arabic": "رأى (التصريف الثالث لـ see)",
+   "unit": 3,
+   "lesson": 7,
+   "pos": "(pp)"
+  },
+  {
+   "word": "semester",
+   "arabic": "فصل دراسي (نصف سنة)",
+   "unit": 2,
+   "lesson": 6
+  },
+  {
+   "word": "September",
+   "arabic": "أيلول",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "set (sun)",
+   "arabic": "تغرب (الشمس)",
+   "unit": 2,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "set (word ~)",
+   "arabic": "مجموعة (كلمات)",
+   "unit": 3,
+   "lesson": 0,
+   "pos": "(n)"
+  },
+  {
+   "word": "set off",
+   "arabic": "ينطلق",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "seventeenth",
+   "arabic": "السابع عشر",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "shake hands with",
+   "arabic": "يصافح",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "shape",
+   "arabic": "شكل",
+   "unit": 1,
+   "lesson": 0
+  },
+  {
+   "word": "share",
+   "arabic": "يتقاسم / يشارك",
+   "unit": 3,
+   "lesson": 2,
+   "pos": "(v)"
+  },
+  {
+   "word": "shed",
+   "arabic": "سقيفة / كوخ",
+   "unit": 3,
+   "lesson": 7
+  },
+  {
+   "word": "sheep",
+   "arabic": "خروف / أغنام",
+   "unit": 3,
+   "lesson": 8
+  },
+  {
+   "word": "sheet (of paper)",
+   "arabic": "ورقة",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "shelf",
+   "arabic": "رف",
+   "unit": 5,
+   "lesson": 3
+  },
+  {
+   "word": "shepherd",
+   "arabic": "راعي الغنم",
+   "unit": 3,
+   "lesson": 8
+  },
+  {
+   "word": "shop window",
+   "arabic": "واجهة المحل",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "side (of the road)",
+   "arabic": "جانب (الطريق)",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "silly",
+   "arabic": "سخيف",
+   "unit": 7,
+   "lesson": 5,
+   "testable": false
+  },
+  {
+   "word": "sink",
+   "arabic": "يغرق (قارب)",
+   "unit": 7,
+   "lesson": 4,
+   "pos": "(v)"
+  },
+  {
+   "word": "sir",
+   "arabic": "سيدي",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "sixteenth",
+   "arabic": "السادس عشر",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "size",
+   "arabic": "حجم / مساحة",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "skateboard",
+   "arabic": "لوح التزلج",
+   "unit": 2,
+   "lesson": 6
+  },
+  {
+   "word": "slowly",
+   "arabic": "ببطء",
+   "unit": 3,
+   "lesson": 7
+  },
+  {
+   "word": "snake",
+   "arabic": "أفعى",
+   "unit": 4,
+   "lesson": 4
+  },
+  {
+   "word": "snow",
+   "arabic": "تثلج / ثلج",
+   "unit": 2,
+   "lesson": 1,
+   "pos": "(v)"
+  },
+  {
+   "word": "solution",
+   "arabic": "حل",
+   "unit": 3,
+   "lesson": 4
+  },
+  {
+   "word": "sometimes",
+   "arabic": "أحياناً",
+   "unit": 1,
+   "lesson": 5
+  },
+  {
+   "word": "space",
+   "arabic": "فراغ / مساحة",
+   "unit": 7,
+   "lesson": 1
+  },
+  {
+   "word": "Spain",
+   "arabic": "إسبانيا",
+   "unit": 5,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "Spanish",
+   "arabic": "إسباني",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "spare time",
+   "arabic": "وقت الفراغ",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "special",
+   "arabic": "مميز / خاص",
+   "unit": 1,
+   "lesson": 7
+  },
+  {
+   "word": "spend (time)",
+   "arabic": "يقضي (وقتاً)",
+   "unit": 8,
+   "lesson": 2
+  },
+  {
+   "word": "spider",
+   "arabic": "عنكبوت",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "spill",
+   "arabic": "ينسكب / يسكب",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "spilt",
+   "arabic": "انسكب (الماضي من spill)",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "spoon",
+   "arabic": "ملعقة",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "spring",
+   "arabic": "الربيع",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "square kilometres",
+   "arabic": "كيلومترات مربعة",
+   "unit": 5,
+   "lesson": 8,
+   "testable": false
+  },
+  {
+   "word": "stamps",
+   "arabic": "طوابع",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "start (car)",
+   "arabic": "يُشغّل (السيارة)",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "starving",
+   "arabic": "جائع جداً",
+   "unit": 4,
+   "lesson": 3
+  },
+  {
+   "word": "stay",
+   "arabic": "إقامة",
+   "unit": 5,
+   "lesson": 8,
+   "pos": "(n)",
+   "testable": false
+  },
+  {
+   "word": "steep",
+   "arabic": "شديد الانحدار",
+   "unit": 8,
+   "lesson": 4
+  },
+  {
+   "word": "step",
+   "arabic": "يخطو",
+   "unit": 8,
+   "lesson": 0,
+   "pos": "(v)",
+   "testable": false
+  },
+  {
+   "word": "stores",
+   "arabic": "متاجر",
+   "unit": 5,
+   "lesson": 6
+  },
+  {
+   "word": "strange",
+   "arabic": "غريب",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "suit",
+   "arabic": "بدلة",
+   "unit": 6,
+   "lesson": 4,
+   "pos": "(n)"
+  },
+  {
+   "word": "suitcase",
+   "arabic": "حقيبة سفر",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "Sultana",
+   "arabic": "سلطانة (اسم)",
+   "unit": 5,
+   "lesson": 1,
+   "testable": false
+  },
+  {
+   "word": "sumac",
+   "arabic": "السمّاق",
+   "unit": 5,
+   "lesson": 7
+  },
+  {
+   "word": "Sumerian",
+   "arabic": "سومري",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "summer",
+   "arabic": "الصيف",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "sun",
+   "arabic": "الشمس",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "sung",
+   "arabic": "غنّى (التصريف الثالث لـ sing)",
+   "unit": 3,
+   "lesson": 7,
+   "pos": "(pp)"
+  },
+  {
+   "word": "sunny",
+   "arabic": "مشمس",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "sunset",
+   "arabic": "غروب الشمس",
+   "unit": 2,
+   "lesson": 8
+  },
+  {
+   "word": "surf (the Internet)",
+   "arabic": "يتصفح (الإنترنت)",
+   "unit": 8,
+   "lesson": 0,
+   "pos": "(v)",
+   "testable": false
+  },
+  {
+   "word": "surfboard",
+   "arabic": "لوح ركوب الأمواج",
+   "unit": 8,
+   "lesson": 2
+  },
+  {
+   "word": "swallow",
+   "arabic": "يبتلع",
+   "unit": 7,
+   "lesson": 5,
+   "pos": "(v)"
+  },
+  {
+   "word": "Swedish",
+   "arabic": "سويدي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "sweep",
+   "arabic": "يكنس",
+   "unit": 3,
+   "lesson": 2,
+   "pos": "(v)"
+  },
+  {
+   "word": "swept",
+   "arabic": "كنس (التصريف الثالث لـ sweep)",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(pp)"
+  },
+  {
+   "word": "swift",
+   "arabic": "طائر السمامة (السُّمامة)",
+   "unit": 1,
+   "lesson": 0,
+   "pos": "(n)"
+  },
+  {
+   "word": "take (=last)",
+   "arabic": "يستغرق",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "take off (plane)",
+   "arabic": "تقلع (الطائرة)",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "take place",
+   "arabic": "يحدث / يُقام",
+   "unit": 2,
+   "lesson": 0
+  },
+  {
+   "word": "taken",
+   "arabic": "أخذ (التصريف الثالث لـ take)",
+   "unit": 3,
+   "lesson": 5,
+   "pos": "(pp)"
+  },
+  {
+   "word": "talked",
+   "arabic": "تحدّث (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(pp)"
+  },
+  {
+   "word": "taste",
+   "arabic": "مذاقه / يتذوق",
+   "unit": 6,
+   "lesson": 7,
+   "pos": "(v)"
+  },
+  {
+   "word": "teaspoon",
+   "arabic": "ملعقة شاي",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "technology",
+   "arabic": "التكنولوجيا",
+   "unit": 3,
+   "lesson": 4
+  },
+  {
+   "word": "tell a lie",
+   "arabic": "يكذب",
+   "unit": 3,
+   "lesson": 8
+  },
+  {
+   "word": "tell the truth",
+   "arabic": "يقول الحقيقة",
+   "unit": 3,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "temperature",
+   "arabic": "درجة الحرارة",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "temple",
+   "arabic": "معبد",
+   "unit": 1,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "temple",
+   "arabic": "معبد",
+   "unit": 5,
+   "lesson": 8
+  },
+  {
+   "word": "tent",
+   "arabic": "خيمة",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "term",
+   "arabic": "فصل دراسي",
+   "unit": 2,
+   "lesson": 6
+  },
+  {
+   "word": "That's very nice / kind of you",
+   "arabic": "هذا لطف منك",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "the Louvre",
+   "arabic": "متحف اللوفر",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "the UAE (United Arab Emirates)",
+   "arabic": "الإمارات العربية المتحدة",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "the United States (USA)",
+   "arabic": "الولايات المتحدة الأمريكية",
+   "unit": 5,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "themselves",
+   "arabic": "أنفسهم",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "thick",
+   "arabic": "سميك",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "thirsty",
+   "arabic": "عطشان",
+   "unit": 4,
+   "lesson": 4
+  },
+  {
+   "word": "thirteenth",
+   "arabic": "الثالث عشر",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "thirtieth",
+   "arabic": "الثلاثون",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "thoroughly",
+   "arabic": "بدقة / تماماً",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "thought",
+   "arabic": "فكرة / ظنّ",
+   "unit": 8,
+   "lesson": 4
+  },
+  {
+   "word": "tickets",
+   "arabic": "تذاكر",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "tidied",
+   "arabic": "رتّب (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(pp)"
+  },
+  {
+   "word": "tiger",
+   "arabic": "نمر",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "tightly",
+   "arabic": "بإحكام",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "Tokyo",
+   "arabic": "طوكيو",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "tongue-twister",
+   "arabic": "عبارة صعبة النطق",
+   "unit": 1,
+   "lesson": 6,
+   "testable": false
+  },
+  {
+   "word": "touch",
+   "arabic": "يلمس",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "traditional",
+   "arabic": "تقليدي",
+   "unit": 6,
+   "lesson": 1
+  },
+  {
+   "word": "traffic lights",
+   "arabic": "إشارات المرور",
+   "unit": 7,
+   "lesson": 8
+  },
+  {
+   "word": "transport",
+   "arabic": "وسائل النقل",
+   "unit": 8,
+   "lesson": 0
+  },
+  {
+   "word": "travel",
+   "arabic": "يسافر",
+   "unit": 8,
+   "lesson": 2,
+   "pos": "(v)"
+  },
+  {
+   "word": "tray",
+   "arabic": "صينية",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "try (= taste)",
+   "arabic": "يجرّب (يتذوق)",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "Turkish",
+   "arabic": "تركي",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "turn over",
+   "arabic": "ينقلب / يقلب",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "twelfth",
+   "arabic": "الثاني عشر",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "twentieth",
+   "arabic": "العشرون",
+   "unit": 2,
+   "lesson": 4
+  },
+  {
+   "word": "understand",
+   "arabic": "يفهم",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "upset",
+   "arabic": "منزعج",
+   "unit": 3,
+   "lesson": 5
+  },
+  {
+   "word": "upturned",
+   "arabic": "مقلوب",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "Ur",
+   "arabic": "أور",
+   "unit": 1,
+   "lesson": 2,
+   "testable": false
+  },
+  {
+   "word": "usually",
+   "arabic": "عادةً",
+   "unit": 1,
+   "lesson": 5
+  },
+  {
+   "word": "valley",
+   "arabic": "وادٍ",
+   "unit": 8,
+   "lesson": 4,
+   "testable": false
+  },
+  {
+   "word": "video call",
+   "arabic": "مكالمة فيديو",
+   "unit": 3,
+   "lesson": 6
+  },
+  {
+   "word": "view",
+   "arabic": "منظر",
+   "unit": 3,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "village",
+   "arabic": "قرية",
+   "unit": 1,
+   "lesson": 1
+  },
+  {
+   "word": "vinegar",
+   "arabic": "خل",
+   "unit": 5,
+   "lesson": 7
+  },
+  {
+   "word": "volcano (pl. -es)",
+   "arabic": "بركان",
+   "unit": 5,
+   "lesson": 8
+  },
+  {
+   "word": "wallet",
+   "arabic": "محفظة",
+   "unit": 4,
+   "lesson": 2
+  },
+  {
+   "word": "warm",
+   "arabic": "دافئ",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "warning",
+   "arabic": "تحذير",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "washed",
+   "arabic": "غسل (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(pp)"
+  },
+  {
+   "word": "watched",
+   "arabic": "شاهد (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 3,
+   "pos": "(pp)"
+  },
+  {
+   "word": "watered",
+   "arabic": "سقى (التصريف الثالث)",
+   "unit": 3,
+   "lesson": 1,
+   "pos": "(pp)"
+  },
+  {
+   "word": "waves",
+   "arabic": "أمواج",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "weather",
+   "arabic": "الطقس",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "welcome",
+   "arabic": "مرحباً بك / ترحيب",
+   "unit": 6,
+   "lesson": 5
+  },
+  {
+   "word": "wheelbarrow",
+   "arabic": "عربة يد",
+   "unit": 3,
+   "lesson": 4
+  },
+  {
+   "word": "while",
+   "arabic": "بينما",
+   "unit": 6,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "whisper",
+   "arabic": "يهمس",
+   "unit": 4,
+   "lesson": 0
+  },
+  {
+   "word": "white heron",
+   "arabic": "مالك الحزين الأبيض",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "wild",
+   "arabic": "بري / متوحش",
+   "unit": 5,
+   "lesson": 5
+  },
+  {
+   "word": "windy",
+   "arabic": "عاصف",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "wing",
+   "arabic": "جناح",
+   "unit": 1,
+   "lesson": 0
+  },
+  {
+   "word": "wings",
+   "arabic": "أجنحة",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "winter",
+   "arabic": "الشتاء",
+   "unit": 2,
+   "lesson": 1
+  },
+  {
+   "word": "wolf (pl. wolves)",
+   "arabic": "ذئب",
+   "unit": 3,
+   "lesson": 8
+  },
+  {
+   "word": "wonderful",
+   "arabic": "رائع",
+   "unit": 1,
+   "lesson": 8,
+   "testable": false
+  },
+  {
+   "word": "woods",
+   "arabic": "غابة صغيرة",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "world",
+   "arabic": "العالم",
+   "unit": 1,
+   "lesson": 4
+  },
+  {
+   "word": "world record",
+   "arabic": "رقم قياسي عالمي",
+   "unit": 2,
+   "lesson": 7
+  },
+  {
+   "word": "worried",
+   "arabic": "قلق",
+   "unit": 3,
+   "lesson": 5
+  },
+  {
+   "word": "worry",
+   "arabic": "يقلق",
+   "unit": 3,
+   "lesson": 0
+  },
+  {
+   "word": "worst",
+   "arabic": "الأسوأ",
+   "unit": 2,
+   "lesson": 3
+  },
+  {
+   "word": "wrapped",
+   "arabic": "ملفوف",
+   "unit": 7,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "written",
+   "arabic": "كتب (التصريف الثالث لـ write)",
+   "unit": 5,
+   "lesson": 0,
+   "pos": "(pp)"
+  },
+  {
+   "word": "yellow-billed stork",
+   "arabic": "لقلق أصفر المنقار",
+   "unit": 1,
+   "lesson": 0,
+   "testable": false
+  },
+  {
+   "word": "Yemen",
+   "arabic": "اليمن",
+   "unit": 5,
+   "lesson": 0
+  },
+  {
+   "word": "Yemeni",
+   "arabic": "يمني",
+   "unit": 6,
+   "lesson": 0
+  },
+  {
+   "word": "yourself",
+   "arabic": "نفسك",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "yourselves",
+   "arabic": "أنفسكم",
+   "unit": 7,
+   "lesson": 0
+  },
+  {
+   "word": "Yuki",
+   "arabic": "يوكي (اسم ياباني)",
+   "unit": 5,
+   "lesson": 1
+  },
+  {
+   "word": "zebra crossing",
+   "arabic": "ممر المشاة",
+   "unit": 7,
+   "lesson": 8
+  },
+  {
+   "word": "ziggurat",
+   "arabic": "زقورة",
+   "unit": 1,
+   "lesson": 2,
+   "testable": false
+  }
+ ]
+}

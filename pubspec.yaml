@@ -1,0 +1,62 @@
+name: first_int
+description: 1st Int — رفيق المدرّس والطالب لمنهج اللغة الإنكليزية للصف الأول المتوسط (English for Iraq)
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_svg: ^2.0.10+1
+  shared_preferences: ^2.3.2
+  pdf: ^3.11.1
+  printing: ^5.13.3
+  file_selector: ^1.0.3
+  share_plus: ^10.1.2
+  path_provider: ^2.1.4
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  archive: ^3.6.1
+  xml: ^6.5.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/content/
+    - assets/branding/
+    - assets/fonts/
+
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+    - family: Tinos
+      fonts:
+        - asset: assets/fonts/Tinos-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Tinos-Bold.ttf
+          weight: 700
+    - family: Arimo
+      fonts:
+        - asset: assets/fonts/Arimo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Arimo-Bold.ttf
+          weight: 700

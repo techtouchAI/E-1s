@@ -1,0 +1,4320 @@
+{
+ "title": "English for Iraq",
+ "subtitle": "1st Intermediate — Student's Book & Activity Book",
+ "edition": "Student's Book / Activity Book 2021 · Teacher's Guide 2014",
+ "units": [
+  {
+   "id": "u1",
+   "number": 1,
+   "title": "My spare time",
+   "isReview": false,
+   "term": 1,
+   "sbPages": "4–15",
+   "abPages": "4–21",
+   "lexicalAreas": [
+    "The holidays",
+    "Spare-time activities and hobbies",
+    "Routine activities"
+   ],
+   "communicative": [
+    "Talking about your holidays and special days",
+    "Project work: make a poster about the holidays",
+    "Reading for enjoyment: My new friend, the swift"
+   ],
+   "skills": [
+    "Listening for gist and information; writing notes",
+    "Using a questionnaire to ask and answer questions",
+    "Reading for detail and inference",
+    "Writing sentences, a paragraph and a friendly letter of reply"
+   ],
+   "grammar": [
+    "Past simple and past continuous tense",
+    "Adjectives",
+    "Gerunds (like / enjoy + -ing)",
+    "Adverbs of frequency",
+    "Question formation"
+   ],
+   "pronunciation": [
+    "Syllable stress",
+    "Sounds /s/ and /ʃ/ (tongue-twister)",
+    "Reading aloud"
+   ],
+   "objectives": {
+    "listening": "Listen to people talking about their holidays and spare-time activities and note the main points.",
+    "speaking": "Ask and answer about the holidays, hobbies and how often you do things.",
+    "reading": "Read a conversation, short descriptions of hobbies, a letter and a story for gist and detail.",
+    "writing": "Write a paragraph about your holidays and a friendly letter of reply.",
+    "mixed": "Make a scrapbook / poster about your holidays and present it to the class."
+   },
+   "overview": "تتناول الوحدة العطلة وأنشطة وقت الفراغ والهوايات: الحديث عن الماضي بالماضي البسيط والماضي المستمر، ظروف التكرار (always, usually, often, sometimes, never)، التعبير عن الاهتمامات (I enjoy / I'm interested in)، وقراءة رسالة من أستراليا وقصة «صديقي الجديد السمامة».",
+   "lessons": [
+    {
+     "id": "u1l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "The holidays",
+     "sb": "4",
+     "ab": "4–5",
+     "summary": "يتحدث فيصل ومنى وهدى عن ما فعلوه في العطلة. يتعلم الطالب السؤال والإجابة عن العطلة بالماضي البسيط.",
+     "objectives": [
+      "أن يسأل الطالب عن العطلة مستخدماً Did you …? ويجيب عنها.",
+      "أن يستخدم الماضي البسيط في وصف أنشطة العطلة.",
+      "أن يكتب فقرة قصيرة عن عطلته."
+     ],
+     "language": "Did you go away in the holidays? Yes, I did. / No, I didn't. What did you do? I went swimming every day.",
+     "vocabulary": [
+      "camping",
+      "fishing",
+      "shopping",
+      "museum",
+      "zoo",
+      "village",
+      "stay at home"
+     ],
+     "tracks": [
+      1
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "What do you think Faisal, Muna and Huda did in the holidays?",
+       "ref": "SB 4 · A",
+       "body": "",
+       "items": [
+        "Muna: Did you go away in the holidays?",
+        "Faisal: Yes, I went to a village by the river.",
+        "Muna: What did you do there?",
+        "Faisal: Oh, I went swimming every day. And …",
+        "Huda: No, Muna and I stayed at home.",
+        "Muna: Oh, lots of things. I …  /  Not very much. I …"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Holiday activities",
+       "ref": "SB 4",
+       "body": "",
+       "items": [
+        "I went camping.",
+        "I went fishing.",
+        "I went shopping.",
+        "I made some clothes.",
+        "I read lots of books.",
+        "I learnt to cook.",
+        "I went to the zoo.",
+        "I saw my friends every day.",
+        "I went to a football match.",
+        "We listened to music.",
+        "I went to the museum.",
+        "I got up late every day."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "What about you? Practise different conversations.",
+       "ref": "SB 4 · C",
+       "body": "Ask your partner: Did you go away in the holidays? What did you do all the time?",
+       "items": [],
+       "answers": [
+        "Model: A: Did you go away in the holidays?  B: Yes, I did. I went camping with my family.",
+        "A: What did you do all the time?  B: I went fishing and I read lots of books."
+       ]
+      },
+      {
+       "kind": "writing",
+       "title": "Activity Book: Write a paragraph about your holidays",
+       "ref": "AB 5 · Writing tip 1",
+       "body": "Include: where you went, when you went there, who you went with, what you did and how you felt. Then check spelling, punctuation, wrong words and missing words, and write it again in your best handwriting.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u1l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Richard in Iraq",
+     "sb": "5",
+     "ab": "6–7",
+     "summary": "زار ريتشارد العراق في العطلة والتقط صوراً لأماكن مشهورة: الحضر، أور، قلعة أربيل، الأهوار، والأسواق التراثية.",
+     "objectives": [
+      "أن يتعرف الطالب على معالم عراقية مشهورة.",
+      "أن يستخدم صفات لوصف الأماكن (amazing, boring, exciting, fantastic, great, huge).",
+      "أن يستمع ويرتب الصور حسب حديث ريتشارد."
+     ],
+     "language": "The Citadel in Erbil is huge. I thought the football match was exciting.",
+     "vocabulary": [
+      "amazing",
+      "boring",
+      "exciting",
+      "fantastic",
+      "great",
+      "huge",
+      "ancient",
+      "citadel",
+      "marsh",
+      "ziggurat"
+     ],
+     "tracks": [
+      2,
+      3
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Richard went to Iraq in the holidays",
+       "ref": "SB 5 · A",
+       "body": "Richard went to Iraq in the holidays. He took these photographs and put them in his scrapbook: football, Hatra, a traditional market, the Citadel in Erbil, Ur and the marshes in the south.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "What do you think Richard says about the things he did and saw? Use the words from the box.",
+       "ref": "SB 5 · A",
+       "body": "",
+       "items": [
+        "amazing",
+        "boring",
+        "exciting",
+        "fantastic",
+        "great",
+        "huge"
+       ],
+       "answers": [
+        "e.g. The football match was exciting. The Citadel in Erbil is huge. Ur is amazing."
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book: Put the words in the correct order to make sentences.",
+       "ref": "AB 7 · Ex 2",
+       "body": "",
+       "items": [
+        "exciting / Richard / thought / the / was / football / match / .",
+        "weekend / friends / you / the / Do / at / your / visit / ?"
+       ],
+       "answers": [
+        "Richard thought the football match was exciting.",
+        "Do you visit your friends at the weekend?"
+       ]
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Activity Book: What do the words mean?",
+       "ref": "AB 7 · Ex 3",
+       "body": "",
+       "items": [
+        "ancient",
+        "citadel",
+        "marsh",
+        "ziggurat",
+        "bright"
+       ],
+       "answers": [
+        "ancient: very old",
+        "citadel: a strong building on a hill to protect a city",
+        "marsh: soft wet land with water and tall plants",
+        "ziggurat: an ancient temple tower with steps (like the Ziggurat of Ur)",
+        "bright: full of light / strong colour"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u1l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "You were watching the flamingos",
+     "sb": "6",
+     "ab": "8–9",
+     "summary": "تتذكر مريم مع خالد رحلة العام الماضي في القارب عندما أسقط البجع سمكة على رأسه فسقط في الماء. يتعلم الطالب الماضي المستمر مع الماضي البسيط.",
+     "objectives": [
+      "أن يميز الطالب بين الماضي المستمر والماضي البسيط.",
+      "أن يستخدم when / while لربط حدثين في الماضي.",
+      "أن يجيب عن أسئلة فهم الحوار."
+     ],
+     "language": "We were sailing on the boat. You were watching the flamingos when the fish hit you on the head.",
+     "vocabulary": [
+      "sail",
+      "flamingo",
+      "pelican",
+      "drop",
+      "scared",
+      "mud",
+      "embarrassed"
+     ],
+     "tracks": [
+      4
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Read and listen to the conversation between Mariam and Khalid.",
+       "ref": "SB 6 · A",
+       "body": "",
+       "items": [
+        "Mariam: Look at that picture that came up. It was this time last year that we were sailing down the river. Do you remember? It was evening, and we were watching the birds.",
+        "Khalid: Hmm, I don't want to talk about it.",
+        "Mariam: Why? It was funny! We were sailing on the boat. Remember? And a pelican dropped a fish on you. You were watching the flamingos when the fish hit you on the head.",
+        "Khalid: Hmm.",
+        "Mariam: And? Do you remember what happened next? You got scared and jumped up and fell into the water.",
+        "Khalid: Hmm.",
+        "Mariam: We pulled you out of the water, then we drove back to the hotel.",
+        "Khalid: Hmm.",
+        "Mariam: You stayed in your room when we were having dinner. You didn't want to come and eat with us – you were too embarrassed!",
+        "Khalid: Hmm. But do you remember what happened the next day?",
+        "Mariam: No. No, I don't. I don't remember.",
+        "Khalid: We were playing football and you fell in the mud."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Discuss the questions with your partner.",
+       "ref": "SB 6 · B",
+       "body": "",
+       "items": [
+        "Why is Mariam talking about what happened last year?",
+        "Does Khalid like talking about what happened? How do you know?",
+        "Did Khalid get wet?",
+        "Why didn't Khalid have dinner that night?",
+        "When did Mariam fall in the mud?"
+       ],
+       "answers": [
+        "Because a picture of their boat trip came up (it was this time last year).",
+        "No, he doesn't. He says \"I don't want to talk about it\" and only says \"Hmm\".",
+        "Yes, he did. He fell into the water.",
+        "Because he was too embarrassed.",
+        "The next day, when they were playing football."
+       ]
+      },
+      {
+       "kind": "grammar",
+       "title": "Past continuous and past simple",
+       "ref": "SB 6 · C",
+       "body": "Match the highlighted verbs to the type of action: a completed past action – general background – interrupted action.",
+       "items": [
+        "We were sailing on the boat. (general background)",
+        "We were playing football and you fell in the mud. (interrupted action / completed past action)",
+        "… pulled you out of the water … (a completed past action)"
+       ],
+       "answers": [
+        "Past continuous (was / were + verb-ing) = background or an action in progress.",
+        "Past simple = a completed action that interrupts it."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u1l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "Whose scrapbooks are these?",
+     "sb": "7",
+     "ab": "10–11",
+     "summary": "يتحدث ستة أطفال عن هواياتهم وجمعهم للصور والطوابع. يتعلم الطالب التعبير عن الهوايات: I like / enjoy + -ing و I'm interested in.",
+     "objectives": [
+      "أن يعبّر الطالب عن هواياته باستخدام like / enjoy + فعل منتهٍ بـ ing.",
+      "أن يستخدم I'm interested in …",
+      "أن يطابق كل شخص بدفتر قصاصاته."
+     ],
+     "language": "In my spare time, I like finding out about other countries. I enjoy collecting pictures. I'm interested in birds.",
+     "vocabulary": [
+      "scrapbook",
+      "stamps",
+      "collect",
+      "pilot",
+      "plants",
+      "shapes",
+      "spare time"
+     ],
+     "tracks": [
+      5,
+      6
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Read and work it out. Match each person to their scrapbook.",
+       "ref": "SB 7 · A",
+       "body": "",
+       "items": [
+        "Maysam: In my spare time, I like finding out about other countries. I have lots of pictures and stamps. I ask everyone to keep their stamps for me.",
+        "Muna: I'm interested in birds. In my spare time, I take photos. Then I try to find out the names of the birds.",
+        "Bassem: I want to be a pilot. I'm very interested in planes and flying so you can guess what I collect.",
+        "Laith: Someday, I want to go to Africa. Then I can take my own photos of the animals. For now, I have to look for pictures and cut them out.",
+        "Adel: I play it. I watch it on television. I go to matches. So you know whose pictures I collect.",
+        "Rawan: I enjoy collecting pictures of plants and flowers from around the world. I love the colours and shapes."
+       ],
+       "answers": [
+        "Maysam – stamps / other countries",
+        "Muna – birds",
+        "Bassem – planes",
+        "Laith – African animals",
+        "Adel – football",
+        "Rawan – plants and flowers"
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "What do you do in your spare time?",
+       "ref": "SB 7 · D",
+       "body": "",
+       "items": [],
+       "answers": [
+        "e.g. In my spare time, I enjoy reading. I'm interested in football."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u1l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "How often?",
+     "sb": "8",
+     "ab": "12–13",
+     "summary": "ظروف التكرار always, usually, often, sometimes, never وموقعها في الجملة.",
+     "objectives": [
+      "أن يتعرف الطالب على معاني ظروف التكرار.",
+      "أن يضع ظرف التكرار في مكانه الصحيح (بعد فعل be، وقبل الأفعال الأخرى).",
+      "أن يسأل ويجيب: How often do you …?"
+     ],
+     "language": "My father always has a rest after lunch. We are never at home. How often do you help at home?",
+     "vocabulary": [
+      "always",
+      "usually",
+      "often",
+      "sometimes",
+      "never",
+      "have a rest"
+     ],
+     "tracks": [
+      7,
+      8
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen and read what Nader is saying.",
+       "ref": "SB 8 · B",
+       "body": "",
+       "items": [
+        "My father always has a rest after lunch.",
+        "I usually do my homework after lunch.",
+        "I never have a rest in the afternoon.",
+        "I often watch television for an hour.",
+        "Then my brother and I sometimes play a game.",
+        "Of course, Fridays are different. We are never at home.",
+        "We usually go to the park. We always go to our grandparents' house after."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Rule: adverbs of frequency",
+       "ref": "SB 8 · B",
+       "body": "Adverbs: always, usually, often, sometimes, never.\nPut them after the verb be. With other verbs, put them between the subject and the verb. Sometimes we put this word at the beginning of a sentence.",
+       "items": [
+        "always 100% – usually – often – sometimes – never 0%",
+        "She is always happy.  (after be)",
+        "He often plays football.  (before the main verb)",
+        "Sometimes we go to the park.  (beginning of the sentence)"
+       ],
+       "answers": [
+        "after",
+        "between"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u1l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "Bassem's scrapbook",
+     "sb": "9",
+     "ab": "14–15",
+     "summary": "حوار بين عادل وباسم عن دفتر صور المواقع الأثرية، مع تكوين الأسئلة وقول عبارة صعبة النطق.",
+     "objectives": [
+      "أن يكمل الطالب الحوار بالأسئلة المناسبة.",
+      "أن يكوّن أسئلة بأدوات الاستفهام.",
+      "أن ينطق الصوتين /s/ و /ʃ/ في الـ tongue-twister."
+     ],
+     "language": "What are you doing? Photographs of what? Where do you get the photographs? Do you have many?",
+     "vocabulary": [
+      "historical sites",
+      "ruins",
+      "tongue-twister",
+      "seashells",
+      "seashore"
+     ],
+     "tracks": [
+      9,
+      10
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Read the conversation. Put each phrase (a–g) in its place (1–7).",
+       "ref": "SB 9 · A",
+       "body": "",
+       "items": [
+        "Adel: (1) Hello, Bassem.",
+        "Bassem: Oh, hi, Adel.",
+        "Adel: (2) Do you want to come to them all?",
+        "Bassem: No, thanks.",
+        "Adel: (3) What are you doing?",
+        "Bassem: I'm putting some photographs in my scrapbook.",
+        "Adel: (4) Photographs of what?",
+        "Bassem: Historical sites in Iraq.",
+        "Adel: (5) Where do you get the photographs?",
+        "Bassem: I visit different cities and take pictures of ruins.",
+        "Adel: (6) Do you have many?",
+        "Bassem: I have lots of them.",
+        "Adel: (7) But why ruins?",
+        "Bassem: I like them."
+       ],
+       "answers": [
+        "1 d   2 f   3 b   4 e   5 g   6 a   7 c"
+       ]
+      },
+      {
+       "kind": "pronunciation",
+       "title": "Tongue-twister",
+       "ref": "SB 9 · C",
+       "body": "She sells seashells on the seashore.\nThe shells she sells are seashells, I'm sure.\nHow fast can you say it?",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u1l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "A special day",
+     "sb": "10",
+     "ab": "16–17",
+     "summary": "تصف سناء يوماً مميزاً قضته مع عائلتها؛ يدوّن الطالب ملاحظات عن يوم مميز ويسأل زميله عنه.",
+     "objectives": [
+      "أن يستمع الطالب ويحدد ما فعلته سناء.",
+      "أن يدوّن ملاحظات عن يوم مميز باستخدام أسئلة الاستفهام.",
+      "أن يسأل زميله عن يومه المميز."
+     ],
+     "language": "What did you do? Who was there? Where did you go? How did you feel about it?",
+     "vocabulary": [
+      "picnic",
+      "tennis",
+      "special",
+      "spend the day"
+     ],
+     "tracks": [
+      11
+     ],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Look at the photographs. What did Sana do yesterday?",
+       "ref": "SB 10 · A",
+       "body": "",
+       "items": [
+        "Sana spent the day with her family.",
+        "She went fishing in the afternoon.",
+        "She listened to some music.",
+        "She went on a picnic.",
+        "She played tennis in the park.",
+        "She likes taking pictures of these animals."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Think about a special day. Make notes about it. Use the questions to help you.",
+       "ref": "SB 10 · D",
+       "body": "",
+       "items": [
+        "What did you do?",
+        "Who was there?",
+        "What did you eat?",
+        "What did you wear?",
+        "Where did you go?",
+        "How did you feel about it?"
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u1l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "A letter from Australia",
+     "sb": "11",
+     "ab": "18–19",
+     "summary": "رسالة من كارين في سيدني إلى صديقتها هالة تحكي فيها عن عطلتها وهواياتها وتطلب صوراً من العراق.",
+     "objectives": [
+      "أن يقرأ الطالب رسالة ويجيب عن أسئلتها.",
+      "أن يحدد ما تعود إليه الضمائر في النص.",
+      "أن يكتب رسالة رد ودية."
+     ],
+     "language": "Are you back at school now? What is your favourite food? Can you send me some, please?",
+     "vocabulary": [
+      "letter",
+      "barbecue",
+      "videos",
+      "harbour",
+      "wonderful"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Read the letter and answer the questions.",
+       "ref": "SB 11 · A",
+       "body": "19 Harbour Street, Sydney, Australia\n\nDear Halla,\nAre you back at school now? I went back last week after a wonderful holiday. I went camping with my family and then I stayed with my friend, Jane, for two weeks. We had a great time. We often walked in the parks and took pictures. One day, we went to the museum. Is there one in Baghdad? Sometimes we went to the cinema in the evenings, but we usually stayed in and watched videos or played games. Everyone liked fish, so, for dinner, we often had fish cooked on a barbecue. What is your favourite food?\nIn my spare time, I like collecting photographs of countries around the world. I don't have any of Iraq. Can you send me some, please?\nWhat did you do in the holidays? And what do you do in your spare time? Please write and tell me everything.\nBye for now,\nKaren",
+       "items": [
+        "Where does Karen come from?",
+        "Who is Jane?",
+        "What does Karen like to eat?",
+        "What does she do in her spare time?",
+        "How many questions does Karen ask?"
+       ],
+       "answers": [
+        "She comes from Sydney, Australia.",
+        "Jane is Karen's friend.",
+        "She likes fish (cooked on a barbecue).",
+        "She likes collecting photographs of countries around the world.",
+        "Six questions."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u1ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "12",
+     "ab": "20",
+     "summary": "مراجعة الوحدة: الحديث عن العطلة والهوايات وظروف التكرار وكتابة رسالة.",
+     "objectives": [
+      "أن يراجع الطالب لغة الوحدة الأولى.",
+      "أن يقيّم ما تعلمه في الوحدة."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "grammar",
+       "title": "Now you can do these things",
+       "ref": "SB 12",
+       "body": "",
+       "items": [
+        "Talk about holidays: I went swimming every day. Did you visit your friends? Yes, I did. / No, I didn't.",
+        "Talk about spare-time activities: I enjoy collecting stamps. I'm interested in planes.",
+        "My sister likes finding out about other countries.",
+        "Ask and talk about how often you do things: How often do you help at home?",
+        "I always get up before eight o'clock. I usually go on picnics on Fridays.",
+        "They often play football in the evenings. I sometimes watch a video.",
+        "My father never drives fast. We are never at home on Fridays."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u1st",
+     "number": 0,
+     "kind": "story",
+     "title": "My new friend, the swift",
+     "sb": "13",
+     "ab": "21",
+     "summary": "يجد الراوي طائراً صغيراً لا يتحرك في الشجيرات، فيأخذه إلى البيت ويعتني به حتى يقوى ويطير. الطائر سمامة (swift) يمكنه الطيران حتى عشرة أشهر دون توقف.",
+     "objectives": [
+      "أن يقرأ الطالب القصة للمتعة ويفهم أحداثها.",
+      "أن يجيب عن أسئلة الفهم ويتعرف على حقائق عن طائر السمامة."
+     ],
+     "language": "",
+     "vocabulary": [
+      "swift",
+      "bushes",
+      "wrap",
+      "wing",
+      "cardboard box",
+      "insects",
+      "pretend"
+     ],
+     "tracks": [
+      12
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and find out.",
+       "ref": "SB 13",
+       "body": "Last month, I was coming home from school when something caught my attention in the bushes. I stopped to take a look. There on the ground, not moving, was a little bird. It looked dead. I didn't know what to do. I know birds can get very scared, but if I left it there, maybe a cat would find it.\nI gently wrapped the bird in a scarf and took it home. Then I unwrapped it. I thought it would still look dead. Instead, it jumped out and tried to fly – but one wing didn't open. The bird's wing was hurt. I found a cardboard box and made some holes in the top, so there was plenty of air. Then I put some paper inside the box and moved the bird to its new home.\nMum and I did some research. The bird was a swift. The article said that swifts almost never put their feet on the ground because it's too dangerous. It also said that they can spend up to ten months flying. Ten months in the air! That's incredible! Another interesting fact is that when they're scared, swifts sometimes pretend to be dead. That's what it was doing when I found it. The article said that swifts eat small insects. I went outside to look for some insects to feed the bird. We put the food and some water in the box and left it in a quiet place.\nEvery day, I went out to look for insects and changed the water. I took the swift out of its box. And every day, it got stronger and stronger. One day, when I opened the box, it flew straight out of the window. It made me sad to see the bird fly away, but I was also happy because I helped it get strong again.",
+       "items": [
+        "Why wasn't the bird moving when the narrator found it?",
+        "Find out about swifts."
+       ],
+       "answers": [
+        "Because it was scared – swifts sometimes pretend to be dead when they are scared.",
+        "Swifts almost never put their feet on the ground; they can spend up to ten months flying; they eat small insects."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u1p1",
+     "number": 1,
+     "kind": "project",
+     "title": "Me and my holidays",
+     "sb": "14–15",
+     "ab": "",
+     "summary": "مشروع: إعداد ملصق عن العطلة (أين ذهبت، من قابلت، ماذا فعلت، ماذا تعلمت) ثم عرضه في الصف.",
+     "objectives": [
+      "أن يصمم الطالب ملصقاً عن عطلته.",
+      "أن يكتب جملاً قصيرة بالماضي البسيط ويعرض عمله أمام الصف."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "text",
+       "title": "Make a poster about your holidays",
+       "ref": "SB 14–15",
+       "body": "What you need: a large piece of card or thick paper, lots of magazines or photos, scissors, pens or coloured pencils, some glue.",
+       "items": [
+        "Make a list of the things you want to talk about (Where I went – Who I met – What I did – What I learnt).",
+        "Find some pictures in a magazine, or print your own pictures.",
+        "Cut out your pictures and stick them on to your card or paper.",
+        "Write about your holidays on your poster.",
+        "Talk about your poster in class."
+       ],
+       "answers": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "number": 2,
+   "title": "Dates and seasons",
+   "isReview": false,
+   "term": 1,
+   "sbPages": "16–25",
+   "abPages": "22–39",
+   "lexicalAreas": [
+    "Seasons and weather",
+    "Months, dates and ordinal numbers",
+    "School terms and holidays",
+    "Festivals"
+   ],
+   "communicative": [
+    "Talking about the weather and the seasons",
+    "Saying and writing dates",
+    "Talking about the school year and festivals in Iraq",
+    "Reading for enjoyment: New Year's Day in London"
+   ],
+   "skills": [
+    "Listening to a weather forecast",
+    "Reading a factual text (Life in Boronuk, Bobsleighing)",
+    "Learning a poem and a rhyme",
+    "Writing about the school year"
+   ],
+   "grammar": [
+    "Time phrases",
+    "Future simple: will / won't",
+    "Time adverbials",
+    "Comparatives and superlatives"
+   ],
+   "pronunciation": [
+    "Intonation: performing two rhymes"
+   ],
+   "objectives": {
+    "listening": "Listen to a weather forecast and a conversation about plans and pick out details.",
+    "speaking": "Talk about the seasons, the weather, dates, birthdays and festivals.",
+    "reading": "Read about life in a very cold town, a winter sport, school terms and a story.",
+    "writing": "Write dates correctly and write about your school year and a festival.",
+    "mixed": "Learn and perform a poem about the months and a rhyme about the days of each month."
+   },
+   "overview": "تتناول الوحدة الفصول الأربعة والطقس، والتنبؤ بالمستقبل بـ will، وأسماء الشهور والتواريخ والأعداد الترتيبية، والحياة في بلدة بورونوك شديدة البرودة، ورياضة الزلاجات، والفصول الدراسية في إنكلترا مقارنة بالعراق، وعيد الفطر، وقصة «يوم رأس السنة في لندن».",
+   "lessons": [
+    {
+     "id": "u2l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Our four seasons",
+     "sb": "16",
+     "ab": "22–23",
+     "summary": "الفصول الأربعة في إنكلترا وطقس كل فصل، ونشرة جوية لمدينة لندن ليوم غد.",
+     "objectives": [
+      "أن يسمّي الطالب الفصول الأربعة ويصف طقس كل فصل.",
+      "أن يسأل عن الطقس: What's the weather like in summer?",
+      "أن يفهم نشرة جوية بسيطة بصيغة will."
+     ],
+     "language": "In winter, it is always cold and it usually snows. What's the weather like in summer? It will be sunny tomorrow morning.",
+     "vocabulary": [
+      "season",
+      "winter",
+      "spring",
+      "summer",
+      "autumn",
+      "rain",
+      "snow",
+      "sunny",
+      "warm",
+      "windy",
+      "cool",
+      "cloudy",
+      "mild",
+      "dry",
+      "temperature",
+      "weather forecast"
+     ],
+     "tracks": [
+      13,
+      14
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "There are four seasons in England",
+       "ref": "SB 16 · A",
+       "body": "There are four seasons in England. They are called winter, spring, summer and autumn. In winter, it is always cold and it usually snows. In spring, it is often warm and it usually rains. In summer, it is usually sunny and it is sometimes hot. In autumn, it is cool and it is often windy.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Ask and answer questions about the weather in England.",
+       "ref": "SB 16 · B",
+       "body": "",
+       "items": [
+        "What's the weather like in summer?",
+        "What's the weather like in winter?"
+       ],
+       "answers": [
+        "In summer, it is usually sunny and it is sometimes hot.",
+        "In winter, it is always cold and it usually snows."
+       ]
+      },
+      {
+       "kind": "reading",
+       "title": "The weather forecast",
+       "ref": "SB 16 · C",
+       "body": "London – Here is the weather forecast for tomorrow. It will be a mild day, but it will be cloudy with some rain in the morning. In the afternoon, it will be dry and sunny. The temperature will be 18 degrees.",
+       "items": [
+        "What will the weather be like in London tomorrow?",
+        "Tom and Susan go to school in London. What do you think they will wear tomorrow morning?"
+       ],
+       "answers": [
+        "It will be mild; cloudy with some rain in the morning, then dry and sunny in the afternoon. 18 degrees.",
+        "They will wear coats / raincoats and take umbrellas."
+       ]
+      },
+      {
+       "kind": "tip",
+       "title": "Time phrases",
+       "ref": "SB 16",
+       "body": "You can usually put phrases like these at the beginning or at the end of sentences.\nTomorrow morning it will be sunny. = It will be sunny tomorrow morning.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u2l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "What will we do?",
+     "sb": "17",
+     "ab": "24–25",
+     "summary": "حوار شعري بين جدّ وحفيده عمّا سيفعلانه غداً صباحاً وبعد الظهر وفي الليل وفي العام القادم.",
+     "objectives": [
+      "أن يستخدم الطالب will للحديث عن المستقبل.",
+      "أن يسأل ويجيب: What will you do tomorrow …?"
+     ],
+     "language": "What will we do tomorrow morning? We can make balls of snow to throw. Tomorrow night, you'll be on a flight.",
+     "vocabulary": [
+      "tomorrow",
+      "next year",
+      "pack",
+      "suitcase",
+      "flight",
+      "asleep",
+      "spoon"
+     ],
+     "tracks": [
+      15
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Listen to the conversation. Number the pictures in the order you hear them.",
+       "ref": "SB 17 · A",
+       "body": "",
+       "items": [
+        "Grandson: What will we do tomorrow morning?",
+        "Grandfather: Well, the temperature will be low, with lots of snow. We can make balls of snow to throw.",
+        "Grandson: What will we do tomorrow afternoon?",
+        "Grandfather: Tomorrow afternoon is very soon. We can eat snow with a spoon.",
+        "Grandson: What else will we do tomorrow afternoon?",
+        "Grandfather: You will pack your suitcase, because you are leaving. Going back to where it is sunny and warm.",
+        "Grandson: What will we do tomorrow night?",
+        "Grandfather: Tomorrow night, you'll be on a flight. I'll be at home, asleep.",
+        "Grandson: What will we do next year?",
+        "Grandfather: Next year? This time next year? Why, you will be here."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Ask and answer the questions.",
+       "ref": "SB 17 · B",
+       "body": "",
+       "items": [
+        "What will you do tomorrow morning?",
+        "What will you do tomorrow afternoon?",
+        "What will you do tomorrow night?"
+       ],
+       "answers": [
+        "e.g. I'll go to school.",
+        "e.g. I'll do my homework.",
+        "e.g. I'll watch TV with my family."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u2l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "The months of the year",
+     "sb": "18",
+     "ab": "26–27",
+     "summary": "أسماء الشهور وقصيدة عن طقس كل شهر، وجدول درجات الحرارة في إنكلترا.",
+     "objectives": [
+      "أن ينطق الطالب أسماء الشهور ويكتبها بحرف كبير.",
+      "أن يقرأ جدولاً ويجيب عن أسئلته.",
+      "أن يستخدم صيغة التفضيل: the coldest / the hottest month."
+     ],
+     "language": "When does it snow? Which is the coldest month? Which is the hottest month?",
+     "vocabulary": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+      "the worst of the lot"
+     ],
+     "tracks": [
+      16,
+      17
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen and read. Learn the poem. Which country is this?",
+       "ref": "SB 18 · B",
+       "body": "January, February, the weather's cold\nBut in March and April, ice cream is sold.\nMay is the month when we all have fun –\nWe can swim and play out in the sun.\nIn June, of course, it's very hot,\nJuly and August – the worst of the lot.\nSeptember, October, getting cooler again.\nNovember, December, here comes the rain.",
+       "items": [],
+       "answers": [
+        "Iraq."
+       ]
+      },
+      {
+       "kind": "tip",
+       "title": "The names of the months",
+       "ref": "SB 18",
+       "body": "The names of the months begin with a capital letter: April, July, December.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Look at the table and answer the questions about England.",
+       "ref": "SB 18 · C",
+       "body": "Jan 3°C · Feb 5°C · Mar 9°C · Apr 12°C · May 15°C · Jun 23°C · Jul 26°C · Aug 25°C · Sep 15°C · Oct 8°C · Nov 8°C · Dec 5°C",
+       "items": [
+        "When does it snow?",
+        "When is it cloudy?",
+        "When is it windy?",
+        "Which is the coldest month?",
+        "Which is the hottest month?"
+       ],
+       "answers": [
+        "(according to the table symbols) in winter – January, February and December.",
+        "(according to the table symbols)",
+        "(according to the table symbols)",
+        "January (3°C).",
+        "July (26°C)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u2l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "What's the date?",
+     "sb": "19",
+     "ab": "28–29",
+     "summary": "قصيدة عدد أيام الشهور، والأعداد الترتيبية، وطريقة قول التاريخ وكتابته.",
+     "objectives": [
+      "أن يحفظ الطالب قصيدة عدد أيام الشهور.",
+      "أن يقرأ الأعداد الترتيبية ويكتبها.",
+      "أن يقول التاريخ ويكتبه بطريقتين.",
+      "أن يسأل عن تاريخ الميلاد."
+     ],
+     "language": "When is your birthday? My birthday is the twenty-eighth of February. I'll be thirteen.",
+     "vocabulary": [
+      "first",
+      "second",
+      "third",
+      "fourth",
+      "fifth",
+      "twelfth",
+      "twentieth",
+      "leap year",
+      "calendar",
+      "birthday"
+     ],
+     "tracks": [
+      18,
+      19
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen and read. Learn the rhyme.",
+       "ref": "SB 19 · A",
+       "body": "Thirty days has September,\nApril, June and November.\nAll the rest have thirty-one,\nExcept February alone\nWith only twenty-eight days clear\nAnd twenty-nine in each leap year.",
+       "items": [
+        "How many days are there in one year?",
+        "How many days are there in a leap year?"
+       ],
+       "answers": [
+        "365 days.",
+        "366 days."
+       ]
+      },
+      {
+       "kind": "grammar",
+       "title": "Saying and writing dates",
+       "ref": "SB 19",
+       "body": "We say: The first of July or July the first.\nWe write: 1st July or 1 July.",
+       "items": [
+        "first (1st), second (2nd), third (3rd), fourth (4th), fifth (5th)",
+        "sixth, seventh, eighth, ninth, tenth, eleventh, twelfth",
+        "thirteenth … twentieth, twenty-first, twenty-second … thirtieth, thirty-first"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Ask and answer.",
+       "ref": "SB 19 · C",
+       "body": "",
+       "items": [
+        "When is your birthday?",
+        "How old will you be on your next birthday?"
+       ],
+       "answers": [
+        "e.g. My birthday is the twenty-eighth of February.",
+        "e.g. I'll be thirteen."
+       ]
+      },
+      {
+       "kind": "text",
+       "title": "Iraqi Armed Forces Day",
+       "ref": "SB 19",
+       "body": "Iraqi Armed Forces Day is 6th January.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u2l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "Life in Boronuk",
+     "sb": "20",
+     "ab": "30–31",
+     "summary": "نص عن بلدة بورونوك في شرق روسيا حيث تنخفض الحرارة إلى 67 تحت الصفر، وكيف يتكيف الناس مع البرد.",
+     "objectives": [
+      "أن يقرأ الطالب نصاً معلوماتياً ويستخرج التفاصيل.",
+      "أن يجيب: Why do you have to be careful if you wear glasses?"
+     ],
+     "language": "In winter, the temperature can go as low as -67°C. Drinking water comes in blocks of ice.",
+     "vocabulary": [
+      "freeze",
+      "ink",
+      "adapt",
+      "complicated",
+      "blocks of ice",
+      "battery",
+      "petrol",
+      "engine",
+      "metal",
+      "stick"
+     ],
+     "tracks": [
+      20
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and find out.",
+       "ref": "SB 20 · A",
+       "body": "The weather can be very strange, especially in places like England. The weather forecast says it will be warm and sunny, but when you wake up it's cold and rainy. It also changes very quickly. The sky can be blue one moment, and then covered by clouds the next. But can you imagine living somewhere so cold that the ink in your pen freezes? This happens a lot in the town of Boronuk in the east of Russia. In winter, the temperature can go as low as -67°C. The inside of your fridge is 4°C, and your freezer is around -18°C. Humans are very good at adapting to every new situation. For the people of Boronuk, life carries on as normal. There are horses in the field, children go to school and adults go to work.\nThere are a few things which make life here a little more complicated. Drinking water doesn't come in bottles, it comes in blocks of ice. The battery in your phone will only work for a few minutes if you don't keep it warm. Even the petrol in your car will freeze. This is why some people keep their car engines on all day. Oh, and never wear glasses made of metal, because they could stick to your face! Nobody in Boronuk asks what the weather will be like tomorrow, because everyone knows. It will be cold, cold, cold.",
+       "items": [
+        "Why do you have to be careful if you wear glasses?",
+        "How cold can it be in Boronuk in winter?",
+        "How does drinking water come in Boronuk?",
+        "Why do some people keep their car engines on all day?",
+        "Find Boronuk on a map. Why is it so cold there?"
+       ],
+       "answers": [
+        "Because glasses made of metal could stick to your face.",
+        "As low as -67°C.",
+        "It comes in blocks of ice.",
+        "Because the petrol in the car will freeze.",
+        "It is in the east of Russia, in the far north (Siberia)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u2l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "Different schools",
+     "sb": "21",
+     "ab": "32–33",
+     "summary": "يلتقي ياسر بسايمون الإنكليزي في الحديقة في كانون الأول، ويتعرف على الفصول الدراسية الثلاثة وعطل المدرسة في إنكلترا.",
+     "objectives": [
+      "أن يقرأ الطالب نصاً قصصياً ويجيب عن أسئلته.",
+      "أن يقارن بين السنة الدراسية في إنكلترا والعراق.",
+      "أن يحدد العطل الثابتة والمتغيرة في العراق."
+     ],
+     "language": "There are three terms in the school year in England. We don't have terms. We have semesters.",
+     "vocabulary": [
+      "term",
+      "semester",
+      "half-term",
+      "skateboard",
+      "holiday",
+      "the middle of"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Read and answer the question.",
+       "ref": "SB 21 · A",
+       "body": "One afternoon, Yassir was playing in the park. It was December and it was windy. Another boy was playing on a skateboard. He was playing alone. He was not from Iraq.\n'Hello,' said Yassir. 'My name's Yassir. Where are you from?'\nThe other boy was from England and his name was Simon. 'My father works in Basra,' he said. 'I'm on holiday here.'\n'On holiday!' said Yassir. 'Don't you go to school?'\n'Yes,' said Simon, 'but we have holidays now.'\n'Holidays in December!' said Yassir.\nSimon explained. There are three terms in the school year in England – the autumn term, the spring term and the summer term. The students have two weeks' holiday at Christmas and two weeks' holiday in spring. They also have six weeks' holiday in summer. The school year begins in September.\n'And we have one week's holiday in the middle of each term. That's called a half-term holiday,' Simon added. 'What about you?'\n'We don't have terms. We have semesters,' Yassir began. 'Some of our holidays are at the same time every year. Iraqi Armed Forces Day, for example. But other holidays are at different times every year. Eid al-Fitr, for example.'\n'What's Eid al-Fitr?' asked Simon.",
+       "items": [
+        "Which holidays are at the same time every year in Iraq?",
+        "Where is Simon from?",
+        "Where does Simon's father work?",
+        "How many terms are there in the school year in England?",
+        "When does the school year begin in England?"
+       ],
+       "answers": [
+        "Iraqi Armed Forces Day (6th January), for example.",
+        "He is from England.",
+        "He works in Basra.",
+        "Three: the autumn term, the spring term and the summer term.",
+        "In September."
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "Tell Simon about your school year.",
+       "ref": "SB 21 · B",
+       "body": "",
+       "items": [],
+       "answers": [
+        "e.g. Our school year begins in October. We have two semesters. We have a mid-year holiday in winter."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u2l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Bobsleighing: the fastest winter sport",
+     "sb": "22",
+     "ab": "34–35",
+     "summary": "نص بأسلوب سؤال وجواب عن رياضة الزلاجات الجماعية: سرعتها وخطورتها ودور كل عضو في الفريق.",
+     "objectives": [
+      "أن يقرأ الطالب نصاً بأسلوب سؤال وجواب.",
+      "أن يستخرج حقائق وأرقاماً من النص.",
+      "أن يعبّر عن رأيه في هذه الرياضة."
+     ],
+     "language": "How fast can a bobsleigh travel? It's much faster than a car driving along the motorway!",
+     "vocabulary": [
+      "bobsleigh",
+      "gravity",
+      "brake",
+      "helmet",
+      "crash",
+      "motorway",
+      "world record",
+      "protected",
+      "trained"
+     ],
+     "tracks": [
+      21
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and answer the question.",
+       "ref": "SB 22 · A",
+       "body": "You know what it's like to travel fast in a car or on a train. And you know how it feels to run down a hill. It's very difficult to stay in control. You think you might fall at any moment. Well, how do you feel about the idea of racing down a mountain in a bobsleigh?\nBobsleighing is a very exciting, and dangerous, winter sport. In teams of four, two or one, gravity carries you down the mountain.\nCan you control the bobsleigh? Yes, the driver can pull a wire that helps the bobsleigh turn left or right.\nIs there a brake? Yes, but teams only use it after they pass the finish line.\nHow fast can a bobsleigh travel? It's very normal for a bobsleigh to travel at 150 km/h, but the world record is an amazing 201 km/h. That's much faster than a car driving along the motorway!\nIs it dangerous? The teams wear helmets and are well protected. They're also very well trained and know what to do if there's a problem. But accidents can still happen, and crashes are common.\nWhat do each of the team members do? In four-person teams, one person is the driver, and another controls the brakes. The other two push the bobsleigh at the start. They also make the bobsleigh heavier, and this helps the bobsleigh travel faster.\nCan you close your eyes? It's not a good idea if you're the driver, but the other team members can close their eyes!",
+       "items": [
+        "At what speed did the fastest bobsleigh travel?",
+        "When do teams use the brake?",
+        "How many people can be in a bobsleigh team?",
+        "Why do the teams wear helmets?"
+       ],
+       "answers": [
+        "201 km/h.",
+        "Only after they pass the finish line.",
+        "Four, two or one.",
+        "To be protected, because accidents and crashes can happen."
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "Do you want to try this sport?",
+       "ref": "SB 22 · B",
+       "body": "",
+       "items": [],
+       "answers": [
+        "e.g. Yes, I do. It's exciting! / No, I don't. It's dangerous."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u2l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "Eid al-Fitr",
+     "sb": "23",
+     "ab": "36–37",
+     "summary": "والد ياسر يشرح لسايمون عيد الفطر وشهر رمضان: الصيام من الفجر إلى الغروب، والصلاة، والتهاني.",
+     "objectives": [
+      "أن يستنتج الطالب معاني الكلمات من الصور والسياق.",
+      "أن يشرح عيد الفطر ورمضان بالإنكليزية."
+     ],
+     "language": "What's Eid al-Fitr? It's a festival at the end of Ramadan. In Ramadan, we fast during the day, from dawn to dusk.",
+     "vocabulary": [
+      "festival",
+      "fast",
+      "dawn",
+      "dusk",
+      "break our fast",
+      "sunset",
+      "pray",
+      "Eid mubarak"
+     ],
+     "tracks": [
+      22
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Yassir's father explains Eid al-Fitr to Simon.",
+       "ref": "SB 23 · A",
+       "body": "",
+       "items": [
+        "Simon: How do you do?",
+        "Simon: What's Eid al-Fitr?",
+        "Father: It's a festival at the end of Ramadan.",
+        "Simon: What's Ramadan?",
+        "Father: In Ramadan, we fast during the day, from dawn to dusk. We break our fast after sunset.",
+        "Father: On the day of Eid, first, we pray. … Eid mubarak!"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Work out the meaning of the words.",
+       "ref": "SB 23 · B",
+       "body": "",
+       "items": [
+        "festival",
+        "fast",
+        "dawn",
+        "dusk",
+        "break our fast"
+       ],
+       "answers": [
+        "festival: a special day or time when people celebrate",
+        "fast: not eat or drink",
+        "dawn: the time when the sun comes up",
+        "dusk: the time when the sun goes down",
+        "break our fast: eat our first meal after fasting"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u2ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "24",
+     "ab": "38",
+     "summary": "مراجعة الوحدة: التاريخ، المستقبل بـ will، الفصول، السنة الدراسية والأعياد.",
+     "objectives": [
+      "أن يراجع الطالب لغة الوحدة الثانية."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "grammar",
+       "title": "Now you can do these things",
+       "ref": "SB 24",
+       "body": "",
+       "items": [
+        "Say and write the date: My birthday is the twenty-first of April. (21st April)",
+        "My friend's birthday is the fourth of December. (4 December)",
+        "Say what will happen in the future: Tomorrow morning it will be cold and windy. It will be sunny in the afternoon.",
+        "The temperature will be 14 degrees. I'll be fourteen on my next birthday. I won't be at school tomorrow morning.",
+        "Talk about the seasons in England: In winter, it is always cold. In spring, it usually rains.",
+        "In summer, it is sometimes hot. In autumn, it is often windy.",
+        "Talk and write about your school year; tell someone about festivals in Iraq; say a rhyme to remember the number of days in each month."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u2st",
+     "number": 0,
+     "kind": "story",
+     "title": "New Year's Day in London",
+     "sb": "25",
+     "ab": "39",
+     "summary": "يحكي ياسر عن صعوده عجلة «عين لندن» مع عائلته يوم رأس السنة، فبدأ الثلج يتساقط ولم يروا شيئاً من القمة سوى الثلج.",
+     "objectives": [
+      "أن يقرأ الطالب القصة للمتعة ويجيب عن أسئلتها."
+     ],
+     "language": "",
+     "vocabulary": [
+      "London Eye",
+      "wheel",
+      "cabin",
+      "New Year's Eve",
+      "midnight",
+      "view",
+      "frightened",
+      "thicker"
+     ],
+     "tracks": [
+      23
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and find out.",
+       "ref": "SB 25",
+       "body": "I'll never forget January the first. I was in London with my parents and older sister, Halla. We wanted to go on the London Eye. That's a big wheel that takes you up in the air above London. It is 135 metres high and is next to the River Thames. People say that the view from the top is fantastic. You can see all over London – and London is over 80 kilometres wide.\nWe went out after breakfast. It was cloudy and cold. There were not many people in the street because the evening before was New Year's Eve, the last day of the old year. On New Year's Eve, people there have a party. They visit friends or walk round the streets. At midnight, they hold hands and sing a special song. They go to bed late.\nAt the London Eye, we got into one of the cabins. As the door closed, it started to snow. 'Look, Halla! It's snowing,' I shouted.\nWe started to go up and up. As we went higher and higher, the snow got thicker and thicker. When we reached the top, we could see nothing but snow. We could not see the ground. We could not see the famous view. Only snow. We were in a white cloud.\n'Are you frightened, Halla?' I asked. 'No,' she said. 'Are you?' I said nothing. Mum and Dad said nothing. The wheel turned slowly and took us back to the ground. It was still snowing. It snowed all day. No, I'll never forget New Year's Day in London!",
+       "items": [
+        "What did Yassir see from the top of the big wheel?",
+        "Was he happy that he went on the London Eye?",
+        "Would you like to go on the London Eye?"
+       ],
+       "answers": [
+        "Nothing but snow.",
+        "No – they couldn't see the famous view; he will never forget it.",
+        "e.g. Yes, I would."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "number": 3,
+   "title": "What have you done today?",
+   "isReview": false,
+   "term": 1,
+   "sbPages": "26–37",
+   "abPages": "40–57",
+   "lexicalAreas": [
+    "Chores and jobs around the house",
+    "Feelings and moods",
+    "Technology and simple inventions"
+   ],
+   "communicative": [
+    "Talking about things you have done recently",
+    "Asking how people are: What's the matter?",
+    "Talking about how people do things",
+    "Project work: My moods and feelings",
+    "Reading for enjoyment: The bear that wasn't a bear"
+   ],
+   "skills": [
+    "Listening to a song and a story",
+    "Reading for gist and reference words",
+    "Ordering pictures to tell a story",
+    "Writing a story"
+   ],
+   "grammar": [
+    "Present perfect tense (have / has + past participle)",
+    "Questions and short answers in the present perfect",
+    "Adverbs of manner"
+   ],
+   "pronunciation": [
+    "Past tense endings /d/ /ɪd/ /t/",
+    "Intonation and stress"
+   ],
+   "objectives": {
+    "listening": "Listen to a song, conversations about feelings and a traditional story.",
+    "speaking": "Ask and answer about things you have / haven't done and about how people feel.",
+    "reading": "Read about chores around the world, a simple invention and a story about respecting older people.",
+    "writing": "Write sentences with adverbs of manner and write a story from pictures.",
+    "mixed": "Make a poster about your moods and feelings and present it to the class."
+   },
+   "overview": "تتناول الوحدة زمن المضارع التام للحديث عن أعمال أُنجزت اليوم أو للتو، والأعمال المنزلية وتقاسمها، والتعبير عن المشاعر (What's the matter?)، وظروف الكيفية (beautifully, slowly, well)، وقصصاً عن الثعلب الجائع والراعي الكذاب، وقصة «الدب الذي لم يكن دباً».",
+   "lessons": [
+    {
+     "id": "u3l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "I've finished my work",
+     "sb": "26",
+     "ab": "40–41",
+     "summary": "أغنية عن إنجاز الأعمال المنزلية، وتقديم زمن المضارع التام وتصريف الفعل الثالث.",
+     "objectives": [
+      "أن يتعرف الطالب على تكوين المضارع التام: have / has + التصريف الثالث.",
+      "أن يستخرج التصريف الثالث للأفعال من الأغنية.",
+      "أن يميز الأفعال المنتظمة من الشاذة."
+     ],
+     "language": "I've cleaned the windows. He has not washed the car. Is there anything else you want me to do?",
+     "vocabulary": [
+      "sweep",
+      "path",
+      "paint",
+      "tidy",
+      "water the plants",
+      "past participle"
+     ],
+     "tracks": [
+      24
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Sing a song.",
+       "ref": "SB 26 · A",
+       "body": "I've cleaned the windows and washed the floor.\nI've swept the path and painted the door.\nIs there anything else you want me to do?\nI've finished my work and want something new.\n\nI've tidied my garden and watered the plants.\nI've talked to my uncles and talked to my aunts.\nIs there anything else you want me to do?\nI've finished my work and want something new.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Present perfect tense",
+       "ref": "SB 26 · B",
+       "body": "We make the present perfect tense like this: have / has + the past participle of the verb.\nWe use it to talk about things that have happened just now, today, this week, this month or this year.",
+       "items": [
+        "How many different past participles can you find in the song?",
+        "What do you add to the verb to make a regular past participle?",
+        "Two past participles in the song are different. Did you find them?"
+       ],
+       "answers": [
+        "cleaned, washed, swept, painted, finished, tidied, watered, talked (8).",
+        "-ed (or -d).",
+        "swept (sweep) and … the irregular forms; regular verbs add -ed."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u3l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Many hands make light work",
+     "sb": "27",
+     "ab": "42–43",
+     "summary": "نص عن مساعدة الأطفال في الأعمال المنزلية حول العالم: الطلاب في اليابان ينظفون صفوفهم، وسكان رواندا ينظفون بلدهم يوماً كل شهر.",
+     "objectives": [
+      "أن يقرأ الطالب نصاً ويحدد ما تعود إليه الكلمات المظللة.",
+      "أن يعبّر عن رأيه في تقاسم الأعمال."
+     ],
+     "language": "Have you done your chores? Yes, father. I've made my bed, I've swept the floor and I've done my homework.",
+     "vocabulary": [
+      "chores",
+      "complain",
+      "excuses",
+      "fair",
+      "share",
+      "responsible",
+      "advantage",
+      "rubbish",
+      "sweep"
+     ],
+     "tracks": [
+      25
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen and read. Then answer the question below.",
+       "ref": "SB 27 · A",
+       "body": "\"Have you done your chores?\" \"Yes, father. I've made my bed, I've swept the floor and I've done my homework. Can I go out with my friends now?\"\nDoes this conversation sound familiar? Every day, children all over the world help their families with jobs around the house. Sometimes children complain or make excuses, but it's only fair to share the work.\nDoing chores at home is one way that children help. But did you know that children in Japan clean their classrooms at the end of every school day? They don't just tidy up and throw away the rubbish – they sweep, clean and tidy every day, but only for fifteen minutes. Many hands make light work.\nMany Japanese people think this is a good idea. They say it teaches children to be responsible. The children know that they have to clean anything that is dirty – they are responsible for this. Another advantage is that it teaches students to work as a team. For example, they need to agree who is going to sweep the floor and who is going to clean the desks. What do you think? Is this a good idea?\nCleaning the classroom is one thing. But what about cleaning the whole country? This is what the people of Rwanda do. One day, every single month, everyone between the ages of 18 and 65 comes out of their houses to pick up rubbish and sweep the streets. Do you think this should happen in your country?\nChores aren't always fun, but they need to be done. If we all help, we can do the work quickly.",
+       "items": [
+        "Who do the highlighted words refer to?",
+        "What chores do you do at home?",
+        "Do you think children in your school should clean the classrooms?",
+        "Do you think people in your country should clean the streets?"
+       ],
+       "answers": [
+        "They refer to the children / the Japanese people / the people of Rwanda.",
+        "e.g. I make my bed and I wash the dishes.",
+        "e.g. Yes, because it teaches us to be responsible and to work as a team.",
+        "e.g. Yes, I do."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u3l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Good Gwen and Lazy Len",
+     "sb": "28",
+     "ab": "44–45",
+     "summary": "عائلة آرتشر في إنكلترا: غوين البنت المجتهدة أنجزت أعمالها، ولين الكسول لم يفعل شيئاً فحُرم من التلفاز.",
+     "objectives": [
+      "أن يسأل الطالب ويجيب بالمضارع التام: Have you …? Yes, I have. / No, I haven't.",
+      "أن يستخدم الاختصارات I've و I haven't."
+     ],
+     "language": "Have you washed the vegetables? Yes, I have. Has Len washed the car? No, he hasn't.",
+     "vocabulary": [
+      "pocket money",
+      "lazy",
+      "bowl",
+      "vegetables",
+      "water the garden",
+      "tidy your room"
+     ],
+     "tracks": [
+      26
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Listen and read. Answer the questions. Then read aloud.",
+       "ref": "SB 28 · A",
+       "body": "The Archers live in England. They have two children. Gwen is their daughter and Len is their son. Gwen is fifteen years old and Len is thirteen. Mr and Mrs Archer have asked their children to do some work in the house.",
+       "items": [
+        "Gwen: I've cooked the rice, Mummy. What next?",
+        "Mrs Archer: Have you washed the vegetables?",
+        "Gwen: Yes, I have. And I've put them in a bowl.",
+        "Mrs Archer: Thank you, Gwen.",
+        "Gwen: And I've cooked the chicken.",
+        "Mrs Archer: Thank you, Gwen. You're a very good girl. Here's your pocket money. You can go to the shops.",
+        "Gwen: Thank you, Mummy.",
+        "Mr Archer: Have you watered the garden, Len?",
+        "Len: No, I haven't. Sorry.",
+        "Mr Archer: Have you tidied your room?",
+        "Len: No, I haven't.",
+        "Mr Archer: Have you washed the car?",
+        "Len: No, I haven't.",
+        "Mr Archer: You're a lazy boy, Len. You haven't helped today. So, no television.",
+        "Len: Dad! I haven't watched television all week!"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Answer the questions.",
+       "ref": "SB 28",
+       "body": "",
+       "items": [
+        "What can Gwen do? Why?",
+        "What can't Len do? Why?",
+        "How old is Gwen?",
+        "Has Gwen cooked the chicken?",
+        "Has Len washed the car?"
+       ],
+       "answers": [
+        "She can go to the shops, because she has helped (cooked the rice and chicken, washed the vegetables).",
+        "He can't watch television, because he hasn't helped today.",
+        "She is fifteen years old.",
+        "Yes, she has.",
+        "No, he hasn't."
+       ]
+      },
+      {
+       "kind": "grammar",
+       "title": "Questions and short answers",
+       "ref": "SB 28",
+       "body": "",
+       "items": [
+        "I've cooked = I have cooked",
+        "I haven't washed = I have not washed",
+        "Has Gwen cooked the chicken? Yes, she has.",
+        "Has Len washed the car? No, he hasn't."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u3l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "The Hippo Roller",
+     "sb": "29",
+     "ab": "46–47",
+     "summary": "نص عن اختراع بسيط يحل مشكلة نقل الماء: برميل يُدحرج كعربة يد بدلاً من حمله على الرأس.",
+     "objectives": [
+      "أن يقرأ الطالب نصاً عن المشكلة والفكرة والحل.",
+      "أن يشرح كيف يسهّل الاختراع الحياة."
+     ],
+     "language": "How does the Hippo Roller make life easier? The best ideas are often the simplest.",
+     "vocabulary": [
+      "technology",
+      "invention",
+      "gadget",
+      "container",
+      "wheelbarrow",
+      "combine",
+      "solution",
+      "distance",
+      "heavy"
+     ],
+     "tracks": [
+      27
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen and read. Then answer the questions.",
+       "ref": "SB 29 · A",
+       "body": "When we talk about technology, we often think about phones or computers. We imagine inventions and gadgets that are incredibly complicated that need years of research. However, that's not always true. Some of the best ideas can often be the simplest. Let's look at one example.\nThe problem: Every morning, women and children in many parts of the world walk long distances to collect water for their families. This is a very important chore. We all need water to wash, to cook and to clean. The problem is water is heavy and is difficult to carry. Traditionally, women and children carry large water containers on their heads – that's not easy to do!\nThe idea: We do the same things every single day, but sometimes it's important to take a step back and ask ourselves: Is there a better way? One way to develop new ideas is to combine two inventions. For example, we use wheelbarrows to carry heavy things. Why don't we turn the water container into a wheelbarrow?\nThe solution: The Hippo Roller is a way of carrying water. Instead of carrying the water on their heads, people can push or pull the water container along the ground. Remember, the best ideas are often the simplest.",
+       "items": [
+        "What is this? Who uses it?",
+        "How does the Hippo Roller make life easier?",
+        "Why is carrying water difficult?"
+       ],
+       "answers": [
+        "It is the Hippo Roller. Women and children who collect water use it.",
+        "People can roll / push the water along the ground instead of carrying it on their heads.",
+        "Because water is heavy."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u3l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "What's the matter?",
+     "sb": "30",
+     "ab": "48–49",
+     "summary": "السؤال عن مشاعر الآخرين وأسبابها مع المضارع التام: ?What's the matter / Why are you upset.",
+     "objectives": [
+      "أن يسأل الطالب عن الحال والمشاعر.",
+      "أن يعلل المشاعر بجملة في المضارع التام."
+     ],
+     "language": "What's the matter, Yassir? Why are you so happy, Muna? Dad phoned. He's bought me a new computer.",
+     "vocabulary": [
+      "angry",
+      "upset",
+      "frightened",
+      "excited",
+      "worried",
+      "sad",
+      "happy",
+      "sick",
+      "ghost story"
+     ],
+     "tracks": [
+      28
+     ],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "What are they saying? Read and work it out.",
+       "ref": "SB 30 · A",
+       "body": "",
+       "items": [
+        "What's the matter, Yassir?",
+        "Why are you so happy, Muna?",
+        "What's wrong, Laith? Why are you angry?",
+        "Tamara, why are you upset?",
+        "Salman, what's the matter? Why are you frightened?",
+        "What is it, Zeena? Why are you so excited?",
+        "Noora, what's the matter? Why are you sad?",
+        "What's the matter, Jack? Why are you worried?"
+       ],
+       "answers": [
+        "I've just read a ghost story. (frightened)",
+        "Daddy has given me a present.",
+        "Somebody has drunk all the lemonade.",
+        "Ahmed has gone to the beach without me.",
+        "I've just read a ghost story.",
+        "Dad phoned. He's bought me a new computer.",
+        "Somebody has taken my elephant.",
+        "I've forgotten my English books.",
+        "(Also: I feel sick. I've eaten too much chocolate.) — listen and check."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u3l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "Helping Gran",
+     "sb": "31",
+     "ab": "50–51",
+     "summary": "تساعد نور جدتها في إجراء مكالمة فيديو، ثم تكتشف أن جدتها حاصلة على ميدالية ذهبية لإسهامها في الرياضيات.",
+     "objectives": [
+      "أن يقرأ الطالب قصة ويستنتج مشاعر الشخصيات.",
+      "أن يناقش احترام كبار السن."
+     ],
+     "language": "Noor was helping her grandmother make a video call. She only saw an old woman who didn't know how to make a video call.",
+     "vocabulary": [
+      "video call",
+      "patiently",
+      "anxious",
+      "nervous",
+      "link",
+      "medal",
+      "contribution",
+      "sharp mind",
+      "embarrassed"
+     ],
+     "tracks": [
+      29
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and answer the question.",
+       "ref": "SB 31 · A",
+       "body": "Noor was helping her grandmother make a video call, but it wasn't going very well. Gran was asking lots of questions. 'What do I speak into?'\n'Just speak normally,' Noor said patiently, trying to sound calm.\n'I need to tidy up. I don't want my house to be a mess,' said Gran as she picked up the books on the table.\n'It's fine, Gran. She can only see the room behind you.' Noor giggled.\n'Oh, OK,' Gran said, pushing the books behind the laptop. 'But how do I know I'm calling the right person?' Gran was getting a little anxious. 'Do I have a link? Where's my link? I don't have a link, do I?' Gran was sounding very nervous now.\nLuckily, the computer started making a ringing noise. Phew! thought Noor.\n'Hello, hello? She can't hear me. What's the matter?' asked Gran. Noor moved Gran's finger and helped her click on the Answer button.\n'Mum, move the screen. I can only see the top of your head,' said Aunt Dana. Gran looked at Noor who quickly moved the screen.\nAs Gran was talking, Noor looked around the room and found a box. She opened it and saw a big gold medal. On one side it said: Awarded to Mariyam Hussain Khalil for her contribution to mathematics.\nNoor felt embarrassed. When she looked at Gran she saw an old woman who couldn't use a computer. She didn't see the strong woman with the sharp mind. 'I can only hope I will be as successful as her,' she thought.",
+       "items": [
+        "Why does Gran need Noor's help?",
+        "What did Noor find in the box?",
+        "Why did Noor feel embarrassed?",
+        "Was Noor a good helper? Why?"
+       ],
+       "answers": [
+        "Because she doesn't know how to make a video call.",
+        "A big gold medal (for Gran's contribution to mathematics).",
+        "Because she only saw an old woman who couldn't use a computer, not the strong woman with a sharp mind.",
+        "Yes – she was patient and calm and helped Gran answer the call."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u3l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "The hungry fox",
+     "sb": "32",
+     "ab": "52–53",
+     "summary": "قصة الثعلب الماكر الذي خدع الطائر بمدح غنائه حتى طار وترك اللحم. وتقديم ظروف الكيفية.",
+     "objectives": [
+      "أن يقرأ الطالب القصة ويجيب عن أسئلتها.",
+      "أن يكوّن ظروف الكيفية بإضافة ly.",
+      "أن يعرف الظروف الشاذة (fast, well)."
+     ],
+     "language": "The bird sang beautifully. The fox laughed loudly. He was angry. He shouted angrily.",
+     "vocabulary": [
+      "shed",
+      "politely",
+      "angrily",
+      "slowly",
+      "beautifully",
+      "loudly",
+      "quickly",
+      "meat"
+     ],
+     "tracks": [
+      30
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Read the story and answer the questions.",
+       "ref": "SB 32 · A",
+       "body": "One day, a fox was looking for food on a farm. He saw a bird on a shed. 'Hello,' said the fox. 'I'm hungry. Have you seen the chickens?'\n'No, I haven't. They're my friends. Go away!' said the bird angrily.\nThe fox saw some meat under the bird's foot. 'Can I have some meat, please?' he asked politely. 'I'm very, very hungry. I haven't eaten today.'\n'No, you can't. It's mine,' said the bird.\nThe fox thought for a minute. 'Um – Have you sung today?' asked the fox slowly. 'I haven't heard you. They tell me you can sing very well.'\n'That's right,' said the bird.\n'Sing for me, please,' said the fox. 'All right,' said the bird, and began to sing.\n'You sing beautifully,' said the fox. 'Can you sing from that tree?'\n'Thank you,' said the bird, and flew up to the tree. The fox picked up the meat quickly and ran away, laughing loudly.",
+       "items": [
+        "Why did the fox want to find the chickens?",
+        "What did the fox tell the bird? Do you believe the fox?",
+        "Why was the fox laughing?"
+       ],
+       "answers": [
+        "Because he was hungry and wanted to eat them.",
+        "He said the bird sings very well / beautifully. No – he wanted the meat.",
+        "Because he tricked the bird and got the meat."
+       ]
+      },
+      {
+       "kind": "grammar",
+       "title": "Adverbs of manner",
+       "ref": "SB 32 · B",
+       "body": "Adverbs of manner tell us how somebody does something. We add -ly to the adjective to make most of them.\nBe careful! y sometimes changes to i: He was angry. He shouted angrily.",
+       "items": [
+        "The bird's song was beautiful. → The bird sang beautifully.",
+        "The fox had a loud laugh. → The fox laughed loudly.",
+        "Different adverbs: He has a fast car. He drives fast.",
+        "She is a good singer. She sings well."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u3l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "Once upon a time",
+     "sb": "33",
+     "ab": "54–55",
+     "summary": "قصة الراعي الكذاب الذي صاح «ذئب!» مرات عديدة مازحاً، فلم يصدقه أحد عندما جاء الذئب حقاً.",
+     "objectives": [
+      "أن يرتب الطالب صور القصة حسب ما يسمع.",
+      "أن يستنتج معاني الكلمات.",
+      "أن يستخلص العبرة من القصة."
+     ],
+     "language": "A wolf! A wolf! We don't believe you. That's not funny.",
+     "vocabulary": [
+      "shepherd",
+      "sheep",
+      "wolf",
+      "bored",
+      "funny",
+      "dead",
+      "lie"
+     ],
+     "tracks": [
+      31
+     ],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Look at the pictures. Do you know this story? Listen and put the pictures in order.",
+       "ref": "SB 33 · A",
+       "body": "A young shepherd looked after the sheep near the village. He was bored, so he shouted \"A wolf! A wolf!\" The villagers ran to help, but there was no wolf. The boy laughed. He did it again: \"A wolf!\" – \"Not again!\" said the people. \"That's not funny.\" Then one day a wolf really came. The boy shouted, but the people said, \"We don't believe you.\" Nobody came, and the wolf killed the sheep.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "What do you think these words mean?",
+       "ref": "SB 33 · B",
+       "body": "",
+       "items": [
+        "shepherd",
+        "sheep",
+        "bored",
+        "funny",
+        "wolf",
+        "dead"
+       ],
+       "answers": [
+        "shepherd: a person who looks after sheep",
+        "sheep: a farm animal that gives us wool",
+        "bored: not interested; nothing to do",
+        "funny: makes you laugh",
+        "wolf: a wild animal like a big dog",
+        "dead: not alive"
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "Which of these does the story tell you?",
+       "ref": "SB 33 · C",
+       "body": "",
+       "items": [
+        "Do not laugh at people.",
+        "Do not tell a lie.",
+        "Wolves are dangerous."
+       ],
+       "answers": [
+        "Do not tell a lie."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u3ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "34",
+     "ab": "56",
+     "summary": "مراجعة الوحدة: المضارع التام، السؤال عن المشاعر، ظروف الكيفية.",
+     "objectives": [
+      "أن يراجع الطالب لغة الوحدة الثالثة."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "grammar",
+       "title": "Now you can do these things",
+       "ref": "SB 34",
+       "body": "",
+       "items": [
+        "Talk about things you have done or not done recently: I've just finished my dinner. She hasn't seen her friend for a long time. We haven't finished our homework.",
+        "Ask and answer questions about things you have done: Have you played a computer game this week? Yes, I have. / Have you watched television today? No, I haven't.",
+        "Ask questions about how people are: What's the matter? What's wrong? What is it? Why are you so sad?",
+        "Talk about how people do things: Huda sings beautifully. Ahmed speaks English well. He walked home slowly."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u3st",
+     "number": 0,
+     "kind": "story",
+     "title": "The bear that wasn't a bear",
+     "sb": "35",
+     "ab": "57",
+     "summary": "ثلاث فتيات يخيّمن في الغابة ويسمعن صوت خدش خارج الخيمة طوال الليل، فيظنن أنه دب، وفي الصباح لا يجدن أي أثر لحيوان.",
+     "objectives": [
+      "أن يقرأ الطالب القصة للمتعة ويجيب عن أسئلتها."
+     ],
+     "language": "",
+     "vocabulary": [
+      "camping",
+      "woods",
+      "tent",
+      "scratch",
+      "whisper",
+      "nervously",
+      "tightly",
+      "sign"
+     ],
+     "tracks": [
+      32
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and find out.",
+       "ref": "SB 35",
+       "body": "Rachel, Molly and Helen were camping in the woods. It was dark and windy outside, and the girls felt a little scared. But none of them wanted to say how they really felt. Instead they laughed and joked nervously.\n'Listen,' said Helen. 'It's just started to rain.'\n'It's OK, we'll stay in the tent. It's nice and dry in here,' Molly replied.\n'Yes, we're all safe here,' said Rachel. The two others agreed.\nSuddenly, the girls stopped laughing and joking. They looked at each other. 'Did you hear that?' they all asked at the same time. There was something outside! They could hear a 'scratch, scratch' sound. It was getting louder and louder.\n'Is it a mouse?' asked Molly. 'No, it's bigger,' said Helen. 'Maybe it's a fox,' said Rachel, sounding unsure. The noise was getting louder and louder.\n'It's looking for food,' said Molly. 'But all our food is inside the tent with us!' 'It's a bear!' Helen whispered loudly. She looked very scared now. The three girls held hands tightly.\n'Scratch, scratch …' 'Maybe one of us should go outside and look,' said Molly. They all agreed that was a very good idea. 'I don't want to go outside. The bear might eat me!' cried Helen. The other girls were thinking the same thing. Instead, all three girls sat in the tent, listening to the scratching sound get louder and louder. All three got more and more scared.\nWhen morning came, the rain and the wind stopped. Slowly, very slowly, Rachel looked out of the tent. She didn't see any sign of a bear, or a fox or even a mouse.",
+       "items": [
+        "Why are the girls scared?",
+        "What made the noise?",
+        "What was making the noise?"
+       ],
+       "answers": [
+        "Because it was dark and windy, and they heard a scratching sound outside.",
+        "They thought it was a mouse, a fox or a bear – but there was no animal.",
+        "Probably the wind and the rain (e.g. a branch scratching the tent)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u3p2",
+     "number": 2,
+     "kind": "project",
+     "title": "My moods and feelings",
+     "sb": "36–37",
+     "ab": "",
+     "summary": "مشروع: ملصق عن المزاج والمشاعر — الأشياء التي أستمتع بها، والأعمال المنزلية وما أشعر به نحوها.",
+     "objectives": [
+      "أن يصمم الطالب ملصقاً يعبّر فيه عن هواياته ومشاعره.",
+      "أن يعرض ملصقه أمام الصف."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "text",
+       "title": "Make a poster about your moods and your feelings. Make notes.",
+       "ref": "SB 36–37",
+       "body": "",
+       "items": [
+        "Things I enjoy: I love playing football! I feel relaxed when I'm making things. Baking is my favourite hobby!",
+        "I enjoy learning the guitar. It's a lot of fun. I like to learn how things work.",
+        "My chores make me feel …: A lot of people hate doing the washing-up, but I really like to do this. I feel great when I help my parents.",
+        "I usually have to set the table every day. It's so boring! But I really like to eat the food when it's ready.",
+        "Present your poster to the class."
+       ],
+       "answers": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "number": 4,
+   "title": "Review",
+   "isReview": true,
+   "term": 1,
+   "sbPages": "38–41",
+   "abPages": "58–65",
+   "lexicalAreas": [
+    "Revision of the vocabulary of Units 1–3"
+   ],
+   "communicative": [
+    "Talking about what someone did yesterday",
+    "Acting a conversation with feeling",
+    "Working out the meaning of new words",
+    "Writing an interesting story"
+   ],
+   "skills": [
+    "Vocabulary tip: collecting words in groups",
+    "Speaking tip: copying how speakers feel",
+    "Reading tip: using clues to work out meaning",
+    "Writing tip: using adjectives and adverbs"
+   ],
+   "grammar": [
+    "Revision: past simple, present perfect, adverbs of manner",
+    "Punctuation: the exclamation mark"
+   ],
+   "pronunciation": [
+    "Making your writing (and speaking) more interesting"
+   ],
+   "objectives": {
+    "listening": "Listen and check a conversation; copy how the speakers feel.",
+    "speaking": "Talk about Len's day with adverbs and play Word chains.",
+    "reading": "Work out the meaning of unknown words from context in a story.",
+    "writing": "Make a story more interesting by answering questions and adding adjectives and adverbs.",
+    "mixed": "Get ready for the end of semester examination."
+   },
+   "overview": "وحدة مراجعة للوحدات 1–3 تمهيداً لامتحان نصف السنة: تجميع المفردات في مجموعات، ظروف الكيفية، علامة التعجب، استنتاج معاني الكلمات من السياق، وكتابة قصة ممتعة باستخدام الصفات والظروف.",
+   "lessons": [
+    {
+     "id": "u4l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Lazy Len's day",
+     "sb": "38",
+     "ab": "58",
+     "summary": "الحديث عمّا فعله لين أمس باستخدام ظروف الكيفية، ونصيحة لتذكّر المفردات، ولعبة سلسلة الكلمات.",
+     "objectives": [
+      "أن يجمع الطالب المفردات في مجموعات (أسماء، صفات، ظروف).",
+      "أن يصف أفعال لين أمس بالماضي البسيط مع ظرف كيفية."
+     ],
+     "language": "He sang badly. He ate his breakfast quickly. He did his homework carefully.",
+     "vocabulary": [
+      "angrily",
+      "badly",
+      "beautifully",
+      "carefully",
+      "easily",
+      "loudly",
+      "noisily",
+      "politely",
+      "quickly",
+      "quietly",
+      "slowly"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "tip",
+       "title": "Vocabulary tip 1 – How to remember words",
+       "ref": "SB 38",
+       "body": "Collect words in groups in your notebook. For example, you can collect:\nnouns: the names of food, buildings, …\nadjectives: to describe feelings, places, …\nadverbs: that tell you how, or how often people do things.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Talk about what Len did yesterday. Use the pictures and an adverb from the box to make sentences.",
+       "ref": "SB 38 · A",
+       "body": "",
+       "items": [
+        "angrily",
+        "badly",
+        "beautifully",
+        "carefully",
+        "easily",
+        "loudly",
+        "noisily",
+        "politely",
+        "quickly",
+        "quietly",
+        "slowly"
+       ],
+       "answers": [
+        "Example: He sang badly.",
+        "e.g. He ate his breakfast quickly. He shouted angrily. He walked to school slowly."
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "Play the game: Word chains",
+       "ref": "SB 38 · B",
+       "body": "One student says a word, for example, breakfast. Each student has to think of a word that goes with the one before (breakfast → tea → eggs …). Try to play the game quickly. Start with: beach, park, trainers, dinner.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u4l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Khalid's birthday present",
+     "sb": "39",
+     "ab": "59",
+     "summary": "أحمد سعيد ولايث غاضب لأنه أضاع محفظته ولم يشترِ هدية لخالد، ثم يجدها على مكتب المدرس. مع علامة التعجب.",
+     "objectives": [
+      "أن يرتب الطالب جمل الحوار.",
+      "أن يعرف استعمالات علامة التعجب.",
+      "أن يؤدي الحوار معبّراً عن المشاعر."
+     ],
+     "language": "What's the matter? Why are you angry? I haven't bought him a present and I've lost my wallet.",
+     "vocabulary": [
+      "wallet",
+      "mall",
+      "model plane",
+      "Hang on!",
+      "exclamation mark"
+     ],
+     "tracks": [
+      33
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Read the conversation. What does Laith say? Put each phrase (a–f) in its place (1–6).",
+       "ref": "SB 39 · A",
+       "body": "Ahmed is at school with his friend, Laith. Ahmed is feeling happy, but Laith is angry at first.",
+       "items": [
+        "Ahmed: Hey, Laith! Don't forget. It's Khalid's birthday tomorrow.",
+        "Laith: (1) I haven't forgotten. The tenth of January.",
+        "Ahmed: What's the matter? Why are you angry?",
+        "Laith: (2) I haven't bought him a present and I've lost my wallet.",
+        "Ahmed: Oh, Laith! When did you lose it?",
+        "Laith: (3) I've no idea. Yesterday afternoon in the mall, I think.",
+        "Ahmed: What did you want to get him?",
+        "Laith: (4) A model plane, of course. What do you think?",
+        "Ahmed: I've just bought him a model plane.",
+        "Laith: (5) I can't get him anything now.",
+        "Ahmed: Hey! Hang on! What's that on the teacher's desk?",
+        "Laith: (6) Great! Fantastic! I lost it here. We'll go shopping after school."
+       ],
+       "answers": [
+        "Listen and check your answers. Then practise the conversation."
+       ]
+      },
+      {
+       "kind": "tip",
+       "title": "Punctuation: !",
+       "ref": "SB 39",
+       "body": "! This is an exclamation mark. It shows that the speaker is giving an order, or is surprised, or is speaking loudly, or is happy about something.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "tip",
+       "title": "Speaking tip 2",
+       "ref": "SB 39 · B",
+       "body": "When you act the conversation, think about how the boys feel. Try to copy how they speak on the audio.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u4l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "The monkey in the café",
+     "sb": "40",
+     "ab": "60",
+     "summary": "قرد صغير جائع يدخل مقهى فيخطف الطعام ويقلب الطاولات ثم يهرب. يتعلم الطالب استنتاج معاني الكلمات من القرائن.",
+     "objectives": [
+      "أن يستنتج الطالب معاني الكلمات الملونة من السياق.",
+      "أن يستخدم الكلمات الجديدة في جمل."
+     ],
+     "language": "Suddenly, a monkey came in through the door. It's starving. It wants some food.",
+     "vocabulary": [
+      "popular",
+      "artist",
+      "freezing",
+      "luckily",
+      "scream",
+      "calm down",
+      "starving",
+      "grab",
+      "leap",
+      "chase",
+      "spill",
+      "escape"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "tip",
+       "title": "Reading tip 1",
+       "ref": "SB 40",
+       "body": "When you read, you will find some words that you don't understand. This is not a problem. You can often work out what they mean. Look for clues in the same sentence or in other sentences.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Work out the meaning of the orange words.",
+       "ref": "SB 40 · A",
+       "body": "",
+       "items": [
+        "The amusement park is very popular. A lot of people go there every day.",
+        "Stubbs is a very famous English artist. He painted many pictures of horses.",
+        "When I went to England last winter, it was freezing. I had to buy more clothes to keep warm.",
+        "Luckily, I saw the car coming before I started to cross the road."
+       ],
+       "answers": [
+        "popular: liked by many people",
+        "artist: a person who paints pictures",
+        "freezing: very cold",
+        "luckily: by good luck"
+       ]
+      },
+      {
+       "kind": "reading",
+       "title": "Read the story and work out the meaning of the orange words.",
+       "ref": "SB 40 · B",
+       "body": "One day, Muna was having lunch in the café with her mother and father. Suddenly, a monkey came in through the door. Muna was frightened.\n'Look, Mummy!' she screamed. 'A gorilla!'\n'No, no, Muna. It's not a gorilla. It's just a little monkey,' said Mrs Saif. She wanted to calm Muna down.\nThe monkey stayed near the door. It was very thin. 'It's starving,' said Mr Saif. 'It wants some food.'\nSuddenly, the monkey jumped up on to their table and grabbed a burger from Mr Saif's plate. 'Hey! Stop that!' he shouted.\nThe monkey leapt over to another table and grabbed some salad. All the waiters chased the monkey, but they could not catch it. It knocked over a table and all the drinks spilt on to the floor. It threw food everywhere and then escaped through the door. All the people in the café helped tidy up the mess.\n'Where did it come from?' asked Mr Saif.",
+       "items": [],
+       "answers": [
+        "screamed: shouted loudly because she was frightened",
+        "calm down: make someone stop being frightened",
+        "starving: very hungry",
+        "grabbed: took quickly",
+        "leapt: jumped",
+        "chased: ran after",
+        "spilt: fell out of the glasses",
+        "escaped: got away"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u4l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "Writing a story",
+     "sb": "41",
+     "ab": "61",
+     "summary": "قصة ياسر المملة عن الصحراء والأفعى، وأسئلة المدرس التي تساعده على جعلها أكثر تشويقاً باستخدام الصفات والظروف.",
+     "objectives": [
+      "أن يجيب الطالب عن أسئلة تضيف تفاصيل للقصة.",
+      "أن يعيد كتابة القصة بصفات وظروف تجعلها ممتعة."
+     ],
+     "language": "We were in the desert. We were thirsty. We found some water. Then we saw a snake.",
+     "vocabulary": [
+      "desert",
+      "thirsty",
+      "snake",
+      "bite",
+      "rescue helicopter",
+      "mobile"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Yassir had to use these pictures to write a story. Read his story below.",
+       "ref": "SB 41 · A",
+       "body": "We were in the desert. We were thirsty. We found some water. Then we saw a snake. It bit my friend. I called the police. A doctor came.",
+       "items": [
+        "What do you think of the story?"
+       ],
+       "answers": [
+        "It's boring. It's not very interesting."
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "Yassir's teacher asked these questions. Can you answer the teacher's questions?",
+       "ref": "SB 41 · B",
+       "body": "",
+       "items": [
+        "Who and why? (We were in the desert.)",
+        "Why? (We were thirsty.)",
+        "What was it like? (We found some water.)",
+        "What did it look like? (Then we saw a snake.)",
+        "Who? How did he feel? (It bit my friend.)",
+        "When? How did you feel? (I called the police.)",
+        "What happened next? (A doctor came.)"
+       ],
+       "answers": [
+        "Model: Last summer, my friend Ali and I were in the desert because we wanted to see the old ruins. We were very thirsty because it was extremely hot. Luckily, we found some cool, clean water near a big rock. Suddenly, we saw a long, black snake. It quickly bit my friend on the leg. He shouted loudly – he was very frightened. I called the police on my mobile immediately. Soon a rescue helicopter came with a doctor, and my friend was safe."
+       ]
+      },
+      {
+       "kind": "tip",
+       "title": "Writing tip 3",
+       "ref": "SB 41",
+       "body": "When you write a story, try to paint a picture. Use adjectives and adverbs so that your reader can see what happened.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u4x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities (Units 1–4)",
+     "sb": "",
+     "ab": "62–65",
+     "summary": "تمارين إضافية في كتاب النشاط لمراجعة الوحدات 1–4 قبل امتحان نصف السنة.",
+     "objectives": [
+      "أن يراجع الطالب قواعد ومفردات الفصل الأول."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "text",
+       "title": "Activity Book extra activities",
+       "ref": "AB 62–65",
+       "body": "Revision exercises for Units 1–4: past simple and past continuous, frequency adverbs, will, dates, comparatives, present perfect and adverbs of manner.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "number": 5,
+   "title": "Other countries",
+   "isReview": false,
+   "term": 2,
+   "sbPages": "42–53",
+   "abPages": "66–83",
+   "lexicalAreas": [
+    "Countries, continents and nationalities",
+    "Population, agriculture and industry",
+    "Places to visit and things to do"
+   ],
+   "communicative": [
+    "Talking about experiences: Have you ever …?",
+    "Comparing countries and places",
+    "Giving recommendations",
+    "Project work: My experiences",
+    "Reading for enjoyment: Carrie in the jungle"
+   ],
+   "skills": [
+    "Listening to people saying where they come from",
+    "Reading factual texts about countries",
+    "Making notes from a text and writing a description",
+    "Listening to a tourist advertisement"
+   ],
+   "grammar": [
+    "Present perfect with ever / never",
+    "Present perfect and past simple",
+    "been / gone",
+    "Comparatives and superlatives",
+    "Questions with prepositions at the end"
+   ],
+   "pronunciation": [
+    "Intonation and stress in conversations"
+   ],
+   "objectives": {
+    "listening": "Listen to people from different countries and to an advertisement about Indonesia.",
+    "speaking": "Ask and answer about experiences and compare countries.",
+    "reading": "Read a story about a box of memories and factual texts about India, Oman, Japan and France.",
+    "writing": "Write notes and a description of a country; write about your own country.",
+    "mixed": "Make a poster about your experiences and the places you want to visit."
+   },
+   "overview": "تتناول الوحدة البلدان والقارات، والتجارب الحياتية بالمضارع التام مع ever و never، والفرق بين been و gone، والمقارنة بين المضارع التام والماضي البسيط، ومقارنة البلدان (السكان، الزراعة، الصناعة)، وأماكن سياحية في العراق، وإندونيسيا، وقصة «كاري في الغابة».",
+   "lessons": [
+    {
+     "id": "u5l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Other countries",
+     "sb": "42",
+     "ab": "66–67",
+     "summary": "صور من فرنسا وعُمان والهند واليابان، وأربعة أشخاص يقولون من أين هم.",
+     "objectives": [
+      "أن يتعرف الطالب على بلدان مختلفة من الصور.",
+      "أن يقول من أين يأتي الشخص وما يميز بلده."
+     ],
+     "language": "Where do you come from? I come from France. You can see elephants in my country.",
+     "vocabulary": [
+      "country",
+      "France",
+      "India",
+      "Japan",
+      "Oman",
+      "come from",
+      "mountains",
+      "elephants"
+     ],
+     "tracks": [
+      35
+     ],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Talk about the photographs. Which countries do you think the photographs show? Where do they come from?",
+       "ref": "SB 42 · A–C",
+       "body": "",
+       "items": [
+        "Emile: My name is Emile. I come from France. We have many shops in my country, where you can buy beautiful clothes.",
+        "Sultana: My name is Sultana. I come from Oman. I live near the sea, where you can see lots of boats.",
+        "Raji: My name is Raji. I come from India. You can see elephants in my country.",
+        "Yuki: My name is Yuki. I come from Japan. There are beautiful mountains in my country."
+       ],
+       "answers": [
+        "Emile – France",
+        "Sultana – Oman",
+        "Raji – India",
+        "Yuki – Japan"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u5l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Our world",
+     "sb": "43",
+     "ab": "68–69",
+     "summary": "خريطة العالم: القارات والبلدان، والسؤال عن التجارب: Have you ever been to …? والفرق بين been و gone.",
+     "objectives": [
+      "أن يحدد الطالب البلدان والقارات على الخريطة.",
+      "أن يسأل ويجيب: Have you ever been to …?",
+      "أن يميز بين has gone و has been."
+     ],
+     "language": "Have you ever been to Spain? Yes, I have. / No, I haven't. Laith has gone to London. Laith has been to London.",
+     "vocabulary": [
+      "Europe",
+      "Asia",
+      "Africa",
+      "North America",
+      "South America",
+      "Australia",
+      "Scotland",
+      "Canada",
+      "Germany",
+      "Spain",
+      "Italy",
+      "Egypt",
+      "Pakistan",
+      "China",
+      "Russia"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Ask and answer the questions.",
+       "ref": "SB 43 · A",
+       "body": "",
+       "items": [
+        "Have you ever been to Spain?",
+        "Have you ever been to Italy?"
+       ],
+       "answers": [
+        "Yes, I have.",
+        "No, I haven't."
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "Find out.",
+       "ref": "SB 43 · B",
+       "body": "Which countries have the other students in your class been to?",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "been / gone",
+       "ref": "SB 43",
+       "body": "",
+       "items": [
+        "Laith has gone to London. = Laith is in London now.",
+        "Laith has been to London. = Laith is now back home."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u5l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Granny's box of memories",
+     "sb": "44",
+     "ab": "70–71",
+     "summary": "تساعد دانا وآزاد جدتهما في نقل أغراضها، فيسقط صندوق ذكريات من بلدان زارتها: كندا وسنغافورة، وميدالية من البرازيل التي لم تزرها.",
+     "objectives": [
+      "أن يقرأ الطالب القصة ويجيب: أي بلد لم تزره الجدة؟",
+      "أن يميز بين المضارع التام (تجربة) والماضي البسيط (وقت محدد)."
+     ],
+     "language": "Have you been to Singapore? Yes. I went before you were born. I've never been there, but I've always wanted to go.",
+     "vocabulary": [
+      "move house",
+      "pack",
+      "shelf",
+      "curiously",
+      "maple tree",
+      "key ring",
+      "chopsticks",
+      "scary",
+      "memories"
+     ],
+     "tracks": [
+      36
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen and read. Answer the question.",
+       "ref": "SB 44 · A",
+       "body": "Dana and Azad's grandmother was moving house, so Dana and Azad were helping her to pack.\nGranny reached up and tried to get a box from a shelf. Crash! The box was full of strange objects, and everything fell to the floor.\n'Oh, my goodness! I forgot about this box,' said Granny.\n'Can we see?' asked Azad. He looked curiously at the things inside. 'Where does this come from?' he asked, holding up a dry leaf.\n'That's from Canada,' Granny replied.\n'Have you been there?' asked Dana, looking surprised.\n'Oh, yes. Many times. The maple trees in autumn are beautiful.' Granny smiled.\n'And where does this key ring come from?' Azad asked.\n'That's from Brazil,' Granny answered. 'That was a present. I've never been there, but I've always wanted to go.'\n'What are these?' asked Dana. She tried to pick up an elephant, but she dropped it. 'How do you use these?'\n'Those are chopsticks from Singapore,' said Granny.\n'Have you been to Singapore?' asked Azad, his eyes bigger than ever.\n'Yes. I went before you were born,' nodded Granny. 'I went to the top of the Marina Bay Sands hotel. It was very scary. I don't like high places!'\n'Wow. You've been to some amazing places,' said Dana.\n'And hopefully, you will, too,' Granny replied.",
+       "items": [
+        "Which country has Granny not visited?",
+        "Which countries does Granny talk about?",
+        "Why was Granny moving her things?"
+       ],
+       "answers": [
+        "Brazil.",
+        "Canada, Brazil and Singapore.",
+        "Because she was moving house."
+       ]
+      },
+      {
+       "kind": "grammar",
+       "title": "Present perfect and past simple tenses",
+       "ref": "SB 44 · B",
+       "body": "",
+       "items": [
+        "Have you been to Singapore? → The verb is in the present perfect tense.",
+        "Yes, I went there last year. → The answer talks about a definite time in the past. The verb is in the past simple tense."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u5l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "We've been everywhere",
+     "sb": "45",
+     "ab": "72–73",
+     "summary": "أغنية ليث وداليا عن رحلاتهما حول العالم بصيغة I've been to.",
+     "objectives": [
+      "أن يغني الطالب الأغنية وينطق I've been بشكل صحيح.",
+      "أن يعيد صياغة الأغنية بكلماته."
+     ],
+     "language": "I've been to England and I've been to France. I've also been in a plane.",
+     "vocabulary": [
+      "everywhere",
+      "rocket",
+      "round the world",
+      "the Moon",
+      "Wales",
+      "journey"
+     ],
+     "tracks": [
+      37
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Sing a song.",
+       "ref": "SB 45 · A",
+       "body": "I've been to England and I've been to France,\nI've been to Australia, too.\nI've been to America and I've been to Japan,\nWhat about you?\n\nI've been to India and I've been to Oman,\nI've also been to Spain.\nI've been to Africa and I've been to Wales\nBut now I'm home again.\n\nI've been in a rocket and I've been on a boat,\nI've also been in a plane.\nI've been round the world and I've been to the Moon,\nBut now I'm home again.\n\nI've been to the mountains and I've been to the lake,\nI've also been to the sea.\nI'm going to the beach and I'm going to the farm,\nAre you coming with me?",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u5l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "Four countries (Part A)",
+     "sb": "46",
+     "ab": "74–75",
+     "summary": "نصان عن الهند وعُمان: المساحة والسكان والزراعة والصناعة وما يمكن للزوار فعله.",
+     "objectives": [
+      "أن يقرأ الطالب نصاً معلوماتياً ويدوّن ملاحظات.",
+      "أن يكتب فقرة عن بلد من ملاحظاته."
+     ],
+     "language": "India is a big country with a huge population. Agriculture is the most important part of the economy.",
+     "vocabulary": [
+      "population",
+      "agriculture",
+      "economy",
+      "industry",
+      "farmers",
+      "cotton",
+      "jewellery",
+      "forts",
+      "fishermen",
+      "oil"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "INDIA",
+       "ref": "SB 46",
+       "body": "India is a big country with a huge population. About one thousand million people live there. Agriculture is the most important part of the economy. The people are mainly farmers and they grow rice, tea, cotton and many other things. There is also quite a lot of industry. They make cars, buses and clothes. Visitors to India can do lots of things. They can ride elephants, look at wild animals and climb mountains.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "reading",
+       "title": "OMAN",
+       "ref": "SB 46",
+       "body": "Oman is not very big and it has quite a small population. The oil industry is important, but agriculture is more important. Most people work as farmers or fishermen. The farmers grow fruit and vegetables. Visitors to Oman can buy jewellery and visit interesting old forts. They can also go swimming, sailing and climbing.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book: Ask and answer.",
+       "ref": "AB 77",
+       "body": "Oman: population 5m, area 300,000 km² · Japan: 126m, 370,000 km² · India: 1.3bn, 3,287,000 km² · France: 67m, 643,000 km²",
+       "items": [
+        "Which country is bigger – Oman or Japan?",
+        "Which country has a larger population – India or France?",
+        "Which country is the biggest?"
+       ],
+       "answers": [
+        "Japan.",
+        "India.",
+        "India."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u5l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "Four countries (Part B)",
+     "sb": "47",
+     "ab": "76–77",
+     "summary": "نصان عن اليابان وفرنسا، ومقارنة البلدان الأربعة والمقارنة بين العراق وإنكلترا.",
+     "objectives": [
+      "أن يدوّن الطالب ملاحظات عن اليابان وفرنسا.",
+      "أن يستخدم صيغ المقارنة والتفضيل في مقارنة البلدان."
+     ],
+     "language": "Which country is bigger – Oman or Japan? Iraq is hotter than England.",
+     "vocabulary": [
+      "temples",
+      "modern",
+      "stores",
+      "famous",
+      "museums",
+      "buildings"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "JAPAN",
+       "ref": "SB 47",
+       "body": "Japan is not a very big country, but it has a large population. Industry is very important. Japan makes cars, computers and all kinds of things for the home. The farmers grow rice and vegetables. Japan is very interesting for visitors. They can see old temples and beautiful gardens. They can also go shopping in big modern stores.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "reading",
+       "title": "FRANCE",
+       "ref": "SB 47",
+       "body": "France is a big country, but the population is quite small. Industry and agriculture are both important. They make cars and planes and grow a lot of fruit and vegetables. France is famous for its shops and restaurants. It also has many interesting museums and old buildings. Some people say that France is the most beautiful country in Europe.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book: Complete five sentences to compare Iraq and England.",
+       "ref": "AB 77 · Ex 4",
+       "body": "Iraq: area 438,300 km², population 39.3m, July 40°C · England: area 130,000 km², population 56m, July 22°C",
+       "items": [],
+       "answers": [
+        "Iraq is hotter than England.",
+        "Iraq is bigger than England.",
+        "England has a larger population than Iraq.",
+        "England is colder than Iraq.",
+        "England is smaller than Iraq."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u5l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Things to do in Iraq",
+     "sb": "48",
+     "ab": "78–79",
+     "summary": "أشياء رائعة يمكن فعلها في العراق: أهوار الحويزة، السمك المسگوف، مدينة الحضر، وبطارية بغداد.",
+     "objectives": [
+      "أن يقرأ الطالب عن معالم العراق ويجيب عن الأسئلة.",
+      "أن يسأل الزائر عن تجاربه ويقدّم له توصيات."
+     ],
+     "language": "Have you visited the Hawizeh Marshes? Have you eaten masgouf? It's great. You should try it.",
+     "vocabulary": [
+      "culture",
+      "history",
+      "marshes",
+      "eagles",
+      "duck",
+      "masgouf",
+      "sumac",
+      "pomegranate",
+      "battery",
+      "vinegar",
+      "electricity"
+     ],
+     "tracks": [
+      38
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen and read. Then answer the question.",
+       "ref": "SB 48 · A",
+       "body": "We all love to travel, experience new things and see new places. When we travel, we learn so much about culture, history, food and so much more. But we don't need to get on a plane to do this. Our own country is full of incredible things to do, places to see and, of course, things to eat.\nHave you visited the Hawizeh Marshes? These beautiful marshes are important for the whole world. Birds such as eagles fly high above looking for food, and the marshes are full of insects. And on the water, there are many different kinds of duck.\nHave you eaten masgouf? The fish is barbecued on the side of the fire then covered in sumac, pomegranate and lemon. Yum!\nHave you seen the ancient city of Hatra? This beautiful city is more than 2,000 years old. History is everywhere and people are still digging for more ancient objects today.\nHave you heard about the Baghdad Battery? Did people use electricity 2,000 years ago? Who knows? These batteries are around 2,200 years old. Nobody knows if they really are batteries. However, when you fill them with vinegar, they can produce electricity!",
+       "items": [
+        "What animals can you see in the Hawizeh Marshes?",
+        "How old is Hatra?",
+        "What is masgouf covered in?",
+        "What are some other things to see and do in Iraq?"
+       ],
+       "answers": [
+        "Eagles, insects and many different kinds of duck.",
+        "More than 2,000 years old.",
+        "Sumac, pomegranate and lemon.",
+        "e.g. Visit Babylon, the Citadel in Erbil, the Ziggurat of Ur and the Iraq Museum."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u5l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "Have you ever been to Indonesia?",
+     "sb": "49",
+     "ab": "80–81",
+     "summary": "إعلان سياحي عن إندونيسيا: بلد الألف جزيرة، الشواطئ، طائر الجنة، إنسان الغاب، المعابد، مسجد الاستقلال، والبراكين.",
+     "objectives": [
+      "أن يستنتج الطالب معاني الكلمات من الصور.",
+      "أن يرتب الصور حسب ما يسمع.",
+      "أن يكمل وصفاً لإندونيسيا."
+     ],
+     "language": "Have you ever seen an ape? Indonesia is famous for its volcanoes. The most famous is Mount Rinjani.",
+     "vocabulary": [
+      "island",
+      "ape",
+      "volcano",
+      "rainforest",
+      "bird of paradise",
+      "pepper",
+      "rubber",
+      "coast",
+      "temple",
+      "mosque"
+     ],
+     "tracks": [
+      39
+     ],
+     "sections": [
+      {
+       "kind": "listening",
+       "title": "Listen and number the pictures in the order you hear about them.",
+       "ref": "SB 49 · B",
+       "body": "Come to Indonesia – the country of a thousand islands! Our beaches are the most beautiful in the world. And the sea is warm. Go swimming and sailing from our long, sandy coast. Go and look in the forests for the birds of paradise – the birds of many colours. You won't believe what you see! Visit our many old temples. Stay on farms where they grow pepper, coffee and rubber. Do you know that one of the biggest mosques is in Indonesia? It's huge. Fifty thousand people can pray there – the Istiqlal Mosque in Jakarta. Have you ever seen an ape? The 'man of the woods' – a big monkey with long, red hair. It lives in the trees of our hot, wet rainforests. Volcanoes! Indonesia is famous for them! The most famous is Mount Rinjani. Have you ever been to Indonesia? You haven't? Now is the time.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book: Complete the description of Indonesia.",
+       "ref": "AB 80 · Ex 3",
+       "body": "Area: 1.905 million square kilometres · Population: 270.6m · Weather: warm and wet · Agriculture: coffee, tea, sugar, rice, pepper, rubber trees · Industry: oil, gas · Places to visit: volcanoes, beaches, rainforests, temples, mosques",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u5ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "50",
+     "ab": "82",
+     "summary": "مراجعة الوحدة: التجارب بالمضارع التام، المقارنة بين البلدان والأماكن، الأسئلة المنتهية بحرف جر.",
+     "objectives": [
+      "أن يراجع الطالب لغة الوحدة الخامسة."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "grammar",
+       "title": "Now you can do these things",
+       "ref": "SB 50",
+       "body": "",
+       "items": [
+        "Talk about things you have done or not done in your life: I've been to Spain. I've never ridden a horse.",
+        "Ask and answer questions about what people have done up to now and exactly when: Have you ever climbed a mountain? Yes, I have. Have you ever flown in a plane? No, I haven't. I've never flown in a plane. When did you see one? I saw an accident last week.",
+        "Ask questions with a preposition at the end: Which countries have you been to? What did he talk about? He talked about his holiday in France.",
+        "Compare countries: Which has the larger population – England or Iraq? England. Which is bigger – Indonesia or Bahrain? Indonesia. Which country has the largest population in the world? China.",
+        "Compare places: The mountains in Iraq are more beautiful than the mountains in Jordan. The most beautiful mountains in Iraq are near Mosul."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u5st",
+     "number": 0,
+     "kind": "story",
+     "title": "Carrie in the jungle",
+     "sb": "51",
+     "ab": "83",
+     "summary": "كاري تتجنب نمراً وعنكبوتاً وتبحث عن مفتاح في غابة… ثم يتبين أنها لعبة فيديو تتحكم بها بعينيها.",
+     "objectives": [
+      "أن يقرأ الطالب القصة للمتعة ويكتشف المفاجأة في نهايتها."
+     ],
+     "language": "",
+     "vocabulary": [
+      "jungle",
+      "tiger",
+      "spider",
+      "key",
+      "branch",
+      "flying chair",
+      "screen",
+      "keyboard",
+      "game over"
+     ],
+     "tracks": [
+      41
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and find out.",
+       "ref": "SB 51",
+       "body": "Carrie moved her eyes quickly and her body moved to the left. 'Phew, that was close,' she thought. She just missed a tiger that walked out in front of her.\nCarrie closed her eyes. She was tired. This was hard work. She opened them just as a spider was looking her straight in the face. She moved her eyes down and felt her body drop away from the spider and back to safety.\n'Now, where is it? Where's that key?' she asked herself, moving her eyes around the trees in front of her. Out of the corner of her eye she saw something shine in the sun. She turned her eyes to a tree on her right.\nShe moved her head forward and her flying chair moved closer to the tree. There it was! High up in a branch. She looked up with her eyes and her chair flew straight to the top. Her hand reached out and grabbed the key. Easy!\nThe screen filled with stars and lights. In big letters, the words GAME OVER appeared.\n'Did you enjoy that?' asked Carrie's dad.\nCarrie turned her eyes to the bottom of the screen and a keyboard appeared. Slowly, carefully, Carrie moved her eyes from one letter to the next, typing out her reply.\n'Yes, Dad. I've just been to the jungle!'",
+       "items": [
+        "What is Carrie doing?",
+        "What is Carrie looking for?"
+       ],
+       "answers": [
+        "She is playing a computer game (in a jungle), using her eyes to move.",
+        "She is looking for a key."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u5p3",
+     "number": 3,
+     "kind": "project",
+     "title": "My experiences",
+     "sb": "52–53",
+     "ab": "",
+     "summary": "مشروع: ملصق عن الأماكن التي زرتها والأشياء التي فعلتها، والأماكن التي تريد زيارتها والأشياء التي تريد فعلها.",
+     "objectives": [
+      "أن يكتب الطالب عن تجاربه بالمضارع التام وعن أمنياته.",
+      "أن يعرض ملصقه أمام الصف."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "text",
+       "title": "Make a poster about your experiences. Make notes.",
+       "ref": "SB 52–53",
+       "body": "",
+       "items": [
+        "Places I've visited / Things I've done: We went to the Iraq Museum last year. We saw a really old vase that was 5,000 years old!",
+        "I've been to the Hawizeh Marshes. They were beautiful. I saw two eagles flying above us!",
+        "Places I want to visit / Things I want to do: One day, I will visit the Eiffel Tower. I hope I will walk along the Great Wall of China.",
+        "I want to learn how to do photography. I hope to be a travel photographer one day.",
+        "Talk about your poster to the class."
+       ],
+       "answers": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "number": 6,
+   "title": "Friends abroad",
+   "isReview": false,
+   "term": 2,
+   "sbPages": "54–63",
+   "abPages": "84–101",
+   "lexicalAreas": [
+    "Pen friends and letters",
+    "Describing people: appearance and clothes",
+    "Food and table manners in Japan"
+   ],
+   "communicative": [
+    "Writing to a pen friend",
+    "Linking ideas with and, but, or, because, as well as",
+    "Formal introductions: How do you do?",
+    "Describing people",
+    "Reading for enjoyment: A wolf in the forest"
+   ],
+   "skills": [
+    "Reading a letter and a postcard",
+    "Listening to a conversation and an introduction",
+    "Comparing customs in Japan and Iraq",
+    "Writing a letter / postcard"
+   ],
+   "grammar": [
+    "Linking words",
+    "Future continuous: will be + -ing",
+    "Frequency adverbs (revision)",
+    "Continuous tenses"
+   ],
+   "pronunciation": [
+    "Formal introductions",
+    "Nationalities",
+    "Recognising feelings from intonation"
+   ],
+   "objectives": {
+    "listening": "Listen to introductions, a meal conversation and someone reading a postcard.",
+    "speaking": "Introduce people formally, describe people and compare customs.",
+    "reading": "Read a letter from a Japanese pen friend, a description, a story about Fuad in Japan and a postcard.",
+    "writing": "Write a letter to a pen friend and a postcard from a holiday.",
+    "mixed": "Make plans to find a pen friend and find out about his / her country."
+   },
+   "overview": "تتناول الوحدة المراسلة مع صديق من بلد آخر: رسالة يوكي من اليابان، أدوات الربط، وصف الأشخاص، التعارف الرسمي (How do you do?)، رحلة فؤاد إلى اليابان وأول وجبة هناك، المستقبل المستمر، بطاقة بريدية من فؤاد، وقصة «ذئب في الغابة».",
+   "lessons": [
+    {
+     "id": "u6l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "A Japanese pen friend",
+     "sb": "54",
+     "ab": "84–85",
+     "summary": "رسالة من يوكي، فتى ياباني عمره 13 سنة يسكن بلدة سوما، إلى فؤاد يعرّفه بنفسه وبلاده.",
+     "objectives": [
+      "أن يقرأ الطالب رسالة شخصية ويستخرج المعلومات.",
+      "أن يعرف شكل الرسالة (العنوان، التاريخ، التحية، الخاتمة).",
+      "أن يعبّر عن رغبته في صديق مراسلة."
+     ],
+     "language": "Would you like to be my pen friend? I am a Japanese boy and I am thirteen years old. What is Iraq like?",
+     "vocabulary": [
+      "pen friend",
+      "advertise",
+      "magazine",
+      "pastimes",
+      "judo",
+      "baseball",
+      "traditional",
+      "play",
+      "wettest"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Read the letter and answer the questions in your Activity Book.",
+       "ref": "SB 54 · A",
+       "body": "PO Box 261, Soma, Honshu, Japan — 12th April\n\nDear Fuad,\nI read your name in a magazine. Would you like to be my pen friend? I hope so. I am a Japanese boy and I am thirteen years old. As you can see, I live in a small town called Soma. My house is very near the sea. My favourite pastimes are fishing and collecting stamps.\nWhat is Iraq like? Japan is not very big, but it is very beautiful. There are a number of large cities as well as small towns and villages. We have many mountains, rivers and lakes. Japan is very green because it rains a lot in summer. The wettest month is September. In winter, it is very cold, and sometimes it snows.\nWould you like to visit Japan one day? There are lots of interesting things to see and do. For example, you can visit Disneyland, go to a baseball match or learn to do judo. You can also visit lovely gardens or go to see a traditional Japanese play.\nPlease write and tell me all about yourself and your country.\nYours,\nYuki",
+       "items": [
+        "How did Yuki find Fuad's name?",
+        "How old is Yuki?",
+        "Where does Yuki live?",
+        "What are Yuki's favourite pastimes?",
+        "Why is Japan very green?",
+        "Which is the wettest month in Japan?",
+        "Would you like a pen friend? From which country? Why?"
+       ],
+       "answers": [
+        "He read it in a magazine (Fuad advertised for a pen friend).",
+        "He is thirteen years old.",
+        "In a small town called Soma, very near the sea.",
+        "Fishing and collecting stamps.",
+        "Because it rains a lot in summer.",
+        "September.",
+        "e.g. Yes – from Japan, because it is beautiful."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u6l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Linking things",
+     "sb": "55",
+     "ab": "86–87",
+     "summary": "أدوات الربط and, but, or, because, as well as وتكوين جمل بها.",
+     "objectives": [
+      "أن يستخدم الطالب أدوات الربط لربط الأفكار.",
+      "أن يكوّن جملاً عن نفسه بأدوات الربط."
+     ],
+     "language": "I'm tired as well as thirsty. I'm thirsty because it's hot. I don't like carrots, but I love peas. You can have carrots or peas.",
+     "vocabulary": [
+      "and",
+      "but",
+      "or",
+      "because",
+      "as well as",
+      "carrots",
+      "peas",
+      "thirsty"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Match the sentences to the pictures.",
+       "ref": "SB 55 · A",
+       "body": "",
+       "items": [
+        "Today is hot and sunny.",
+        "I'm tired as well as thirsty.",
+        "I'm thirsty because it's hot.",
+        "I don't like carrots, but I love peas.",
+        "You can have carrots or peas."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Make sentences about these things using the words in brackets.",
+       "ref": "SB 55 · B",
+       "body": "",
+       "items": [
+        "Say your three favourite foods. (and)",
+        "Say one sport you like and one sport you don't like. (but)",
+        "Offer your friend a drink. (or)",
+        "Say why you like a book or film. (because)",
+        "Say one hobby you enjoy and then add another. (as well as)"
+       ],
+       "answers": [
+        "I like rice, chicken and dates.",
+        "I like football, but I don't like tennis.",
+        "Would you like tea or juice?",
+        "I like this book because it is exciting.",
+        "I enjoy reading as well as drawing."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u6l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Samar's pen friend",
+     "sb": "56",
+     "ab": "88–89",
+     "summary": "تكتب سمر رسالة إلى صديقتها الكندية جودي، وتسألها دانا كيف وجدتها وتريد صديقة مراسلة هي أيضاً.",
+     "objectives": [
+      "أن يرتب الطالب أسئلة دانا في الحوار.",
+      "أن يستخدم الجنسيات (Canada → Canadian)."
+     ],
+     "language": "Who are you writing to? Where does she live? In Canada. She's Canadian. How did you find her?",
+     "vocabulary": [
+      "Canadian",
+      "advertise",
+      "magazine",
+      "all over the world"
+     ],
+     "tracks": [
+      44
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Read the conversation. What does Dana say? Put each phrase (a–i) in its place (1–9).",
+       "ref": "SB 56 · A",
+       "body": "",
+       "items": [
+        "Dana: (1) What are you doing, Samar?",
+        "Samar: I'm writing a letter.",
+        "Dana: (2) Who are you writing to?",
+        "Samar: I'm writing to Judy.",
+        "Dana: (3) Who's Judy?",
+        "Samar: She's my pen friend.",
+        "Dana: (4) Where does she live?",
+        "Samar: In Canada. She's Canadian.",
+        "Dana: (5) How did you find her?",
+        "Samar: I advertised in a magazine for a pen friend.",
+        "Dana: (6) Oh, can I do that, too?",
+        "Samar: Of course you can.",
+        "Dana: (7) Are those photographs of Canada?",
+        "Samar: Yes, they are. Judy sent them to me.",
+        "Dana: (8) And do all pen friends come from Canada?",
+        "Samar: Of course they don't. They come from countries all over the world.",
+        "Dana: (9) Have you got the name of the magazine?",
+        "Samar: Yes, I have. I'll get it for you."
+       ],
+       "answers": [
+        "1 e  2 g  3 c  4 b  5 f  6 h  7 i  8 a  9 d — listen and check."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u6l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "Which one is Yuki?",
+     "sb": "57",
+     "ab": "90–91",
+     "summary": "يرسل يوكي وصفاً لنفسه ولوالديه حتى يتعرف عليهم فؤاد في المطار. وتقديم المستقبل المستمر.",
+     "objectives": [
+      "أن يقرأ الطالب وصفاً ويتعرف على الأشخاص.",
+      "أن يصف الأشخاص (الطول، الشعر، الملابس).",
+      "أن يستخدم will be + ing."
+     ],
+     "language": "I am quite short and I have short black hair. I will be wearing a T-shirt and a green jacket at the airport.",
+     "vocabulary": [
+      "short",
+      "tall",
+      "grey hair",
+      "glasses",
+      "dark suit",
+      "kimono",
+      "recognize",
+      "arrivals",
+      "plump",
+      "thin"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Read and help Fuad find Yuki.",
+       "ref": "SB 57",
+       "body": "Yuki sent this description to Fuad:\nI am quite short and I have short black hair. I will be wearing a T-shirt and a green jacket at the airport. You will recognize my parents easily. My father is very tall and he has glasses. He always wears a dark suit. My mother is shorter than my father. Her hair is grey. She always wears a kimono.",
+       "items": [
+        "What will Yuki be wearing at the airport?",
+        "What does Yuki's father look like?",
+        "What does Yuki's mother always wear?"
+       ],
+       "answers": [
+        "A T-shirt and a green jacket.",
+        "He is very tall and he has glasses. He always wears a dark suit.",
+        "A kimono."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u6l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "Fuad meets Yuki",
+     "sb": "58",
+     "ab": "92–93",
+     "summary": "يلتقي فؤاد ووالده بيوكي وعائلته في المطار، ويتعرف على عمه الضخم الطيب وأخيه جيرو وأخته ريكو.",
+     "objectives": [
+      "أن يؤدي الطالب التعارف الرسمي.",
+      "أن يقرأ عن عائلة يوكي ويصف أفرادها."
+     ],
+     "language": "This is my father. Dad, this is Mr Salim and this is Fuad. How do you do? You are very welcome.",
+     "vocabulary": [
+      "introduce",
+      "How do you do?",
+      "welcome",
+      "noticed",
+      "signs",
+      "journey",
+      "afraid",
+      "opposite",
+      "quiet"
+     ],
+     "tracks": [
+      46
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Listen and read. Then practise the introductions.",
+       "ref": "SB 58 · A",
+       "body": "",
+       "items": [
+        "Yuki: Hello, are you Fuad?",
+        "Fuad: Yes. And you must be Yuki.",
+        "Yuki: Hello. Come and meet my parents.",
+        "Yuki: This is my father. Dad, this is Mr Salim and this is Fuad.",
+        "Fuad: How do you do, sir?",
+        "Mr Ono: How do you do? You are very welcome."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "reading",
+       "title": "Fuad in Japan",
+       "ref": "SB 58 · B",
+       "body": "Yuki introduced Fuad to his parents at the airport. Then they all went to Yuki's uncle's house by car. Yuki's father drove the car on the left. On the way, Fuad noticed many other strange things. Some people were wearing traditional clothes. The signs above the shops were in Japanese. Fuad could not understand a word, but it was a very interesting journey.\nAt the house, Fuad and his father met the rest of Yuki's family. Yuki's uncle is a huge man. At first, Fuad was a little afraid of him, but Mr Mitsubishi was very kind and friendly. Yuki's brother, Giro, is sixteen. He is tall, thin and very quiet. His sister, Reiko, is the opposite. She is seven and she talks a lot. She spoke to Fuad in Japanese because she does not speak English. She laughs a lot, too. Everyone was very friendly.",
+       "items": [
+        "On which side of the road did Yuki's father drive?",
+        "Why was Fuad afraid of Yuki's uncle at first?",
+        "Describe Giro.",
+        "Why did Reiko speak to Fuad in Japanese?"
+       ],
+       "answers": [
+        "On the left.",
+        "Because he is a huge man.",
+        "He is sixteen, tall, thin and very quiet.",
+        "Because she does not speak English."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u6l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "Fuad's first meal in Japan (Part A)",
+     "sb": "59",
+     "ab": "94–95",
+     "summary": "أول وجبة لفؤاد في اليابان: الجلوس على الأرض والأكل بالعيدان.",
+     "objectives": [
+      "أن يقارن الطالب بين عادات الأكل في اليابان والعراق."
+     ],
+     "language": "We don't sit on chairs when we eat. We kneel on the floor. In Japan, we always eat with chopsticks.",
+     "vocabulary": [
+      "kneel",
+      "chopsticks",
+      "knives",
+      "forks",
+      "spoons",
+      "hungry"
+     ],
+     "tracks": [
+      47
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Listen and read. Then look for differences between Japan and Iraq.",
+       "ref": "SB 59",
+       "body": "",
+       "items": [
+        "Mrs Ono: Come and eat, Fuad. Are you hungry?",
+        "Fuad: Yes, I am. But where do I sit?",
+        "Yuki: We don't sit on chairs when we eat. We kneel on the floor, like this.",
+        "Fuad: I see. We sit on the floor in my house.",
+        "Mrs Ono: Let's eat, then.",
+        "Fuad: What are these?",
+        "Yuki: Chopsticks. In Japan, we always eat with chopsticks.",
+        "Fuad: Oh! In my country, we usually eat with knives, forks and spoons."
+       ],
+       "answers": [
+        "In Japan they kneel on the floor and eat with chopsticks; in Iraq we usually eat with knives, forks and spoons."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u6l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Fuad's first meal in Japan (Part B)",
+     "sb": "60",
+     "ab": "96–97",
+     "summary": "فؤاد يجد الأكل بالعيدان صعباً، ويتذوق السمك النيء لأول مرة.",
+     "objectives": [
+      "أن يقارن الطالب بين الطعام في اليابان والعراق.",
+      "أن يؤدي الحوار."
+     ],
+     "language": "It's harder with chopsticks. We don't cook it. This is raw fish. It's different from home, but it tastes nice.",
+     "vocabulary": [
+      "raw",
+      "sauce",
+      "harder",
+      "taste",
+      "different from"
+     ],
+     "tracks": [
+      48
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Listen and read. Then look for differences between Japan and Iraq.",
+       "ref": "SB 60 · A",
+       "body": "",
+       "items": [
+        "Fuad: It's harder with chopsticks.",
+        "Yuki: You'll learn.",
+        "Fuad: Or I'll be hungry!",
+        "Fuad: This is very nice fish. How do you cook it?",
+        "Mrs Ono: We don't cook it. This is raw fish. We eat it with a sauce.",
+        "Fuad: Really! At home, my mother always cooks the fish.",
+        "Mrs Ono: Well, sometimes I cook fish, but I like it this way.",
+        "Fuad: Do you cook the meat?",
+        "Mrs Ono: Of course. We always cook meat. Have some of these vegetables.",
+        "Fuad: Oh, thanks. Well, it's different from home, but it tastes nice."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u6l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "A postcard from Fuad",
+     "sb": "61",
+     "ab": "98–99",
+     "summary": "بطاقة بريدية من فؤاد في اليابان إلى صديقه صالح في البصرة يحكي فيها ما فعله.",
+     "objectives": [
+      "أن يقرأ الطالب البطاقة ويستنتج مشاعر الكاتب.",
+      "أن يدوّن ما فعله فؤاد بالمضارع التام."
+     ],
+     "language": "Japan is wonderful. They've taken me everywhere. I've visited Disneyland. I've even tried some raw fish.",
+     "vocabulary": [
+      "postcard",
+      "wonderful",
+      "delicious",
+      "camera",
+      "kind"
+     ],
+     "tracks": [
+      49
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Read the postcard. Then answer the questions.",
+       "ref": "SB 61 · A",
+       "body": "Hi Salih,\nJapan is wonderful. Yuki's family have been really kind. They've taken me everywhere. I've visited Disneyland. That was fantastic. I've also been to a traditional Japanese play. I didn't understand a word but it was interesting to see. Japanese food is delicious. I've even tried some raw fish, and it was quite good. I've bought a new camera for you. I hope you'll like it.\nSee you soon.\nFuad\n\n(Salih Al Wasiti, P.O. Box 437, Basra, IRAQ)",
+       "items": [
+        "How does Fuad feel about his holiday? Which words in his postcard tell you this?",
+        "Note down the things he has done in Japan. Which did he like best?",
+        "What has Fuad bought for Salih?"
+       ],
+       "answers": [
+        "He is very happy: wonderful, really kind, fantastic, interesting, delicious, quite good.",
+        "He has visited Disneyland (fantastic – best), been to a traditional play (interesting), tried raw fish (quite good), bought a camera.",
+        "A new camera."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u6ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "62",
+     "ab": "100",
+     "summary": "مراجعة الوحدة: وصف الأشخاص، التعارف، الأزمنة المستمرة (الماضي والمضارع والمستقبل).",
+     "objectives": [
+      "أن يراجع الطالب لغة الوحدة السادسة."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "grammar",
+       "title": "Now you can do these things",
+       "ref": "SB 62",
+       "body": "",
+       "items": [
+        "Describe people: He's very tall and thin. He's short and plump. He has grey hair. He wears glasses. She has long, dark hair. She's wearing a white blouse and a blue skirt.",
+        "Practise introductions: This is my father. How do you do? How do you do?",
+        "Talk about things that will happen in the future and continue for some time. All continuous tenses describe something that goes on for some time.",
+        "Yesterday, I was watching TV when Abla rang me. (past continuous)",
+        "I'm sitting here thinking about what I'd like to eat. (present continuous)",
+        "At this time on Thursday, I will be playing basketball. (future continuous)"
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u6st",
+     "number": 0,
+     "kind": "story",
+     "title": "A wolf in the forest",
+     "sb": "63",
+     "ab": "101",
+     "summary": "بعد هبوط اضطراري لطائرة صغيرة في غابة كندية، يضيع جون هاربر وعائلته، فيقودهم ذئب إلى طريق وقرية ثم يختفي.",
+     "objectives": [
+      "أن يقرأ الطالب القصة للمتعة ويجيب عن أسئلتها."
+     ],
+     "language": "",
+     "vocabulary": [
+      "plane crash",
+      "engine",
+      "land",
+      "forest",
+      "wolf",
+      "follow",
+      "hurt",
+      "village"
+     ],
+     "tracks": [
+      51
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and find out.",
+       "ref": "SB 63",
+       "body": "After a plane crash, a family were lost in a forest.\nJohn Harper, a Canadian, was flying his small plane. With him were his wife, Clare, and his two children, Lucy aged four and Ben, aged nine. They were flying over a forest. Suddenly, the engine stopped.\n'What's the matter? Why has the engine stopped?' asked Clare.\n'I don't know,' said John. He tried to start it again, but nothing happened. 'It's no good,' said John. 'It won't start. We're going down.'\nJohn was lucky. He found a clear place between the trees and landed the plane. Nobody was hurt. They climbed out and looked around.\n'Where are we?' asked Clare. 'I don't know,' answered John. 'Well, we can't stay here,' said Clare. 'Which way do we go?'\n'Hey, Dad! Look!' said Ben. He pointed to some trees. 'There's a big dog up there near the trees.'\n'That's not a dog. It's a wolf,' said John. 'Is it dangerous?' asked Clare. 'No,' said John. 'Wolves don't hurt people.'\nThe wolf came towards them, then moved away, came towards them again, and moved away again. 'I think he wants us to follow him,' said Ben.\n'Well, I don't know where we are. Maybe he does,' said John. 'Let's follow him.'\nThey followed the wolf through the trees. Every now and again, the wolf stopped, looked at them, and then moved off again. After about two hours, they came to a road. Just off the road was a village.\n'Thank God,' said John. 'We can phone from the village.'\n'Dad, where's the wolf?' asked Ben. They looked around, but the wolf was not there any more.",
+       "items": [
+        "What happened to them?",
+        "Who are the characters in the story?",
+        "How long did they follow the wolf?"
+       ],
+       "answers": [
+        "Their plane's engine stopped and they landed in a forest; they were lost, and a wolf led them to a village.",
+        "John Harper, his wife Clare, Lucy, Ben and the wolf.",
+        "About two hours."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "number": 7,
+   "title": "Danger!",
+   "isReview": false,
+   "term": 2,
+   "sbPages": "64–75",
+   "abPages": "102–119",
+   "lexicalAreas": [
+    "Instructions and warnings",
+    "Dangers at home, at sea and in the street",
+    "Safety equipment"
+   ],
+   "communicative": [
+    "Giving instructions, orders and warnings",
+    "Talking about possible results: If …, … will …",
+    "Identifying dangers in the street",
+    "Project work: How to stay safe",
+    "Reading for enjoyment: Danger at sea"
+   ],
+   "skills": [
+    "Reading signs, posters and warnings",
+    "Completing a rhyming poem",
+    "Ordering a conversation",
+    "Listening for dangers"
+   ],
+   "grammar": [
+    "Imperatives (Do / Don't / Always / Never)",
+    "Reflexive pronouns",
+    "might for possible dangers",
+    "First conditional"
+   ],
+   "pronunciation": [
+    "Intonation and stress",
+    "Reading aloud"
+   ],
+   "objectives": {
+    "listening": "Listen to conversations about dangers and check answers.",
+    "speaking": "Give instructions and warnings; ask and answer What will you do if …?",
+    "reading": "Read signs, safety posters, a poem, conversations and a story about danger at sea.",
+    "writing": "Write warnings and if sentences; write safety advice.",
+    "mixed": "Make a poster about how to stay safe at home, outside and when you travel."
+   },
+   "overview": "تتناول الوحدة التعليمات والتحذيرات وجمل الأمر، والمخاطر في البيت والشارع والبحر، وضمائر الانعكاس (myself, herself…)، والجملة الشرطية من النوع الأول (If you …, you will …)، وسلامة الطريق، وقصة «خطر في البحر».",
+   "lessons": [
+    {
+     "id": "u7l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Instructions",
+     "sb": "64",
+     "ab": "102–103",
+     "summary": "قراءة التعليمات واللافتات ومطابقتها مع الصور، وجمل الأمر المثبتة والمنفية.",
+     "objectives": [
+      "أن يفهم الطالب التعليمات واللافتات.",
+      "أن يكوّن جمل أمر مثبتة ومنفية."
+     ],
+     "language": "Keep off the grass. Don't write in this space. Add water and mix with the flour.",
+     "vocabulary": [
+      "instructions",
+      "keep off",
+      "grass",
+      "flour",
+      "mix",
+      "healthy",
+      "official use",
+      "warnings"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Talk about the pictures. Then read and match the instructions to the pictures.",
+       "ref": "SB 64 · A",
+       "body": "",
+       "items": [
+        "Keep off the grass.",
+        "Don't write in this space.",
+        "Add water and mix with the flour.",
+        "Eat plenty of fruit and vegetables.",
+        "Don't leave keys in the car.",
+        "Don't put hot plates on the table."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Look for warnings at home, in the street, in the park.",
+       "ref": "SB 64 · B",
+       "body": "",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u7l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Warnings to children",
+     "sb": "65",
+     "ab": "104–105",
+     "summary": "الحديث عن المخاطر في صورة المطبخ باستخدام might وضمائر الانعكاس، ومطابقة المخاطر بالأشياء.",
+     "objectives": [
+      "أن يصف الطالب المخاطر باستخدام might.",
+      "أن يستخدم ضمائر الانعكاس.",
+      "أن يطابق أنواع المخاطر مع الأشياء."
+     ],
+     "language": "She might burn herself. She might cut herself. She might fall.",
+     "vocabulary": [
+      "burn",
+      "cut",
+      "scald",
+      "fall",
+      "poisoning",
+      "drowning",
+      "choking",
+      "herself"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Look at the picture. Talk about the dangers you can see.",
+       "ref": "SB 65 · A",
+       "body": "",
+       "items": [
+        "She might burn herself.",
+        "She might cut herself.",
+        "She might fall.",
+        "She might hurt herself.",
+        "She might make herself sick.",
+        "She might scald herself."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Find out. What's the difference between the two sentences?",
+       "ref": "SB 65",
+       "body": "",
+       "items": [
+        "She might burn herself. (= a hot thing, fire)",
+        "She might scald herself. (= a hot liquid, very hot water)"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Match the dangers from the box to the objects.",
+       "ref": "SB 65 · B",
+       "body": "",
+       "items": [
+        "a poisoning",
+        "b drowning",
+        "c cuts",
+        "d scalds",
+        "e choking",
+        "f burns",
+        "g falls"
+       ],
+       "answers": [
+        "medicine → poisoning; pool → drowning; knife → cuts; hot water → scalds; small things / plastic bags → choking; fire / matches → burns; stairs → falls"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u7l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Watch out!",
+     "sb": "66",
+     "ab": "106–107",
+     "summary": "ملصق توعوي: معظم الحوادث تقع في البيت، ونصائح لحماية الأطفال.",
+     "objectives": [
+      "أن يستنتج الطالب معاني الكلمات من الملصق.",
+      "أن يستخدم Always / Never في التحذيرات."
+     ],
+     "language": "Most accidents happen at home. Never let children play with matches. Always keep medicine out of the reach of children.",
+     "vocabulary": [
+      "accidents",
+      "medicine",
+      "out of the reach of",
+      "matches",
+      "plastic bags",
+      "knives",
+      "pools"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Read the posters and try to work out the meaning of new words.",
+       "ref": "SB 66",
+       "body": "Where do most accidents happen? In the street? On the beach? At school? No! Most accidents happen at home. DON'T LET ACCIDENTS HAPPEN IN YOUR HOME!",
+       "items": [
+        "Never let children play in the kitchen.",
+        "Always keep medicine out of the reach of children.",
+        "Always keep knives away from children.",
+        "Never let children play with matches.",
+        "Never let children play in pools alone.",
+        "Always keep plastic bags out of the reach of children."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u7l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "Going fishing",
+     "sb": "67",
+     "ab": "108–109",
+     "summary": "خالد وأحمد في محل مازن في أم قصر لاستئجار قارب للصيد، ومازن يسألهما: ماذا ستفعلان إذا…؟",
+     "objectives": [
+      "أن يجيب الطالب عن أسئلة الحوار.",
+      "أن يسأل ويجيب: What will you do if …? If …, I'll …"
+     ],
+     "language": "What will you do if the boat sinks? If the boat sinks, we'll swim. If we get lost, we'll use a compass.",
+     "vocabulary": [
+      "hire",
+      "sink",
+      "life jacket",
+      "compass",
+      "motor",
+      "row",
+      "oars",
+      "free"
+     ],
+     "tracks": [
+      52
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Listen and read. Then answer the questions in your Activity Book.",
+       "ref": "SB 67 · A",
+       "body": "Mazin has a shop near the sea in Um Qasr. When people want to go fishing, they can buy or hire everything they need in his shop. Khalid and Ahmed are going fishing. They are in Mazin's shop.",
+       "items": [
+        "Khalid: Hi, Mazin! We'd like to hire a boat.",
+        "Mazin: OK. But fishing is dangerous. Have you got everything?",
+        "Ahmed: I think so.",
+        "Mazin: What will you do if the boat sinks?",
+        "Ahmed: If the boat sinks, we'll swim.",
+        "Mazin: Yes, but you'll need these life jackets.",
+        "Ahmed: Oh, yes. Thanks.",
+        "Mazin: What will you do if you get lost?",
+        "Khalid: If we get lost, we'll use a compass.",
+        "Mazin: Right. Here you are. One compass.",
+        "Khalid: Thanks.",
+        "Mazin: Now, what will you do if the motor stops?",
+        "Ahmed: If the motor stops, we'll row.",
+        "Mazin: OK. So, you'll need oars, won't you?",
+        "Ahmed: Oh, yes.",
+        "Mazin: Right. One pair of oars. I think you'll be safe now.",
+        "Khalid: How much is that, Mazin?",
+        "Mazin: Let me see … Well, if you take me fishing, I'll give you everything free.",
+        "Khalid: Fantastic! Let's go!"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book: Answer the questions about the conversation.",
+       "ref": "AB 108 · Ex 1",
+       "body": "",
+       "items": [
+        "Do Ahmed and Khalid want to buy a boat?",
+        "Where is Mazin's shop?",
+        "What does Mazin say the boys need?",
+        "How much do they pay Mazin?"
+       ],
+       "answers": [
+        "No, they don't. They want to hire a boat.",
+        "Near the sea in Um Qasr.",
+        "Life jackets, a compass and a pair of oars.",
+        "Nothing – Mazin gives them everything free if they take him fishing."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u7l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "If you do that …",
+     "sb": "68",
+     "ab": "110–111",
+     "summary": "قصيدة «لا تقلق!» عن نتائج الأفعال الخطرة، وقاعدة الجملة الشرطية من النوع الأول.",
+     "objectives": [
+      "أن يكمل الطالب القصيدة بالنهايات المناسبة معتمداً على القافية.",
+      "أن يستنتج قاعدة الجملة الشرطية."
+     ],
+     "language": "If you stand on the ball, you will fall. If I miss the first bus, I will take the next one.",
+     "vocabulary": [
+      "harm",
+      "joke",
+      "swallow",
+      "pill",
+      "scald",
+      "smoke",
+      "ambulance",
+      "cruel",
+      "brain"
+     ],
+     "tracks": [
+      53
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Complete the poem using the sentence endings from the box.",
+       "ref": "SB 68 · A",
+       "body": "DON'T WORRY!\nThere are things all around that can cause us pain.\nIt's easy to worry, but just use your brain.\nIf you stand on the ball, (1) …\nIf you cut your arm, (2) …\nIf you swallow a pill, (3) …\nIf you get a scald, (4) …\nIf you swallow smoke, (5) …\nIf you're silly in the pool, that's not cool.\nAnd remember that water can be cruel!\nIf something goes wrong, (6) …\nStand up tall and give a call,\nTo someone who can help.",
+       "items": [
+        "a it will make you ill",
+        "b it will cause you harm",
+        "c it will not be a joke",
+        "d you will fall",
+        "e you'll stay strong",
+        "f the ambulance will be called"
+       ],
+       "answers": [
+        "1 d (ball – fall)",
+        "2 b (arm – harm)",
+        "3 a (pill – ill)",
+        "4 f (scald – called)",
+        "5 c (smoke – joke)",
+        "6 e (wrong – strong)"
+       ]
+      },
+      {
+       "kind": "grammar",
+       "title": "Sentences with if",
+       "ref": "SB 68 · B",
+       "body": "We use if sentences to talk about possible situations in the future. These sentences have two clauses – two linked ideas.\nIf I miss the first bus, I will take the next one.\nRule: With if sentences, we use the present simple tense in the if clause and will + the infinitive in the result clause.\nWe can also write if sentences with the result clause first: We will take the next bus if we miss the first one.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u7l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "What will we do if …?",
+     "sb": "69",
+     "ab": "112–113",
+     "summary": "فراس (5 سنوات) يسأل أخته نورة (13 سنة) أسئلة كثيرة قبل أول رحلة تخييم في نيوزيلندا.",
+     "objectives": [
+      "أن يخمّن الطالب إجابات نورة.",
+      "أن يستخدم الجملة الشرطية في السؤال والجواب."
+     ],
+     "language": "What will we do if we get lost? We'll look at the map. What will we do if it rains? We'll stay in the tent.",
+     "vocabulary": [
+      "camping",
+      "run out of",
+      "petrol",
+      "nervous",
+      "map",
+      "tent",
+      "New Zealand"
+     ],
+     "tracks": [
+      54
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Read the conversation. Can you guess Noora's answers to Firas' questions?",
+       "ref": "SB 69 · A",
+       "body": "Firas and his sister, Noora, live in New Zealand. They are going camping with their family. Firas, who is five, is excited because it's his first camping trip. But he's also nervous, so he's asking Noora, who is thirteen, a lot of questions.",
+       "items": [
+        "Firas: Where are we going?",
+        "Noora: We're going camping.",
+        "Firas: How are we going?",
+        "Noora: By car.",
+        "Firas: What will we do if we run out of petrol?",
+        "Noora: We'll (1) …",
+        "Firas: What will we do if we get lost?",
+        "Noora: We'll (2) …",
+        "Firas: What will we do if it rains?",
+        "Noora: We'll (3) …",
+        "Firas: What will we do if we get wet?",
+        "Noora: We'll (4) …",
+        "Firas: What will we do if we get hungry?",
+        "Noora: Mum and Dad have made sandwiches.",
+        "Firas: What will we do if we see a bear?",
+        "Noora: We'll (5) …",
+        "Firas: What will we do if we see a snake?",
+        "Noora: The same thing. We'll (6) … But, Firas …",
+        "Firas: Yes, Noora?",
+        "Noora: There aren't any snakes or bears in New Zealand!"
+       ],
+       "answers": [
+        "Possible answers: 1 buy some more / walk to a petrol station  2 look at the map  3 stay in the tent  4 change our clothes  5 run back to the car  6 run back to the car — listen and check."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u7l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Danger!",
+     "sb": "70",
+     "ab": "114–115",
+     "summary": "الأم تبحث عن الطفلة أمل، ويتذكر سعد أنه ملأ حوض الاستحمام بماء ساخن جداً، فيركض وينقذها.",
+     "objectives": [
+      "أن يرتب الطالب جمل سعد في الحوار.",
+      "أن يؤدي الحوار بنبرة مناسبة."
+     ],
+     "language": "Saad, where's Amal? Have you seen her? I've filled the bath with very hot water. Run! Run!",
+     "vocabulary": [
+      "sitting room",
+      "bath",
+      "bathroom",
+      "Run!",
+      "I've got her"
+     ],
+     "tracks": [
+      55
+     ],
+     "sections": [
+      {
+       "kind": "dialogue",
+       "title": "Read the conversation. What does Saad say? Put each phrase (a–g) in its place (1–7).",
+       "ref": "SB 70 · A",
+       "body": "",
+       "items": [
+        "Mum: Saad, where's Amal?",
+        "Saad: (1) I don't know.",
+        "Mum: Have you seen her?",
+        "Saad: (2) She was in the sitting room two minutes ago.",
+        "Mum: Did she go into the garden with you?",
+        "Saad: (3) No, she didn't.",
+        "Mum: Oh, no!",
+        "Saad: (4) What about the bathroom?",
+        "Mum: The bathroom! I've filled the bath with very hot water.",
+        "Saad: (5) I'll go and look.",
+        "Mum: Run! Run!",
+        "Saad: (6) I've got her, Mum. She's OK."
+       ],
+       "answers": [
+        "Listen and check your answers. Then practise the conversation."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u7l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "Road safety",
+     "sb": "71",
+     "ab": "116–117",
+     "summary": "اكتشاف المخاطر في صور الشارع: الدراج، حزام الأمان، الرصيف، ممر المشاة، ومقارنتها بشوارع العراق.",
+     "objectives": [
+      "أن يحدد الطالب المخاطر في الشارع.",
+      "أن يعطي نصائح السلامة على الطريق."
+     ],
+     "language": "Always wear a seat belt. Always use a zebra crossing. Look both ways when you cross the road.",
+     "vocabulary": [
+      "cyclist",
+      "handlebars",
+      "seat belt",
+      "pavement",
+      "zebra crossing",
+      "traffic lights",
+      "road safety"
+     ],
+     "tracks": [
+      56
+     ],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Look at the pictures. How many dangers can you see?",
+       "ref": "SB 71 · A",
+       "body": "",
+       "items": [
+        "cyclist",
+        "handlebars",
+        "seat belt",
+        "pavement",
+        "zebra crossing"
+       ],
+       "answers": [
+        "e.g. A cyclist isn't holding the handlebars. A child isn't wearing a seat belt. A boy is playing in the road, not on the pavement. People aren't using the zebra crossing."
+       ]
+      },
+      {
+       "kind": "exercise",
+       "title": "Talk about the pictures. How are they similar to the streets in Iraq? How are they different?",
+       "ref": "SB 71 · B",
+       "body": "",
+       "items": [],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u7ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "72",
+     "ab": "118",
+     "summary": "مراجعة الوحدة: التعليمات والأوامر والتحذيرات، ضمائر الانعكاس، جمل الشرط.",
+     "objectives": [
+      "أن يراجع الطالب لغة الوحدة السابعة."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "grammar",
+       "title": "Now you can do these things",
+       "ref": "SB 72",
+       "body": "",
+       "items": [
+        "Give instructions: Cut the page along that line. Hold the knife in your right hand. Hold the fish with your left hand.",
+        "Give orders: Open the window, please. Drink this medicine. It's good for you.",
+        "Give warnings: Don't pick up that broken glass. You'll cut yourself. Never get into a very hot bath. You'll burn yourself. Always look before you cross the street.",
+        "Use reflexive pronouns: She cut herself with a sharp knife. I bought myself a new camera yesterday. Did you hurt yourself when you fell? We enjoyed ourselves at the park.",
+        "Use if sentences: If the phone rings, I'll answer it. We'll go home if it starts to rain. They'll lose the match if they don't try harder."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u7st",
+     "number": 0,
+     "kind": "story",
+     "title": "Danger at sea",
+     "sb": "73",
+     "ab": "119",
+     "summary": "يخرج توم وديف للصيد، وينسى ديف سترة النجاة. تنقلب العاصفة القارب فينقذ توم صديقه، ثم تصل مروحية خفر السواحل لأن توم أخبرهم بوجهتهما.",
+     "objectives": [
+      "أن يقرأ الطالب القصة للمتعة ويجيب عن سؤال ديف في النهاية."
+     ],
+     "language": "",
+     "vocabulary": [
+      "calm",
+      "life jacket",
+      "coastguard",
+      "set off",
+      "waves",
+      "upturned",
+      "blankets",
+      "saved my life"
+     ],
+     "tracks": [
+      59
+     ],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Listen, read and find out.",
+       "ref": "SB 73",
+       "body": "It was a lovely, sunny day. The sea was calm and quiet. Tom and Dave decided to go fishing. When they got to the boat, they put the oars, their food and water into it.\n'Where's your life jacket?' asked Tom.\n'It's at home,' said Dave. 'I forgot it.'\n'If you don't have a life jacket, you won't come in my boat,' said Tom.\n'Don't be silly,' replied Dave. 'I won't need it. The weather is beautiful.'\n'I don't like it,' said Tom. 'The weather can change.'\nTom phoned the coastguards on his mobile phone and told them where they were going. Then they got into the boat, started the motor and set off.\nThey had a good morning's fishing. Early in the afternoon, the sky got black and dark. 'I don't like that sky,' said Tom. 'We're going home.'\n'I agree,' said Dave. 'Start the motor.' But the motor wouldn't start. They got out the oars and tried to row, but the wind got stronger and stronger and the waves got bigger and bigger. Suddenly, a huge wave lifted the boat up and turned it over. Tom and Dave found themselves in the water.\n'Hang on, Dave,' shouted Tom. 'I'm coming!' Tom reached Dave and pulled him over to the upturned boat. They held on to the boat and waited for help.\nAbout three hours later, they heard a noise and looked up. There was a coastguard helicopter in the sky above them. Soon they were in it. They sat there, cold and wet, wrapped in blankets.\n'Thanks, Tom,' said Dave. 'You saved my life.'\n'That's all right,' said Tom. 'But next time you come in my boat, you'll wear a life jacket.'\n'Yes, of course I will,' said Dave. 'But how did they know where to look for us?'",
+       "items": [
+        "Can you answer Dave's question?",
+        "Who are the characters in the story?",
+        "What did Dave forget?"
+       ],
+       "answers": [
+        "Because Tom phoned the coastguards before they set off and told them where they were going.",
+        "Tom, Dave (and the coastguards).",
+        "His life jacket."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u7p4",
+     "number": 4,
+     "kind": "project",
+     "title": "How to stay safe",
+     "sb": "74–75",
+     "ab": "",
+     "summary": "مشروع: ملصق «كيف تبقى آمناً» بثلاثة أقسام: السلامة في البيت، في الخارج، وعند السفر.",
+     "objectives": [
+      "أن يكتب الطالب نصائح سلامة بجمل الأمر وجمل الشرط.",
+      "أن يعرض الملصق ويقترح تحسينات لملصقات زملائه."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "text",
+       "title": "You are going to make a poster. Follow the instructions.",
+       "ref": "SB 74–75",
+       "body": "",
+       "items": [
+        "Divide your poster into three sections: Safety at home – Safety outside – Safety when you travel.",
+        "Make a list of advice for each section. Find some pictures to decorate your poster. Give your poster a title.",
+        "Safety at home: Don't leave sharp things out. Never play in the kitchen! Don't run on a wet floor. Never leave medicine near small children.",
+        "Safety outside: Look both ways when you cross the road. Always use a zebra crossing. Always stay on the pavement. Always wait for the traffic lights.",
+        "Safety when you travel: What will you do if you go swimming? I'll make sure there's a lifeguard. What will you do if you get lost? I'll write down the name of the hotel. I'll ask for directions if I need to.",
+        "Present your poster to the class. Give the other groups suggestions on how to improve their posters."
+       ],
+       "answers": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u8",
+   "number": 8,
+   "title": "Review",
+   "isReview": true,
+   "term": 2,
+   "sbPages": "76–79",
+   "abPages": "120–127",
+   "lexicalAreas": [
+    "Revision of the vocabulary of Units 5–7"
+   ],
+   "communicative": [
+    "Asking and answering Yes / No questions with correct intonation",
+    "Choosing a pen friend",
+    "Listening to opinions on the radio",
+    "Reading a story quickly"
+   ],
+   "skills": [
+    "Reading tip 2: finding information quickly (scanning)",
+    "Listening tip 1: keep listening",
+    "Reading tip 3: using titles and pictures to predict"
+   ],
+   "grammar": [
+    "Revision: present perfect, can, would like, comparatives, first conditional"
+   ],
+   "pronunciation": [
+    "Yes / No question intonation"
+   ],
+   "objectives": {
+    "listening": "Listen to three people talking on the radio and note good and bad points.",
+    "speaking": "Ask and answer Yes / No questions with the correct intonation.",
+    "reading": "Scan pen-friend adverts for information and predict a story from its title and pictures.",
+    "writing": "Write a reply to a pen-friend advert.",
+    "mixed": "Get ready for the end of year examination."
+   },
+   "overview": "وحدة مراجعة للوحدات 5–7 تمهيداً لامتحان نهاية السنة: تنغيم أسئلة Yes/No، قراءة إعلانات أصدقاء المراسلة بسرعة، الاستماع المتواصل، والتنبؤ بمحتوى القصة من العنوان والصور.",
+   "lessons": [
+    {
+     "id": "u8l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Pronunciation",
+     "sb": "76",
+     "ab": "120",
+     "summary": "تنغيم أسئلة Yes/No: يرتفع الصوت في نهاية السؤال وينخفض في نهاية الجواب.",
+     "objectives": [
+      "أن ينطق الطالب أسئلة Yes/No بتنغيم صاعد والإجابات بتنغيم هابط.",
+      "أن يكوّن حوارات أطول بأفكاره."
+     ],
+     "language": "Can you use a computer? Yes, of course I can. Have you ever been ice skating? No, I haven't. Would you like to? Oh, yes! I'd love to.",
+     "vocabulary": [
+      "intonation",
+      "ice skating",
+      "balloon",
+      "camel",
+      "Jet Ski"
+     ],
+     "tracks": [
+      60
+     ],
+     "sections": [
+      {
+       "kind": "tip",
+       "title": "Asking and answering Yes / No questions",
+       "ref": "SB 76",
+       "body": "The voice goes up at the end of the question. The voice goes down at the end of the answer.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Ask and answer questions about the things in the pictures.",
+       "ref": "SB 76 · B",
+       "body": "",
+       "items": [
+        "Have you ever been in a balloon?",
+        "Have you ever been on a plane?",
+        "Have you ever been on a Jet Ski?",
+        "Have you ever been to a football match?",
+        "Have you ever ridden a camel / a horse?",
+        "Can you play tennis / basketball?",
+        "Have you ever made a cake?"
+       ],
+       "answers": [
+        "Yes, I have. / No, I haven't.",
+        "Yes, I can. / No, I can't."
+       ]
+      },
+      {
+       "kind": "dialogue",
+       "title": "Listen and read the longer conversations.",
+       "ref": "SB 76 · C",
+       "body": "",
+       "items": [
+        "A: Can you use a computer?",
+        "B: No, I can't.",
+        "C: I can. It's easy.",
+        "D: And it's fun, too.",
+        "A: Can you use a computer?",
+        "B: No, I can't.",
+        "A: Would you like to?",
+        "B: Oh, yes! I'd love to."
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u8l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Pen friends",
+     "sb": "77",
+     "ab": "121",
+     "summary": "أربعة إعلانات لأصدقاء مراسلة (رنا من كندا، جوش من أمريكا، هانز من ألمانيا، نسرين من الهند) وقراءتها بسرعة لاستخراج المعلومات.",
+     "objectives": [
+      "أن يقرأ الطالب بسرعة ويستخرج المعلومات باستخدام القرائن.",
+      "أن يختار صديق مراسلة ويبرر اختياره."
+     ],
+     "language": "I'm looking for a pen friend. I'd like a pen friend anywhere in the world. When I grow up, I want to be a doctor.",
+     "vocabulary": [
+      "polar bear",
+      "surfboard",
+      "riding the waves",
+      "surfing the Net",
+      "mall",
+      "pastime",
+      "grow up"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "tip",
+       "title": "Reading tip 2",
+       "ref": "SB 77",
+       "body": "To find information quickly, look for clues in the questions.\n1 What are their names? What do people's names begin with? (a capital letter)\n2 Are they boys or girls? Look for words like boy, girl, he, she.\n3 How old are they? Look for a number.\n4 Which countries are they from? What do names of countries begin with?",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "reading",
+       "title": "Will you be my pen friend?",
+       "ref": "SB 77 · A",
+       "body": "",
+       "items": [
+        "My name is Rona. I'm looking for a pen friend. I'd like her to be a girl like myself, but a little bit older. I'm eleven and I'm Canadian. Our country is very big, but not many people live here. Maybe that's because the winters are very, very cold. I like taking photographs. In fact, it's my main pastime. Last winter, I took a photograph of a polar bear. I'm sending it to the magazine. I hope they print it.",
+        "I'm Josh. I live in California on the south-west coast of America. I'm thirteen years old. I'd like a pen friend anywhere in the world, boy or girl. I like riding the waves on my surfboard. When I'm not doing that, I meet my friends at the mall. I also like cars, but I'm too young to drive. I can't wait until I'm sixteen. Please write to me. I'll answer all letters.",
+        "My name is Hans. I live in Munich, a city in Germany. I have four sisters, two older than me and two younger. I'm thirteen and I'm the only boy in the family. When I'm not at school I spend a lot of time on my computer, playing computer games and surfing the internet. I also spend a lot of time in the kitchen because I like cooking. Please write to me or, if you have a computer, send me an email.",
+        "I'm a fourteen-year-old girl from Delhi, the capital of India. My name is Nasreen. I'd like a pen friend from anywhere in the world. My pastimes are listening to music, collecting stamps and growing flowers in the garden. When I grow up, I want to be a doctor. I also want to travel to other parts of the world."
+       ],
+       "answers": [
+        "Rona – girl – 11 – Canada",
+        "Josh – boy – 13 – America (California)",
+        "Hans – boy – 13 – Germany (Munich)",
+        "Nasreen – girl – 14 – India (Delhi)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u8l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Keep listening!",
+     "sb": "78",
+     "ab": "122",
+     "summary": "ثلاثة أشخاص يتحدثون في الراديو عن الطعام، والسيارات والطائرات، والهواتف المحمولة، ونصيحة الاستماع المتواصل.",
+     "objectives": [
+      "أن يستمر الطالب في الاستماع حتى لو لم يفهم كلمة.",
+      "أن يدوّن الإيجابيات والسلبيات ويعبّر عن رأيه."
+     ],
+     "language": "You're not listening to me, Ahmed. Yes, I am, sir. What did you say? Can I have a mobile phone, Dad?",
+     "vocabulary": [
+      "good points",
+      "bad points",
+      "mobile phone",
+      "information",
+      "radio"
+     ],
+     "tracks": [
+      62
+     ],
+     "sections": [
+      {
+       "kind": "tip",
+       "title": "Listening tip 1",
+       "ref": "SB 78",
+       "body": "Listening can be hard work. You have to do it yourself. Nobody else can do it for you. Do you sometimes stop listening? Do you sometimes think of other things? What do you expect to hear? Are there any clues? If you don't understand a word, or miss something, don't stop listening. Perhaps it won't matter. Perhaps you can guess the word.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Listen again. What do the speakers say about these things? Make notes.",
+       "ref": "SB 78 · C",
+       "body": "Good points / Bad points. What do you think about these things? Which of the speakers do you agree with?",
+       "items": [
+        "1 Food",
+        "2 Cars, planes",
+        "3 Mobile phones",
+        "4 Information on TV, internet"
+       ],
+       "answers": []
+      }
+     ]
+    },
+    {
+     "id": "u8l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "A different kind of holiday",
+     "sb": "79",
+     "ab": "123",
+     "summary": "قصة رجل يقضي عطلته في العمادية بدهوك، فيهاجمه كلب فيسقط من فوق الجبل ويستيقظ في سيارة إسعاف.",
+     "objectives": [
+      "أن يتنبأ الطالب بمحتوى القصة من العنوان والصور.",
+      "أن يقرأ بسرعة دون التوقف عند الكلمات الصعبة."
+     ],
+     "language": "Last summer, I went to Amadiya in Duhok. It was a holiday I'll never forget!",
+     "vocabulary": [
+      "province",
+      "valley",
+      "scenery",
+      "barking",
+      "rushing",
+      "hillside",
+      "steep",
+      "roll"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "tip",
+       "title": "Reading tip 3",
+       "ref": "SB 79",
+       "body": "Before you start reading, ask yourself: What is it about? Are there any clues in the title? Are there any pictures? Then read the story quite quickly and check your ideas. If you don't know the meaning of some words, don't stop. Keep reading!",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "reading",
+       "title": "Look at the pictures and talk about your ideas. Then read quickly and check.",
+       "ref": "SB 79 · A",
+       "body": "I usually go on holiday to a different province in my country, Iraq, that I've never been to before. Last summer, I went to Amadiya in Duhok. It was a holiday I'll never forget!\nOne day, I was driving my car high up in the mountains. When I saw a parking place, I stopped the car and got out to look at the view. I walked to the edge of the road and looked down into the valley below. The view was lovely. I was enjoying the scenery and the quiet, when I heard a dog barking. The next thing I knew, a huge dog was rushing at me. I stepped back, of course, and suddenly I was falling, falling down the hillside. Over and over I rolled, hitting rocks, stones and trees. I tried to stop myself but the hill was too steep. I just fell faster and faster. This is it, I thought. I'll be dead soon. Then everything went black.\n… 'Is he dead?' I asked. 'Where are we going? Where are you taking me?' I shouted. 'Calm down! Calm down!' said one of the men. 'To hospital,' said the other man. The hospital! Everything went black again.",
+       "items": [
+        "Where is he going? What do you think happens next?"
+       ],
+       "answers": [
+        "To hospital, in an ambulance. (Read the rest of the story in the Activity Book.)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "u8x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities (Units 5–8)",
+     "sb": "",
+     "ab": "124–127",
+     "summary": "تمارين إضافية في كتاب النشاط لمراجعة الوحدات 5–8 قبل امتحان نهاية السنة.",
+     "objectives": [
+      "أن يراجع الطالب قواعد ومفردات الفصل الثاني."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "text",
+       "title": "Activity Book extra activities",
+       "ref": "AB 124–127",
+       "body": "Revision exercises for Units 5–8: present perfect with ever / never, comparatives and superlatives, linking words, future continuous, reflexive pronouns and first conditional.",
+       "items": [],
+       "answers": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
