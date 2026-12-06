@@ -54,9 +54,31 @@ jobs:
       - name: Resolve the dependencies
         run: flutter pub get
       - name: Static analysis
-        run: flutter analyze --no-pub --fatal-infos --fatal-warnings
+        run: |
+          set +e
+          dart analyze --format=machine --fatal-infos > /tmp/analyze.txt 2>&1
+          status=$?
+          # SEVERITY|TYPE|CODE|FILE|LINE|COL|LEN|MESSAGE -> workflow annotations
+          awk -F'|' -v root="$PWD/" 'NF>=8 {
+            level = ($1 == "ERROR") ? "error" : "warning";
+            file = $4; sub(root, "", file);
+            msg = $8; for (i = 9; i <= NF; i++) msg = msg "|" $i;
+            printf "::%s file=%s,line=%s,col=%s::[%s] %s\n", level, file, $5, $6, $3, msg
+          }' /tmp/analyze.txt
+          grep -v '|' /tmp/analyze.txt || true
+          exit $status
       - name: Unit, widget and OOXML tests
-        run: flutter test -j 1
+        if: success() || failure()
+        run: |
+          set +e
+          flutter test -j 1 --reporter expanded > /tmp/test.txt 2>&1
+          status=$?
+          cat /tmp/test.txt
+          if [ $status -ne 0 ]; then
+            grep -nE 'Error|error:|Expected|Actual|Which|FAILED|\.dart:[0-9]+' /tmp/test.txt | head -40 |
+              while IFS= read -r line; do echo "::error title=flutter test::${line}"; done
+          fi
+          exit $status
       - name: Upload sample exports
         if: always()
         uses: actions/upload-artifact@v4
