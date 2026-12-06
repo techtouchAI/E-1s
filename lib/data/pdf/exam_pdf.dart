@@ -3,8 +3,6 @@
 /// Arabic signature table). Used by the print preview and «حفظ PDF».
 library;
 
-import 'dart:typed_data';
-
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -141,7 +139,7 @@ abstract final class ExamPdf {
           widgets.add(pw.Padding(
             padding: const pw.EdgeInsets.only(left: 18, bottom: 2),
             child: marked('Answer: ${block.text}',
-                style(italic: true, color: PdfColor.fromInt(0xFF1F4E79))),
+                style(italic: true, color: const PdfColor.fromInt(0xFF1F4E79))),
           ));
         case LayoutBlockKind.separator:
           widgets.add(pw.Padding(
