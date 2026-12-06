@@ -28,6 +28,13 @@ class _QuizScreenState extends State<QuizScreen> {
   int? _selected;
   int _score = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    // Default to the units of the current term.
+    _units.addAll(AppScope.read(context).termUnitNumbers);
+  }
+
   String get _key {
     final units = _units.toList()..sort();
     return units.isEmpty ? 'all' : 'u${units.join('-')}';
@@ -126,6 +133,15 @@ class _QuizScreenState extends State<QuizScreen> {
                     selected: _units.isEmpty,
                     onSelected: (_) => setState(_units.clear),
                   ),
+                  for (final term in const <int>[1, 2])
+                    ChoiceChip(
+                      label: Text(AppState.termName(term)),
+                      selected: _units.length == state.unitsOfTerm(term).length &&
+                          state.unitsOfTerm(term).every((u) => _units.contains(u.number)),
+                      onSelected: (_) => setState(() => _units
+                        ..clear()
+                        ..addAll(state.unitsOfTerm(term).map((u) => u.number))),
+                    ),
                   for (final u in state.curriculum.units)
                     FilterChip(
                       label: Text('Unit ${u.number}'),

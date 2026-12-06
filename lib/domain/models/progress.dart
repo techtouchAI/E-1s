@@ -38,6 +38,9 @@ class StudyProgress {
     this.teacherNames = const <String>['', ''],
     this.academicYear = '(2025- 2026)',
     this.showAnswersByDefault = false,
+    this.activeTerm = 1,
+    this.bookmarkedUnits = const <int>{},
+    this.autoBackup = false,
   });
 
   factory StudyProgress.fromJson(Map<String, dynamic> json) {
@@ -68,6 +71,11 @@ class StudyProgress {
           ? json['academicYear'] as String
           : '(2025- 2026)',
       showAnswersByDefault: json['showAnswersByDefault'] == true,
+      activeTerm: json['activeTerm'] == 2 ? 2 : 1,
+      bookmarkedUnits: json['bookmarkedUnits'] is List
+          ? (json['bookmarkedUnits'] as List).whereType<num>().map((n) => n.toInt()).toSet()
+          : const <int>{},
+      autoBackup: json['autoBackup'] == true,
     );
   }
 
@@ -101,6 +109,19 @@ class StudyProgress {
   final String academicYear;
   final bool showAnswersByDefault;
 
+  /// «الفصل الدراسي الحالي»: 1 = units 1–4, 2 = units 5–8.
+  final int activeTerm;
+
+  /// Units saved in «محفوظاتي».
+  final Set<int> bookmarkedUnits;
+
+  /// Timestamped on-device snapshots after every write of the saved papers
+  /// and the plans (off by default).
+  final bool autoBackup;
+
+  /// First signature name, shown as «الأستاذ» on the home banner.
+  String get teacherName => teacherNames.isEmpty ? '' : teacherNames.first.trim();
+
   StudyProgress copyWith({
     Set<String>? completedLessons,
     Set<String>? bookmarkedLessons,
@@ -116,6 +137,9 @@ class StudyProgress {
     List<String>? teacherNames,
     String? academicYear,
     bool? showAnswersByDefault,
+    int? activeTerm,
+    Set<int>? bookmarkedUnits,
+    bool? autoBackup,
   }) =>
       StudyProgress(
         completedLessons: completedLessons ?? this.completedLessons,
@@ -132,6 +156,9 @@ class StudyProgress {
         teacherNames: teacherNames ?? this.teacherNames,
         academicYear: academicYear ?? this.academicYear,
         showAnswersByDefault: showAnswersByDefault ?? this.showAnswersByDefault,
+        activeTerm: activeTerm ?? this.activeTerm,
+        bookmarkedUnits: bookmarkedUnits ?? this.bookmarkedUnits,
+        autoBackup: autoBackup ?? this.autoBackup,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -149,6 +176,9 @@ class StudyProgress {
         'teacherNames': teacherNames,
         'academicYear': academicYear,
         'showAnswersByDefault': showAnswersByDefault,
+        'activeTerm': activeTerm,
+        'bookmarkedUnits': bookmarkedUnits.toList()..sort(),
+        'autoBackup': autoBackup,
       };
 
   String encode() => jsonEncode(toJson());

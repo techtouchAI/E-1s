@@ -6,10 +6,14 @@ import '../../domain/services/exam_layout.dart';
 /// Live, paper-like preview of an exam (same blocks as the Word/PDF
 /// exports). Lays the paper out at A4 width in points and scales it to fit.
 class ExamPaperPreview extends StatelessWidget {
-  const ExamPaperPreview({super.key, required this.paper, this.withAnswers = false});
+  const ExamPaperPreview({super.key, required this.paper, this.withAnswers = false, this.zoom = 1});
 
   final ExamPaper paper;
   final bool withAnswers;
+
+  /// Extra magnification on top of fit-to-width (`1` = fit). Wider papers
+  /// scroll horizontally.
+  final double zoom;
 
   /// A4 width in points.
   static const double pageWidth = 595.3;
@@ -20,8 +24,8 @@ class ExamPaperPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final scale = (constraints.maxWidth / pageWidth).clamp(0.3, 2.0);
-        return Center(
+        final scale = (constraints.maxWidth / pageWidth).clamp(0.3, 2.0) * zoom;
+        final page = Center(
           child: SizedBox(
             width: pageWidth * scale,
             child: FittedBox(
@@ -43,6 +47,11 @@ class ExamPaperPreview extends StatelessWidget {
             ),
           ),
         );
+        if (zoom <= 1) return page;
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SizedBox(width: pageWidth * scale, child: page),
+        );
       },
     );
   }
@@ -58,6 +67,9 @@ class _PaperBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final family = paper.style.font.previewFamily;
     final size = paper.style.bodySizePt;
+    final lineHeight = 1.3 * paper.style.lineSpacing;
+    final itemGap = paper.style.itemSpacingPt;
+    final questionGap = paper.style.questionSpacingPt / 2;
     TextStyle style({bool bold = false, double? fontSize, bool underline = false, bool italic = false, Color? color}) =>
         TextStyle(
           fontFamily: family,
@@ -67,7 +79,7 @@ class _PaperBody extends StatelessWidget {
           fontStyle: italic ? FontStyle.italic : FontStyle.normal,
           decoration: underline ? TextDecoration.underline : null,
           color: color ?? Colors.black,
-          height: 1.3,
+          height: lineHeight,
         );
 
     Widget marked(String text, TextStyle base, {bool underline = false, TextAlign align = TextAlign.left}) {
@@ -146,12 +158,12 @@ class _PaperBody extends StatelessWidget {
           ));
         case LayoutBlockKind.item:
           children.add(Padding(
-            padding: const EdgeInsets.only(bottom: 1.5),
+            padding: EdgeInsets.only(bottom: 1.5 + itemGap),
             child: marked(block.text, style()),
           ));
         case LayoutBlockKind.plainBold:
           children.add(Padding(
-            padding: const EdgeInsets.only(top: 1, bottom: 3),
+            padding: EdgeInsets.only(top: 1, bottom: 3 + itemGap),
             child: marked(block.text, style(bold: true)),
           ));
         case LayoutBlockKind.answer:
@@ -160,9 +172,9 @@ class _PaperBody extends StatelessWidget {
             child: marked('Answer: ${block.text}', style(italic: true, color: const Color(0xFF1F4E79))),
           ));
         case LayoutBlockKind.separator:
-          children.add(const Padding(
-            padding: EdgeInsets.only(top: 3, bottom: 4),
-            child: Divider(height: 1, thickness: 1, color: Colors.black),
+          children.add(Padding(
+            padding: EdgeInsets.only(top: 3 + questionGap, bottom: 4 + questionGap),
+            child: const Divider(height: 1, thickness: 1, color: Colors.black),
           ));
         case LayoutBlockKind.closing:
           children.add(Padding(

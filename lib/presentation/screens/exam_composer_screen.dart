@@ -27,8 +27,8 @@ class ExamComposerScreen extends StatefulWidget {
       final restore = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('مسودة غير محفوظة'),
-          content: const Text('لديك ورقة أسئلة لم تُحفظ بعد. هل تريد متابعتها؟'),
+          title: const Text('مسودة سابقة'),
+          content: const Text('لديك ورقة أسئلة من إصدار سابق لم تُحفظ في «أسئلتي المحفوظة». هل تريد متابعتها؟'),
           actions: <Widget>[
             TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('ورقة جديدة')),
             FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('متابعة المسودة')),
@@ -94,16 +94,21 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
     super.dispose();
   }
 
-  Future<void> _save() async {
+  double _zoom = 1;
+
+  Future<void> _rename() async {
     final controller = TextEditingController(text: c.title);
     final title = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(c.isSaved ? 'إعادة تسمية الورقة' : 'حفظ في محفوظاتي'),
+        title: const Text('إعادة تسمية الورقة'),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(labelText: 'اسم الورقة (اختياري)'),
+          decoration: const InputDecoration(
+            labelText: 'اسم الورقة',
+            helperText: 'اتركه فارغاً لاستعمال عنوان الامتحان والوحدات',
+          ),
         ),
         actions: <Widget>[
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
@@ -114,7 +119,14 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
     controller.dispose();
     if (title == null) return;
     await c.saveAs(title);
-    if (mounted) showSnack(context, 'حُفظت الورقة في محفوظاتي، وستُحفظ تعديلاتك تلقائياً');
+    if (mounted) showSnack(context, 'تم حفظ الورقة في «أسئلتي المحفوظة»');
+  }
+
+  void _openFullScreen() {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => _FullScreenPreview(paper: c.paper, withAnswers: _previewAnswers),
+    ));
   }
 
   @override
@@ -127,15 +139,43 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
         final preview = ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: <Widget>[
-            Row(
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 4,
               children: <Widget>[
-                Text('المعاينة • ${c.paper.totalDegree} درجة', style: Theme.of(context).textTheme.titleSmall),
-                const Spacer(),
-                const Text('الأجوبة'),
-                Switch(value: _previewAnswers, onChanged: (v) => setState(() => _previewAnswers = v)),
+                Text('معاينة ورقة A4 • المجموع الكلي: ${c.paper.totalDegree} درجة',
+                    style: Theme.of(context).textTheme.titleSmall),
+                IconButton(
+                  tooltip: 'تصغير',
+                  icon: const Icon(Icons.zoom_out),
+                  onPressed: _zoom <= 0.61 ? null : () => setState(() => _zoom = (_zoom - 0.2).clamp(0.6, 2.4)),
+                ),
+                Text('${(_zoom * 100).round()}٪'),
+                IconButton(
+                  tooltip: 'تكبير',
+                  icon: const Icon(Icons.zoom_in),
+                  onPressed: _zoom >= 2.39 ? null : () => setState(() => _zoom = (_zoom + 0.2).clamp(0.6, 2.4)),
+                ),
+                IconButton(
+                  tooltip: 'ملء العرض',
+                  icon: const Icon(Icons.fit_screen_outlined),
+                  onPressed: _zoom == 1 ? null : () => setState(() => _zoom = 1),
+                ),
+                IconButton(
+                  tooltip: 'عرض بكامل الشاشة',
+                  icon: const Icon(Icons.fullscreen),
+                  onPressed: _openFullScreen,
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    const Text('الأجوبة'),
+                    Switch(value: _previewAnswers, onChanged: (v) => setState(() => _previewAnswers = v)),
+                  ],
+                ),
               ],
             ),
-            ExamPaperPreview(paper: c.paper, withAnswers: _previewAnswers),
+            ExamPaperPreview(paper: c.paper, withAnswers: _previewAnswers, zoom: _zoom),
           ],
         );
         final actions = <Widget>[
@@ -150,9 +190,9 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
             onPressed: c.canRedo ? c.redo : null,
           ),
           IconButton(
-            tooltip: c.isSaved ? 'محفوظة — إعادة تسمية' : 'حفظ في محفوظاتي',
-            icon: Icon(c.isSaved ? Icons.cloud_done_outlined : Icons.save_outlined),
-            onPressed: _save,
+            tooltip: 'إعادة تسمية الورقة',
+            icon: const Icon(Icons.drive_file_rename_outline),
+            onPressed: _rename,
           ),
           PopupMenuButton<ExamExportAction>(
             tooltip: 'تصدير',
@@ -228,6 +268,8 @@ class _Editor extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xxl),
       children: <Widget>[
+        _AutosaveBanner(composer: c),
+        const SizedBox(height: AppSpacing.sm),
         // ---------------------------------------------------------------- units
         Card(
           child: Padding(
@@ -236,8 +278,8 @@ class _Editor extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 const SectionHeader(
-                  title: 'التوليد الذكي',
-                  subtitle: 'اختر الوحدات ثم اضغط «توليد» لملء الورقة من بنك الأسئلة بنمط الوزاري',
+                  title: 'التوليد الذكي للامتحان',
+                  subtitle: 'ولّد نسخة امتحانية متوازنة ومتجددة من بنك الأسئلة بضغطة واحدة، بترتيب الأسئلة الوزارية ودرجاتها',
                 ),
                 Wrap(
                   spacing: 6,
@@ -447,7 +489,125 @@ class _StyleEditor extends StatelessWidget {
                 ),
               ],
             ),
+            const Divider(),
+            Text('تباعد الأسئلة والفقرات', style: Theme.of(context).textTheme.titleSmall),
+            _spacingSlider(
+              label: 'تباعد الأسطر: ${style.lineSpacing.toStringAsFixed(2)}',
+              value: style.lineSpacing,
+              min: ExamStyle.minLineSpacing,
+              max: ExamStyle.maxLineSpacing,
+              divisions: 8,
+              onChanged: (v) => composer.updateStyle(style.copyWith(lineSpacing: v)),
+            ),
+            _spacingSlider(
+              label: 'المسافة بين الفقرات: ${style.itemSpacingPt.round()} نقطة',
+              value: style.itemSpacingPt,
+              min: 0,
+              max: ExamStyle.maxItemSpacing,
+              divisions: 12,
+              onChanged: (v) => composer.updateStyle(style.copyWith(itemSpacingPt: v)),
+            ),
+            _spacingSlider(
+              label: 'المسافة بين الأسئلة: ${style.questionSpacingPt.round()} نقطة',
+              value: style.questionSpacingPt,
+              min: 0,
+              max: ExamStyle.maxQuestionSpacing,
+              divisions: 12,
+              onChanged: (v) => composer.updateStyle(style.copyWith(questionSpacingPt: v)),
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: style.isCompactSpacing ? null : () => composer.updateStyle(style.compactSpacing()),
+                icon: const Icon(Icons.compress),
+                label: const Text('استعادة التباعد المضغوط (مثل الورقة الوزارية)'),
+              ),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _spacingSlider({
+    required String label,
+    required double value,
+    required double min,
+    required double max,
+    required int divisions,
+    required ValueChanged<double> onChanged,
+  }) =>
+      Row(
+        children: <Widget>[
+          SizedBox(width: 190, child: Text(label)),
+          Expanded(
+            child: Slider(
+              value: value.clamp(min, max),
+              min: min,
+              max: max,
+              divisions: divisions,
+              onChanged: onChanged,
+            ),
+          ),
+        ],
+      );
+}
+
+/// «تم حفظ آخر تعديل تلقائياً في أسئلتي المحفوظة».
+class _AutosaveBanner extends StatelessWidget {
+  const _AutosaveBanner({required this.composer});
+
+  final ExamComposer composer;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final saved = composer.lastSavedAt;
+    final text = saved == null
+        ? 'تُحفظ الورقة تلقائياً في «أسئلتي المحفوظة» عند أول تعديل'
+        : 'تم حفظ آخر تعديل تلقائياً في «أسئلتي المحفوظة» • '
+            '${formatSavedTimestamp(saved)} • النسخة ${composer.revision}';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(AppRadii.md),
+      ),
+      child: Row(
+        children: <Widget>[
+          Icon(saved == null ? Icons.cloud_queue : Icons.cloud_done_outlined, size: 18),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(child: Text(text, style: theme.textTheme.bodySmall)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Pinch-to-zoom A4 preview on its own page.
+class _FullScreenPreview extends StatelessWidget {
+  const _FullScreenPreview({required this.paper, required this.withAnswers});
+
+  final ExamPaper paper;
+  final bool withAnswers;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    return Scaffold(
+      appBar: AppBar(title: Text('معاينة ورقة A4 • ${paper.totalDegree} درجة')),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+      body: InteractiveViewer(
+        constrained: false,
+        minScale: 0.5,
+        maxScale: 5,
+        boundaryMargin: const EdgeInsets.all(240),
+        child: SizedBox(
+          width: width,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: ExamPaperPreview(paper: paper, withAnswers: withAnswers),
+          ),
         ),
       ),
     );
@@ -724,26 +884,101 @@ class _ItemEditor extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (context) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.7,
-        builder: (context, controller) => ListView.builder(
-          controller: controller,
-          itemCount: options.length,
-          itemBuilder: (context, i) {
-            final o = options[i];
-            return ListTile(
-              title: Directionality(
-                textDirection: TextDirection.ltr,
-                child: Text(o.text, style: const TextStyle(fontFamily: 'Arimo')),
-              ),
-              subtitle: Text('Unit ${o.unit}${o.tag.isEmpty ? '' : ' • ${o.tag}'}'),
-              onTap: () => Navigator.pop(context, o),
-            );
-          },
-        ),
-      ),
+      builder: (context) => _BankPicker(options: options),
     );
     if (picked != null) composer.replaceItem(qi, pi, ii, withItem: picked);
+  }
+}
+
+
+/// «بنك الأسئلة»: searchable, unit-filtered list of replacement items.
+class _BankPicker extends StatefulWidget {
+  const _BankPicker({required this.options});
+
+  final List<BankItem> options;
+
+  @override
+  State<_BankPicker> createState() => _BankPickerState();
+}
+
+class _BankPickerState extends State<_BankPicker> {
+  String _query = '';
+  int? _unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final units = widget.options.map((o) => o.unit).toSet().toList()..sort();
+    final q = _query.trim().toLowerCase();
+    final visible = widget.options.where((o) {
+      if (_unit != null && o.unit != _unit) return false;
+      if (q.isEmpty) return true;
+      return o.text.toLowerCase().contains(q) ||
+          o.answer.toLowerCase().contains(q) ||
+          o.tag.toLowerCase().contains(q);
+    }).toList(growable: false);
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.8,
+      builder: (context, controller) => Column(
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: TextField(
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.search),
+                hintText: 'ابحث في بنك الأسئلة…',
+                isDense: true,
+              ),
+              onChanged: (v) => setState(() => _query = v),
+            ),
+          ),
+          SizedBox(
+            height: 48,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 6),
+              children: <Widget>[
+                ChoiceChip(
+                  label: Text('الكل (${widget.options.length})'),
+                  selected: _unit == null,
+                  onSelected: (_) => setState(() => _unit = null),
+                ),
+                for (final u in units) ...<Widget>[
+                  const SizedBox(width: 6),
+                  ChoiceChip(
+                    label: Text(u == 0 ? 'عام' : 'Unit $u'),
+                    selected: _unit == u,
+                    onSelected: (_) => setState(() => _unit = u),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Expanded(
+            child: visible.isEmpty
+                ? const Center(child: Text('لا توجد فقرات مطابقة'))
+                : ListView.builder(
+                    controller: controller,
+                    itemCount: visible.length,
+                    itemBuilder: (context, i) {
+                      final o = visible[i];
+                      return ListTile(
+                        title: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Text(o.text, style: const TextStyle(fontFamily: 'Arimo')),
+                        ),
+                        subtitle: Text(<String>[
+                          if (o.unit > 0) 'Unit ${o.unit}',
+                          if (o.tag.isNotEmpty) o.tag,
+                          if (o.answer.isNotEmpty) 'الجواب: ${o.answer}',
+                        ].join(' • ')),
+                        onTap: () => Navigator.pop(context, o),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
   }
 }

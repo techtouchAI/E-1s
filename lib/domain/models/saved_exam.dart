@@ -8,6 +8,7 @@ class SavedExam {
     required this.createdAt,
     required this.updatedAt,
     required this.paper,
+    this.revision = 1,
   });
 
   factory SavedExam.fromJson(Map<String, dynamic> json) => SavedExam(
@@ -18,6 +19,7 @@ class SavedExam {
         paper: ExamPaper.fromJson(
           (json['paper'] as Map<String, dynamic>?) ?? const <String, dynamic>{},
         ),
+        revision: json['revision'] is num ? (json['revision'] as num).toInt().clamp(1, 1 << 30) : 1,
       );
 
   final String id;
@@ -26,19 +28,29 @@ class SavedExam {
   final DateTime updatedAt;
   final ExamPaper paper;
 
+  /// Incremented on every autosave («النسخة»).
+  final int revision;
+
+  /// Title shown in lists; falls back to the exam title and units.
+  String get displayTitle {
+    if (title.trim().isNotEmpty) return title.trim();
+    return '${paper.header.examTitle} — $unitsLabel';
+  }
+
   String get unitsLabel {
     if (paper.units.isEmpty) return 'كل الوحدات';
     final sorted = List<int>.of(paper.units)..sort();
     return 'الوحدات: ${sorted.join('، ')}';
   }
 
-  SavedExam copyWith({String? title, DateTime? updatedAt, ExamPaper? paper}) =>
+  SavedExam copyWith({String? title, DateTime? updatedAt, ExamPaper? paper, int? revision}) =>
       SavedExam(
         id: id,
         title: title ?? this.title,
         createdAt: createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
         paper: paper ?? this.paper,
+        revision: revision ?? this.revision,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -46,6 +58,14 @@ class SavedExam {
         'title': title,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
+        'revision': revision,
         'paper': paper.toJson(),
       };
+}
+
+/// `2026/12/05 • 14:30` — used for «آخر حفظ تلقائي».
+String formatSavedTimestamp(DateTime moment) {
+  final local = moment.toLocal();
+  String two(int v) => v.toString().padLeft(2, '0');
+  return '${local.year}/${two(local.month)}/${two(local.day)} • ${two(local.hour)}:${two(local.minute)}';
 }

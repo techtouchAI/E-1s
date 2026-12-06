@@ -245,3 +245,94 @@ class PlanBook {
     return null;
   }
 }
+
+/// «إعدادات الورقة» of the printed plans (PDF and Word).
+class PlanSheetSettings {
+  const PlanSheetSettings({
+    this.fontSizePt = 10.5,
+    this.showVocabulary = true,
+    this.showStructures = true,
+    this.showAids = true,
+    this.showAssessment = true,
+    this.showHomework = true,
+    this.showNotes = true,
+    this.showSignatures = true,
+    this.pageFrame = false,
+    this.watermark = false,
+  });
+
+  factory PlanSheetSettings.fromJson(Map<String, dynamic> json) {
+    bool flag(String key, bool fallback) => json[key] is bool ? json[key] as bool : fallback;
+    return PlanSheetSettings(
+      fontSizePt: ((json['fontSizePt'] as num?) ?? 10.5).clamp(minFontSize, maxFontSize).toDouble(),
+      showVocabulary: flag('showVocabulary', true),
+      showStructures: flag('showStructures', true),
+      showAids: flag('showAids', true),
+      showAssessment: flag('showAssessment', true),
+      showHomework: flag('showHomework', true),
+      showNotes: flag('showNotes', true),
+      showSignatures: flag('showSignatures', true),
+      pageFrame: flag('pageFrame', false),
+      watermark: flag('watermark', false),
+    );
+  }
+
+  static const double minFontSize = 9;
+  static const double maxFontSize = 14;
+
+  final double fontSizePt;
+  final bool showVocabulary;
+  final bool showStructures;
+  final bool showAids;
+  final bool showAssessment;
+  final bool showHomework;
+  final bool showNotes;
+  final bool showSignatures;
+
+  /// Border around every page.
+  final bool pageFrame;
+
+  /// Diagonal teacher-name watermark under the text.
+  final bool watermark;
+
+  /// Word half-points for the body text.
+  int get bodyHalfPoints => (fontSizePt * 2).round();
+
+  PlanSheetSettings copyWith({
+    double? fontSizePt,
+    bool? showVocabulary,
+    bool? showStructures,
+    bool? showAids,
+    bool? showAssessment,
+    bool? showHomework,
+    bool? showNotes,
+    bool? showSignatures,
+    bool? pageFrame,
+    bool? watermark,
+  }) =>
+      PlanSheetSettings(
+        fontSizePt: fontSizePt ?? this.fontSizePt,
+        showVocabulary: showVocabulary ?? this.showVocabulary,
+        showStructures: showStructures ?? this.showStructures,
+        showAids: showAids ?? this.showAids,
+        showAssessment: showAssessment ?? this.showAssessment,
+        showHomework: showHomework ?? this.showHomework,
+        showNotes: showNotes ?? this.showNotes,
+        showSignatures: showSignatures ?? this.showSignatures,
+        pageFrame: pageFrame ?? this.pageFrame,
+        watermark: watermark ?? this.watermark,
+      );
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'fontSizePt': fontSizePt,
+        'showVocabulary': showVocabulary,
+        'showStructures': showStructures,
+        'showAids': showAids,
+        'showAssessment': showAssessment,
+        'showHomework': showHomework,
+        'showNotes': showNotes,
+        'showSignatures': showSignatures,
+        'pageFrame': pageFrame,
+        'watermark': watermark,
+      };
+}

@@ -29,6 +29,8 @@ jobs:
           git diff --exit-code assets/
       - name: Verify content and exam templates
         run: python3 tools/verify_content.py
+      - name: Content unit tests
+        run: python3 -m unittest discover -s tools -p 'test_content.py' -v
 
   analyze:
     name: Analyze and test

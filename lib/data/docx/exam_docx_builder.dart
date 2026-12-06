@@ -203,7 +203,7 @@ class _Writer {
     if (bottomBorder) {
       p.write('<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="000000"/></w:pBdr>');
     }
-    p.write('<w:spacing w:before="$before" w:after="$after" w:line="240" w:lineRule="auto"/>');
+    p.write('<w:spacing w:before="$before" w:after="$after" w:line="${style.wordLine}" w:lineRule="auto"/>');
     if (indentLeft > 0) p.write('<w:ind w:left="$indentLeft"/>');
     if (bidi) p.write('<w:bidi/>');
     if (jc.isNotEmpty) p.write('<w:jc w:val="$jc"/>');
@@ -287,9 +287,9 @@ class _Writer {
       case LayoutBlockKind.wordBox:
         return paragraph(run(block.text, bold: true), jc: 'center', after: 60);
       case LayoutBlockKind.item:
-        return paragraph(markedRuns(block.text), after: 30);
+        return paragraph(markedRuns(block.text), after: 30 + style.itemExtraTwips);
       case LayoutBlockKind.plainBold:
-        return paragraph(markedRuns(block.text, bold: true), before: 20, after: 60);
+        return paragraph(markedRuns(block.text, bold: true), before: 20, after: 60 + style.itemExtraTwips);
       case LayoutBlockKind.answer:
         return paragraph(
           markedRuns('Answer: ${block.text}', italic: true, color: '1F4E79'),
@@ -297,7 +297,12 @@ class _Writer {
           indentLeft: 360,
         );
       case LayoutBlockKind.separator:
-        return paragraph('', before: 60, after: 80, bottomBorder: true);
+        return paragraph(
+          '',
+          before: 60 + style.questionExtraTwips ~/ 2,
+          after: 80 + style.questionExtraTwips ~/ 2,
+          bottomBorder: true,
+        );
       case LayoutBlockKind.closing:
         return paragraph(run(block.text, bold: true, size: closing), jc: 'center', before: 60, after: 160);
     }

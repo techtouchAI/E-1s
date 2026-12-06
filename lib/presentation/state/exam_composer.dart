@@ -11,9 +11,8 @@ import 'app_state.dart';
 
 /// Editing session of one exam paper with undo and autosave.
 ///
-/// A paper that has been saved to «محفوظاتي» is written back automatically
-/// (debounced); an unsaved paper is kept as a draft so nothing is lost when
-/// the app closes.
+/// Every edit is written to «أسئلتي المحفوظة» automatically (debounced);
+/// drafts left by older versions can still be restored.
 class ExamComposer extends ChangeNotifier {
   ExamComposer._(this._app, this._paper, {String? savedId, String title = ''})
       : _savedId = savedId,
@@ -51,6 +50,7 @@ class ExamComposer extends ChangeNotifier {
   final List<ExamPaper> _redo = <ExamPaper>[];
   Timer? _autosave;
   bool _dirty = false;
+  bool _disposed = false;
   final Random _random = Random();
 
   ExamPaper get paper => _paper;
@@ -75,26 +75,36 @@ class ExamComposer extends ChangeNotifier {
     _autosave = Timer(const Duration(milliseconds: 700), flush);
   }
 
-  /// Writes pending changes immediately.
+  /// Writes pending changes immediately. A paper is stored in
+  /// «أسئلتي المحفوظة» from its first edit; every later write bumps its
+  /// revision.
   Future<void> flush() async {
     _autosave?.cancel();
     if (!_dirty) return;
     _dirty = false;
-    final id = _savedId;
-    if (id != null) {
-      final existing = _app.savedExam(id);
-      final now = DateTime.now();
-      _app.upsertExam(SavedExam(
-        id: id,
-        title: _title,
-        createdAt: existing?.createdAt ?? now,
-        updatedAt: now,
-        paper: _paper,
-      ));
-    } else {
-      await _app.examStore.writeDraft(jsonEncode(_paper.toJson()));
+    final firstSave = _savedId == null;
+    final id = _savedId ??= AppState.newId();
+    final existing = _app.savedExam(id);
+    final now = DateTime.now();
+    _app.upsertExam(SavedExam(
+      id: id,
+      title: _title,
+      createdAt: existing?.createdAt ?? now,
+      updatedAt: now,
+      paper: _paper,
+      revision: (existing?.revision ?? 0) + 1,
+    ));
+    if (firstSave) {
+      await _app.examStore.clearDraft();
+      if (!_disposed) notifyListeners();
     }
   }
+
+  /// Revision of the stored copy (0 before the first save).
+  int get revision => _savedId == null ? 0 : (_app.savedExam(_savedId!)?.revision ?? 0);
+
+  /// Time of the last automatic save, if any.
+  DateTime? get lastSavedAt => _savedId == null ? null : _app.savedExam(_savedId!)?.updatedAt;
 
   void undo() {
     if (_undo.isEmpty) return;
@@ -115,7 +125,7 @@ class ExamComposer extends ChangeNotifier {
     _dirty = true;
     await flush();
     await _app.examStore.clearDraft();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   String _defaultTitle() {
@@ -292,6 +302,7 @@ class ExamComposer extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     if (_dirty) {
       unawaited(flush());
     }

@@ -1,0 +1,279 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:archive/archive.dart';
+import 'package:first_int/data/docx/exam_docx_builder.dart';
+import 'package:first_int/data/docx/plan_docx_builder.dart';
+import 'package:first_int/data/docx/print_document_docx.dart';
+import 'package:first_int/data/local/auto_backup.dart';
+import 'package:first_int/data/local/stores.dart';
+import 'package:first_int/domain/models/curriculum.dart';
+import 'package:first_int/domain/models/exam.dart';
+import 'package:first_int/domain/models/plan.dart';
+import 'package:first_int/domain/models/print_document.dart';
+import 'package:first_int/domain/models/progress.dart';
+import 'package:first_int/domain/models/saved_exam.dart';
+import 'package:first_int/domain/services/print_plans.dart';
+import 'package:first_int/presentation/state/app_state.dart';
+import 'package:first_int/presentation/state/exam_composer.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Map<String, dynamic> _json(String name) =>
+    jsonDecode(File('assets/content/$name').readAsStringSync()) as Map<String, dynamic>;
+
+String _documentXml(List<int> docx) {
+  final archive = ZipDecoder().decodeBytes(docx);
+  final file = archive.files.firstWhere((f) => f.name == 'word/document.xml');
+  return utf8.decode(file.content as List<int>);
+}
+
+void main() {
+  late Curriculum curriculum;
+  late ExamBank bank;
+  late PlanBook plans;
+
+  AppState newApp([KeyValueStore? kv]) => AppState(
+        curriculum: curriculum,
+        examBank: bank,
+        plans: plans,
+        storage: kv ?? MemoryKeyValueStore(),
+      );
+
+  setUpAll(() {
+    curriculum = Curriculum.fromJson(
+      curriculum: _json('curriculum.json'),
+      glossary: _json('glossary.json'),
+      grammar: _json('grammar.json'),
+    );
+    bank = ExamBank.fromJson(_json('exam_bank.json'));
+    plans = PlanBook.fromJson(_json('plans.json'));
+    Directory('build/samples').createSync(recursive: true);
+  });
+
+  group('term and bookmarks', () {
+    test('progress keeps term, unit bookmarks and auto-backup flag', () {
+      const progress = StudyProgress(activeTerm: 2, bookmarkedUnits: <int>{3, 6}, autoBackup: true);
+      final back = StudyProgress.fromJson(jsonDecode(jsonEncode(progress.toJson())) as Map<String, dynamic>);
+      expect(back.activeTerm, 2);
+      expect(back.bookmarkedUnits, <int>{3, 6});
+      expect(back.autoBackup, isTrue);
+      expect(StudyProgress.fromJson(const <String, dynamic>{}).activeTerm, 1);
+    });
+
+    test('active term selects units 1–4 or 5–8', () {
+      final app = newApp();
+      expect(app.termUnitNumbers, <int>[1, 2, 3, 4]);
+      app.setActiveTerm(2);
+      expect(app.termUnitNumbers, <int>[5, 6, 7, 8]);
+      expect(app.termRange(2), 'الوحدات 5 – 8');
+      app.toggleUnitBookmark(6);
+      expect(app.isUnitBookmarked(6), isTrue);
+      app.toggleUnitBookmark(6);
+      expect(app.isUnitBookmarked(6), isFalse);
+    });
+
+    test('text scale steps are clamped', () {
+      final app = newApp();
+      for (var i = 0; i < 20; i++) {
+        app.adjustTextScale(0.08);
+      }
+      expect(app.textScale, AppState.maxTextScale);
+      for (var i = 0; i < 20; i++) {
+        app.adjustTextScale(-0.08);
+      }
+      expect(app.textScale, AppState.minTextScale);
+    });
+  });
+
+  group('saved papers', () {
+    test('composer autosaves from the first edit and bumps the revision', () async {
+      final app = newApp();
+      final composer = ExamComposer.fromTemplate(app, bank.template('final')!, units: <int>[1, 2]);
+      expect(composer.revision, 0);
+      composer.generate();
+      await composer.flush();
+      expect(app.savedExams, hasLength(1));
+      expect(composer.revision, 1);
+      expect(composer.lastSavedAt, isNotNull);
+      composer.updateStyle(composer.paper.style.copyWith(lineSpacing: 1.5));
+      await composer.flush();
+      expect(app.savedExams, hasLength(1));
+      expect(app.savedExams.first.revision, 2);
+      expect(app.savedExams.first.paper.style.lineSpacing, 1.5);
+      composer.dispose();
+    });
+
+    test('backup merge keeps newer copies, replace swaps everything', () {
+      final app = newApp();
+      final t0 = DateTime(2026, 1, 1);
+      final paper = bank.template('final')!.paper;
+      SavedExam exam(String id, DateTime at, [String title = '']) =>
+          SavedExam(id: id, title: title, createdAt: t0, updatedAt: at, paper: paper);
+      app
+        ..upsertExam(exam('a', t0, 'old A'))
+        ..upsertExam(exam('b', t0.add(const Duration(days: 5)), 'local B'));
+
+      final other = newApp()
+        ..upsertExam(exam('a', t0.add(const Duration(days: 1)), 'new A'))
+        ..upsertExam(exam('b', t0, 'stale B'))
+        ..upsertExam(exam('c', t0, 'C'));
+      final backup = AppState.parseBackup(other.exportBackup());
+      expect(backup, isNotNull);
+      expect(backup!.exams, hasLength(3));
+
+      final merged = app.applyBackup(backup, replace: false);
+      expect((merged.added, merged.updated, merged.skipped), (1, 1, 1));
+      expect(app.savedExam('a')!.title, 'new A');
+      expect(app.savedExam('b')!.title, 'local B');
+
+      final replaced = newApp()..upsertExam(exam('z', t0));
+      final result = replaced.applyBackup(backup, replace: true);
+      expect(result.added, 3);
+      expect(replaced.savedExam('z'), isNull);
+
+      expect(AppState.parseBackup('{"app":"other"}'), isNull);
+      expect(AppState.parseBackup('not json'), isNull);
+    });
+
+    test('rename and saved timestamp format', () {
+      final app = newApp();
+      final paper = bank.template('final')!.paper;
+      app.upsertExam(SavedExam(id: 'x', title: '', createdAt: DateTime(2026), updatedAt: DateTime(2026), paper: paper));
+      expect(app.savedExam('x')!.displayTitle, contains(paper.header.examTitle));
+      app.renameExam('x', '  Mid-year  ');
+      expect(app.savedExam('x')!.displayTitle, 'Mid-year');
+      expect(formatSavedTimestamp(DateTime(2026, 3, 7, 9, 5)), '2026/03/07 • 09:05');
+    });
+  });
+
+  group('exam spacing', () {
+    test('style spacing round-trips and is clamped', () {
+      const style = ExamStyle(lineSpacing: 1.5, itemSpacingPt: 6, questionSpacingPt: 12);
+      final back = ExamStyle.fromJson(jsonDecode(jsonEncode(style.toJson())) as Map<String, dynamic>);
+      expect(back.lineSpacing, 1.5);
+      expect(back.itemSpacingPt, 6);
+      expect(back.questionSpacingPt, 12);
+      expect(back.isCompactSpacing, isFalse);
+      expect(back.compactSpacing().isCompactSpacing, isTrue);
+      final clamped = ExamStyle.fromJson(const <String, dynamic>{'lineSpacing': 9, 'itemSpacingPt': -3});
+      expect(clamped.lineSpacing, ExamStyle.maxLineSpacing);
+      expect(clamped.itemSpacingPt, 0);
+      expect(ExamStyle.fromJson(const <String, dynamic>{}).isCompactSpacing, isTrue);
+    });
+
+    test('docx uses the chosen line spacing', () {
+      final paper = bank.template('final')!.paper;
+      final compact = _documentXml(ExamDocxBuilder.build(paper));
+      expect(compact, contains('w:line="240"'));
+      final airy = paper.copyWith(style: paper.style.copyWith(lineSpacing: 1.5, itemSpacingPt: 6));
+      final bytes = ExamDocxBuilder.build(airy);
+      expect(_documentXml(bytes), contains('w:line="360"'));
+      File('build/samples/exam_spaced.docx').writeAsBytesSync(bytes);
+    });
+  });
+
+  group('plans', () {
+    test('sheet settings round-trip and hide sections in Word', () {
+      const sheet = PlanSheetSettings(fontSizePt: 12, showHomework: false, showSignatures: false, pageFrame: true);
+      final back = PlanSheetSettings.fromJson(jsonDecode(jsonEncode(sheet.toJson())) as Map<String, dynamic>);
+      expect(back.fontSizePt, 12);
+      expect(back.showHomework, isFalse);
+      expect(back.pageFrame, isTrue);
+      expect(PlanSheetSettings.fromJson(const <String, dynamic>{'fontSizePt': 40}).fontSizePt,
+          PlanSheetSettings.maxFontSize);
+
+      final daily = plans.daily.take(2).toList();
+      final full = _documentXml(PlanDocxBuilder.daily(daily, const PlanHeader()));
+      expect(full, contains('الواجب البيتي'));
+      expect(full, contains('توقيع المدرس'));
+      final bytes = PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
+      final trimmed = _documentXml(bytes);
+      expect(trimmed, isNot(contains('الواجب البيتي')));
+      expect(trimmed, isNot(contains('توقيع المدرس')));
+      expect(trimmed, contains('w:pgBorders'));
+      expect(trimmed, contains('w:sz w:val="24"'));
+      File('build/samples/daily_plans_sheet.docx').writeAsBytesSync(bytes);
+    });
+
+    test('plan state keeps sheet settings; reset all keeps header', () {
+      final app = newApp();
+      app
+        ..setPlanHeader(const PlanHeader(school: 'S'))
+        ..setPlanSheet(const PlanSheetSettings(watermark: true));
+      final plan = plans.daily.first;
+      app.savePlan(plan.copyWith(homework: 'edited'));
+      expect(app.editedPlanCount, 1);
+      app.resetAllPlans();
+      expect(app.editedPlanCount, 0);
+      expect(app.planState.header.school, 'S');
+      expect(app.planState.sheet.watermark, isTrue);
+      final restored = StudyPlanState.fromJson(
+          jsonDecode(StudyPlanStore.encode(app.planState)) as Map<String, dynamic>);
+      expect(restored.sheet.watermark, isTrue);
+    });
+  });
+
+  group('auto backup', () {
+    test('keeps only the newest snapshots per kind', () async {
+      final dir = Directory.systemTemp.createTempSync('first_int_backup');
+      var t = DateTime(2026, 5, 1, 8);
+      final service = AutoBackupService(
+        directory: dir,
+        enabled: true,
+        maxPerKind: 3,
+        clock: () => t = t.add(const Duration(seconds: 1)),
+      );
+      for (var i = 0; i < 6; i++) {
+        await service.snapshot(AutoBackupService.examsKind, '{"n":$i}');
+      }
+      await service.snapshot(AutoBackupService.plansKind, '{}');
+      final exams = await service.list(AutoBackupService.examsKind);
+      expect(exams, hasLength(3));
+      expect(exams.first.readAsStringSync(), '{"n":5}');
+      expect(await service.list(AutoBackupService.plansKind), hasLength(1));
+
+      final off = AutoBackupService(directory: dir);
+      await off.snapshot('other', '{}');
+      expect(await off.list('other'), isEmpty);
+      dir.deleteSync(recursive: true);
+    });
+  });
+
+  group('print documents', () {
+    test('student summary follows the paper order and exports to Word', () {
+      final doc = PrintPlans.studentQuestions(curriculum: curriculum, bank: bank, units: <int>[1, 2]);
+      expect(doc.sections.map((s) => s.heading), hasLength(2));
+      expect(doc.itemCount, greaterThan(20));
+      final noAnswers = _documentXml(PrintDocumentDocx.build(doc, const PrintOptions(showAnswers: false)));
+      expect(noAnswers, isNot(contains('Answer:')));
+      final bytes = PrintDocumentDocx.build(doc, const PrintOptions(compact: true, bodySizePt: 12));
+      final xml = _documentXml(bytes);
+      expect(xml, contains('Answer:'));
+      expect(xml, contains('w:sz w:val="24"'));
+      File('build/samples/student_summary_units_1-2.docx').writeAsBytesSync(bytes);
+
+      final grammarOnly = PrintPlans.studentQuestions(
+          curriculum: curriculum, bank: bank, units: <int>[1], sources: <ExamSource>{ExamSource.grammar});
+      expect(grammarOnly.itemCount, greaterThan(0));
+      expect(grammarOnly.itemCount, lessThan(doc.itemCount));
+    });
+
+    test('grammar summary and textbook solutions', () {
+      final grammar = PrintPlans.grammarSummary(curriculum: curriculum, units: <int>[1, 2, 3]);
+      expect(grammar.isEmpty, isFalse);
+      File('build/samples/grammar_summary.docx')
+          .writeAsBytesSync(PrintDocumentDocx.build(grammar, const PrintOptions()));
+
+      var total = 0;
+      for (final unit in curriculum.units) {
+        final solutions = PrintPlans.unitSolutions(unit);
+        total += solutions.itemCount;
+      }
+      expect(total, greaterThan(50));
+      final unit1 = PrintPlans.unitSolutions(curriculum.unit(1)!);
+      File('build/samples/unit_1_solutions.docx')
+          .writeAsBytesSync(PrintDocumentDocx.build(unit1, const PrintOptions()));
+      expect(PrintPlans.reviewQuestions(bank, 1), isNotEmpty);
+    });
+  });
+}

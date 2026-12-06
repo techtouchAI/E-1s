@@ -15,6 +15,7 @@ import '../widgets/snack.dart';
 import 'exam_composer_screen.dart';
 import 'glossary_screen.dart';
 import 'lesson_screen.dart';
+import 'unit_screen.dart';
 
 /// «محفوظاتي»: saved exam papers, bookmarked lessons and saved words.
 class SavedScreen extends StatelessWidget {
@@ -35,8 +36,65 @@ class SavedScreen extends StatelessWidget {
     final app = AppScope.read(context);
     final text = await FileExporter.openText();
     if (text == null || !context.mounted) return;
-    final count = app.importBackup(text);
-    showSnack(context, count < 0 ? 'الملف ليس نسخة احتياطية من 1st Int' : 'تم الاستيراد: $count ورقة جديدة');
+    final backup = AppState.parseBackup(text);
+    if (backup == null) {
+      showSnack(context, 'الملف ليس نسخة احتياطية من 1st Int');
+      return;
+    }
+    final exported = backup.exportedAt == null ? '' : '\nتاريخ النسخة: ${formatSavedTimestamp(backup.exportedAt!)}';
+    final replace = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('استعادة نسخة احتياطية'),
+        content: Text(
+          'تحتوي النسخة على ${backup.exams.length} ورقة أسئلة'
+          '${backup.plans == null ? '' : ' و${backup.plans!.edited.length} خطة معدّلة'}.$exported\n\n'
+          '«دمج»: يضيف الأوراق الجديدة ويحدّث الأقدم فقط، ويبقي أوراقك الحالية.\n'
+          '«استبدال»: يحذف الأوراق والخطط الحالية ويضع محتوى النسخة بدلها.',
+        ),
+        actions: <Widget>[
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
+          OutlinedButton(onPressed: () => Navigator.pop(context, true), child: const Text('استبدال')),
+          FilledButton(onPressed: () => Navigator.pop(context, false), child: const Text('دمج')),
+        ],
+      ),
+    );
+    if (replace == null || !context.mounted) return;
+    final result = app.applyBackup(backup, replace: replace);
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('تمت الاستعادة'),
+        content: Text(replace
+            ? 'تم استبدال المحفوظات بـ ${result.added} ورقة من النسخة.'
+            : 'جديدة: ${result.added}\nمحدّثة: ${result.updated}\nبلا تغيير: ${result.skipped}'),
+        actions: <Widget>[
+          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('حسناً')),
+        ],
+      ),
+    );
+  }
+
+  static Future<void> renameExam(BuildContext context, SavedExam exam) async {
+    final app = AppScope.read(context);
+    final controller = TextEditingController(text: exam.title);
+    final title = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('إعادة تسمية الورقة'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(labelText: 'اسم الورقة', hintText: exam.displayTitle),
+        ),
+        actions: <Widget>[
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
+          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('حفظ')),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (title != null) app.renameExam(exam.id, title);
   }
 
   @override
@@ -51,13 +109,13 @@ class SavedScreen extends StatelessWidget {
               onSelected: (v) => v == 'export' ? exportBackup(context) : importBackup(context),
               itemBuilder: (context) => const <PopupMenuEntry<String>>[
                 PopupMenuItem<String>(value: 'export', child: Text('تصدير نسخة احتياطية')),
-                PopupMenuItem<String>(value: 'import', child: Text('استيراد نسخة احتياطية')),
+                PopupMenuItem<String>(value: 'import', child: Text('استعادة نسخة احتياطية (دمج أو استبدال)')),
               ],
             ),
           ],
           bottom: const TabBar(tabs: <Widget>[
             Tab(text: 'أوراق الأسئلة'),
-            Tab(text: 'الدروس'),
+            Tab(text: 'الوحدات والدروس'),
             Tab(text: 'الكلمات'),
           ]),
         ),
@@ -93,10 +151,19 @@ class _ExamsTab extends StatelessWidget {
     }
     return ListView.builder(
       padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 96),
-      itemCount: exams.length,
+      itemCount: exams.length + 1,
       itemBuilder: (context, i) => AppPage(
         maxWidth: AppLayout.readingMaxWidth,
-        child: _ExamTile(exam: exams[i]),
+        child: i == 0
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: Text(
+                  'أسئلتي المحفوظة: ${exams.length} ورقة • تُحفظ أوراق المولّد تلقائياً عند كل تعديل'
+                  '${app.autoBackupEnabled ? ' • النسخ الاحتياطي التلقائي مفعّل' : ''}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              )
+            : _ExamTile(exam: exams[i - 1]),
       ),
     );
   }
@@ -110,26 +177,33 @@ class _ExamTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.read(context);
-    final updated = exam.updatedAt;
-    final date = '${updated.year}/${updated.month}/${updated.day}';
     return Card(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: ListTile(
         leading: const Icon(Icons.description_outlined),
-        title: Text(exam.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-        subtitle: Text('${exam.unitsLabel} • ${exam.paper.totalDegree} درجة • $date'),
+        title: Text(exam.displayTitle, maxLines: 2, overflow: TextOverflow.ellipsis),
+        subtitle: Text(
+          '${exam.unitsLabel} • ${exam.paper.totalDegree} درجة\n'
+          'النسخة ${exam.revision} • آخر حفظ تلقائي: ${formatSavedTimestamp(exam.updatedAt)}',
+        ),
+        isThreeLine: true,
         onTap: () => ExamComposerScreen.openSaved(context, exam),
         trailing: PopupMenuButton<String>(
           onSelected: (v) async {
             switch (v) {
+              case 'open':
+                await ExamComposerScreen.openSaved(context, exam);
+              case 'rename':
+                await SavedScreen.renameExam(context, exam);
               case 'duplicate':
                 app.duplicateExam(exam);
+                if (context.mounted) showSnack(context, 'تم إنشاء نسخة من الورقة');
               case 'delete':
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('حذف الورقة؟'),
-                    content: Text(exam.title),
+                    content: Text(exam.displayTitle),
                     actions: <Widget>[
                       TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('إلغاء')),
                       FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('حذف')),
@@ -143,10 +217,13 @@ class _ExamTile extends StatelessWidget {
             }
           },
           itemBuilder: (context) => <PopupMenuEntry<String>>[
+            const PopupMenuItem<String>(value: 'open', child: Text('فتح وتعديل')),
+            const PopupMenuDivider(),
             for (final a in ExamExportAction.values)
               PopupMenuItem<String>(value: a.name, child: Text(a.label)),
             const PopupMenuDivider(),
             const PopupMenuItem<String>(value: 'duplicate', child: Text('نسخ الورقة')),
+            const PopupMenuItem<String>(value: 'rename', child: Text('إعادة تسمية')),
             const PopupMenuItem<String>(value: 'delete', child: Text('حذف')),
           ],
         ),
@@ -166,16 +243,35 @@ class _LessonsTab extends StatelessWidget {
         for (final lesson in unit.lessons)
           if (app.isBookmarked(lesson.id)) (id: lesson.id, title: lesson.displayTitle, unit: unit.number),
     ];
-    if (lessons.isEmpty) {
+    final units = app.curriculum.units.where((u) => app.isUnitBookmarked(u.number)).toList();
+    if (lessons.isEmpty && units.isEmpty) {
       return const EmptyState(
         icon: Icons.bookmark_border,
-        title: 'لا توجد دروس مفضلة',
-        message: 'اضغط على أيقونة الإشارة المرجعية في أي درس لإضافته هنا.',
+        title: 'لا توجد وحدات أو دروس مفضلة',
+        message: 'اضغط على أيقونة الإشارة المرجعية في أي وحدة أو درس لإضافته هنا.',
       );
     }
     return ListView(
       padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 96),
       children: <Widget>[
+        for (final u in units)
+          AppPage(
+            maxWidth: AppLayout.readingMaxWidth,
+            child: Card(
+              margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: ListTile(
+                leading: const Icon(Icons.collections_bookmark_outlined),
+                title: EnglishText(u.displayTitle, textAlign: TextAlign.right),
+                subtitle: Text('${AppState.termName(u.term)} • ${(app.unitProgress(u) * 100).round()}٪ منجز'),
+                trailing: IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: 'إزالة',
+                  onPressed: () => app.toggleUnitBookmark(u.number),
+                ),
+                onTap: () => UnitScreen.open(context, u.number),
+              ),
+            ),
+          ),
         for (final l in lessons)
           AppPage(
             maxWidth: AppLayout.readingMaxWidth,

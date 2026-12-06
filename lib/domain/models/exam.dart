@@ -369,27 +369,77 @@ class ExamQuestion {
 }
 
 class ExamStyle {
-  const ExamStyle({this.font = ExamFont.timesNewRoman, this.bodySizePt = 11.5});
+  const ExamStyle({
+    this.font = ExamFont.timesNewRoman,
+    this.bodySizePt = 11.5,
+    this.lineSpacing = 1.0,
+    this.itemSpacingPt = 0,
+    this.questionSpacingPt = 0,
+  });
 
   factory ExamStyle.fromJson(Map<String, dynamic> json) => ExamStyle(
         font: ExamFont.fromId(json['font'] as String?),
         bodySizePt:
             ((json['bodySizePt'] as num?) ?? 11.5).clamp(9, 16).toDouble(),
+        lineSpacing: ((json['lineSpacing'] as num?) ?? 1.0).clamp(minLineSpacing, maxLineSpacing).toDouble(),
+        itemSpacingPt: ((json['itemSpacingPt'] as num?) ?? 0).clamp(0, maxItemSpacing).toDouble(),
+        questionSpacingPt:
+            ((json['questionSpacingPt'] as num?) ?? 0).clamp(0, maxQuestionSpacing).toDouble(),
       );
+
+  static const double minLineSpacing = 1.0;
+  static const double maxLineSpacing = 2.0;
+  static const double maxItemSpacing = 12;
+  static const double maxQuestionSpacing = 24;
 
   final ExamFont font;
 
   /// Body size in points; the reference file uses 11.5 pt (`w:sz="23"`).
   final double bodySizePt;
 
-  ExamStyle copyWith({ExamFont? font, double? bodySizePt}) => ExamStyle(
+  /// «تباعد الأسطر»: multiple of single line spacing (Word `w:line`/240).
+  final double lineSpacing;
+
+  /// «المسافة بين الفقرات»: extra space after every numbered item, in pt.
+  final double itemSpacingPt;
+
+  /// «المسافة بين الأسئلة»: extra space at every separator, in pt.
+  final double questionSpacingPt;
+
+  /// True when the spacing matches the reference paper (compact).
+  bool get isCompactSpacing => lineSpacing == 1.0 && itemSpacingPt == 0 && questionSpacingPt == 0;
+
+  /// Word line value (`240` = single).
+  int get wordLine => (240 * lineSpacing).round();
+
+  /// Extra twips after items / around separators.
+  int get itemExtraTwips => (itemSpacingPt * 20).round();
+  int get questionExtraTwips => (questionSpacingPt * 20).round();
+
+  ExamStyle copyWith({
+    ExamFont? font,
+    double? bodySizePt,
+    double? lineSpacing,
+    double? itemSpacingPt,
+    double? questionSpacingPt,
+  }) =>
+      ExamStyle(
         font: font ?? this.font,
         bodySizePt: bodySizePt ?? this.bodySizePt,
+        lineSpacing: lineSpacing ?? this.lineSpacing,
+        itemSpacingPt: itemSpacingPt ?? this.itemSpacingPt,
+        questionSpacingPt: questionSpacingPt ?? this.questionSpacingPt,
       );
+
+  /// «استعادة التباعد المضغوط».
+  ExamStyle compactSpacing() => copyWith(lineSpacing: 1.0, itemSpacingPt: 0, questionSpacingPt: 0);
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'font': font.wordName,
         'bodySizePt': bodySizePt,
+        'lineSpacing': lineSpacing,
+        'itemSpacingPt': itemSpacingPt,
+        'questionSpacingPt': questionSpacingPt,
       };
 }
 

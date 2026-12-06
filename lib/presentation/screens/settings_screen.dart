@@ -31,6 +31,19 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
+                SectionHeader(title: 'الفصل الدراسي الحالي', subtitle: app.termRange(app.activeTerm)),
+                SegmentedButton<int>(
+                  segments: const <ButtonSegment<int>>[
+                    ButtonSegment<int>(value: 1, label: Text('الفصل الأول')),
+                    ButtonSegment<int>(value: 2, label: Text('الفصل الثاني')),
+                  ],
+                  selected: <int>{app.activeTerm},
+                  onSelectionChanged: (s) => app.setActiveTerm(s.first),
+                ),
+                const SizedBox(height: 4),
+                Text('يحدّد وحدات الصفحة الرئيسية والاختبارات والبحث والملخصات افتراضياً.',
+                    style: theme.textTheme.bodySmall),
+                const SizedBox(height: AppSpacing.lg),
                 const SectionHeader(title: 'المظهر'),
                 SegmentedButton<ThemeMode>(
                   segments: const <ButtonSegment<ThemeMode>>[
@@ -55,8 +68,8 @@ class SettingsScreen extends StatelessWidget {
                 Text('حجم النص: ${(p.textScale * 100).round()}%', style: theme.textTheme.titleSmall),
                 Slider(
                   value: p.textScale,
-                  min: 0.85,
-                  max: 1.4,
+                  min: AppState.minTextScale,
+                  max: AppState.maxTextScale,
                   divisions: 11,
                   onChanged: app.setTextScale,
                 ),
@@ -92,6 +105,17 @@ class SettingsScreen extends StatelessWidget {
                 ],
                 const SizedBox(height: AppSpacing.lg),
                 const SectionHeader(title: 'البيانات'),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.backup_outlined),
+                  title: const Text('النسخ الاحتياطي التلقائي'),
+                  subtitle: Text(app.backups.directory == null
+                      ? 'غير متاح على هذا الجهاز'
+                      : 'يحفظ نسخة عند كل تعديل على الأوراق أو الخطط، ويبقي آخر ${app.backups.maxPerKind} نسخ من كل نوع '
+                          'في مجلد «1st Int backups» داخل المستندات'),
+                  value: app.autoBackupEnabled,
+                  onChanged: app.backups.directory == null ? null : app.setAutoBackup,
+                ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.upload_file),
@@ -102,7 +126,8 @@ class SettingsScreen extends StatelessWidget {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.download),
-                  title: const Text('استيراد نسخة احتياطية'),
+                  title: const Text('استعادة نسخة احتياطية'),
+                  subtitle: const Text('دمج مع المحفوظات الحالية أو استبدالها'),
                   onTap: () => SavedScreen.importBackup(context),
                 ),
                 ListTile(

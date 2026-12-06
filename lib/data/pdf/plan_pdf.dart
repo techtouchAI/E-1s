@@ -27,9 +27,59 @@ abstract final class PlanPdf {
         ),
       );
 
-  static Future<Uint8List> daily(List<LessonPlan> plans, PlanHeader header) async {
+  /// Page frame and diagonal watermark from the sheet settings.
+  static pw.PageTheme _pageTheme(
+    PdfPageFormat format,
+    PlanSheetSettings sheet,
+    String watermark,
+    pw.ThemeData theme,
+  ) =>
+      pw.PageTheme(
+        pageFormat: format,
+        textDirection: pw.TextDirection.rtl,
+        theme: theme,
+        buildBackground: (context) => pw.FullPage(
+          ignoreMargins: true,
+          child: pw.Container(
+            margin: const pw.EdgeInsets.all(16),
+            alignment: pw.Alignment.center,
+            decoration: sheet.pageFrame
+                ? pw.BoxDecoration(border: pw.Border.all(color: _frame, width: 1.4))
+                : null,
+            child: sheet.watermark && watermark.trim().isNotEmpty
+                ? pw.Transform.rotate(
+                    angle: 0.6,
+                    child: pw.Text(
+                      watermark.trim(),
+                      textDirection: pw.TextDirection.rtl,
+                      style: pw.TextStyle(
+                        fontSize: 54,
+                        color: _watermarkColor,
+                        font: theme.defaultTextStyle.fontBold,
+                      ),
+                    ),
+                  )
+                : null,
+          ),
+        ),
+      );
+
+  static const PdfColor _frame = PdfColor.fromInt(0xFF154C79);
+  static const PdfColor _watermarkColor = PdfColor.fromInt(0xFFE8EEF4);
+
+  static String _watermarkText(PlanHeader header) {
+    if (header.teacher.trim().isNotEmpty) return header.teacher.trim();
+    if (header.school.trim().isNotEmpty) return header.school.trim();
+    return '1st Int';
+  }
+
+  static Future<Uint8List> daily(
+    List<LessonPlan> plans,
+    PlanHeader header, {
+    PlanSheetSettings sheet = const PlanSheetSettings(),
+  }) async {
     final (regular, bold, latin) = await _fonts();
-    final body = pw.TextStyle(font: regular, fontSize: 10.5, fontFallback: <pw.Font>[latin]);
+    final body = pw.TextStyle(font: regular, fontSize: sheet.fontSizePt, fontFallback: <pw.Font>[latin]);
     final strong = body.copyWith(font: bold);
     final doc = pw.Document(author: '1st Int', title: 'الخطة اليومية');
     for (final plan in plans) {
@@ -38,10 +88,12 @@ abstract final class PlanPdf {
             _cell(value, body),
           ]);
       doc.addPage(pw.MultiPage(
-        pageFormat: PdfPageFormat.a4.copyWith(
-          marginLeft: 30, marginRight: 30, marginTop: 30, marginBottom: 30),
-        textDirection: pw.TextDirection.rtl,
-        theme: pw.ThemeData.withFont(base: regular, bold: bold, fontFallback: <pw.Font>[latin]),
+        pageTheme: _pageTheme(
+          PdfPageFormat.a4.copyWith(marginLeft: 30, marginRight: 30, marginTop: 30, marginBottom: 30),
+          sheet,
+          _watermarkText(header),
+          pw.ThemeData.withFont(base: regular, bold: bold, fontFallback: <pw.Font>[latin]),
+        ),
         build: (_) => <pw.Widget>[
           pw.Center(
             child: pw.Text('الخطة اليومية لمادة اللغة الإنكليزية',
@@ -73,9 +125,10 @@ abstract final class PlanPdf {
             children: <pw.TableRow>[
               row('الموضوع', '${plan.title}${plan.pages.isEmpty ? '' : '  (${plan.pages})'}'),
               row('الأهداف السلوكية', plan.objectives.map((o) => '• $o').join('\n')),
-              if (plan.vocabulary.isNotEmpty) row('المفردات', plan.vocabulary.join(' – ')),
-              if (plan.structures.isNotEmpty) row('التراكيب اللغوية', plan.structures.join('\n')),
-              row('الوسائل التعليمية', plan.aids.join('، ')),
+              if (sheet.showVocabulary && plan.vocabulary.isNotEmpty) row('المفردات', plan.vocabulary.join(' – ')),
+              if (sheet.showStructures && plan.structures.isNotEmpty)
+                row('التراكيب اللغوية', plan.structures.join('\n')),
+              if (sheet.showAids) row('الوسائل التعليمية', plan.aids.join('، ')),
             ],
           ),
           pw.SizedBox(height: 6),
@@ -101,37 +154,47 @@ abstract final class PlanPdf {
             ],
           ),
           pw.SizedBox(height: 6),
-          pw.Table(
-            border: pw.TableBorder.all(width: 0.6),
-            columnWidths: const <int, pw.TableColumnWidth>{
-              0: pw.FixedColumnWidth(95),
-              1: pw.FlexColumnWidth(),
-            },
-            children: <pw.TableRow>[
-              row('التقويم', plan.assessment),
-              row('الواجب البيتي', plan.homework),
-              if (plan.notes.trim().isNotEmpty) row('ملاحظات', plan.notes),
-            ],
-          ),
-          pw.SizedBox(height: 18),
-          pw.Text('توقيع المدرس: ....................            توقيع المشرف: ....................',
-              style: body, textDirection: pw.TextDirection.rtl),
+          if (sheet.showAssessment || sheet.showHomework || (sheet.showNotes && plan.notes.trim().isNotEmpty))
+            pw.Table(
+              border: pw.TableBorder.all(width: 0.6),
+              columnWidths: const <int, pw.TableColumnWidth>{
+                0: pw.FixedColumnWidth(95),
+                1: pw.FlexColumnWidth(),
+              },
+              children: <pw.TableRow>[
+                if (sheet.showAssessment) row('التقويم', plan.assessment),
+                if (sheet.showHomework) row('الواجب البيتي', plan.homework),
+                if (sheet.showNotes && plan.notes.trim().isNotEmpty) row('ملاحظات', plan.notes),
+              ],
+            ),
+          if (sheet.showSignatures) ...<pw.Widget>[
+            pw.SizedBox(height: 18),
+            pw.Text('توقيع المدرس: ....................            توقيع المشرف: ....................',
+                style: body, textDirection: pw.TextDirection.rtl),
+          ],
         ],
       ));
     }
     return doc.save();
   }
 
-  static Future<Uint8List> annual(List<AnnualMonth> months, PlanHeader header, List<String> notes) async {
+  static Future<Uint8List> annual(
+    List<AnnualMonth> months,
+    PlanHeader header,
+    List<String> notes, {
+    PlanSheetSettings sheet = const PlanSheetSettings(),
+  }) async {
     final (regular, bold, latin) = await _fonts();
-    final body = pw.TextStyle(font: regular, fontSize: 9.5, fontFallback: <pw.Font>[latin]);
+    final body = pw.TextStyle(font: regular, fontSize: sheet.fontSizePt - 1, fontFallback: <pw.Font>[latin]);
     final strong = body.copyWith(font: bold);
     final doc = pw.Document(author: '1st Int', title: 'الخطة السنوية');
     doc.addPage(pw.MultiPage(
-      pageFormat: PdfPageFormat.a4.landscape.copyWith(
-          marginLeft: 28, marginRight: 28, marginTop: 28, marginBottom: 28),
-      textDirection: pw.TextDirection.rtl,
-      theme: pw.ThemeData.withFont(base: regular, bold: bold, fontFallback: <pw.Font>[latin]),
+      pageTheme: _pageTheme(
+        PdfPageFormat.a4.landscape.copyWith(marginLeft: 28, marginRight: 28, marginTop: 28, marginBottom: 28),
+        sheet,
+        _watermarkText(header),
+        pw.ThemeData.withFont(base: regular, bold: bold, fontFallback: <pw.Font>[latin]),
+      ),
       build: (_) => <pw.Widget>[
         pw.Center(
           child: pw.Text('الخطة السنوية لمادة اللغة الإنكليزية — الصف الأول المتوسط',

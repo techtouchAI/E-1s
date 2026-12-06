@@ -1,8 +1,12 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 
+import '../../data/local/auto_backup.dart';
 import '../../data/local/content_loader.dart';
 import '../../data/local/stores.dart';
 import '../../domain/models/curriculum.dart';
@@ -18,13 +22,16 @@ class AppState extends ChangeNotifier {
     required this.examBank,
     required this.plans,
     required KeyValueStore storage,
+    AutoBackupService? backups,
   })  : _progressStore = ProgressStore(storage),
         examStore = SavedExamStore(storage),
         _planStore = StudyPlanStore(storage),
+        backups = backups ?? AutoBackupService.disabled(),
         searchEngine = CurriculumSearchEngine(curriculum) {
     _progress = _progressStore.read();
     _savedExams = examStore.read();
     _planState = _planStore.read();
+    this.backups.enabled = _progress.autoBackup;
   }
 
   static Future<AppState> bootstrap() async {
@@ -36,7 +43,18 @@ class AppState extends ChangeNotifier {
       examBank: content.examBank,
       plans: content.plans,
       storage: await storageFuture,
+      backups: AutoBackupService(directory: await _backupDirectory()),
     );
+  }
+
+  /// `<Documents>/1st Int backups`, or null where unavailable.
+  static Future<Directory?> _backupDirectory() async {
+    try {
+      final docs = await getApplicationDocumentsDirectory();
+      return Directory('${docs.path}${Platform.pathSeparator}1st Int backups');
+    } catch (_) {
+      return null;
+    }
   }
 
   final Curriculum curriculum;
@@ -46,6 +64,7 @@ class AppState extends ChangeNotifier {
   final ProgressStore _progressStore;
   final SavedExamStore examStore;
   final StudyPlanStore _planStore;
+  final AutoBackupService backups;
 
   late StudyProgress _progress;
   late List<SavedExam> _savedExams;
@@ -61,6 +80,34 @@ class AppState extends ChangeNotifier {
   double get textScale => _progress.textScale;
   AppFont get appFont => _progress.appFont;
   bool get needsOnboarding => !_progress.onboardingDone;
+
+  // ------------------------------------------------------------------ term
+  /// «الفصل الدراسي الحالي» (1 or 2).
+  int get activeTerm => _progress.activeTerm;
+
+  static String termName(int term) => term == 2 ? 'الفصل الثاني' : 'الفصل الأول';
+
+  String get termTitle => termName(activeTerm);
+
+  /// `الوحدات 1 – 4` / `الوحدات 5 – 8`.
+  String termRange(int term) {
+    final numbers = unitsOfTerm(term).map((u) => u.number).toList();
+    if (numbers.isEmpty) return '';
+    return 'الوحدات ${numbers.first} – ${numbers.last}';
+  }
+
+  List<Unit> unitsOfTerm(int term) =>
+      curriculum.units.where((u) => u.term == term).toList(growable: false);
+
+  List<Unit> get termUnits => unitsOfTerm(activeTerm);
+
+  List<int> get termUnitNumbers => termUnits.map((u) => u.number).toList(growable: false);
+
+  void setActiveTerm(int term) {
+    final next = term == 2 ? 2 : 1;
+    if (next == activeTerm) return;
+    _update(_progress.copyWith(activeTerm: next));
+  }
 
   void selectNav(int index) {
     if (index == _navIndex) return;
@@ -86,6 +133,19 @@ class AppState extends ChangeNotifier {
   bool isCompleted(String lessonId) => _progress.completedLessons.contains(lessonId);
   bool isBookmarked(String lessonId) => _progress.bookmarkedLessons.contains(lessonId);
   bool isWordBookmarked(String word) => _progress.bookmarkedWords.contains(word);
+  bool isUnitBookmarked(int unit) => _progress.bookmarkedUnits.contains(unit);
+
+  void toggleUnitBookmark(int unit) {
+    final set = Set<int>.of(_progress.bookmarkedUnits);
+    if (!set.remove(unit)) set.add(unit);
+    _update(_progress.copyWith(bookmarkedUnits: set));
+  }
+
+  /// Lessons completed in [unit] / all lessons of the term.
+  int completedIn(Iterable<Unit> units) => units.fold<int>(
+      0, (s, u) => s + u.lessons.where((l) => isCompleted(l.id)).length);
+
+  int lessonsIn(Iterable<Unit> units) => units.fold<int>(0, (s, u) => s + u.lessons.length);
 
   void toggleCompleted(String lessonId) {
     final set = Set<String>.of(_progress.completedLessons);
@@ -127,7 +187,41 @@ class AppState extends ChangeNotifier {
 
   // --------------------------------------------------------------- settings
   void setThemeMode(ThemeMode mode) => _update(_progress.copyWith(themeMode: mode));
-  void setTextScale(double scale) => _update(_progress.copyWith(textScale: scale));
+  void setTextScale(double scale) =>
+      _update(_progress.copyWith(textScale: scale.clamp(minTextScale, maxTextScale).toDouble()));
+
+  static const double minTextScale = 0.85;
+  static const double maxTextScale = 1.4;
+
+  /// Step used by the +/- buttons in the app bars.
+  void adjustTextScale(double delta) {
+    final next = ((textScale + delta) * 100).round() / 100;
+    setTextScale(next);
+  }
+
+  /// Teacher and school shown on the home banner and printed on papers.
+  void setTeacherProfile({String? teacherName, String? schoolName}) {
+    var names = List<String>.of(_progress.teacherNames);
+    if (teacherName != null) {
+      if (names.isEmpty) names = <String>['', ''];
+      names[0] = teacherName;
+    }
+    _update(_progress.copyWith(teacherNames: names, schoolName: schoolName));
+  }
+
+  bool get autoBackupEnabled => _progress.autoBackup;
+
+  /// Turns the automatic snapshots on/off; a first snapshot of each kind is
+  /// taken right away when switching on.
+  void setAutoBackup(bool enabled) {
+    backups.enabled = enabled;
+    _update(_progress.copyWith(autoBackup: enabled));
+    if (enabled) {
+      unawaited(backups.snapshot(AutoBackupService.examsKind, exportBackup()));
+      unawaited(backups.snapshot(AutoBackupService.plansKind, exportBackup()));
+    }
+  }
+
   void setAppFont(AppFont font) => _update(_progress.copyWith(appFont: font));
   void completeOnboarding() => _update(_progress.copyWith(onboardingDone: true));
   void markDeveloperInfoSeen() => _update(_progress.copyWith(developerInfoSeen: true));
@@ -155,6 +249,8 @@ class AppState extends ChangeNotifier {
       schoolName: _progress.schoolName,
       teacherNames: _progress.teacherNames,
       academicYear: _progress.academicYear,
+      activeTerm: _progress.activeTerm,
+      autoBackup: _progress.autoBackup,
     ));
   }
 
@@ -187,20 +283,36 @@ class AppState extends ChangeNotifier {
   void upsertExam(SavedExam exam) {
     _savedExams = <SavedExam>[exam, ..._savedExams.where((e) => e.id != exam.id)];
     notifyListeners();
-    examStore.write(_savedExams);
+    _writeExams();
   }
 
   void deleteExam(String id) {
     _savedExams = _savedExams.where((e) => e.id != id).toList();
     notifyListeners();
-    examStore.write(_savedExams);
+    _writeExams();
+  }
+
+  void renameExam(String id, String title) {
+    final index = _savedExams.indexWhere((e) => e.id == id);
+    if (index < 0) return;
+    final next = List<SavedExam>.of(_savedExams);
+    next[index] = next[index].copyWith(title: title.trim());
+    _savedExams = next;
+    notifyListeners();
+    _writeExams();
+  }
+
+  Future<void> _writeExams() async {
+    await examStore.write(_savedExams);
+    // Snapshots use the manual-backup envelope so they restore with the same flow.
+    if (backups.isActive) await backups.snapshot(AutoBackupService.examsKind, exportBackup());
   }
 
   SavedExam duplicateExam(SavedExam source) {
     final now = DateTime.now();
     final copy = SavedExam(
       id: newId(),
-      title: '${source.title} (نسخة)',
+      title: '${source.displayTitle} (نسخة)',
       createdAt: now,
       updatedAt: now,
       paper: source.paper,
@@ -227,10 +339,24 @@ class AppState extends ChangeNotifier {
 
   void setPlanHeader(PlanHeader header) => _setPlanState(_planState.copyWith(header: header));
 
+  void setPlanSheet(PlanSheetSettings sheet) => _setPlanState(_planState.copyWith(sheet: sheet));
+
+  /// «إعادة ضبط الخطط»: drops every edited daily plan (header and sheet
+  /// settings stay).
+  void resetAllPlans() =>
+      _setPlanState(_planState.copyWith(edited: const <String, LessonPlan>{}));
+
+  int get editedPlanCount => _planState.edited.length;
+
   void _setPlanState(StudyPlanState next) {
     _planState = next;
     notifyListeners();
-    _planStore.write(next);
+    unawaited(_writePlans());
+  }
+
+  Future<void> _writePlans() async {
+    await _planStore.write(_planState);
+    if (backups.isActive) await backups.snapshot(AutoBackupService.plansKind, exportBackup());
   }
 
   // ---------------------------------------------------------------- backup
@@ -242,38 +368,95 @@ class AppState extends ChangeNotifier {
         'plans': _planState.toJson(),
       });
 
-  /// Merges a backup produced by [exportBackup]; returns the number of
-  /// exams imported, or -1 when the file is not a 1st Int backup.
-  int importBackup(String raw) {
+  /// Reads a backup produced by [exportBackup]; null when the file is not a
+  /// 1st Int backup.
+  static BackupContents? parseBackup(String raw) {
     try {
       final json = jsonDecode(raw);
-      if (json is! Map<String, dynamic> || json['app'] != '1st Int') return -1;
+      if (json is! Map<String, dynamic> || json['app'] != '1st Int') return null;
       final exams = (json['exams'] as List? ?? const <dynamic>[])
           .whereType<Map<String, dynamic>>()
           .map(SavedExam.fromJson)
           .where((e) => e.id.isNotEmpty)
-          .toList();
-      final known = _savedExams.map((e) => e.id).toSet();
-      _savedExams = <SavedExam>[
-        ...exams.where((e) => !known.contains(e.id)),
-        ..._savedExams,
-      ];
-      examStore.write(_savedExams);
+          .toList(growable: false);
       final plansJson = json['plans'];
-      if (plansJson is Map<String, dynamic>) {
-        final imported = StudyPlanState.fromJson(plansJson);
-        _planState = _planState.copyWith(
-          header: imported.header,
-          edited: <String, LessonPlan>{..._planState.edited, ...imported.edited},
-        );
-        _planStore.write(_planState);
-      }
-      notifyListeners();
-      return exams.where((e) => !known.contains(e.id)).length;
+      return BackupContents(
+        exams: exams,
+        plans: plansJson is Map<String, dynamic> ? StudyPlanState.fromJson(plansJson) : null,
+        exportedAt: DateTime.tryParse(json['exportedAt'] as String? ?? ''),
+      );
     } catch (_) {
-      return -1;
+      return null;
     }
   }
+
+  /// Applies [backup]. `merge` adds new papers and updates existing ones only
+  /// when the backup copy is newer; `replace` swaps everything for the
+  /// backup contents.
+  ImportResult applyBackup(BackupContents backup, {required bool replace}) {
+    var added = 0;
+    var updated = 0;
+    var skipped = 0;
+    if (replace) {
+      _savedExams = List<SavedExam>.of(backup.exams);
+      added = backup.exams.length;
+      if (backup.plans != null) _planState = backup.plans!;
+    } else {
+      final byId = <String, SavedExam>{for (final e in _savedExams) e.id: e};
+      for (final incoming in backup.exams) {
+        final current = byId[incoming.id];
+        if (current == null) {
+          byId[incoming.id] = incoming;
+          added++;
+        } else if (incoming.updatedAt.isAfter(current.updatedAt)) {
+          byId[incoming.id] = incoming;
+          updated++;
+        } else {
+          skipped++;
+        }
+      }
+      _savedExams = byId.values.toList()..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+      final plans = backup.plans;
+      if (plans != null) {
+        _planState = _planState.copyWith(
+          header: plans.header,
+          sheet: plans.sheet,
+          edited: <String, LessonPlan>{..._planState.edited, ...plans.edited},
+        );
+      }
+    }
+    notifyListeners();
+    unawaited(_writeExams());
+    unawaited(_writePlans());
+    return ImportResult(added: added, updated: updated, skipped: skipped);
+  }
+
+  /// Merges a backup; returns the number of new papers, or -1 when the file
+  /// is not a 1st Int backup.
+  int importBackup(String raw) {
+    final backup = parseBackup(raw);
+    if (backup == null) return -1;
+    return applyBackup(backup, replace: false).added;
+  }
+}
+
+/// Parsed «نسخة احتياطية».
+class BackupContents {
+  const BackupContents({required this.exams, this.plans, this.exportedAt});
+
+  final List<SavedExam> exams;
+  final StudyPlanState? plans;
+  final DateTime? exportedAt;
+}
+
+class ImportResult {
+  const ImportResult({required this.added, required this.updated, required this.skipped});
+
+  final int added;
+  final int updated;
+  final int skipped;
+
+  bool get changedNothing => added == 0 && updated == 0;
 }
 
 class AppScope extends InheritedNotifier<AppState> {

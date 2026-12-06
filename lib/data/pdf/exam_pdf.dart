@@ -54,6 +54,9 @@ abstract final class ExamPdf {
     final f = fonts ?? await ExamPdfFonts.load(paper.style.font);
     final doc = pw.Document(title: paper.header.examTitle, author: '1st Int');
     final body = paper.style.bodySizePt;
+    final lineGap = 1.5 + (paper.style.lineSpacing - 1) * body;
+    final itemGap = paper.style.itemSpacingPt;
+    final questionGap = paper.style.questionSpacingPt / 2;
     final theme = pw.ThemeData.withFont(
       base: f.regular,
       bold: f.bold,
@@ -68,7 +71,7 @@ abstract final class ExamPdf {
           decoration: underline ? pw.TextDecoration.underline : null,
           fontStyle: italic ? pw.FontStyle.italic : pw.FontStyle.normal,
           color: color ?? PdfColors.black,
-          lineSpacing: 1.5,
+          lineSpacing: lineGap,
         );
 
     pw.Widget marked(String text, pw.TextStyle base, {bool forceUnderline = false, pw.TextAlign align = pw.TextAlign.left}) {
@@ -127,12 +130,12 @@ abstract final class ExamPdf {
           ));
         case LayoutBlockKind.item:
           widgets.add(pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 1.5),
+            padding: pw.EdgeInsets.only(bottom: 1.5 + itemGap),
             child: marked(block.text, style()),
           ));
         case LayoutBlockKind.plainBold:
           widgets.add(pw.Padding(
-            padding: const pw.EdgeInsets.only(top: 1, bottom: 3),
+            padding: pw.EdgeInsets.only(top: 1, bottom: 3 + itemGap),
             child: marked(block.text, style(bold: true)),
           ));
         case LayoutBlockKind.answer:
@@ -143,7 +146,7 @@ abstract final class ExamPdf {
           ));
         case LayoutBlockKind.separator:
           widgets.add(pw.Padding(
-            padding: const pw.EdgeInsets.only(top: 3, bottom: 4),
+            padding: pw.EdgeInsets.only(top: 3 + questionGap, bottom: 4 + questionGap),
             child: pw.Divider(thickness: 1, height: 1, color: PdfColors.black),
           ));
         case LayoutBlockKind.closing:
