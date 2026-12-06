@@ -47,4 +47,21 @@ abstract final class AppColors {
         return dark ? greenLight : green;
     }
   }
+
+  /// Resolves a semantic accent token from JSON (`primary`, `secondary`,
+  /// `gold`, `green`), mirroring the reference app's palette mapping.
+  static Color resolveAccent(String key, Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    switch (key) {
+      case 'secondary':
+        return isDark ? tealLight : teal;
+      case 'gold':
+        return isDark ? goldLight : goldDeep;
+      case 'green':
+        return isDark ? greenLight : green;
+      case 'primary':
+      default:
+        return isDark ? navyLight : navy;
+    }
+  }
 }

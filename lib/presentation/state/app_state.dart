@@ -103,6 +103,30 @@ class AppState extends ChangeNotifier {
 
   List<int> get termUnitNumbers => termUnits.map((u) => u.number).toList(growable: false);
 
+  /// Grammar topics that belong to the units of the active term, in book
+  /// order — used by the home screen's quick-strip.
+  List<GrammarTopic> get termGrammar => curriculum.grammar
+      .where((g) => termUnitNumbers.contains(g.unit))
+      .toList(growable: false);
+
+  /// The unit of the last opened lesson, or the first unit of the active
+  /// term when nothing has been opened yet — the «متابعة الدراسة» card.
+  Unit? get resumeUnit {
+    final lastId = _progress.lastLessonId;
+    if (lastId.isNotEmpty) {
+      final found = findLesson(lastId);
+      if (found != null && found.unit.term == activeTerm) return found.unit;
+    }
+    return termUnits.isEmpty ? null : termUnits.first;
+  }
+
+  /// Whether a unit has been read (at least one of its lessons completed).
+  bool isUnitRead(int unitNumber) {
+    final unit = curriculum.unit(unitNumber);
+    if (unit == null || unit.lessons.isEmpty) return false;
+    return unit.lessons.any((l) => isCompleted(l.id));
+  }
+
   void setActiveTerm(int term) {
     final next = term == 2 ? 2 : 1;
     if (next == activeTerm) return;
