@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+
+import '../../core/theme/dimens.dart';
+import '../state/app_state.dart';
+import '../widgets/app_emblem.dart';
+import 'home_screen.dart';
+import 'index_screen.dart';
+import 'plans_screen.dart';
+import 'quiz_screen.dart';
+import 'saved_screen.dart';
+import 'search_screen.dart';
+import 'settings_screen.dart';
+
+class LandingShell extends StatelessWidget {
+  const LandingShell({super.key});
+
+  static const List<(String, IconData, IconData)> destinations = <(String, IconData, IconData)>[
+    ('الرئيسية', Icons.home_outlined, Icons.home),
+    ('الفهرست', Icons.menu_book_outlined, Icons.menu_book),
+    ('البحث', Icons.search_outlined, Icons.search),
+    ('محفوظاتي', Icons.bookmarks_outlined, Icons.bookmarks),
+    ('الاختبار', Icons.quiz_outlined, Icons.quiz),
+    ('الخطط', Icons.calendar_month_outlined, Icons.calendar_month),
+  ];
+
+  static const List<Widget> pages = <Widget>[
+    HomeScreen(),
+    IndexScreen(),
+    SearchScreen(),
+    SavedScreen(),
+    QuizScreen(),
+    PlansScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final useRail = MediaQuery.sizeOf(context).width >= AppLayout.railBreakpoint;
+    final index = state.navIndex;
+    final body = IndexedStack(index: index, children: pages);
+    if (useRail) {
+      return Scaffold(
+        body: Row(
+          children: <Widget>[
+            NavigationRail(
+              selectedIndex: index,
+              onDestinationSelected: state.selectNav,
+              labelType: NavigationRailLabelType.all,
+              leading: Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                child: Column(
+                  children: <Widget>[
+                    const AppEmblem(size: 42),
+                    const SizedBox(height: 4),
+                    Text('1st Int', style: Theme.of(context).textTheme.titleSmall),
+                  ],
+                ),
+              ),
+              trailing: Expanded(
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                    child: IconButton(
+                      tooltip: 'الإعدادات',
+                      icon: const Icon(Icons.settings_outlined),
+                      onPressed: () => SettingsScreen.open(context),
+                    ),
+                  ),
+                ),
+              ),
+              destinations: <NavigationRailDestination>[
+                for (final d in destinations)
+                  NavigationRailDestination(
+                    icon: Icon(d.$2),
+                    selectedIcon: Icon(d.$3),
+                    label: Text(d.$1),
+                  ),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: body),
+          ],
+        ),
+      );
+    }
+    return Scaffold(
+      body: body,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: state.selectNav,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        destinations: <NavigationDestination>[
+          for (final d in destinations)
+            NavigationDestination(icon: Icon(d.$2), selectedIcon: Icon(d.$3), label: d.$1),
+        ],
+      ),
+    );
+  }
+}

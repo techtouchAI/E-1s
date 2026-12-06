@@ -1,0 +1,4664 @@
+{
+ "version": 1,
+ "templates": [
+  {
+   "id": "final",
+   "label": "امتحان نهاية السنة (النموذج الوزاري)",
+   "description": "ترتيب أسئلة امتحان الأول المتوسط 2023–2024 وتوزيع درجاته — 7 أسئلة، 70 درجة، كل الوحدات.",
+   "paper": {
+    "templateId": "final",
+    "units": [],
+    "header": {
+     "examTitle": "Final Exam of English",
+     "academicYear": "(2025- 2026)",
+     "gradeLine": "1st intermediate",
+     "roleLine": "1st role",
+     "teacherTitle": "مدرس المادة",
+     "teacherNames": [
+      "",
+      ""
+     ]
+    },
+    "questions": [
+     {
+      "heading": "Unseen passage",
+      "title": "Read the following passage and answer (5) of the questions below:",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "passage",
+        "instruction": "(Choose 5)",
+        "chooseCount": 5,
+        "passageTitle": "Adam's lunch",
+        "passage": [
+         "Adam is a young man. He is twenty-five years old. He works in an office. Yesterday at lunch he",
+         "wanted to go to the restaurant. He went and asked his friends if they had ordered something. Ali",
+         "wanted a chicken sandwich, and Ahmed ordered big cheeseburgers with ketchup. When Adam",
+         "arrived at the restaurant, he couldn't remember all the orders. So, he brought pizza for everyone."
+        ],
+        "items": [
+         {
+          "text": "Adam works in an .................",
+          "answer": "office"
+         },
+         {
+          "text": "Adam wanted to go to the restaurant. (True / False)",
+          "answer": "True"
+         },
+         {
+          "text": "Adam is (25 - 20) years old.",
+          "answer": "25"
+         },
+         {
+          "text": "What did Ali want to eat?",
+          "answer": "He wanted a chicken sandwich."
+         },
+         {
+          "text": "Ahmed ordered an ice-cream. (True / False)",
+          "answer": "False – he ordered big cheeseburgers with ketchup."
+         },
+         {
+          "text": "Adam couldn't ................. the orders. (complete)",
+          "answer": "remember"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Answer the following questions : (Choose 5)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "textbook",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "Which country has Granny not visited? (Brazil – India)",
+          "answer": "Brazil."
+         },
+         {
+          "text": "What is the size of India?",
+          "answer": "It is about 3,287,000 square kilometres."
+         },
+         {
+          "text": "Do Ahmed and Khalid want to buy a boat?",
+          "answer": "No, they don't. They want to hire a boat."
+         },
+         {
+          "text": "How old is Yuki?",
+          "answer": "He is thirteen years old."
+         },
+         {
+          "text": "What does Mazin say the boys need?",
+          "answer": "Life jackets, a compass and a pair of oars."
+         },
+         {
+          "text": "Who is on holiday? (Yassir - Simon)",
+          "answer": "Simon."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Grammar:",
+      "degree": 10,
+      "showDegree": false,
+      "parts": [
+       {
+        "source": "grammar",
+        "instruction": "Do as required: (Choose 10)",
+        "chooseCount": 10,
+        "items": [
+         {
+          "text": "He has (give) his daughter a present. (Correct)",
+          "answer": "He has given his daughter a present."
+         },
+         {
+          "text": "Have you (ever - never) been to England?",
+          "answer": "ever"
+         },
+         {
+          "text": "He will be ................. a car. (buy - buying)",
+          "answer": "buying"
+         },
+         {
+          "text": "I like ................. (cook - cooking)",
+          "answer": "cooking"
+         },
+         {
+          "text": "Reiko is the (smaller - smallest) person in the family.",
+          "answer": "smallest"
+         },
+         {
+          "text": "Ali often (drink) milk in the morning. (Correct)",
+          "answer": "Ali often drinks milk in the morning."
+         },
+         {
+          "text": "Ahmed has gone to the park. (Negative)",
+          "answer": "Ahmed hasn't gone to the park."
+         },
+         {
+          "text": "never – in – it – summer – snows. (re - order)",
+          "answer": "It never snows in summer."
+         },
+         {
+          "text": "If I ................. hard, I will pass the exam. (study - studies)",
+          "answer": "study"
+         },
+         {
+          "text": "Richard go to Iraq in the holidays. (past simple tense)",
+          "answer": "Richard went to Iraq in the holidays."
+         },
+         {
+          "text": "Nadia had some money, so she bought ................. a new phone. (herself – himself)",
+          "answer": "herself"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Vocabulary",
+      "underlineTitle": true,
+      "degree": 10,
+      "showDegree": false,
+      "parts": [
+       {
+        "source": "vocabulary",
+        "instruction": "Complete the Following sentences with the suitable words:",
+        "wordBox": [
+         "sun",
+         "huge",
+         "carefully",
+         "February",
+         "matches"
+        ],
+        "items": [
+         {
+          "text": "Things you light a fire with .................",
+          "answer": "matches"
+         },
+         {
+          "text": "It gives us light and heat .................",
+          "answer": "sun"
+         },
+         {
+          "text": "................. is the shortest month of the year.",
+          "answer": "February"
+         },
+         {
+          "text": "Gwen always does her homework .................",
+          "answer": "carefully"
+         },
+         {
+          "text": "Japan isn't a big country, but it has a ................. population.",
+          "answer": "huge"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Spelling and punctuation.",
+      "degree": 10,
+      "parts": [
+       {
+        "label": "A",
+        "source": "spelling",
+        "degree": 5,
+        "items": [
+         {
+          "text": "Qatar, Qatari, Germany, .................",
+          "answer": "German"
+         },
+         {
+          "text": "I have, I've, I will, .................",
+          "answer": "I'll"
+         },
+         {
+          "text": "hot X cold, start X .................",
+          "answer": "finish"
+         },
+         {
+          "text": "tall, taller, fat, .................",
+          "answer": "fatter"
+         },
+         {
+          "text": "go, went, try, .................",
+          "answer": "tried"
+         }
+        ]
+       },
+       {
+        "label": "B",
+        "source": "punctuation",
+        "degree": 5,
+        "instruction": "Re-write the following sentence using Capital letters and punctuation marks:",
+        "itemStyle": "plainBold",
+        "items": [
+         {
+          "text": "are they from iraq\nyes they are",
+          "answer": "Are they from Iraq?\nYes, they are."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Story time: (Choose 5)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "story",
+        "instruction": "Answer the following questions:",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "Who are the characters in the story \"A wolf in the forest\"?",
+          "answer": "John Harper, his wife Clare, Lucy, Ben and the wolf."
+         },
+         {
+          "text": "Swifts can fly for almost a year. (True / False)",
+          "answer": "True – they can spend up to ten months flying."
+         },
+         {
+          "text": "What is Carrie looking for?",
+          "answer": "She is looking for the key."
+         },
+         {
+          "text": "The wolf wanted to hurt the family. (True / False)",
+          "answer": "False – it led them to a village."
+         },
+         {
+          "text": "The three girls were nervous because they were .................",
+          "answer": "camping in the woods and heard a scratching sound outside"
+         },
+         {
+          "text": "Who are the characters in the story \"Danger at sea\"?",
+          "answer": "Tom and Dave (and the coastguards)."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Writing:",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "writing",
+        "instruction": "Write (one) of the paragraph:",
+        "chooseCount": 1,
+        "items": [
+         {
+          "text": "Write about your country \"Iraq\".",
+          "answer": ""
+         },
+         {
+          "text": "Write a letter to Yuki.",
+          "answer": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "style": {
+     "font": "Times New Roman",
+     "bodySizePt": 11.5
+    }
+   }
+  },
+  {
+   "id": "midyear",
+   "label": "امتحان نصف السنة (الوحدات 1–4)",
+   "description": "النموذج الوزاري نفسه بترتيبه ودرجاته، مقصوراً على وحدات الفصل الأول.",
+   "paper": {
+    "templateId": "midyear",
+    "units": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "header": {
+     "examTitle": "Mid-year Exam of English",
+     "academicYear": "(2025- 2026)",
+     "gradeLine": "1st intermediate",
+     "roleLine": "1st role",
+     "teacherTitle": "مدرس المادة",
+     "teacherNames": [
+      "",
+      ""
+     ]
+    },
+    "questions": [
+     {
+      "heading": "Unseen passage",
+      "title": "Read the following passage and answer (5) of the questions below:",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "passage",
+        "instruction": "(Choose 5)",
+        "chooseCount": 5,
+        "passageTitle": "Adam's lunch",
+        "passage": [
+         "Adam is a young man. He is twenty-five years old. He works in an office. Yesterday at lunch he",
+         "wanted to go to the restaurant. He went and asked his friends if they had ordered something. Ali",
+         "wanted a chicken sandwich, and Ahmed ordered big cheeseburgers with ketchup. When Adam",
+         "arrived at the restaurant, he couldn't remember all the orders. So, he brought pizza for everyone."
+        ],
+        "items": [
+         {
+          "text": "Adam works in an .................",
+          "answer": "office"
+         },
+         {
+          "text": "Adam wanted to go to the restaurant. (True / False)",
+          "answer": "True"
+         },
+         {
+          "text": "Adam is (25 - 20) years old.",
+          "answer": "25"
+         },
+         {
+          "text": "What did Ali want to eat?",
+          "answer": "He wanted a chicken sandwich."
+         },
+         {
+          "text": "Ahmed ordered an ice-cream. (True / False)",
+          "answer": "False – he ordered big cheeseburgers with ketchup."
+         },
+         {
+          "text": "Adam couldn't ................. the orders. (complete)",
+          "answer": "remember"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Answer the following questions : (Choose 5)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "textbook",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "Which country has Granny not visited? (Brazil – India)",
+          "answer": "Brazil."
+         },
+         {
+          "text": "What is the size of India?",
+          "answer": "It is about 3,287,000 square kilometres."
+         },
+         {
+          "text": "Do Ahmed and Khalid want to buy a boat?",
+          "answer": "No, they don't. They want to hire a boat."
+         },
+         {
+          "text": "How old is Yuki?",
+          "answer": "He is thirteen years old."
+         },
+         {
+          "text": "What does Mazin say the boys need?",
+          "answer": "Life jackets, a compass and a pair of oars."
+         },
+         {
+          "text": "Who is on holiday? (Yassir - Simon)",
+          "answer": "Simon."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Grammar:",
+      "degree": 10,
+      "showDegree": false,
+      "parts": [
+       {
+        "source": "grammar",
+        "instruction": "Do as required: (Choose 10)",
+        "chooseCount": 10,
+        "items": [
+         {
+          "text": "He has (give) his daughter a present. (Correct)",
+          "answer": "He has given his daughter a present."
+         },
+         {
+          "text": "Have you (ever - never) been to England?",
+          "answer": "ever"
+         },
+         {
+          "text": "He will be ................. a car. (buy - buying)",
+          "answer": "buying"
+         },
+         {
+          "text": "I like ................. (cook - cooking)",
+          "answer": "cooking"
+         },
+         {
+          "text": "Reiko is the (smaller - smallest) person in the family.",
+          "answer": "smallest"
+         },
+         {
+          "text": "Ali often (drink) milk in the morning. (Correct)",
+          "answer": "Ali often drinks milk in the morning."
+         },
+         {
+          "text": "Ahmed has gone to the park. (Negative)",
+          "answer": "Ahmed hasn't gone to the park."
+         },
+         {
+          "text": "never – in – it – summer – snows. (re - order)",
+          "answer": "It never snows in summer."
+         },
+         {
+          "text": "If I ................. hard, I will pass the exam. (study - studies)",
+          "answer": "study"
+         },
+         {
+          "text": "Richard go to Iraq in the holidays. (past simple tense)",
+          "answer": "Richard went to Iraq in the holidays."
+         },
+         {
+          "text": "Nadia had some money, so she bought ................. a new phone. (herself – himself)",
+          "answer": "herself"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Vocabulary",
+      "underlineTitle": true,
+      "degree": 10,
+      "showDegree": false,
+      "parts": [
+       {
+        "source": "vocabulary",
+        "instruction": "Complete the Following sentences with the suitable words:",
+        "wordBox": [
+         "sun",
+         "huge",
+         "carefully",
+         "February",
+         "matches"
+        ],
+        "items": [
+         {
+          "text": "Things you light a fire with .................",
+          "answer": "matches"
+         },
+         {
+          "text": "It gives us light and heat .................",
+          "answer": "sun"
+         },
+         {
+          "text": "................. is the shortest month of the year.",
+          "answer": "February"
+         },
+         {
+          "text": "Gwen always does her homework .................",
+          "answer": "carefully"
+         },
+         {
+          "text": "Japan isn't a big country, but it has a ................. population.",
+          "answer": "huge"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Spelling and punctuation.",
+      "degree": 10,
+      "parts": [
+       {
+        "label": "A",
+        "source": "spelling",
+        "degree": 5,
+        "items": [
+         {
+          "text": "Qatar, Qatari, Germany, .................",
+          "answer": "German"
+         },
+         {
+          "text": "I have, I've, I will, .................",
+          "answer": "I'll"
+         },
+         {
+          "text": "hot X cold, start X .................",
+          "answer": "finish"
+         },
+         {
+          "text": "tall, taller, fat, .................",
+          "answer": "fatter"
+         },
+         {
+          "text": "go, went, try, .................",
+          "answer": "tried"
+         }
+        ]
+       },
+       {
+        "label": "B",
+        "source": "punctuation",
+        "degree": 5,
+        "instruction": "Re-write the following sentence using Capital letters and punctuation marks:",
+        "itemStyle": "plainBold",
+        "items": [
+         {
+          "text": "are they from iraq\nyes they are",
+          "answer": "Are they from Iraq?\nYes, they are."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Story time: (Choose 5)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "story",
+        "instruction": "Answer the following questions:",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "Who are the characters in the story \"A wolf in the forest\"?",
+          "answer": "John Harper, his wife Clare, Lucy, Ben and the wolf."
+         },
+         {
+          "text": "Swifts can fly for almost a year. (True / False)",
+          "answer": "True – they can spend up to ten months flying."
+         },
+         {
+          "text": "What is Carrie looking for?",
+          "answer": "She is looking for the key."
+         },
+         {
+          "text": "The wolf wanted to hurt the family. (True / False)",
+          "answer": "False – it led them to a village."
+         },
+         {
+          "text": "The three girls were nervous because they were .................",
+          "answer": "camping in the woods and heard a scratching sound outside"
+         },
+         {
+          "text": "Who are the characters in the story \"Danger at sea\"?",
+          "answer": "Tom and Dave (and the coastguards)."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Writing:",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "writing",
+        "instruction": "Write (one) of the paragraph:",
+        "chooseCount": 1,
+        "items": [
+         {
+          "text": "Write about your country \"Iraq\".",
+          "answer": ""
+         },
+         {
+          "text": "Write a letter to Yuki.",
+          "answer": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "style": {
+     "font": "Times New Roman",
+     "bodySizePt": 11.5
+    }
+   }
+  },
+  {
+   "id": "second_role",
+   "label": "امتحان الدور الثاني",
+   "description": "النموذج الوزاري لامتحان الدور الثاني — كل الوحدات.",
+   "paper": {
+    "templateId": "second_role",
+    "units": [],
+    "header": {
+     "examTitle": "Final Exam of English",
+     "academicYear": "(2025- 2026)",
+     "gradeLine": "1st intermediate",
+     "roleLine": "2nd role",
+     "teacherTitle": "مدرس المادة",
+     "teacherNames": [
+      "",
+      ""
+     ]
+    },
+    "questions": [
+     {
+      "heading": "Unseen passage",
+      "title": "Read the following passage and answer (5) of the questions below:",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "passage",
+        "instruction": "(Choose 5)",
+        "chooseCount": 5,
+        "passageTitle": "Adam's lunch",
+        "passage": [
+         "Adam is a young man. He is twenty-five years old. He works in an office. Yesterday at lunch he",
+         "wanted to go to the restaurant. He went and asked his friends if they had ordered something. Ali",
+         "wanted a chicken sandwich, and Ahmed ordered big cheeseburgers with ketchup. When Adam",
+         "arrived at the restaurant, he couldn't remember all the orders. So, he brought pizza for everyone."
+        ],
+        "items": [
+         {
+          "text": "Adam works in an .................",
+          "answer": "office"
+         },
+         {
+          "text": "Adam wanted to go to the restaurant. (True / False)",
+          "answer": "True"
+         },
+         {
+          "text": "Adam is (25 - 20) years old.",
+          "answer": "25"
+         },
+         {
+          "text": "What did Ali want to eat?",
+          "answer": "He wanted a chicken sandwich."
+         },
+         {
+          "text": "Ahmed ordered an ice-cream. (True / False)",
+          "answer": "False – he ordered big cheeseburgers with ketchup."
+         },
+         {
+          "text": "Adam couldn't ................. the orders. (complete)",
+          "answer": "remember"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Answer the following questions : (Choose 5)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "textbook",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "Which country has Granny not visited? (Brazil – India)",
+          "answer": "Brazil."
+         },
+         {
+          "text": "What is the size of India?",
+          "answer": "It is about 3,287,000 square kilometres."
+         },
+         {
+          "text": "Do Ahmed and Khalid want to buy a boat?",
+          "answer": "No, they don't. They want to hire a boat."
+         },
+         {
+          "text": "How old is Yuki?",
+          "answer": "He is thirteen years old."
+         },
+         {
+          "text": "What does Mazin say the boys need?",
+          "answer": "Life jackets, a compass and a pair of oars."
+         },
+         {
+          "text": "Who is on holiday? (Yassir - Simon)",
+          "answer": "Simon."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Grammar:",
+      "degree": 10,
+      "showDegree": false,
+      "parts": [
+       {
+        "source": "grammar",
+        "instruction": "Do as required: (Choose 10)",
+        "chooseCount": 10,
+        "items": [
+         {
+          "text": "He has (give) his daughter a present. (Correct)",
+          "answer": "He has given his daughter a present."
+         },
+         {
+          "text": "Have you (ever - never) been to England?",
+          "answer": "ever"
+         },
+         {
+          "text": "He will be ................. a car. (buy - buying)",
+          "answer": "buying"
+         },
+         {
+          "text": "I like ................. (cook - cooking)",
+          "answer": "cooking"
+         },
+         {
+          "text": "Reiko is the (smaller - smallest) person in the family.",
+          "answer": "smallest"
+         },
+         {
+          "text": "Ali often (drink) milk in the morning. (Correct)",
+          "answer": "Ali often drinks milk in the morning."
+         },
+         {
+          "text": "Ahmed has gone to the park. (Negative)",
+          "answer": "Ahmed hasn't gone to the park."
+         },
+         {
+          "text": "never – in – it – summer – snows. (re - order)",
+          "answer": "It never snows in summer."
+         },
+         {
+          "text": "If I ................. hard, I will pass the exam. (study - studies)",
+          "answer": "study"
+         },
+         {
+          "text": "Richard go to Iraq in the holidays. (past simple tense)",
+          "answer": "Richard went to Iraq in the holidays."
+         },
+         {
+          "text": "Nadia had some money, so she bought ................. a new phone. (herself – himself)",
+          "answer": "herself"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Vocabulary",
+      "underlineTitle": true,
+      "degree": 10,
+      "showDegree": false,
+      "parts": [
+       {
+        "source": "vocabulary",
+        "instruction": "Complete the Following sentences with the suitable words:",
+        "wordBox": [
+         "sun",
+         "huge",
+         "carefully",
+         "February",
+         "matches"
+        ],
+        "items": [
+         {
+          "text": "Things you light a fire with .................",
+          "answer": "matches"
+         },
+         {
+          "text": "It gives us light and heat .................",
+          "answer": "sun"
+         },
+         {
+          "text": "................. is the shortest month of the year.",
+          "answer": "February"
+         },
+         {
+          "text": "Gwen always does her homework .................",
+          "answer": "carefully"
+         },
+         {
+          "text": "Japan isn't a big country, but it has a ................. population.",
+          "answer": "huge"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Spelling and punctuation.",
+      "degree": 10,
+      "parts": [
+       {
+        "label": "A",
+        "source": "spelling",
+        "degree": 5,
+        "items": [
+         {
+          "text": "Qatar, Qatari, Germany, .................",
+          "answer": "German"
+         },
+         {
+          "text": "I have, I've, I will, .................",
+          "answer": "I'll"
+         },
+         {
+          "text": "hot X cold, start X .................",
+          "answer": "finish"
+         },
+         {
+          "text": "tall, taller, fat, .................",
+          "answer": "fatter"
+         },
+         {
+          "text": "go, went, try, .................",
+          "answer": "tried"
+         }
+        ]
+       },
+       {
+        "label": "B",
+        "source": "punctuation",
+        "degree": 5,
+        "instruction": "Re-write the following sentence using Capital letters and punctuation marks:",
+        "itemStyle": "plainBold",
+        "items": [
+         {
+          "text": "are they from iraq\nyes they are",
+          "answer": "Are they from Iraq?\nYes, they are."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Story time: (Choose 5)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "story",
+        "instruction": "Answer the following questions:",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "Who are the characters in the story \"A wolf in the forest\"?",
+          "answer": "John Harper, his wife Clare, Lucy, Ben and the wolf."
+         },
+         {
+          "text": "Swifts can fly for almost a year. (True / False)",
+          "answer": "True – they can spend up to ten months flying."
+         },
+         {
+          "text": "What is Carrie looking for?",
+          "answer": "She is looking for the key."
+         },
+         {
+          "text": "The wolf wanted to hurt the family. (True / False)",
+          "answer": "False – it led them to a village."
+         },
+         {
+          "text": "The three girls were nervous because they were .................",
+          "answer": "camping in the woods and heard a scratching sound outside"
+         },
+         {
+          "text": "Who are the characters in the story \"Danger at sea\"?",
+          "answer": "Tom and Dave (and the coastguards)."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Writing:",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "writing",
+        "instruction": "Write (one) of the paragraph:",
+        "chooseCount": 1,
+        "items": [
+         {
+          "text": "Write about your country \"Iraq\".",
+          "answer": ""
+         },
+         {
+          "text": "Write a letter to Yuki.",
+          "answer": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "style": {
+     "font": "Times New Roman",
+     "bodySizePt": 11.5
+    }
+   }
+  }
+ ],
+ "passages": [
+  {
+   "id": "pa1-01",
+   "title": "Ali's holiday",
+   "units": [
+    1
+   ],
+   "paragraphs": [
+    "Ali is thirteen years old. He lives in Baghdad with his family. Last summer he went to a village by the river with his",
+    "uncle. Every morning they went fishing, and in the afternoon Ali swam in the river with his cousins. One evening they",
+    "were sitting by the river when it started to rain. They ran back to the house and had dinner together. Ali thinks",
+    "it was his best holiday because he learnt to fish and made new friends."
+   ],
+   "questions": [
+    {
+     "id": "pa1-01-q1",
+     "unit": 1,
+     "text": "Ali lives in ..................",
+     "answer": "Baghdad"
+    },
+    {
+     "id": "pa1-01-q2",
+     "unit": 1,
+     "text": "Ali went to the village with his father. (True / False)",
+     "answer": "False – he went with his uncle."
+    },
+    {
+     "id": "pa1-01-q3",
+     "unit": 1,
+     "text": "Ali is (thirteen - fifteen) years old.",
+     "answer": "thirteen"
+    },
+    {
+     "id": "pa1-01-q4",
+     "unit": 1,
+     "text": "What did they do every morning?",
+     "answer": "They went fishing."
+    },
+    {
+     "id": "pa1-01-q5",
+     "unit": 1,
+     "text": "What happened one evening?",
+     "answer": "It started to rain while they were sitting by the river."
+    },
+    {
+     "id": "pa1-01-q6",
+     "unit": 1,
+     "text": "Ali learnt to ................. in the holidays.",
+     "answer": "fish"
+    }
+   ]
+  },
+  {
+   "id": "pa1-02",
+   "title": "Huda's hobby",
+   "units": [
+    1
+   ],
+   "paragraphs": [
+    "Huda is a student in the first intermediate class. In her spare time she enjoys collecting stamps. She has more than",
+    "three hundred stamps from twenty countries. Her uncle works in an airport, so he often brings her stamps from other",
+    "countries. Huda usually puts her new stamps in her book on Fridays. She never takes them to school because she",
+    "doesn't want to lose them. She wants to visit some of these countries one day."
+   ],
+   "questions": [
+    {
+     "id": "pa1-02-q1",
+     "unit": 1,
+     "text": "Huda enjoys collecting ..................",
+     "answer": "stamps"
+    },
+    {
+     "id": "pa1-02-q2",
+     "unit": 1,
+     "text": "Huda has stamps from (twenty - thirty) countries.",
+     "answer": "twenty"
+    },
+    {
+     "id": "pa1-02-q3",
+     "unit": 1,
+     "text": "Where does Huda's uncle work?",
+     "answer": "He works in an airport."
+    },
+    {
+     "id": "pa1-02-q4",
+     "unit": 1,
+     "text": "Huda takes her stamps to school. (True / False)",
+     "answer": "False – she never takes them to school."
+    },
+    {
+     "id": "pa1-02-q5",
+     "unit": 1,
+     "text": "When does Huda put her new stamps in her book?",
+     "answer": "On Fridays."
+    },
+    {
+     "id": "pa1-02-q6",
+     "unit": 1,
+     "text": "Huda wants to ................. some of these countries.",
+     "answer": "visit"
+    }
+   ]
+  },
+  {
+   "id": "pa2-01",
+   "title": "Winter in Erbil",
+   "units": [
+    2
+   ],
+   "paragraphs": [
+    "Sara lives in Erbil in the north of Iraq. Winter there is colder than in Baghdad. In January it often rains and",
+    "sometimes it snows on the mountains. Last year, on the 15th of January, Sara and her brother went to the mountains",
+    "with their father. They made balls of snow and threw them at each other. They wore warm coats and gloves.",
+    "Sara thinks winter is the best season because she loves the snow."
+   ],
+   "questions": [
+    {
+     "id": "pa2-01-q1",
+     "unit": 2,
+     "text": "Sara lives in ..................",
+     "answer": "Erbil"
+    },
+    {
+     "id": "pa2-01-q2",
+     "unit": 2,
+     "text": "Winter in Erbil is colder than in Baghdad. (True / False)",
+     "answer": "True"
+    },
+    {
+     "id": "pa2-01-q3",
+     "unit": 2,
+     "text": "It sometimes (snows - rains) on the mountains.",
+     "answer": "snows"
+    },
+    {
+     "id": "pa2-01-q4",
+     "unit": 2,
+     "text": "When did Sara go to the mountains?",
+     "answer": "On the 15th of January last year."
+    },
+    {
+     "id": "pa2-01-q5",
+     "unit": 2,
+     "text": "What did they wear?",
+     "answer": "They wore warm coats and gloves."
+    },
+    {
+     "id": "pa2-01-q6",
+     "unit": 2,
+     "text": "Sara thinks ................. is the best season.",
+     "answer": "winter"
+    }
+   ]
+  },
+  {
+   "id": "pa2-02",
+   "title": "A school in England",
+   "units": [
+    2
+   ],
+   "paragraphs": [
+    "Tom is twelve years old. He goes to a school in London. His school year begins in September and has three terms.",
+    "Tom has two weeks' holiday at Christmas and six weeks' holiday in summer. In the middle of each term he has a",
+    "one-week holiday. Tom's favourite season is summer because he can play football in the park every day.",
+    "He doesn't like winter because it is cold and dark early in the evening."
+   ],
+   "questions": [
+    {
+     "id": "pa2-02-q1",
+     "unit": 2,
+     "text": "Tom goes to a school in ..................",
+     "answer": "London"
+    },
+    {
+     "id": "pa2-02-q2",
+     "unit": 2,
+     "text": "Tom's school year has two semesters. (True / False)",
+     "answer": "False – it has three terms."
+    },
+    {
+     "id": "pa2-02-q3",
+     "unit": 2,
+     "text": "Tom has (six - two) weeks' holiday in summer.",
+     "answer": "six"
+    },
+    {
+     "id": "pa2-02-q4",
+     "unit": 2,
+     "text": "When does Tom's school year begin?",
+     "answer": "In September."
+    },
+    {
+     "id": "pa2-02-q5",
+     "unit": 2,
+     "text": "Why does Tom like summer?",
+     "answer": "Because he can play football in the park every day."
+    },
+    {
+     "id": "pa2-02-q6",
+     "unit": 2,
+     "text": "Tom doesn't like ..................",
+     "answer": "winter"
+    }
+   ]
+  },
+  {
+   "id": "pa3-01",
+   "title": "Zaid helps his mother",
+   "units": [
+    3
+   ],
+   "paragraphs": [
+    "Zaid is fourteen years old. He lives in Najaf with his parents and his little sister, Rana. Every Friday Zaid helps",
+    "his mother in the house. Today he has already swept the floor and cleaned the windows. He has also watered the",
+    "plants in the garden. Rana has tidied her room, but she hasn't washed the dishes yet. Their mother is very happy,",
+    "so she has given them some pocket money. They want to buy a new football."
+   ],
+   "questions": [
+    {
+     "id": "pa3-01-q1",
+     "unit": 3,
+     "text": "Zaid lives in ..................",
+     "answer": "Najaf"
+    },
+    {
+     "id": "pa3-01-q2",
+     "unit": 3,
+     "text": "Zaid helps his mother every Friday. (True / False)",
+     "answer": "True"
+    },
+    {
+     "id": "pa3-01-q3",
+     "unit": 3,
+     "text": "Rana is Zaid's (sister - cousin).",
+     "answer": "sister"
+    },
+    {
+     "id": "pa3-01-q4",
+     "unit": 3,
+     "text": "What has Zaid done today?",
+     "answer": "He has swept the floor, cleaned the windows and watered the plants."
+    },
+    {
+     "id": "pa3-01-q5",
+     "unit": 3,
+     "text": "Rana has washed the dishes. (True / False)",
+     "answer": "False – she hasn't washed them yet."
+    },
+    {
+     "id": "pa3-01-q6",
+     "unit": 3,
+     "text": "What do they want to buy?",
+     "answer": "A new football."
+    }
+   ]
+  },
+  {
+   "id": "pa5-01",
+   "title": "A visit to Babylon",
+   "units": [
+    5
+   ],
+   "paragraphs": [
+    "Last spring, Hassan and his family visited Babylon. It is an ancient city near Hilla, about 100 kilometres south of Baghdad.",
+    "They saw the famous Ishtar Gate and the old walls of the city. Hassan took a lot of photographs. His sister, Zahra,",
+    "bought a small model of the lion of Babylon. Hassan has been to many places in Iraq, but he thinks Babylon is the most",
+    "interesting. He has never been to another country, but he wants to visit Egypt one day."
+   ],
+   "questions": [
+    {
+     "id": "pa5-01-q1",
+     "unit": 5,
+     "text": "Babylon is near ..................",
+     "answer": "Hilla"
+    },
+    {
+     "id": "pa5-01-q2",
+     "unit": 5,
+     "text": "Hassan visited Babylon last spring. (True / False)",
+     "answer": "True"
+    },
+    {
+     "id": "pa5-01-q3",
+     "unit": 5,
+     "text": "Zahra bought a model of the (lion - gate).",
+     "answer": "lion"
+    },
+    {
+     "id": "pa5-01-q4",
+     "unit": 5,
+     "text": "What did they see in Babylon?",
+     "answer": "The Ishtar Gate and the old walls of the city."
+    },
+    {
+     "id": "pa5-01-q5",
+     "unit": 5,
+     "text": "Hassan has been to Egypt. (True / False)",
+     "answer": "False – he has never been to another country."
+    },
+    {
+     "id": "pa5-01-q6",
+     "unit": 5,
+     "text": "Hassan thinks Babylon is the most ..................",
+     "answer": "interesting"
+    }
+   ]
+  },
+  {
+   "id": "pa6-01",
+   "title": "A pen friend from Egypt",
+   "units": [
+    6
+   ],
+   "paragraphs": [
+    "My name is Layla. I'm thirteen years old and I live in Mosul. Last year I advertised in a magazine for a pen friend.",
+    "A girl from Cairo wrote to me. Her name is Mona and she is twelve. She likes drawing and collecting stamps. Mona",
+    "sent me some photographs of the Pyramids and the River Nile. Next summer, I will be visiting her with my parents.",
+    "We will be staying in Cairo for two weeks. I can't wait to meet her!"
+   ],
+   "questions": [
+    {
+     "id": "pa6-01-q1",
+     "unit": 6,
+     "text": "Layla lives in ..................",
+     "answer": "Mosul"
+    },
+    {
+     "id": "pa6-01-q2",
+     "unit": 6,
+     "text": "Mona is (twelve - thirteen) years old.",
+     "answer": "twelve"
+    },
+    {
+     "id": "pa6-01-q3",
+     "unit": 6,
+     "text": "Mona comes from Cairo. (True / False)",
+     "answer": "True"
+    },
+    {
+     "id": "pa6-01-q4",
+     "unit": 6,
+     "text": "How did Layla find a pen friend?",
+     "answer": "She advertised in a magazine."
+    },
+    {
+     "id": "pa6-01-q5",
+     "unit": 6,
+     "text": "What did Mona send to Layla?",
+     "answer": "Photographs of the Pyramids and the River Nile."
+    },
+    {
+     "id": "pa6-01-q6",
+     "unit": 6,
+     "text": "Layla will be staying in Cairo for one month. (True / False)",
+     "answer": "False – for two weeks."
+    }
+   ]
+  },
+  {
+   "id": "pa7-01",
+   "title": "A day at the beach",
+   "units": [
+    7
+   ],
+   "paragraphs": [
+    "Last Friday, Omar and his family went to the beach near Basra. Before he went into the sea, his father said,",
+    "\"If you swim too far, you will be in danger. Stay near the lifeguard.\" Omar swam and played with his brother.",
+    "At midday, the sun was very hot, so his mother told them to wear their hats. Suddenly, Omar's little brother cut",
+    "himself on a sharp shell. Luckily, the lifeguard had a first aid box. Omar learnt that the sea can be dangerous."
+   ],
+   "questions": [
+    {
+     "id": "pa7-01-q1",
+     "unit": 7,
+     "text": "Omar went to the beach last ..................",
+     "answer": "Friday"
+    },
+    {
+     "id": "pa7-01-q2",
+     "unit": 7,
+     "text": "Omar's father told him to stay near the lifeguard. (True / False)",
+     "answer": "True"
+    },
+    {
+     "id": "pa7-01-q3",
+     "unit": 7,
+     "text": "Omar's brother cut himself on a (shell - knife).",
+     "answer": "shell"
+    },
+    {
+     "id": "pa7-01-q4",
+     "unit": 7,
+     "text": "Why did his mother tell them to wear hats?",
+     "answer": "Because the sun was very hot."
+    },
+    {
+     "id": "pa7-01-q5",
+     "unit": 7,
+     "text": "Who had a first aid box?",
+     "answer": "The lifeguard."
+    },
+    {
+     "id": "pa7-01-q6",
+     "unit": 7,
+     "text": "What did Omar learn?",
+     "answer": "That the sea can be dangerous."
+    }
+   ]
+  }
+ ],
+ "items": {
+  "textbook": [
+   {
+    "id": "t1-01",
+    "unit": 1,
+    "text": "Where did Faisal go in the holidays?",
+    "answer": "He went to a village by the river."
+   },
+   {
+    "id": "t1-02",
+    "unit": 1,
+    "text": "What did Faisal do every day in the village? (fishing – swimming)",
+    "answer": "He went swimming every day."
+   },
+   {
+    "id": "t1-03",
+    "unit": 1,
+    "text": "Did Muna and Huda go away in the holidays?",
+    "answer": "No, they didn't. They stayed at home."
+   },
+   {
+    "id": "t1-04",
+    "unit": 1,
+    "text": "Who went to Iraq in the holidays? (Richard – Karen)",
+    "answer": "Richard."
+   },
+   {
+    "id": "t1-05",
+    "unit": 1,
+    "text": "Where did Richard put his photographs?",
+    "answer": "He put them in his scrapbook."
+   },
+   {
+    "id": "t1-06",
+    "unit": 1,
+    "text": "Name two places Richard visited in Iraq.",
+    "answer": "Hatra, Ur, the Citadel in Erbil, the marshes in the south."
+   },
+   {
+    "id": "t1-07",
+    "unit": 1,
+    "text": "What dropped a fish on Khalid? (a flamingo – a pelican)",
+    "answer": "A pelican."
+   },
+   {
+    "id": "t1-08",
+    "unit": 1,
+    "text": "Why didn't Khalid have dinner that night?",
+    "answer": "Because he was too embarrassed."
+   },
+   {
+    "id": "t1-09",
+    "unit": 1,
+    "text": "What were Khalid and Mariam watching on the boat?",
+    "answer": "They were watching the birds / the flamingos."
+   },
+   {
+    "id": "t1-10",
+    "unit": 1,
+    "text": "When did Mariam fall in the mud?",
+    "answer": "The next day, when they were playing football."
+   },
+   {
+    "id": "t1-11",
+    "unit": 1,
+    "text": "What does Bassem want to be?",
+    "answer": "He wants to be a pilot."
+   },
+   {
+    "id": "t1-12",
+    "unit": 1,
+    "text": "What does Rawan enjoy collecting? (stamps – pictures of plants and flowers)",
+    "answer": "Pictures of plants and flowers."
+   },
+   {
+    "id": "t1-13",
+    "unit": 1,
+    "text": "Where does Laith want to go someday?",
+    "answer": "He wants to go to Africa."
+   },
+   {
+    "id": "t1-14",
+    "unit": 1,
+    "text": "What does Bassem put in his scrapbook?",
+    "answer": "Photographs of historical sites (ruins) in Iraq."
+   },
+   {
+    "id": "t1-15",
+    "unit": 1,
+    "text": "What does Nader's father always do after lunch?",
+    "answer": "He always has a rest."
+   },
+   {
+    "id": "t1-16",
+    "unit": 1,
+    "text": "Where does Karen come from? (Sydney – London)",
+    "answer": "Sydney, Australia."
+   },
+   {
+    "id": "t1-17",
+    "unit": 1,
+    "text": "Who is Jane?",
+    "answer": "Karen's friend."
+   },
+   {
+    "id": "t1-18",
+    "unit": 1,
+    "text": "What does Karen like collecting?",
+    "answer": "Photographs of countries around the world."
+   },
+   {
+    "id": "t1-19",
+    "unit": 1,
+    "text": "What did Karen and Jane often have for dinner?",
+    "answer": "Fish cooked on a barbecue."
+   },
+   {
+    "id": "t1-20",
+    "unit": 1,
+    "text": "What did Sana do in the afternoon? (She went fishing – She went shopping)",
+    "answer": "She went fishing."
+   },
+   {
+    "id": "t2-01",
+    "unit": 2,
+    "text": "How many seasons are there in England?",
+    "answer": "There are four seasons."
+   },
+   {
+    "id": "t2-02",
+    "unit": 2,
+    "text": "What is the weather like in England in winter?",
+    "answer": "It is always cold and it usually snows."
+   },
+   {
+    "id": "t2-03",
+    "unit": 2,
+    "text": "What will the temperature be in London tomorrow? (18 – 25) degrees",
+    "answer": "18 degrees."
+   },
+   {
+    "id": "t2-04",
+    "unit": 2,
+    "text": "What will the weather be like in London in the afternoon?",
+    "answer": "It will be dry and sunny."
+   },
+   {
+    "id": "t2-05",
+    "unit": 2,
+    "text": "Where is Boronuk?",
+    "answer": "It is in the east of Russia."
+   },
+   {
+    "id": "t2-06",
+    "unit": 2,
+    "text": "How cold can it be in Boronuk in winter?",
+    "answer": "As low as -67°C."
+   },
+   {
+    "id": "t2-07",
+    "unit": 2,
+    "text": "How does drinking water come in Boronuk? (in bottles – in blocks of ice)",
+    "answer": "In blocks of ice."
+   },
+   {
+    "id": "t2-08",
+    "unit": 2,
+    "text": "Why shouldn't people in Boronuk wear glasses made of metal?",
+    "answer": "Because they could stick to their faces."
+   },
+   {
+    "id": "t2-09",
+    "unit": 2,
+    "text": "Where does Simon's father work?",
+    "answer": "He works in Basra."
+   },
+   {
+    "id": "t2-10",
+    "unit": 2,
+    "text": "Who is on holiday? (Yassir - Simon)",
+    "answer": "Simon."
+   },
+   {
+    "id": "t2-11",
+    "unit": 2,
+    "text": "How many terms are there in the school year in England?",
+    "answer": "Three terms."
+   },
+   {
+    "id": "t2-12",
+    "unit": 2,
+    "text": "When does the school year begin in England?",
+    "answer": "In September."
+   },
+   {
+    "id": "t2-13",
+    "unit": 2,
+    "text": "What is a half-term holiday?",
+    "answer": "One week's holiday in the middle of each term."
+   },
+   {
+    "id": "t2-14",
+    "unit": 2,
+    "text": "What is the world record for a bobsleigh?",
+    "answer": "201 km/h."
+   },
+   {
+    "id": "t2-15",
+    "unit": 2,
+    "text": "When do bobsleigh teams use the brake?",
+    "answer": "Only after they pass the finish line."
+   },
+   {
+    "id": "t2-16",
+    "unit": 2,
+    "text": "What is Eid al-Fitr?",
+    "answer": "It's a festival at the end of Ramadan."
+   },
+   {
+    "id": "t2-17",
+    "unit": 2,
+    "text": "When do Muslims fast in Ramadan? (from dawn to dusk – from dusk to dawn)",
+    "answer": "From dawn to dusk."
+   },
+   {
+    "id": "t2-18",
+    "unit": 2,
+    "text": "When is Iraqi Armed Forces Day?",
+    "answer": "On the 6th of January."
+   },
+   {
+    "id": "t2-19",
+    "unit": 2,
+    "text": "How many days are there in a leap year?",
+    "answer": "366 days."
+   },
+   {
+    "id": "t3-01",
+    "unit": 3,
+    "text": "Where do the Archers live?",
+    "answer": "They live in England."
+   },
+   {
+    "id": "t3-02",
+    "unit": 3,
+    "text": "How old is Gwen? (fifteen – thirteen)",
+    "answer": "Fifteen."
+   },
+   {
+    "id": "t3-03",
+    "unit": 3,
+    "text": "Has Len washed the car?",
+    "answer": "No, he hasn't."
+   },
+   {
+    "id": "t3-04",
+    "unit": 3,
+    "text": "Why can't Len watch television?",
+    "answer": "Because he hasn't helped today."
+   },
+   {
+    "id": "t3-05",
+    "unit": 3,
+    "text": "What did Mrs Archer give Gwen?",
+    "answer": "Her pocket money."
+   },
+   {
+    "id": "t3-06",
+    "unit": 3,
+    "text": "What do children in Japan do at the end of every school day?",
+    "answer": "They clean their classrooms."
+   },
+   {
+    "id": "t3-07",
+    "unit": 3,
+    "text": "How long do Japanese children clean their classrooms? (fifteen minutes – one hour)",
+    "answer": "Fifteen minutes."
+   },
+   {
+    "id": "t3-08",
+    "unit": 3,
+    "text": "What do the people of Rwanda do one day every month?",
+    "answer": "They pick up rubbish and sweep the streets."
+   },
+   {
+    "id": "t3-09",
+    "unit": 3,
+    "text": "Why do Japanese people think cleaning classrooms is a good idea?",
+    "answer": "It teaches children to be responsible and to work as a team."
+   },
+   {
+    "id": "t3-10",
+    "unit": 3,
+    "text": "What is the Hippo Roller?",
+    "answer": "It is a way of carrying water."
+   },
+   {
+    "id": "t3-11",
+    "unit": 3,
+    "text": "Why is carrying water difficult?",
+    "answer": "Because water is heavy."
+   },
+   {
+    "id": "t3-12",
+    "unit": 3,
+    "text": "Who was helping Gran make a video call? (Noor – Dana)",
+    "answer": "Noor."
+   },
+   {
+    "id": "t3-13",
+    "unit": 3,
+    "text": "What did Noor find in the box?",
+    "answer": "A big gold medal."
+   },
+   {
+    "id": "t3-14",
+    "unit": 3,
+    "text": "Gran got a medal for her contribution to ..................",
+    "answer": "mathematics"
+   },
+   {
+    "id": "t3-15",
+    "unit": 3,
+    "text": "What did the fox see under the bird's foot?",
+    "answer": "Some meat."
+   },
+   {
+    "id": "t3-16",
+    "unit": 3,
+    "text": "How did the bird sing? (badly – beautifully)",
+    "answer": "Beautifully."
+   },
+   {
+    "id": "t3-17",
+    "unit": 3,
+    "text": "Why did the fox laugh?",
+    "answer": "Because he got the meat from the bird."
+   },
+   {
+    "id": "t3-18",
+    "unit": 3,
+    "text": "What does the shepherd story tell you?",
+    "answer": "Do not tell a lie."
+   },
+   {
+    "id": "t3-19",
+    "unit": 3,
+    "text": "Who looks after sheep?",
+    "answer": "A shepherd."
+   },
+   {
+    "id": "t4-01",
+    "unit": 4,
+    "text": "When is Khalid's birthday?",
+    "answer": "On the tenth of January."
+   },
+   {
+    "id": "t4-02",
+    "unit": 4,
+    "text": "Why was Laith angry?",
+    "answer": "Because he hadn't bought a present and he had lost his wallet."
+   },
+   {
+    "id": "t4-03",
+    "unit": 4,
+    "text": "Where did Laith lose his wallet? (in the mall – at school)",
+    "answer": "At school – it was on the teacher's desk."
+   },
+   {
+    "id": "t4-04",
+    "unit": 4,
+    "text": "What did Ahmed buy Khalid?",
+    "answer": "A model plane."
+   },
+   {
+    "id": "t4-05",
+    "unit": 4,
+    "text": "Where was Muna having lunch?",
+    "answer": "In the café with her mother and father."
+   },
+   {
+    "id": "t4-06",
+    "unit": 4,
+    "text": "Muna thought the monkey was a ..................",
+    "answer": "gorilla"
+   },
+   {
+    "id": "t4-07",
+    "unit": 4,
+    "text": "What did the monkey grab from Mr Saif's plate? (a burger – some salad)",
+    "answer": "A burger."
+   },
+   {
+    "id": "t4-08",
+    "unit": 4,
+    "text": "Did the waiters catch the monkey?",
+    "answer": "No, they didn't."
+   },
+   {
+    "id": "t4-09",
+    "unit": 4,
+    "text": "Where was Yassir in his story? (in the desert – in the jungle)",
+    "answer": "In the desert."
+   },
+   {
+    "id": "t4-10",
+    "unit": 4,
+    "text": "What bit Yassir's friend?",
+    "answer": "A snake."
+   },
+   {
+    "id": "t5-01",
+    "unit": 5,
+    "text": "Which country has Granny not visited? (Brazil – India)",
+    "answer": "Brazil."
+   },
+   {
+    "id": "t5-02",
+    "unit": 5,
+    "text": "Where does the dry leaf come from?",
+    "answer": "It comes from Canada."
+   },
+   {
+    "id": "t5-03",
+    "unit": 5,
+    "text": "What did Granny bring from Singapore?",
+    "answer": "Chopsticks."
+   },
+   {
+    "id": "t5-04",
+    "unit": 5,
+    "text": "Why were Dana and Azad helping Granny?",
+    "answer": "Because she was moving house."
+   },
+   {
+    "id": "t5-05",
+    "unit": 5,
+    "text": "What is the size of India?",
+    "answer": "It is about 3,287,000 square kilometres."
+   },
+   {
+    "id": "t5-06",
+    "unit": 5,
+    "text": "Which country has a larger population – India or France?",
+    "answer": "India."
+   },
+   {
+    "id": "t5-07",
+    "unit": 5,
+    "text": "What do farmers in India grow?",
+    "answer": "They grow rice, tea and cotton."
+   },
+   {
+    "id": "t5-08",
+    "unit": 5,
+    "text": "What can visitors to Oman do?",
+    "answer": "They can buy jewellery, visit old forts, and go swimming, sailing and climbing."
+   },
+   {
+    "id": "t5-09",
+    "unit": 5,
+    "text": "What does Japan make?",
+    "answer": "Cars, computers and all kinds of things for the home."
+   },
+   {
+    "id": "t5-10",
+    "unit": 5,
+    "text": "Which country is famous for its shops and restaurants? (France – Oman)",
+    "answer": "France."
+   },
+   {
+    "id": "t5-11",
+    "unit": 5,
+    "text": "Where does Raji come from?",
+    "answer": "He comes from India."
+   },
+   {
+    "id": "t5-12",
+    "unit": 5,
+    "text": "Where does Sultana come from? (Oman – Japan)",
+    "answer": "Oman."
+   },
+   {
+    "id": "t5-13",
+    "unit": 5,
+    "text": "What is masgouf covered in?",
+    "answer": "Sumac, pomegranate and lemon."
+   },
+   {
+    "id": "t5-14",
+    "unit": 5,
+    "text": "How old is the city of Hatra?",
+    "answer": "More than 2,000 years old."
+   },
+   {
+    "id": "t5-15",
+    "unit": 5,
+    "text": "What do you fill the Baghdad Battery with to produce electricity?",
+    "answer": "Vinegar."
+   },
+   {
+    "id": "t5-16",
+    "unit": 5,
+    "text": "Which is the country of a thousand islands?",
+    "answer": "Indonesia."
+   },
+   {
+    "id": "t5-17",
+    "unit": 5,
+    "text": "What is the most famous volcano in Indonesia?",
+    "answer": "Mount Rinjani."
+   },
+   {
+    "id": "t5-18",
+    "unit": 5,
+    "text": "How many people can pray in the Istiqlal Mosque? (fifty thousand – five thousand)",
+    "answer": "Fifty thousand."
+   },
+   {
+    "id": "t6-01",
+    "unit": 6,
+    "text": "How old is Yuki?",
+    "answer": "He is thirteen years old."
+   },
+   {
+    "id": "t6-02",
+    "unit": 6,
+    "text": "Where does Yuki live? (in Soma – in Tokyo)",
+    "answer": "In Soma, a small town near the sea."
+   },
+   {
+    "id": "t6-03",
+    "unit": 6,
+    "text": "What are Yuki's favourite pastimes?",
+    "answer": "Fishing and collecting stamps."
+   },
+   {
+    "id": "t6-04",
+    "unit": 6,
+    "text": "Why is Japan very green?",
+    "answer": "Because it rains a lot in summer."
+   },
+   {
+    "id": "t6-05",
+    "unit": 6,
+    "text": "Which is the wettest month in Japan?",
+    "answer": "September."
+   },
+   {
+    "id": "t6-06",
+    "unit": 6,
+    "text": "Where does Judy live?",
+    "answer": "In Canada. She's Canadian."
+   },
+   {
+    "id": "t6-07",
+    "unit": 6,
+    "text": "How did Samar find her pen friend?",
+    "answer": "She advertised in a magazine."
+   },
+   {
+    "id": "t6-08",
+    "unit": 6,
+    "text": "What will Yuki be wearing at the airport?",
+    "answer": "A T-shirt and a green jacket."
+   },
+   {
+    "id": "t6-09",
+    "unit": 6,
+    "text": "What does Yuki's mother always wear? (a kimono – a dark suit)",
+    "answer": "A kimono."
+   },
+   {
+    "id": "t6-10",
+    "unit": 6,
+    "text": "How old is Reiko?",
+    "answer": "She is seven."
+   },
+   {
+    "id": "t6-11",
+    "unit": 6,
+    "text": "Why did Reiko speak to Fuad in Japanese?",
+    "answer": "Because she does not speak English."
+   },
+   {
+    "id": "t6-12",
+    "unit": 6,
+    "text": "Who is sixteen, tall, thin and very quiet? (Giro – Yuki)",
+    "answer": "Giro."
+   },
+   {
+    "id": "t6-13",
+    "unit": 6,
+    "text": "What do Japanese people eat with?",
+    "answer": "They always eat with chopsticks."
+   },
+   {
+    "id": "t6-14",
+    "unit": 6,
+    "text": "How do the Onos eat the fish?",
+    "answer": "Raw, with a sauce."
+   },
+   {
+    "id": "t6-15",
+    "unit": 6,
+    "text": "Who did Fuad send the postcard to?",
+    "answer": "To his friend Salih in Basra."
+   },
+   {
+    "id": "t6-16",
+    "unit": 6,
+    "text": "What has Fuad bought for Salih?",
+    "answer": "A new camera."
+   },
+   {
+    "id": "t6-17",
+    "unit": 6,
+    "text": "What did Fuad like best in Japan?",
+    "answer": "Disneyland – it was fantastic."
+   },
+   {
+    "id": "t7-01",
+    "unit": 7,
+    "text": "Do Ahmed and Khalid want to buy a boat?",
+    "answer": "No, they don't. They want to hire a boat."
+   },
+   {
+    "id": "t7-02",
+    "unit": 7,
+    "text": "What does Mazin say the boys need?",
+    "answer": "Life jackets, a compass and a pair of oars."
+   },
+   {
+    "id": "t7-03",
+    "unit": 7,
+    "text": "Where is Mazin's shop? (in Um Qasr – in Basra)",
+    "answer": "In Um Qasr, near the sea."
+   },
+   {
+    "id": "t7-04",
+    "unit": 7,
+    "text": "What will the boys do if they get lost?",
+    "answer": "They will use a compass."
+   },
+   {
+    "id": "t7-05",
+    "unit": 7,
+    "text": "What will the boys do if the motor stops?",
+    "answer": "They will row."
+   },
+   {
+    "id": "t7-06",
+    "unit": 7,
+    "text": "How much do the boys pay Mazin?",
+    "answer": "Nothing – he gives them everything free if they take him fishing."
+   },
+   {
+    "id": "t7-07",
+    "unit": 7,
+    "text": "Where do most accidents happen?",
+    "answer": "At home."
+   },
+   {
+    "id": "t7-08",
+    "unit": 7,
+    "text": "Where should we keep medicine?",
+    "answer": "Out of the reach of children."
+   },
+   {
+    "id": "t7-09",
+    "unit": 7,
+    "text": "Where do Firas and Noora live?",
+    "answer": "In New Zealand."
+   },
+   {
+    "id": "t7-10",
+    "unit": 7,
+    "text": "How old is Firas? (five – thirteen)",
+    "answer": "Five."
+   },
+   {
+    "id": "t7-11",
+    "unit": 7,
+    "text": "Why is Firas nervous?",
+    "answer": "Because it's his first camping trip."
+   },
+   {
+    "id": "t7-12",
+    "unit": 7,
+    "text": "Are there any bears in New Zealand?",
+    "answer": "No, there aren't any snakes or bears in New Zealand."
+   },
+   {
+    "id": "t7-13",
+    "unit": 7,
+    "text": "Where was Amal two minutes ago?",
+    "answer": "In the sitting room."
+   },
+   {
+    "id": "t7-14",
+    "unit": 7,
+    "text": "Why was Saad's mother worried about the bathroom?",
+    "answer": "Because she had filled the bath with very hot water."
+   },
+   {
+    "id": "t7-15",
+    "unit": 7,
+    "text": "What should you always wear in a car?",
+    "answer": "A seat belt."
+   },
+   {
+    "id": "t7-16",
+    "unit": 7,
+    "text": "Where should you cross the road?",
+    "answer": "At a zebra crossing."
+   },
+   {
+    "id": "t8-01",
+    "unit": 8,
+    "text": "How old is Rona? (eleven – thirteen)",
+    "answer": "Eleven."
+   },
+   {
+    "id": "t8-02",
+    "unit": 8,
+    "text": "What is Rona's main pastime?",
+    "answer": "Taking photographs."
+   },
+   {
+    "id": "t8-03",
+    "unit": 8,
+    "text": "Where does Josh live?",
+    "answer": "In California, on the south-west coast of America."
+   },
+   {
+    "id": "t8-04",
+    "unit": 8,
+    "text": "Why can't Josh drive?",
+    "answer": "Because he is too young."
+   },
+   {
+    "id": "t8-05",
+    "unit": 8,
+    "text": "How many sisters does Hans have?",
+    "answer": "Four sisters."
+   },
+   {
+    "id": "t8-06",
+    "unit": 8,
+    "text": "Where does Nasreen come from?",
+    "answer": "From Delhi, the capital of India."
+   },
+   {
+    "id": "t8-07",
+    "unit": 8,
+    "text": "What does Nasreen want to be when she grows up? (a doctor – a teacher)",
+    "answer": "A doctor."
+   },
+   {
+    "id": "t8-08",
+    "unit": 8,
+    "text": "Where did the man go on holiday last summer?",
+    "answer": "To Amadiya in Duhok."
+   },
+   {
+    "id": "t8-09",
+    "unit": 8,
+    "text": "What rushed at the man in the mountains? (a huge dog – a wolf)",
+    "answer": "A huge dog."
+   },
+   {
+    "id": "t8-10",
+    "unit": 8,
+    "text": "Where did the men take him?",
+    "answer": "To hospital."
+   }
+  ],
+  "grammar": [
+   {
+    "id": "g1-01",
+    "unit": 1,
+    "text": "We (watch) the birds when the fish hit him. (Correct)",
+    "answer": "We were watching the birds when the fish hit him.",
+    "tag": "past continuous"
+   },
+   {
+    "id": "g1-02",
+    "unit": 1,
+    "text": "Khalid was playing football when he (fall) in the mud. (Correct)",
+    "answer": "Khalid was playing football when he fell in the mud.",
+    "tag": "past continuous"
+   },
+   {
+    "id": "g1-03",
+    "unit": 1,
+    "text": "They ................. TV when the phone rang. (were watching – watched)",
+    "answer": "were watching",
+    "tag": "past continuous"
+   },
+   {
+    "id": "g1-04",
+    "unit": 1,
+    "text": "I went to the zoo yesterday. (Negative)",
+    "answer": "I didn't go to the zoo yesterday.",
+    "tag": "negative"
+   },
+   {
+    "id": "g1-05",
+    "unit": 1,
+    "text": "She stayed at home in the holidays. (Negative)",
+    "answer": "She didn't stay at home in the holidays.",
+    "tag": "negative"
+   },
+   {
+    "id": "g1-06",
+    "unit": 1,
+    "text": "He visited his friends. (Make a question)",
+    "answer": "Did he visit his friends?",
+    "tag": "question"
+   },
+   {
+    "id": "g1-07",
+    "unit": 1,
+    "text": "Richard go to Iraq in the holidays. (past simple tense)",
+    "answer": "Richard went to Iraq in the holidays.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g1-08",
+    "unit": 1,
+    "text": "Faisal swim every day in the holidays. (past simple tense)",
+    "answer": "Faisal swam every day in the holidays.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g1-09",
+    "unit": 1,
+    "text": "I learn to cook last summer. (Correct)",
+    "answer": "I learnt to cook last summer.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g1-10",
+    "unit": 1,
+    "text": "Ali often (drink) milk in the morning. (Correct)",
+    "answer": "Ali often drinks milk in the morning.",
+    "tag": "present simple"
+   },
+   {
+    "id": "g1-11",
+    "unit": 1,
+    "text": "My father ................. has a rest after lunch. (always – never)",
+    "answer": "always",
+    "tag": "frequency adverbs"
+   },
+   {
+    "id": "g1-12",
+    "unit": 1,
+    "text": "We are at home never on Fridays. (Correct)",
+    "answer": "We are never at home on Fridays.",
+    "tag": "frequency adverbs"
+   },
+   {
+    "id": "g1-13",
+    "unit": 1,
+    "text": "always – I – up – early – get. (re - order)",
+    "answer": "I always get up early.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g1-14",
+    "unit": 1,
+    "text": "often – football – They – play – evenings – in – the. (re - order)",
+    "answer": "They often play football in the evenings.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g1-15",
+    "unit": 1,
+    "text": "I like ................. (cook – cooking)",
+    "answer": "cooking",
+    "tag": "gerund"
+   },
+   {
+    "id": "g1-16",
+    "unit": 1,
+    "text": "She enjoys (collect) stamps. (Correct)",
+    "answer": "She enjoys collecting stamps.",
+    "tag": "gerund"
+   },
+   {
+    "id": "g1-17",
+    "unit": 1,
+    "text": "I'm interested ................. planes. (in – on)",
+    "answer": "in",
+    "tag": "prepositions"
+   },
+   {
+    "id": "g1-18",
+    "unit": 1,
+    "text": "He goes to the park every Friday. (Ask a question with How often)",
+    "answer": "How often does he go to the park?",
+    "tag": "question"
+   },
+   {
+    "id": "g1-19",
+    "unit": 1,
+    "text": "She was reading a book. (Negative)",
+    "answer": "She wasn't reading a book.",
+    "tag": "negative"
+   },
+   {
+    "id": "g2-01",
+    "unit": 2,
+    "text": "It (be) sunny tomorrow. (Correct)",
+    "answer": "It will be sunny tomorrow.",
+    "tag": "will"
+   },
+   {
+    "id": "g2-02",
+    "unit": 2,
+    "text": "I will be at school tomorrow morning. (Negative)",
+    "answer": "I won't be at school tomorrow morning.",
+    "tag": "negative"
+   },
+   {
+    "id": "g2-03",
+    "unit": 2,
+    "text": "It will rain tomorrow. (Make a question)",
+    "answer": "Will it rain tomorrow?",
+    "tag": "question"
+   },
+   {
+    "id": "g2-04",
+    "unit": 2,
+    "text": "What ................. we do tomorrow? (will – did)",
+    "answer": "will",
+    "tag": "will"
+   },
+   {
+    "id": "g2-05",
+    "unit": 2,
+    "text": "January is the (colder – coldest) month in England.",
+    "answer": "coldest",
+    "tag": "superlative"
+   },
+   {
+    "id": "g2-06",
+    "unit": 2,
+    "text": "July is (hotter – hottest) than March.",
+    "answer": "hotter",
+    "tag": "comparative"
+   },
+   {
+    "id": "g2-07",
+    "unit": 2,
+    "text": "Bobsleighing is the (fast) winter sport. (Correct)",
+    "answer": "Bobsleighing is the fastest winter sport.",
+    "tag": "superlative"
+   },
+   {
+    "id": "g2-08",
+    "unit": 2,
+    "text": "A bobsleigh is (fast) than a car. (Correct)",
+    "answer": "A bobsleigh is faster than a car.",
+    "tag": "comparative"
+   },
+   {
+    "id": "g2-09",
+    "unit": 2,
+    "text": "is – My – birthday – May – in. (re - order)",
+    "answer": "My birthday is in May.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g2-10",
+    "unit": 2,
+    "text": "it – winter – In – snows – usually. (re - order)",
+    "answer": "In winter, it usually snows.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g2-11",
+    "unit": 2,
+    "text": "My birthday is ................. the 3rd of April. (on – in)",
+    "answer": "on",
+    "tag": "prepositions"
+   },
+   {
+    "id": "g2-12",
+    "unit": 2,
+    "text": "It is cold ................. winter. (in – at)",
+    "answer": "in",
+    "tag": "prepositions"
+   },
+   {
+    "id": "g2-13",
+    "unit": 2,
+    "text": "Yassir was playing in the park when he (meet) Simon. (Correct)",
+    "answer": "Yassir was playing in the park when he met Simon.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g2-14",
+    "unit": 2,
+    "text": "Simon go to the park in December. (past simple tense)",
+    "answer": "Simon went to the park in December.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g2-15",
+    "unit": 2,
+    "text": "We have three terms. (Negative)",
+    "answer": "We don't have three terms.",
+    "tag": "negative"
+   },
+   {
+    "id": "g2-16",
+    "unit": 2,
+    "text": "I'll be thirteen on my next birthday. (Ask a question)",
+    "answer": "How old will you be on your next birthday?",
+    "tag": "question"
+   },
+   {
+    "id": "g3-01",
+    "unit": 3,
+    "text": "He has (give) his daughter a present. (Correct)",
+    "answer": "He has given his daughter a present.",
+    "tag": "present perfect"
+   },
+   {
+    "id": "g3-02",
+    "unit": 3,
+    "text": "I have (clean) the windows. (Correct)",
+    "answer": "I have cleaned the windows.",
+    "tag": "present perfect"
+   },
+   {
+    "id": "g3-03",
+    "unit": 3,
+    "text": "She has (write) a story. (Correct)",
+    "answer": "She has written a story.",
+    "tag": "present perfect"
+   },
+   {
+    "id": "g3-04",
+    "unit": 3,
+    "text": "Ahmed has gone to the park. (Negative)",
+    "answer": "Ahmed hasn't gone to the park.",
+    "tag": "negative"
+   },
+   {
+    "id": "g3-05",
+    "unit": 3,
+    "text": "Gwen has cooked the chicken. (Negative)",
+    "answer": "Gwen hasn't cooked the chicken.",
+    "tag": "negative"
+   },
+   {
+    "id": "g3-06",
+    "unit": 3,
+    "text": "Len has washed the car. (Make a question)",
+    "answer": "Has Len washed the car?",
+    "tag": "question"
+   },
+   {
+    "id": "g3-07",
+    "unit": 3,
+    "text": "Have you tidied your room? (Answer with No)",
+    "answer": "No, I haven't.",
+    "tag": "short answers"
+   },
+   {
+    "id": "g3-08",
+    "unit": 3,
+    "text": "Gwen ................. done her homework. (has – have)",
+    "answer": "has",
+    "tag": "present perfect"
+   },
+   {
+    "id": "g3-09",
+    "unit": 3,
+    "text": "The bird sang (beautiful – beautifully).",
+    "answer": "beautifully",
+    "tag": "adverbs"
+   },
+   {
+    "id": "g3-10",
+    "unit": 3,
+    "text": "He shouted (angry). (Correct)",
+    "answer": "He shouted angrily.",
+    "tag": "adverbs"
+   },
+   {
+    "id": "g3-11",
+    "unit": 3,
+    "text": "She is a good singer. She sings (good – well).",
+    "answer": "well",
+    "tag": "adverbs"
+   },
+   {
+    "id": "g3-12",
+    "unit": 3,
+    "text": "He drives (fast – fastly).",
+    "answer": "fast",
+    "tag": "adverbs"
+   },
+   {
+    "id": "g3-13",
+    "unit": 3,
+    "text": "carefully – does – Gwen – homework – her. (re - order)",
+    "answer": "Gwen does her homework carefully.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g3-14",
+    "unit": 3,
+    "text": "just – I've – my – finished – dinner. (re - order)",
+    "answer": "I've just finished my dinner.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g3-15",
+    "unit": 3,
+    "text": "The fox run away quickly. (past simple tense)",
+    "answer": "The fox ran away quickly.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g3-16",
+    "unit": 3,
+    "text": "Noor help her grandmother. (past simple tense)",
+    "answer": "Noor helped her grandmother.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g4-01",
+    "unit": 4,
+    "text": "He sang (bad). (Correct)",
+    "answer": "He sang badly.",
+    "tag": "adverbs"
+   },
+   {
+    "id": "g4-02",
+    "unit": 4,
+    "text": "The waiters chased the monkey (quick – quickly).",
+    "answer": "quickly",
+    "tag": "adverbs"
+   },
+   {
+    "id": "g4-03",
+    "unit": 4,
+    "text": "Laith has lost his wallet. (Negative)",
+    "answer": "Laith hasn't lost his wallet.",
+    "tag": "negative"
+   },
+   {
+    "id": "g4-04",
+    "unit": 4,
+    "text": "I've just (buy) him a model plane. (Correct)",
+    "answer": "I've just bought him a model plane.",
+    "tag": "present perfect"
+   },
+   {
+    "id": "g4-05",
+    "unit": 4,
+    "text": "The monkey escape through the door. (past simple tense)",
+    "answer": "The monkey escaped through the door.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g4-06",
+    "unit": 4,
+    "text": "Muna was having lunch when a monkey (come) in. (Correct)",
+    "answer": "Muna was having lunch when a monkey came in.",
+    "tag": "past continuous"
+   },
+   {
+    "id": "g4-07",
+    "unit": 4,
+    "text": "a – They – birthday – present – bought – Khalid. (re - order)",
+    "answer": "They bought Khalid a birthday present.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g4-08",
+    "unit": 4,
+    "text": "We found some water. (Make a question)",
+    "answer": "Did you find any water?",
+    "tag": "question"
+   },
+   {
+    "id": "g5-01",
+    "unit": 5,
+    "text": "Have you (ever - never) been to England?",
+    "answer": "ever",
+    "tag": "ever / never"
+   },
+   {
+    "id": "g5-02",
+    "unit": 5,
+    "text": "I have (ever - never) ridden a horse.",
+    "answer": "never",
+    "tag": "ever / never"
+   },
+   {
+    "id": "g5-03",
+    "unit": 5,
+    "text": "Have you ever (fly) in a plane? (Correct)",
+    "answer": "Have you ever flown in a plane?",
+    "tag": "present perfect"
+   },
+   {
+    "id": "g5-04",
+    "unit": 5,
+    "text": "Granny has been to Canada. (Negative)",
+    "answer": "Granny hasn't been to Canada.",
+    "tag": "negative"
+   },
+   {
+    "id": "g5-05",
+    "unit": 5,
+    "text": "She has visited Singapore. (Make a question)",
+    "answer": "Has she visited Singapore?",
+    "tag": "question"
+   },
+   {
+    "id": "g5-06",
+    "unit": 5,
+    "text": "I ................. to Basra last year. (went – have been)",
+    "answer": "went",
+    "tag": "past vs perfect"
+   },
+   {
+    "id": "g5-07",
+    "unit": 5,
+    "text": "Laith has ................. to London. He is in London now. (gone – been)",
+    "answer": "gone",
+    "tag": "been / gone"
+   },
+   {
+    "id": "g5-08",
+    "unit": 5,
+    "text": "India is (big) than Oman. (Correct)",
+    "answer": "India is bigger than Oman.",
+    "tag": "comparative"
+   },
+   {
+    "id": "g5-09",
+    "unit": 5,
+    "text": "China has the (large) population in the world. (Correct)",
+    "answer": "China has the largest population in the world.",
+    "tag": "superlative"
+   },
+   {
+    "id": "g5-10",
+    "unit": 5,
+    "text": "France is the (beautiful) country in Europe. (Correct)",
+    "answer": "France is the most beautiful country in Europe.",
+    "tag": "superlative"
+   },
+   {
+    "id": "g5-11",
+    "unit": 5,
+    "text": "Iraq is (hotter – hottest) than England.",
+    "answer": "hotter",
+    "tag": "comparative"
+   },
+   {
+    "id": "g5-12",
+    "unit": 5,
+    "text": "been – Have – to – you – ever – Japan? (re - order)",
+    "answer": "Have you ever been to Japan?",
+    "tag": "re-order"
+   },
+   {
+    "id": "g5-13",
+    "unit": 5,
+    "text": "Granny go to Singapore before Azad was born. (past simple tense)",
+    "answer": "Granny went to Singapore before Azad was born.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g5-14",
+    "unit": 5,
+    "text": "He talked about his holiday. (Ask a question ending with a preposition)",
+    "answer": "What did he talk about?",
+    "tag": "question"
+   },
+   {
+    "id": "g6-01",
+    "unit": 6,
+    "text": "He will be ................. a car. (buy - buying)",
+    "answer": "buying",
+    "tag": "future continuous"
+   },
+   {
+    "id": "g6-02",
+    "unit": 6,
+    "text": "This time tomorrow, I (fly) to Japan. (Correct)",
+    "answer": "This time tomorrow, I will be flying to Japan.",
+    "tag": "future continuous"
+   },
+   {
+    "id": "g6-03",
+    "unit": 6,
+    "text": "Yuki will be wearing a green jacket. (Negative)",
+    "answer": "Yuki won't be wearing a green jacket.",
+    "tag": "negative"
+   },
+   {
+    "id": "g6-04",
+    "unit": 6,
+    "text": "Reiko is the (smaller - smallest) person in the family.",
+    "answer": "smallest",
+    "tag": "superlative"
+   },
+   {
+    "id": "g6-05",
+    "unit": 6,
+    "text": "Yuki's mother is (short) than his father. (Correct)",
+    "answer": "Yuki's mother is shorter than his father.",
+    "tag": "comparative"
+   },
+   {
+    "id": "g6-06",
+    "unit": 6,
+    "text": "I don't like carrots, ................. I love peas. (but – because)",
+    "answer": "but",
+    "tag": "linking words"
+   },
+   {
+    "id": "g6-07",
+    "unit": 6,
+    "text": "I'm thirsty ................. it's hot. (because – or)",
+    "answer": "because",
+    "tag": "linking words"
+   },
+   {
+    "id": "g6-08",
+    "unit": 6,
+    "text": "You can have tea ................. juice. (or – but)",
+    "answer": "or",
+    "tag": "linking words"
+   },
+   {
+    "id": "g6-09",
+    "unit": 6,
+    "text": "always – chopsticks – They – eat – with. (re - order)",
+    "answer": "They always eat with chopsticks.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g6-10",
+    "unit": 6,
+    "text": "Fuad meet Yuki at the airport. (past simple tense)",
+    "answer": "Fuad met Yuki at the airport.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g6-11",
+    "unit": 6,
+    "text": "Fuad has (try) raw fish. (Correct)",
+    "answer": "Fuad has tried raw fish.",
+    "tag": "present perfect"
+   },
+   {
+    "id": "g6-12",
+    "unit": 6,
+    "text": "Judy lives in Canada. (Ask a question with Where)",
+    "answer": "Where does Judy live?",
+    "tag": "question"
+   },
+   {
+    "id": "g6-13",
+    "unit": 6,
+    "text": "I was watching TV when Abla (ring) me. (Correct)",
+    "answer": "I was watching TV when Abla rang me.",
+    "tag": "past continuous"
+   },
+   {
+    "id": "g6-14",
+    "unit": 6,
+    "text": "Reiko speaks English. (Negative)",
+    "answer": "Reiko doesn't speak English.",
+    "tag": "negative"
+   },
+   {
+    "id": "g7-01",
+    "unit": 7,
+    "text": "If I ................. hard, I will pass the exam. (study - studies)",
+    "answer": "study",
+    "tag": "conditional"
+   },
+   {
+    "id": "g7-02",
+    "unit": 7,
+    "text": "If it (rain), we will stay at home. (Correct)",
+    "answer": "If it rains, we will stay at home.",
+    "tag": "conditional"
+   },
+   {
+    "id": "g7-03",
+    "unit": 7,
+    "text": "If you touch the fire, you (burn) yourself. (Correct)",
+    "answer": "If you touch the fire, you will burn yourself.",
+    "tag": "conditional"
+   },
+   {
+    "id": "g7-04",
+    "unit": 7,
+    "text": "If the boat sinks, we ................. swim. (will – would)",
+    "answer": "will",
+    "tag": "conditional"
+   },
+   {
+    "id": "g7-05",
+    "unit": 7,
+    "text": "Nadia had some money, so she bought ................. a new phone. (herself – himself)",
+    "answer": "herself",
+    "tag": "reflexive"
+   },
+   {
+    "id": "g7-06",
+    "unit": 7,
+    "text": "Be careful! You'll cut .................. (yourself – myself)",
+    "answer": "yourself",
+    "tag": "reflexive"
+   },
+   {
+    "id": "g7-07",
+    "unit": 7,
+    "text": "We enjoyed (us) at the park. (Correct)",
+    "answer": "We enjoyed ourselves at the park.",
+    "tag": "reflexive"
+   },
+   {
+    "id": "g7-08",
+    "unit": 7,
+    "text": "Ali hurt (him) when he fell. (Correct)",
+    "answer": "Ali hurt himself when he fell.",
+    "tag": "reflexive"
+   },
+   {
+    "id": "g7-09",
+    "unit": 7,
+    "text": "Play with matches. (Negative)",
+    "answer": "Don't play with matches.",
+    "tag": "imperative"
+   },
+   {
+    "id": "g7-10",
+    "unit": 7,
+    "text": "Touch the hot plates. (Negative)",
+    "answer": "Don't touch the hot plates.",
+    "tag": "imperative"
+   },
+   {
+    "id": "g7-11",
+    "unit": 7,
+    "text": "let – Never – children – with – play – matches. (re - order)",
+    "answer": "Never let children play with matches.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g7-12",
+    "unit": 7,
+    "text": "get – If – lost – we, – we'll – compass – a – use. (re - order)",
+    "answer": "If we get lost, we'll use a compass.",
+    "tag": "re-order"
+   },
+   {
+    "id": "g7-13",
+    "unit": 7,
+    "text": "Tom phone the coastguards. (past simple tense)",
+    "answer": "Tom phoned the coastguards.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g7-14",
+    "unit": 7,
+    "text": "Dave forget his life jacket. (past simple tense)",
+    "answer": "Dave forgot his life jacket.",
+    "tag": "past simple"
+   },
+   {
+    "id": "g7-15",
+    "unit": 7,
+    "text": "She might (burn) herself. (Correct)",
+    "answer": "She might burn herself.",
+    "tag": "might"
+   },
+   {
+    "id": "g8-01",
+    "unit": 8,
+    "text": "Can you use a computer? (Answer with Yes)",
+    "answer": "Yes, I can.",
+    "tag": "short answers"
+   },
+   {
+    "id": "g8-02",
+    "unit": 8,
+    "text": "Have you ever ridden a camel? (Answer with No)",
+    "answer": "No, I haven't.",
+    "tag": "short answers"
+   },
+   {
+    "id": "g8-03",
+    "unit": 8,
+    "text": "Nasreen is (old) than Rona. (Correct)",
+    "answer": "Nasreen is older than Rona.",
+    "tag": "comparative"
+   },
+   {
+    "id": "g8-04",
+    "unit": 8,
+    "text": "I was enjoying the view when I (hear) a dog. (Correct)",
+    "answer": "I was enjoying the view when I heard a dog.",
+    "tag": "past continuous"
+   },
+   {
+    "id": "g8-05",
+    "unit": 8,
+    "text": "I tried to stop (me). (Correct)",
+    "answer": "I tried to stop myself.",
+    "tag": "reflexive"
+   },
+   {
+    "id": "g8-06",
+    "unit": 8,
+    "text": "If you write to me, I (answer) your letter. (Correct)",
+    "answer": "If you write to me, I will answer your letter.",
+    "tag": "conditional"
+   },
+   {
+    "id": "g8-07",
+    "unit": 8,
+    "text": "Josh can drive a car. (Negative)",
+    "answer": "Josh can't drive a car.",
+    "tag": "negative"
+   },
+   {
+    "id": "g8-08",
+    "unit": 8,
+    "text": "like – Would – to – you – pen friend – a – have? (re - order)",
+    "answer": "Would you like to have a pen friend?",
+    "tag": "re-order"
+   }
+  ],
+  "vocabulary": [
+   {
+    "id": "v1-01",
+    "unit": 1,
+    "text": "We went ................. and slept in a tent.",
+    "answer": "camping",
+    "word": "camping"
+   },
+   {
+    "id": "v1-02",
+    "unit": 1,
+    "text": "A book where you keep photos and pictures is a ..................",
+    "answer": "scrapbook",
+    "word": "scrapbook"
+   },
+   {
+    "id": "v1-03",
+    "unit": 1,
+    "text": "The Citadel in Erbil is very big. It is ..................",
+    "answer": "huge",
+    "word": "huge"
+   },
+   {
+    "id": "v1-04",
+    "unit": 1,
+    "text": "Bassem wants to fly planes. He wants to be a ..................",
+    "answer": "pilot",
+    "word": "pilot"
+   },
+   {
+    "id": "v1-05",
+    "unit": 1,
+    "text": "Maysam collects ................. from letters.",
+    "answer": "stamps",
+    "word": "stamps"
+   },
+   {
+    "id": "v1-06",
+    "unit": 1,
+    "text": "Ur is very old. It is an ................. city.",
+    "answer": "ancient",
+    "word": "ancient"
+   },
+   {
+    "id": "v1-07",
+    "unit": 1,
+    "text": "A pink bird with long legs is a ..................",
+    "answer": "flamingo",
+    "word": "flamingo"
+   },
+   {
+    "id": "v1-08",
+    "unit": 1,
+    "text": "Soft wet earth is called ..................",
+    "answer": "mud",
+    "word": "mud"
+   },
+   {
+    "id": "v1-09",
+    "unit": 1,
+    "text": "Karen's family cooked fish on a ..................",
+    "answer": "barbecue",
+    "word": "barbecue"
+   },
+   {
+    "id": "v1-10",
+    "unit": 1,
+    "text": "The swift's ................. was hurt, so it couldn't fly.",
+    "answer": "wing",
+    "word": "wing"
+   },
+   {
+    "id": "v1-11",
+    "unit": 1,
+    "text": "Swifts eat small ..................",
+    "answer": "insects",
+    "word": "insects"
+   },
+   {
+    "id": "v1-12",
+    "unit": 1,
+    "text": "The time when you are not working or studying is your ................. time.",
+    "answer": "spare",
+    "word": "spare"
+   },
+   {
+    "id": "v2-01",
+    "unit": 2,
+    "text": "The four seasons are winter, spring, summer and ..................",
+    "answer": "autumn",
+    "word": "autumn"
+   },
+   {
+    "id": "v2-02",
+    "unit": 2,
+    "text": "................. is the shortest month of the year.",
+    "answer": "February",
+    "word": "February"
+   },
+   {
+    "id": "v2-03",
+    "unit": 2,
+    "text": "A year with 366 days is a ................. year.",
+    "answer": "leap",
+    "word": "leap"
+   },
+   {
+    "id": "v2-04",
+    "unit": 2,
+    "text": "The time when the sun comes up is ..................",
+    "answer": "dawn",
+    "word": "dawn"
+   },
+   {
+    "id": "v2-05",
+    "unit": 2,
+    "text": "The time when the sun goes down is ..................",
+    "answer": "dusk",
+    "word": "dusk"
+   },
+   {
+    "id": "v2-06",
+    "unit": 2,
+    "text": "Eid al-Fitr is a ................. at the end of Ramadan.",
+    "answer": "festival",
+    "word": "festival"
+   },
+   {
+    "id": "v2-07",
+    "unit": 2,
+    "text": "In Boronuk, the ink in your pen ..................",
+    "answer": "freezes",
+    "word": "freezes"
+   },
+   {
+    "id": "v2-08",
+    "unit": 2,
+    "text": "The weather ................. tells us what the weather will be like tomorrow.",
+    "answer": "forecast",
+    "word": "forecast"
+   },
+   {
+    "id": "v2-09",
+    "unit": 2,
+    "text": "The bobsleigh team wear ................. to protect their heads.",
+    "answer": "helmets",
+    "word": "helmets"
+   },
+   {
+    "id": "v2-10",
+    "unit": 2,
+    "text": "In England, the school year has three ..................",
+    "answer": "terms",
+    "word": "terms"
+   },
+   {
+    "id": "v2-11",
+    "unit": 2,
+    "text": "In Iraq, the school year has two ..................",
+    "answer": "semesters",
+    "word": "semesters"
+   },
+   {
+    "id": "v2-12",
+    "unit": 2,
+    "text": "Not too hot and not too cold. It is a ................. day.",
+    "answer": "mild",
+    "word": "mild"
+   },
+   {
+    "id": "v3-01",
+    "unit": 3,
+    "text": "Gwen always does her homework .................",
+    "answer": "carefully",
+    "word": "carefully"
+   },
+   {
+    "id": "v3-02",
+    "unit": 3,
+    "text": "Jobs around the house are called ..................",
+    "answer": "chores",
+    "word": "chores"
+   },
+   {
+    "id": "v3-03",
+    "unit": 3,
+    "text": "Len doesn't help. He is a ................. boy.",
+    "answer": "lazy",
+    "word": "lazy"
+   },
+   {
+    "id": "v3-04",
+    "unit": 3,
+    "text": "The money parents give children every week is ................. money.",
+    "answer": "pocket",
+    "word": "pocket"
+   },
+   {
+    "id": "v3-05",
+    "unit": 3,
+    "text": "A person who looks after sheep is a ..................",
+    "answer": "shepherd",
+    "word": "shepherd"
+   },
+   {
+    "id": "v3-06",
+    "unit": 3,
+    "text": "Gran got a gold ................. for mathematics.",
+    "answer": "medal",
+    "word": "medal"
+   },
+   {
+    "id": "v3-07",
+    "unit": 3,
+    "text": "We use a ................. to carry heavy things in the garden.",
+    "answer": "wheelbarrow",
+    "word": "wheelbarrow"
+   },
+   {
+    "id": "v3-08",
+    "unit": 3,
+    "text": "Children in Japan throw away the ................. every day.",
+    "answer": "rubbish",
+    "word": "rubbish"
+   },
+   {
+    "id": "v3-09",
+    "unit": 3,
+    "text": "\"I've forgotten my books!\" Jack is ..................",
+    "answer": "worried",
+    "word": "worried"
+   },
+   {
+    "id": "v3-10",
+    "unit": 3,
+    "text": "The fox asked ................., \"Can I have some meat, please?\"",
+    "answer": "politely",
+    "word": "politely"
+   },
+   {
+    "id": "v3-11",
+    "unit": 3,
+    "text": "Many hands make ................. work.",
+    "answer": "light",
+    "word": "light"
+   },
+   {
+    "id": "v3-12",
+    "unit": 3,
+    "text": "The girls slept in a ................. in the woods.",
+    "answer": "tent",
+    "word": "tent"
+   },
+   {
+    "id": "v4-01",
+    "unit": 4,
+    "text": "The monkey was very hungry. It was ..................",
+    "answer": "starving",
+    "word": "starving"
+   },
+   {
+    "id": "v4-02",
+    "unit": 4,
+    "text": "Laith lost his ................. in the mall.",
+    "answer": "wallet",
+    "word": "wallet"
+   },
+   {
+    "id": "v4-03",
+    "unit": 4,
+    "text": "A person who paints pictures is an ..................",
+    "answer": "artist",
+    "word": "artist"
+   },
+   {
+    "id": "v4-04",
+    "unit": 4,
+    "text": "Very cold weather is ..................",
+    "answer": "freezing",
+    "word": "freezing"
+   },
+   {
+    "id": "v4-05",
+    "unit": 4,
+    "text": "The monkey ................. through the door.",
+    "answer": "escaped",
+    "word": "escaped"
+   },
+   {
+    "id": "v4-06",
+    "unit": 4,
+    "text": "A lot of people go there every day. It is very ..................",
+    "answer": "popular",
+    "word": "popular"
+   },
+   {
+    "id": "v4-07",
+    "unit": 4,
+    "text": "The drinks ................. on to the floor.",
+    "answer": "spilt",
+    "word": "spilt"
+   },
+   {
+    "id": "v4-08",
+    "unit": 4,
+    "text": "A ................. bit Yassir's friend in the desert.",
+    "answer": "snake",
+    "word": "snake"
+   },
+   {
+    "id": "v5-01",
+    "unit": 5,
+    "text": "Japan isn't a big country, but it has a ................. population.",
+    "answer": "huge",
+    "word": "huge"
+   },
+   {
+    "id": "v5-02",
+    "unit": 5,
+    "text": "The number of people in a country is its ..................",
+    "answer": "population",
+    "word": "population"
+   },
+   {
+    "id": "v5-03",
+    "unit": 5,
+    "text": "Growing food and keeping animals is ..................",
+    "answer": "agriculture",
+    "word": "agriculture"
+   },
+   {
+    "id": "v5-04",
+    "unit": 5,
+    "text": "Making cars and clothes in factories is ..................",
+    "answer": "industry",
+    "word": "industry"
+   },
+   {
+    "id": "v5-05",
+    "unit": 5,
+    "text": "People use ................. to eat in Singapore and Japan.",
+    "answer": "chopsticks",
+    "word": "chopsticks"
+   },
+   {
+    "id": "v5-06",
+    "unit": 5,
+    "text": "A mountain that sends out fire and hot rocks is a ..................",
+    "answer": "volcano",
+    "word": "volcano"
+   },
+   {
+    "id": "v5-07",
+    "unit": 5,
+    "text": "Masgouf is ................. on the side of the fire.",
+    "answer": "barbecued",
+    "word": "barbecued"
+   },
+   {
+    "id": "v5-08",
+    "unit": 5,
+    "text": "Visitors to Oman can buy ................. and visit old forts.",
+    "answer": "jewellery",
+    "word": "jewellery"
+   },
+   {
+    "id": "v5-09",
+    "unit": 5,
+    "text": "An ................. is a big monkey with long, red hair.",
+    "answer": "ape",
+    "word": "ape"
+   },
+   {
+    "id": "v5-10",
+    "unit": 5,
+    "text": "Indonesia has a thousand ..................",
+    "answer": "islands",
+    "word": "islands"
+   },
+   {
+    "id": "v5-11",
+    "unit": 5,
+    "text": "Large birds such as ................. fly high above the marshes.",
+    "answer": "eagles",
+    "word": "eagles"
+   },
+   {
+    "id": "v5-12",
+    "unit": 5,
+    "text": "Granny kept her memories in a ..................",
+    "answer": "box",
+    "word": "box"
+   },
+   {
+    "id": "v6-01",
+    "unit": 6,
+    "text": "A friend in another country who you write to is a ..................",
+    "answer": "pen friend",
+    "word": "pen friend"
+   },
+   {
+    "id": "v6-02",
+    "unit": 6,
+    "text": "Fish that is not cooked is ................. fish.",
+    "answer": "raw",
+    "word": "raw"
+   },
+   {
+    "id": "v6-03",
+    "unit": 6,
+    "text": "A traditional Japanese dress is a ..................",
+    "answer": "kimono",
+    "word": "kimono"
+   },
+   {
+    "id": "v6-04",
+    "unit": 6,
+    "text": "Japanese people sit on their knees. They ................. on the floor.",
+    "answer": "kneel",
+    "word": "kneel"
+   },
+   {
+    "id": "v6-05",
+    "unit": 6,
+    "text": "Japanese food is .................. Fuad liked it very much.",
+    "answer": "delicious",
+    "word": "delicious"
+   },
+   {
+    "id": "v6-06",
+    "unit": 6,
+    "text": "You will ................. my parents easily at the airport.",
+    "answer": "recognize",
+    "word": "recognize"
+   },
+   {
+    "id": "v6-07",
+    "unit": 6,
+    "text": "Fuad sent a ................. from Japan to Salih.",
+    "answer": "postcard",
+    "word": "postcard"
+   },
+   {
+    "id": "v6-08",
+    "unit": 6,
+    "text": "Judy comes from Canada. She is ..................",
+    "answer": "Canadian",
+    "word": "Canadian"
+   },
+   {
+    "id": "v6-09",
+    "unit": 6,
+    "text": "Yuki's uncle is a ................. man.",
+    "answer": "huge",
+    "word": "huge"
+   },
+   {
+    "id": "v6-10",
+    "unit": 6,
+    "text": "Samar ................. in a magazine for a pen friend.",
+    "answer": "advertised",
+    "word": "advertised"
+   },
+   {
+    "id": "v6-11",
+    "unit": 6,
+    "text": "Reiko talks a lot. She is the ................. of Giro.",
+    "answer": "opposite",
+    "word": "opposite"
+   },
+   {
+    "id": "v7-01",
+    "unit": 7,
+    "text": "Things you light a fire with .................",
+    "answer": "matches",
+    "word": "matches"
+   },
+   {
+    "id": "v7-02",
+    "unit": 7,
+    "text": "We wear a ................. in a boat to stay safe in the water.",
+    "answer": "life jacket",
+    "word": "life jacket"
+   },
+   {
+    "id": "v7-03",
+    "unit": 7,
+    "text": "A ................. shows you which way is north.",
+    "answer": "compass",
+    "word": "compass"
+   },
+   {
+    "id": "v7-04",
+    "unit": 7,
+    "text": "We use ................. to row a boat.",
+    "answer": "oars",
+    "word": "oars"
+   },
+   {
+    "id": "v7-05",
+    "unit": 7,
+    "text": "When you pay to use a boat for a short time, you ................. it.",
+    "answer": "hire",
+    "word": "hire"
+   },
+   {
+    "id": "v7-06",
+    "unit": 7,
+    "text": "We cross the road at a ................. crossing.",
+    "answer": "zebra",
+    "word": "zebra"
+   },
+   {
+    "id": "v7-07",
+    "unit": 7,
+    "text": "People walk on the ................., not in the road.",
+    "answer": "pavement",
+    "word": "pavement"
+   },
+   {
+    "id": "v7-08",
+    "unit": 7,
+    "text": "Always wear a ................. in the car.",
+    "answer": "seat belt",
+    "word": "seat belt"
+   },
+   {
+    "id": "v7-09",
+    "unit": 7,
+    "text": "The ................. takes sick people to hospital.",
+    "answer": "ambulance",
+    "word": "ambulance"
+   },
+   {
+    "id": "v7-10",
+    "unit": 7,
+    "text": "Keep medicine out of the ................. of children.",
+    "answer": "reach",
+    "word": "reach"
+   },
+   {
+    "id": "v7-11",
+    "unit": 7,
+    "text": "The ................. helicopter saved Tom and Dave.",
+    "answer": "coastguard",
+    "word": "coastguard"
+   },
+   {
+    "id": "v7-12",
+    "unit": 7,
+    "text": "Very hot water can ................. you.",
+    "answer": "scald",
+    "word": "scald"
+   },
+   {
+    "id": "v8-01",
+    "unit": 8,
+    "text": "Rona took a photograph of a ................. bear.",
+    "answer": "polar",
+    "word": "polar"
+   },
+   {
+    "id": "v8-02",
+    "unit": 8,
+    "text": "Josh rides the waves on his ..................",
+    "answer": "surfboard",
+    "word": "surfboard"
+   },
+   {
+    "id": "v8-03",
+    "unit": 8,
+    "text": "Low land between two mountains is a ..................",
+    "answer": "valley",
+    "word": "valley"
+   },
+   {
+    "id": "v8-04",
+    "unit": 8,
+    "text": "The hill was too ................., so he fell faster and faster.",
+    "answer": "steep",
+    "word": "steep"
+   },
+   {
+    "id": "v8-05",
+    "unit": 8,
+    "text": "Iraq has eighteen ................., such as Duhok and Babil.",
+    "answer": "provinces",
+    "word": "provinces"
+   },
+   {
+    "id": "v8-06",
+    "unit": 8,
+    "text": "A big shopping centre is a ..................",
+    "answer": "mall",
+    "word": "mall"
+   }
+  ],
+  "spelling": [
+   {
+    "id": "s0-01",
+    "unit": 0,
+    "text": "Qatar, Qatari, Germany, .................",
+    "answer": "German",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-02",
+    "unit": 0,
+    "text": "Iraq, Iraqi, Japan, .................",
+    "answer": "Japanese",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-03",
+    "unit": 0,
+    "text": "England, English, France, .................",
+    "answer": "French",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-04",
+    "unit": 0,
+    "text": "Egypt, Egyptian, Brazil, .................",
+    "answer": "Brazilian",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-05",
+    "unit": 0,
+    "text": "Kuwait, Kuwaiti, China, .................",
+    "answer": "Chinese",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-06",
+    "unit": 0,
+    "text": "Oman, Omani, India, .................",
+    "answer": "Indian",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-07",
+    "unit": 0,
+    "text": "Iraq, Iraqi, Australia, .................",
+    "answer": "Australian",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-08",
+    "unit": 0,
+    "text": "Yemen, Yemeni, Spain, .................",
+    "answer": "Spanish",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-09",
+    "unit": 0,
+    "text": "Jordan, Jordanian, Indonesia, .................",
+    "answer": "Indonesian",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-10",
+    "unit": 0,
+    "text": "Japan, Japanese, Russia, .................",
+    "answer": "Russian",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-11",
+    "unit": 0,
+    "text": "Germany, German, Turkey, .................",
+    "answer": "Turkish",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-12",
+    "unit": 0,
+    "text": "Syria, Syrian, America, .................",
+    "answer": "American",
+    "tag": "nationality"
+   },
+   {
+    "id": "s0-13",
+    "unit": 0,
+    "text": "I have, I've, I will, .................",
+    "answer": "I'll",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-14",
+    "unit": 0,
+    "text": "I am, I'm, he is, .................",
+    "answer": "he's",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-15",
+    "unit": 0,
+    "text": "do not, don't, did not, .................",
+    "answer": "didn't",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-16",
+    "unit": 0,
+    "text": "we have, we've, they will, .................",
+    "answer": "they'll",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-17",
+    "unit": 0,
+    "text": "is not, isn't, are not, .................",
+    "answer": "aren't",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-18",
+    "unit": 0,
+    "text": "was not, wasn't, were not, .................",
+    "answer": "weren't",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-19",
+    "unit": 0,
+    "text": "can not, can't, will not, .................",
+    "answer": "won't",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-20",
+    "unit": 0,
+    "text": "has not, hasn't, have not, .................",
+    "answer": "haven't",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-21",
+    "unit": 0,
+    "text": "she will, she'll, you are, .................",
+    "answer": "you're",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-22",
+    "unit": 0,
+    "text": "it is, it's, what is, .................",
+    "answer": "what's",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-23",
+    "unit": 0,
+    "text": "does not, doesn't, could not, .................",
+    "answer": "couldn't",
+    "tag": "contraction"
+   },
+   {
+    "id": "s0-24",
+    "unit": 0,
+    "text": "hot X cold, start X .................",
+    "answer": "finish",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-25",
+    "unit": 0,
+    "text": "big X small, fast X .................",
+    "answer": "slow",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-26",
+    "unit": 0,
+    "text": "happy X sad, early X .................",
+    "answer": "late",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-27",
+    "unit": 0,
+    "text": "old X new, heavy X .................",
+    "answer": "light",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-28",
+    "unit": 0,
+    "text": "tall X short, dangerous X .................",
+    "answer": "safe",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-29",
+    "unit": 0,
+    "text": "first X last, cheap X .................",
+    "answer": "expensive",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-30",
+    "unit": 0,
+    "text": "open X close, push X .................",
+    "answer": "pull",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-31",
+    "unit": 0,
+    "text": "wet X dry, lazy X .................",
+    "answer": "hard-working",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-32",
+    "unit": 0,
+    "text": "day X night, summer X .................",
+    "answer": "winter",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-33",
+    "unit": 0,
+    "text": "good X bad, always X .................",
+    "answer": "never",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-34",
+    "unit": 0,
+    "text": "easy X difficult, near X .................",
+    "answer": "far",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-35",
+    "unit": 0,
+    "text": "come X go, remember X .................",
+    "answer": "forget",
+    "tag": "opposite"
+   },
+   {
+    "id": "s0-36",
+    "unit": 0,
+    "text": "tall, taller, fat, .................",
+    "answer": "fatter",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-37",
+    "unit": 0,
+    "text": "small, smaller, big, .................",
+    "answer": "bigger",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-38",
+    "unit": 0,
+    "text": "cold, colder, hot, .................",
+    "answer": "hotter",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-39",
+    "unit": 0,
+    "text": "fast, faster, happy, .................",
+    "answer": "happier",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-40",
+    "unit": 0,
+    "text": "long, longer, easy, .................",
+    "answer": "easier",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-41",
+    "unit": 0,
+    "text": "old, older, good, .................",
+    "answer": "better",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-42",
+    "unit": 0,
+    "text": "high, higher, bad, .................",
+    "answer": "worse",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-43",
+    "unit": 0,
+    "text": "short, shorter, heavy, .................",
+    "answer": "heavier",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-44",
+    "unit": 0,
+    "text": "small, smallest, big, .................",
+    "answer": "biggest",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-45",
+    "unit": 0,
+    "text": "cold, coldest, large, .................",
+    "answer": "largest",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-46",
+    "unit": 0,
+    "text": "nice, nicer, thin, .................",
+    "answer": "thinner",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-47",
+    "unit": 0,
+    "text": "warm, warmer, wet, .................",
+    "answer": "wetter",
+    "tag": "comparative"
+   },
+   {
+    "id": "s0-48",
+    "unit": 0,
+    "text": "go, went, try, .................",
+    "answer": "tried",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-49",
+    "unit": 0,
+    "text": "see, saw, stop, .................",
+    "answer": "stopped",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-50",
+    "unit": 0,
+    "text": "eat, ate, study, .................",
+    "answer": "studied",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-51",
+    "unit": 0,
+    "text": "make, made, drop, .................",
+    "answer": "dropped",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-52",
+    "unit": 0,
+    "text": "take, took, carry, .................",
+    "answer": "carried",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-53",
+    "unit": 0,
+    "text": "come, came, plan, .................",
+    "answer": "planned",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-54",
+    "unit": 0,
+    "text": "swim, swam, cry, .................",
+    "answer": "cried",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-55",
+    "unit": 0,
+    "text": "write, wrote, visit, .................",
+    "answer": "visited",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-56",
+    "unit": 0,
+    "text": "buy, bought, play, .................",
+    "answer": "played",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-57",
+    "unit": 0,
+    "text": "get, got, live, .................",
+    "answer": "lived",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-58",
+    "unit": 0,
+    "text": "fall, fell, travel, .................",
+    "answer": "travelled",
+    "tag": "past simple"
+   },
+   {
+    "id": "s0-59",
+    "unit": 0,
+    "text": "have, had, watch, .................",
+    "answer": "watched",
+    "tag": "past simple"
+   }
+  ],
+  "punctuation": [
+   {
+    "id": "p0-01",
+    "unit": 0,
+    "text": "are they from iraq\nyes they are",
+    "answer": "Are they from Iraq?\nYes, they are."
+   },
+   {
+    "id": "p0-02",
+    "unit": 0,
+    "text": "where does yuki live\nshe lives in tokyo",
+    "answer": "Where does Yuki live?\nShe lives in Tokyo."
+   },
+   {
+    "id": "p0-03",
+    "unit": 0,
+    "text": "have you ever been to london\nno i haven't",
+    "answer": "Have you ever been to London?\nNo, I haven't."
+   },
+   {
+    "id": "p0-04",
+    "unit": 0,
+    "text": "is ahmed your brother\nyes he is",
+    "answer": "Is Ahmed your brother?\nYes, he is."
+   },
+   {
+    "id": "p0-05",
+    "unit": 0,
+    "text": "what is the date today\nit is the first of may",
+    "answer": "What is the date today?\nIt is the first of May."
+   },
+   {
+    "id": "p0-06",
+    "unit": 0,
+    "text": "did you visit basra last summer\nyes i did",
+    "answer": "Did you visit Basra last summer?\nYes, I did."
+   },
+   {
+    "id": "p1-01",
+    "unit": 1,
+    "text": "are you back at school now",
+    "answer": "Are you back at school now?"
+   },
+   {
+    "id": "p1-02",
+    "unit": 1,
+    "text": "richard went to iraq in the holidays",
+    "answer": "Richard went to Iraq in the holidays."
+   },
+   {
+    "id": "p1-03",
+    "unit": 1,
+    "text": "karen lives in sydney australia",
+    "answer": "Karen lives in Sydney, Australia."
+   },
+   {
+    "id": "p1-04",
+    "unit": 1,
+    "text": "did you go away in the holidays",
+    "answer": "Did you go away in the holidays?"
+   },
+   {
+    "id": "p1-05",
+    "unit": 1,
+    "text": "we visited hatra ur and erbil",
+    "answer": "We visited Hatra, Ur and Erbil."
+   },
+   {
+    "id": "p2-01",
+    "unit": 2,
+    "text": "my birthday is on the first of may",
+    "answer": "My birthday is on the first of May."
+   },
+   {
+    "id": "p2-02",
+    "unit": 2,
+    "text": "what will the weather be like tomorrow",
+    "answer": "What will the weather be like tomorrow?"
+   },
+   {
+    "id": "p2-03",
+    "unit": 2,
+    "text": "simon is from england",
+    "answer": "Simon is from England."
+   },
+   {
+    "id": "p2-04",
+    "unit": 2,
+    "text": "when is eid al-fitr",
+    "answer": "When is Eid al-Fitr?"
+   },
+   {
+    "id": "p2-05",
+    "unit": 2,
+    "text": "the london eye is next to the river thames",
+    "answer": "The London Eye is next to the River Thames."
+   },
+   {
+    "id": "p3-01",
+    "unit": 3,
+    "text": "have you done your homework",
+    "answer": "Have you done your homework?"
+   },
+   {
+    "id": "p3-02",
+    "unit": 3,
+    "text": "gwen and len live in england",
+    "answer": "Gwen and Len live in England."
+   },
+   {
+    "id": "p3-03",
+    "unit": 3,
+    "text": "what's the matter yassir",
+    "answer": "What's the matter, Yassir?"
+   },
+   {
+    "id": "p3-04",
+    "unit": 3,
+    "text": "noor helped her gran",
+    "answer": "Noor helped her Gran."
+   },
+   {
+    "id": "p3-05",
+    "unit": 3,
+    "text": "children in japan clean their classrooms",
+    "answer": "Children in Japan clean their classrooms."
+   },
+   {
+    "id": "p4-01",
+    "unit": 4,
+    "text": "hey laith don't forget",
+    "answer": "Hey, Laith! Don't forget."
+   },
+   {
+    "id": "p4-02",
+    "unit": 4,
+    "text": "it's khalid's birthday tomorrow",
+    "answer": "It's Khalid's birthday tomorrow."
+   },
+   {
+    "id": "p4-03",
+    "unit": 4,
+    "text": "look mummy a gorilla",
+    "answer": "Look, Mummy! A gorilla!"
+   },
+   {
+    "id": "p5-01",
+    "unit": 5,
+    "text": "have you ever been to france",
+    "answer": "Have you ever been to France?"
+   },
+   {
+    "id": "p5-02",
+    "unit": 5,
+    "text": "yuki comes from japan",
+    "answer": "Yuki comes from Japan."
+   },
+   {
+    "id": "p5-03",
+    "unit": 5,
+    "text": "granny has been to canada and singapore",
+    "answer": "Granny has been to Canada and Singapore."
+   },
+   {
+    "id": "p5-04",
+    "unit": 5,
+    "text": "where does raji come from",
+    "answer": "Where does Raji come from?"
+   },
+   {
+    "id": "p6-01",
+    "unit": 6,
+    "text": "would you like to be my pen friend",
+    "answer": "Would you like to be my pen friend?"
+   },
+   {
+    "id": "p6-02",
+    "unit": 6,
+    "text": "fuad sent a postcard to salih in basra",
+    "answer": "Fuad sent a postcard to Salih in Basra."
+   },
+   {
+    "id": "p6-03",
+    "unit": 6,
+    "text": "how do you do mr ono",
+    "answer": "How do you do, Mr Ono?"
+   },
+   {
+    "id": "p6-04",
+    "unit": 6,
+    "text": "yuki lives in soma japan",
+    "answer": "Yuki lives in Soma, Japan."
+   },
+   {
+    "id": "p7-01",
+    "unit": 7,
+    "text": "watch out",
+    "answer": "Watch out!"
+   },
+   {
+    "id": "p7-02",
+    "unit": 7,
+    "text": "don't play with matches",
+    "answer": "Don't play with matches."
+   },
+   {
+    "id": "p7-03",
+    "unit": 7,
+    "text": "what will you do if the boat sinks",
+    "answer": "What will you do if the boat sinks?"
+   },
+   {
+    "id": "p7-04",
+    "unit": 7,
+    "text": "mazin has a shop in um qasr",
+    "answer": "Mazin has a shop in Um Qasr."
+   },
+   {
+    "id": "p8-01",
+    "unit": 8,
+    "text": "can you use a computer",
+    "answer": "Can you use a computer?"
+   },
+   {
+    "id": "p8-02",
+    "unit": 8,
+    "text": "nasreen lives in delhi india",
+    "answer": "Nasreen lives in Delhi, India."
+   },
+   {
+    "id": "p8-03",
+    "unit": 8,
+    "text": "last summer i went to amadiya in duhok",
+    "answer": "Last summer I went to Amadiya in Duhok."
+   }
+  ],
+  "story": [
+   {
+    "id": "st1-01",
+    "unit": 1,
+    "text": "Who are the characters in the story \"My new friend, the swift\"?",
+    "answer": "The narrator (a boy), his Mum and the swift.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-02",
+    "unit": 1,
+    "text": "Swifts can fly for almost a year. (True / False)",
+    "answer": "True – they can spend up to ten months flying.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-03",
+    "unit": 1,
+    "text": "Where did the narrator find the bird? (in the bushes – in the garden)",
+    "answer": "In the bushes, on the ground.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-04",
+    "unit": 1,
+    "text": "Why did the narrator take the bird home?",
+    "answer": "Because if he left it there, maybe a cat would find it.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-05",
+    "unit": 1,
+    "text": "What was wrong with the bird?",
+    "answer": "Its wing was hurt / one wing didn't open.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-06",
+    "unit": 1,
+    "text": "What do swifts eat?",
+    "answer": "Small insects.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-07",
+    "unit": 1,
+    "text": "Swifts often put their feet on the ground. (True / False)",
+    "answer": "False – they almost never put their feet on the ground.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-08",
+    "unit": 1,
+    "text": "The narrator made holes in the box so there was plenty of ..................",
+    "answer": "air",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-09",
+    "unit": 1,
+    "text": "How did the narrator feel when the bird flew away?",
+    "answer": "Sad, but also happy because he helped it get strong again.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st2-01",
+    "unit": 2,
+    "text": "Who are the characters in the story \"New Year's Day in London\"?",
+    "answer": "Yassir, his sister Halla and their parents.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-02",
+    "unit": 2,
+    "text": "What is the London Eye?",
+    "answer": "A big wheel that takes you up in the air above London.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-03",
+    "unit": 2,
+    "text": "How high is the London Eye? (135 – 80) metres",
+    "answer": "135 metres.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-04",
+    "unit": 2,
+    "text": "The London Eye is next to the River ..................",
+    "answer": "Thames",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-05",
+    "unit": 2,
+    "text": "Why were there not many people in the street?",
+    "answer": "Because the evening before was New Year's Eve and people went to bed late.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-06",
+    "unit": 2,
+    "text": "What happened when the cabin door closed?",
+    "answer": "It started to snow.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-07",
+    "unit": 2,
+    "text": "They could see all of London from the top. (True / False)",
+    "answer": "False – they could see nothing but snow.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-08",
+    "unit": 2,
+    "text": "What do people in London do at midnight on New Year's Eve?",
+    "answer": "They hold hands and sing a special song.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-09",
+    "unit": 2,
+    "text": "Halla was frightened at the top of the wheel. (True / False)",
+    "answer": "False – she said \"No\".",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st3-01",
+    "unit": 3,
+    "text": "Who are the characters in the story \"The bear that wasn't a bear\"?",
+    "answer": "Rachel, Molly and Helen.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-02",
+    "unit": 3,
+    "text": "The three girls were nervous because they were .................",
+    "answer": "camping in the woods at night (it was dark and windy)",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-03",
+    "unit": 3,
+    "text": "Where were the girls camping? (in the woods – on the beach)",
+    "answer": "In the woods.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-04",
+    "unit": 3,
+    "text": "What sound did the girls hear?",
+    "answer": "A \"scratch, scratch\" sound.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-05",
+    "unit": 3,
+    "text": "Helen thought it was a ..................",
+    "answer": "bear",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-06",
+    "unit": 3,
+    "text": "One of the girls went outside to look. (True / False)",
+    "answer": "False – they all stayed in the tent.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-07",
+    "unit": 3,
+    "text": "Where was all their food?",
+    "answer": "Inside the tent with them.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-08",
+    "unit": 3,
+    "text": "What did Rachel see in the morning?",
+    "answer": "She didn't see any sign of a bear, a fox or a mouse.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-09",
+    "unit": 3,
+    "text": "The girls held hands .................. (tightly – slowly)",
+    "answer": "tightly",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st5-01",
+    "unit": 5,
+    "text": "What is Carrie looking for?",
+    "answer": "She is looking for the key.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-02",
+    "unit": 5,
+    "text": "Who are the characters in the story \"Carrie in the jungle\"?",
+    "answer": "Carrie and her dad.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-03",
+    "unit": 5,
+    "text": "Carrie was really in the jungle. (True / False)",
+    "answer": "False – she was playing a computer game.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-04",
+    "unit": 5,
+    "text": "What animal walked out in front of Carrie? (a tiger – a lion)",
+    "answer": "A tiger.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-05",
+    "unit": 5,
+    "text": "Where was the key?",
+    "answer": "High up in a branch of a tree.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-06",
+    "unit": 5,
+    "text": "How did Carrie move in the game?",
+    "answer": "With her eyes.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-07",
+    "unit": 5,
+    "text": "What words appeared on the screen at the end?",
+    "answer": "GAME OVER.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-08",
+    "unit": 5,
+    "text": "Carrie typed: \"Yes, Dad. I've just been to the .................!\"",
+    "answer": "jungle",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st6-01",
+    "unit": 6,
+    "text": "Who are the characters in the story \"A wolf in the forest\"?",
+    "answer": "John Harper, his wife Clare, their children Lucy and Ben, and the wolf.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-02",
+    "unit": 6,
+    "text": "The wolf wanted to hurt the family. (True / False)",
+    "answer": "False – it led them to a village.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-03",
+    "unit": 6,
+    "text": "What happened to the plane's engine?",
+    "answer": "It stopped suddenly.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-04",
+    "unit": 6,
+    "text": "How old is Ben? (nine – four)",
+    "answer": "Nine.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-05",
+    "unit": 6,
+    "text": "Ben thought the wolf was a big ..................",
+    "answer": "dog",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-06",
+    "unit": 6,
+    "text": "Was anybody hurt when the plane landed?",
+    "answer": "No, nobody was hurt.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-07",
+    "unit": 6,
+    "text": "How long did they follow the wolf?",
+    "answer": "About two hours.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-08",
+    "unit": 6,
+    "text": "Where did the wolf take them?",
+    "answer": "To a road and a village.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-09",
+    "unit": 6,
+    "text": "John Harper is (Canadian – Japanese).",
+    "answer": "Canadian",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st7-01",
+    "unit": 7,
+    "text": "Who are the characters in the story \"Danger at sea\"?",
+    "answer": "Tom and Dave (and the coastguards).",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-02",
+    "unit": 7,
+    "text": "What did Dave forget? (his life jacket – his mobile)",
+    "answer": "His life jacket.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-03",
+    "unit": 7,
+    "text": "Who did Tom phone before they set off?",
+    "answer": "The coastguards.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-04",
+    "unit": 7,
+    "text": "The weather was bad in the morning. (True / False)",
+    "answer": "False – it was a lovely, sunny day.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-05",
+    "unit": 7,
+    "text": "What happened to the motor?",
+    "answer": "It wouldn't start.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-06",
+    "unit": 7,
+    "text": "A huge ................. turned the boat over.",
+    "answer": "wave",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-07",
+    "unit": 7,
+    "text": "How long did they wait for help?",
+    "answer": "About three hours.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-08",
+    "unit": 7,
+    "text": "How did the coastguards know where to look?",
+    "answer": "Because Tom told them where they were going.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-09",
+    "unit": 7,
+    "text": "Dave said: \"Thanks, Tom. You ................. my life.\"",
+    "answer": "saved",
+    "tag": "Danger at sea"
+   }
+  ],
+  "writing": [
+   {
+    "id": "w1-01",
+    "unit": 1,
+    "text": "Write a paragraph about your holidays.",
+    "answer": "Last summer I went to Basra with my family. We stayed with my uncle for two weeks. We swam in the river and visited the markets. I also read lots of books and learnt to cook. I felt very happy because it was a wonderful holiday."
+   },
+   {
+    "id": "w1-02",
+    "unit": 1,
+    "text": "Write a paragraph about your spare time and your hobbies.",
+    "answer": "In my spare time I enjoy reading and playing football. I'm interested in birds, so I often take pictures of them. I usually go to the park with my friends on Fridays. I never watch TV for a long time."
+   },
+   {
+    "id": "w1-03",
+    "unit": 1,
+    "text": "Write a letter to Karen. Tell her about your holidays and what you do in your spare time.",
+    "answer": "Dear Karen, Thank you for your letter. In the holidays I visited my grandparents in a village by the river. In my spare time I like collecting stamps. I will send you some photographs of Iraq. Please write soon. Bye for now, Halla"
+   },
+   {
+    "id": "w1-04",
+    "unit": 1,
+    "text": "Write about a special day in your life."
+   },
+   {
+    "id": "w2-01",
+    "unit": 2,
+    "text": "Write about the four seasons in Iraq.",
+    "answer": "There are four seasons in Iraq. In winter, it is cold and it sometimes rains. In spring, it is warm and sunny. Summer is very hot – July and August are the hottest months. In autumn, it is getting cooler again."
+   },
+   {
+    "id": "w2-02",
+    "unit": 2,
+    "text": "Write about your school year.",
+    "answer": "Our school year begins in October. We have two semesters. We have a holiday in the middle of the year. Some of our holidays are at the same time every year, like Iraqi Armed Forces Day on the 6th of January."
+   },
+   {
+    "id": "w2-03",
+    "unit": 2,
+    "text": "Write about Eid al-Fitr.",
+    "answer": "Eid al-Fitr is a festival at the end of Ramadan. In Ramadan, we fast from dawn to dusk. On the day of Eid, first we pray, then we visit our relatives and friends. We wear new clothes and say \"Eid mubarak!\""
+   },
+   {
+    "id": "w2-04",
+    "unit": 2,
+    "text": "Write a paragraph about your birthday."
+   },
+   {
+    "id": "w3-01",
+    "unit": 3,
+    "text": "Write about the chores you do at home.",
+    "answer": "I help my family every day. In the morning I make my bed and tidy my room. After lunch I wash the dishes with my sister. On Fridays I water the plants in the garden. Chores aren't always fun, but it's fair to share the work."
+   },
+   {
+    "id": "w3-02",
+    "unit": 3,
+    "text": "Write about what you have done today.",
+    "answer": "Today I have got up early and I have had breakfast with my family. I have gone to school and I have studied English. I have done my homework, but I haven't watched TV yet."
+   },
+   {
+    "id": "w3-03",
+    "unit": 3,
+    "text": "Write a story using these words: desert – thirsty – water – snake – helicopter."
+   },
+   {
+    "id": "w3-04",
+    "unit": 3,
+    "text": "Write a paragraph about your moods and feelings."
+   },
+   {
+    "id": "w4-01",
+    "unit": 4,
+    "text": "Write a story using the pictures: desert – thirsty – water – snake – mobile – rescue helicopter.",
+    "answer": "Last summer, my friend and I were in the desert. We were very thirsty because it was extremely hot. Luckily, we found some cool water. Suddenly, we saw a long black snake. It quickly bit my friend. I called the police on my mobile and a rescue helicopter came with a doctor."
+   },
+   {
+    "id": "w4-02",
+    "unit": 4,
+    "text": "Write about a day when something funny happened."
+   },
+   {
+    "id": "w5-01",
+    "unit": 5,
+    "text": "Write about your country \"Iraq\".",
+    "answer": "Iraq is a big country in Asia. Its capital is Baghdad. About forty million people live in Iraq. It is very hot in summer. Agriculture is important: farmers grow dates, rice and vegetables. The oil industry is very important too. Visitors can see Babylon, Hatra and Ur, and eat masgouf. I love my country."
+   },
+   {
+    "id": "w5-02",
+    "unit": 5,
+    "text": "Write about a country you have visited or want to visit."
+   },
+   {
+    "id": "w5-03",
+    "unit": 5,
+    "text": "Write about the places you have visited and things you have done.",
+    "answer": "I have been to Basra and Erbil. I have visited the Iraq Museum and I have seen very old things there. I have eaten masgouf, but I have never been to the Hawizeh Marshes. I hope to visit them one day."
+   },
+   {
+    "id": "w6-01",
+    "unit": 6,
+    "text": "Write a letter to Yuki.",
+    "answer": "Dear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old and I live in Baghdad. Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. Would you like to visit Iraq one day? You can see Babylon and eat masgouf. Please write soon. Yours, Fuad"
+   },
+   {
+    "id": "w6-02",
+    "unit": 6,
+    "text": "Write a postcard to your friend from a holiday.",
+    "answer": "Hi Ali, Erbil is wonderful. I've visited the Citadel. That was fantastic. I've also been to the mountains and I've eaten delicious food. I've bought a present for you. See you soon. Ahmed"
+   },
+   {
+    "id": "w6-03",
+    "unit": 6,
+    "text": "Describe a member of your family."
+   },
+   {
+    "id": "w7-01",
+    "unit": 7,
+    "text": "Write about how to stay safe at home.",
+    "answer": "Most accidents happen at home, so we must be careful. Never let children play in the kitchen or with matches. Always keep medicine and knives out of the reach of children. Don't run on a wet floor. If you touch something hot, you will burn yourself."
+   },
+   {
+    "id": "w7-02",
+    "unit": 7,
+    "text": "Write about road safety.",
+    "answer": "Always look both ways before you cross the road and use a zebra crossing. Walk on the pavement, not in the road. Always wear a seat belt in the car. If you ride a bike, hold the handlebars and wear a helmet."
+   },
+   {
+    "id": "w7-03",
+    "unit": 7,
+    "text": "Write what you will do if you get lost in a city."
+   },
+   {
+    "id": "w8-01",
+    "unit": 8,
+    "text": "Write a reply to one of the pen-friend adverts (Rona, Josh, Hans or Nasreen).",
+    "answer": "Dear Nasreen, I read your advert in the magazine. My name is Zainab and I'm thirteen. I live in Hilla, near Babylon. Like you, I enjoy collecting stamps and listening to music. I want to be a doctor, too. Would you like to be my pen friend? Please write soon. Zainab"
+   },
+   {
+    "id": "w8-02",
+    "unit": 8,
+    "text": "Write a paragraph about a holiday you will never forget."
+   }
+  ]
+ }
+}
