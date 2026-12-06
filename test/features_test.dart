@@ -188,7 +188,9 @@ void main() {
       expect(full, contains('توقيع المدرس'));
       final bytes = PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
       final trimmed = _documentXml(bytes);
-      expect(trimmed, isNot(contains('الواجب البيتي')));
+      // The homework row is gone (the word can still appear inside the steps).
+      int count(String xml, String word) => word.allMatches(xml).length;
+      expect(count(trimmed, 'الواجب البيتي'), count(full, 'الواجب البيتي') - daily.length);
       expect(trimmed, isNot(contains('توقيع المدرس')));
       expect(trimmed, contains('w:pgBorders'));
       expect(trimmed, contains('w:sz w:val="24"'));
@@ -242,7 +244,9 @@ void main() {
   group('print documents', () {
     test('student summary follows the paper order and exports to Word', () {
       final doc = PrintPlans.studentQuestions(curriculum: curriculum, bank: bank, units: <int>[1, 2]);
-      expect(doc.sections.map((s) => s.heading), hasLength(2));
+      // Units 1 and 2, then the items shared by every unit (spelling).
+      expect(doc.sections.map((s) => s.heading), hasLength(3));
+      expect(doc.sections.last.heading, 'أسئلة عامة لكل الوحدات');
       expect(doc.itemCount, greaterThan(20));
       final noAnswers = _documentXml(PrintDocumentDocx.build(doc, const PrintOptions(showAnswers: false)));
       expect(noAnswers, isNot(contains('Answer:')));
