@@ -7,6 +7,7 @@ import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/services/quiz_builder.dart';
 import '../state/app_state.dart';
+import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
 
 /// «الاختبار»: short self-check quizzes built from the glossary and the
@@ -83,7 +84,7 @@ class _QuizScreenState extends State<QuizScreen> {
     final questions = _questions;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('الاختبار'),
+        title: const AppBarTitle(text: 'الاختبار'),
         leading: questions == null
             ? null
             : IconButton(

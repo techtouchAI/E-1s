@@ -32,7 +32,7 @@ Future<void> runPrintDocumentAction(
   switch (action) {
     case PrintDocumentAction.docx:
       await runWithProgress(context, () async {
-        final bytes = PrintDocumentDocx.build(document, options);
+        final bytes = await PrintDocumentDocx.build(document, options);
         final outcome = await FileExporter.save(bytes, baseName: baseName, format: ExportFormat.docx);
         return outcome.message;
       });

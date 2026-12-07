@@ -2,24 +2,25 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/dimens.dart';
+import '../../core/utils/arabic_text.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
+import '../../domain/models/curriculum.dart';
 import '../state/app_state.dart';
-import '../widgets/app_emblem.dart';
+import '../widgets/app_bar_title.dart';
 import '../widgets/text_scale_controls.dart';
 import 'curriculum_intro_screen.dart';
 import 'exam_composer_screen.dart';
 import 'glossary_screen.dart';
 import 'grammar_screen.dart';
-import 'lesson_screen.dart';
 import 'settings_screen.dart';
 import 'student_summary_screen.dart';
 import 'unit_screen.dart';
 
-/// Home, in the same order as the reference app:
-/// app bar → welcome card (term, progress, teacher) → teacher tools →
-/// continue studying → units of the active term → grammar strip →
-/// supporting references.
+/// Home screen, matching the reference app's design and order:
+/// app bar → hero banner (term switch, reading progress, teacher) →
+/// teacher & exam quick actions → resume card → units of the active term →
+/// grammar & quizzes quick strip → supporting references.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -27,54 +28,20 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final theme = Theme.of(context);
-    final last = state.progress.lastLessonId.isEmpty ? null : state.findLesson(state.progress.lastLessonId);
+    final scheme = theme.colorScheme;
     final termUnits = state.termUnits;
-    final done = state.completedIn(termUnits);
-    final total = state.lessonsIn(termUnits);
-    final width = MediaQuery.sizeOf(context).width;
-    final wide = width >= 720;
-    final teacher = state.progress.teacherName.trim();
-    final school = state.progress.schoolName.trim();
-    final grammar = state.curriculum.grammar
-        .where((g) => termUnits.any((u) => u.number == g.unit))
-        .toList(growable: false);
-
-    final tools = <(IconData, String, String, VoidCallback)>[
-      (Icons.auto_awesome, 'مولّد الأسئلة', 'ورقة امتحان بنمط الوزاري', () => ExamComposerScreen.openNew(context)),
-      (Icons.summarize_outlined, 'ملخص للطالب', 'أسئلة وأجوبة أو قواعد للطباعة', () => StudentSummaryScreen.open(context)),
-      (Icons.calendar_month_outlined, 'الخطط', 'اليومية والسنوية', () => state.selectNav(5)),
-      (
-        Icons.folder_special_outlined,
-        'أسئلتي المحفوظة',
-        '${state.savedExams.length} ورقة محفوظة',
-        () => state.selectNav(3),
-      ),
-    ];
-
-    final references = <(IconData, String, String, VoidCallback)>[
-      (Icons.translate, 'المعجم', '${state.curriculum.glossary.length} كلمة بالعربي', () => GlossaryScreen.open(context)),
-      (Icons.menu_book_outlined, 'مقدمة المنهج وتوزيع الدرجات', 'الوحدات والدرجات الوزارية',
-          () => CurriculumIntroScreen.open(context)),
-      (Icons.quiz_outlined, 'اختبر نفسك', 'أسئلة تفاعلية لكل وحدة', () => state.selectNav(4)),
-      (Icons.bookmarks_outlined, 'المفضلة', 'الدروس والوحدات والكلمات', () => state.selectNav(3)),
-    ];
+    final resumeUnit = state.resumeUnit;
 
     return Scaffold(
       appBar: AppBar(
-        titleSpacing: AppSpacing.sm,
-        title: const Row(
-          children: <Widget>[
-            AppEmblem(size: 32),
-            SizedBox(width: AppSpacing.sm),
-            Text('1st Int'),
-          ],
-        ),
+        title: AppBarTitle(text: '1st Int — ${state.termTitle}'),
         actions: <Widget>[
           const TextScaleControls(),
           IconButton(
-            tooltip: 'الإعدادات',
-            icon: const Icon(Icons.settings_outlined),
+            key: const ValueKey<String>('home-settings-button'),
+            tooltip: 'الإعدادات وبيانات المدرس',
             onPressed: () => SettingsScreen.open(context),
+            icon: const Icon(Icons.settings_outlined),
           ),
         ],
       ),
@@ -85,188 +52,179 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                // ------------------------------------------------ welcome card
-                Container(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadii.xl),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topRight,
-                      end: Alignment.bottomLeft,
-                      colors: <Color>[AppColors.navy, Color(0xFF0E3557)],
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          const AppEmblem(size: 56),
-                          const SizedBox(width: AppSpacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Text(teacher.isEmpty ? 'أهلاً بك' : 'أهلاً، $teacher',
-                                    style: theme.textTheme.titleLarge?.copyWith(color: Colors.white)),
-                                Text(
-                                  school.isEmpty
-                                      ? 'اللغة الإنكليزية — الأول المتوسط'
-                                      : '$school • اللغة الإنكليزية — الأول المتوسط',
-                                  style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      SegmentedButton<int>(
-                        style: SegmentedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          selectedForegroundColor: AppColors.navy,
-                          selectedBackgroundColor: AppColors.gold,
-                          side: const BorderSide(color: Colors.white38),
-                        ),
-                        segments: const <ButtonSegment<int>>[
-                          ButtonSegment<int>(value: 1, label: Text('الفصل الأول')),
-                          ButtonSegment<int>(value: 2, label: Text('الفصل الثاني')),
-                        ],
-                        selected: <int>{state.activeTerm},
-                        onSelectionChanged: (s) => state.setActiveTerm(s.first),
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                        child: LinearProgressIndicator(
-                          value: total == 0 ? 0 : done / total,
-                          minHeight: 7,
-                          color: AppColors.gold,
-                          backgroundColor: Colors.white24,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text('${state.termTitle}: أنجزت $done من $total محطة • ${state.termRange(state.activeTerm)}',
-                          style: theme.textTheme.labelMedium?.copyWith(color: Colors.white)),
-                    ],
-                  ),
-                ),
-                // ------------------------------------------------ teacher tools
+                const SizedBox(height: AppSpacing.sm),
+                _HeroBanner(state: state),
                 const SizedBox(height: AppSpacing.lg),
-                const SectionHeader(title: 'أدوات المدرس'),
-                GridView.count(
-                  crossAxisCount: wide ? 4 : 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: AppSpacing.sm,
-                  crossAxisSpacing: AppSpacing.sm,
-                  childAspectRatio: wide ? 1.5 : 1.25,
-                  children: <Widget>[for (final t in tools) _ToolCard(tool: t, large: true)],
+
+                // Teacher & Exam Quick Actions
+                SectionHeader(
+                  title: 'أدوات المدرس والامتحانات',
+                  subtitle: 'تصدير أسئلة Word رسمية (.docx) وملخص للطالب (PDF)',
+                  accent: scheme.secondary,
                 ),
-                // ------------------------------------------------ continue
-                if (last != null) ...<Widget>[
-                  const SizedBox(height: AppSpacing.lg),
-                  const SectionHeader(title: 'متابعة الدراسة'),
-                  Card(
-                    child: ListTile(
-                      leading: const Icon(Icons.play_circle_outline),
-                      title: const Text('تابع من حيث توقفت'),
-                      subtitle: Text('Unit ${last.unit.number} • ${last.lesson.displayTitle}',
-                          textDirection: TextDirection.ltr, textAlign: TextAlign.right),
-                      trailing: const Icon(Icons.chevron_left),
-                      onTap: () => LessonScreen.open(context, last.lesson.id),
-                    ),
-                  ),
+                LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints constraints) {
+                    final wide = constraints.maxWidth >= 680;
+                    final composerCard = _ToolActionCard(
+                      cardKey: const ValueKey<String>('open-exam-composer'),
+                      icon: Icons.description_outlined,
+                      title: 'توليد أسئلة امتحان رسمي (Word)',
+                      subtitle:
+                          'بنمط الامتحان الوزاري (٧٠ درجة) بصيغة .docx قابلة للتعديل',
+                      accent: scheme.primary,
+                      onTap: () => ExamComposerScreen.openNew(context),
+                    );
+                    final printCard = _ToolActionCard(
+                      cardKey: const ValueKey<String>('open-student-summary'),
+                      icon: Icons.print_outlined,
+                      title: 'ملخص للطالب (PDF)',
+                      subtitle:
+                          'أسئلة وأجوبة أو قواعد فقط — لوحدة أو عدة وحدات على ورق A4',
+                      accent: scheme.secondary,
+                      onTap: () => StudentSummaryScreen.open(context),
+                    );
+                    final savedCard = _ToolActionCard(
+                      cardKey: const ValueKey<String>('open-saved-exams'),
+                      icon: Icons.inventory_2_outlined,
+                      title: 'أسئلتي المحفوظة',
+                      subtitle:
+                          'كل ورقة أسئلة تنشئها تُحفظ هنا تلقائياً مع كل تعديل',
+                      accent: scheme.tertiary,
+                      onTap: () => state.selectNav(3),
+                    );
+                    final planCard = _ToolActionCard(
+                      cardKey: const ValueKey<String>('open-plans'),
+                      icon: Icons.calendar_month_outlined,
+                      title: 'الخطط اليومية والسنوية',
+                      subtitle:
+                          'خطط تدريس يومية وسنوية جاهزة للطباعة على ورق A4',
+                      accent: scheme.tertiary,
+                      onTap: () => state.selectNav(5),
+                    );
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        if (wide)
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Expanded(child: composerCard),
+                              const SizedBox(width: AppSpacing.md),
+                              Expanded(child: printCard),
+                            ],
+                          )
+                        else ...<Widget>[
+                          composerCard,
+                          const SizedBox(height: AppSpacing.sm),
+                          printCard,
+                        ],
+                        SizedBox(height: wide ? AppSpacing.md : AppSpacing.sm),
+                        planCard,
+                        SizedBox(height: wide ? AppSpacing.md : AppSpacing.sm),
+                        savedCard,
+                      ],
+                    );
+                  },
+                ),
+
+                if (resumeUnit != null) ...<Widget>[
+                  const SizedBox(height: AppSpacing.xl),
+                  _ResumeCard(unit: resumeUnit),
                 ],
-                // ------------------------------------------------ term units
-                const SizedBox(height: AppSpacing.lg),
+
+                // Units of active term
+                const SizedBox(height: AppSpacing.xl),
                 SectionHeader(
                   title: 'وحدات ${state.termTitle}',
-                  subtitle: state.termRange(state.activeTerm),
-                  trailing: TextButton(
-                    onPressed: () => state.setActiveTerm(state.activeTerm == 1 ? 2 : 1),
-                    child: Text('عرض ${AppState.termName(state.activeTerm == 1 ? 2 : 1)}'),
-                  ),
+                  subtitle:
+                      '${toArabicDigits(termUnits.length)} وحدات متكاملة (الدروس والمراجعة)',
+                  accent: scheme.primary,
                 ),
-                if (wide)
-                  LayoutBuilder(
-                    builder: (context, constraints) => Wrap(
-                      spacing: AppSpacing.sm,
-                      runSpacing: AppSpacing.sm,
-                      children: <Widget>[
-                        for (final unit in termUnits)
-                          SizedBox(
-                            width: (constraints.maxWidth - AppSpacing.sm) / 2,
-                            child: UnitCard(unit: unit),
-                          ),
-                      ],
-                    ),
-                  )
-                else
-                  for (final unit in termUnits)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      child: UnitCard(unit: unit),
-                    ),
-                // ------------------------------------------------ grammar strip
-                if (grammar.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: AppSpacing.lg),
-                  SectionHeader(
-                    title: 'ملخصات القواعد',
-                    subtitle: '${grammar.length} موضوعاً في ${state.termTitle}',
-                    trailing: TextButton(
-                      onPressed: () => GrammarScreen.open(context),
-                      child: const Text('عرض الكل'),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 92,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: grammar.length,
-                      separatorBuilder: (context, index) => const SizedBox(width: AppSpacing.sm),
-                      itemBuilder: (context, i) {
-                        final topic = grammar[i];
-                        return SizedBox(
-                          width: 210,
-                          child: Card(
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(AppRadii.lg),
-                              onTap: () => GrammarScreen.openTopic(context, topic),
-                              child: Padding(
-                                padding: const EdgeInsets.all(AppSpacing.md),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: <Widget>[
-                                    Text(topic.arabicTitle,
-                                        style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                                    Text('Unit ${topic.unit} • ${topic.title}',
-                                        style: theme.textTheme.bodySmall,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        textDirection: TextDirection.ltr),
-                                  ],
-                                ),
+                LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints constraints) {
+                    final cols = constraints.maxWidth >= 900 ? 2 : 1;
+                    if (cols == 1) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          for (final unit in termUnits) ...<Widget>[
+                            _UnitSummaryTile(unit: unit),
+                            const SizedBox(height: AppSpacing.sm),
+                          ],
+                        ],
+                      );
+                    }
+                    final rows = <Widget>[];
+                    for (var i = 0; i < termUnits.length; i += 2) {
+                      rows.add(
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Expanded(child: _UnitSummaryTile(unit: termUnits[i])),
+                              const SizedBox(width: AppSpacing.md),
+                              Expanded(
+                                child: i + 1 < termUnits.length
+                                    ? _UnitSummaryTile(unit: termUnits[i + 1])
+                                    : const SizedBox.shrink(),
                               ),
-                            ),
+                            ],
                           ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-                // ------------------------------------------------ references
-                const SizedBox(height: AppSpacing.lg),
-                const SectionHeader(title: 'مراجع مساندة'),
-                GridView.count(
-                  crossAxisCount: wide ? 4 : 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: AppSpacing.sm,
-                  crossAxisSpacing: AppSpacing.sm,
-                  childAspectRatio: wide ? 2.4 : 1.9,
-                  children: <Widget>[for (final r in references) _ToolCard(tool: r)],
+                        ),
+                      );
+                    }
+                    return Column(children: rows);
+                  },
+                ),
+
+                // Grammar quick strip
+                const SizedBox(height: AppSpacing.xl),
+                SectionHeader(
+                  title: 'ملخصات القواعد (${state.termTitle})',
+                  subtitle: 'مراجعة سريعة للضوابط النحوية والأمثلة المقررة',
+                  accent: AppColors.resolveAccent('gold', theme.brightness),
+                ),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: <Widget>[
+                    for (final topic in state.termGrammar)
+                      ActionChip(
+                        avatar: const Icon(Icons.auto_stories_outlined, size: 17),
+                        label: Text(topic.arabicTitle),
+                        onPressed: () => GrammarScreen.openTopic(context, topic),
+                      ),
+                  ],
+                ),
+
+                // Reference cards: Glossary, Curriculum intro, Quiz
+                const SizedBox(height: AppSpacing.xl),
+                SectionHeader(
+                  title: 'المراجع المساندة',
+                  subtitle: 'معجم المفردات، مقدمة المنهج وتوزيع الدرجات، والاختبارات',
+                  accent: AppColors.resolveAccent('green', theme.brightness),
+                ),
+                _ReferenceCard(
+                  icon: Icons.translate_rounded,
+                  title: 'معجم المفردات (${state.termTitle})',
+                  subtitle:
+                      'شرح المفردات اللغوية الواردة في الكتاب مرتبة بوضوح',
+                  onTap: () => GlossaryScreen.open(context),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                _ReferenceCard(
+                  icon: Icons.menu_book_outlined,
+                  title: 'مقدمة المنهج وتوزيع الدرجات',
+                  subtitle: 'الوحدات والدرجات الوزارية للفصل الدراسي',
+                  onTap: () => CurriculumIntroScreen.open(context),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                _ReferenceCard(
+                  icon: Icons.quiz_outlined,
+                  title: 'اختبر نفسك',
+                  subtitle: 'أسئلة تفاعلية لكل وحدة لقياس التقدم',
+                  onTap: () => state.selectNav(4),
                 ),
               ],
             ),
@@ -277,49 +235,319 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _ToolCard extends StatelessWidget {
-  const _ToolCard({required this.tool, this.large = false});
+class _HeroBanner extends StatelessWidget {
+  const _HeroBanner({required this.state});
 
-  final (IconData, String, String, VoidCallback) tool;
-  final bool large;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final icon = Icon(tool.$1, color: theme.colorScheme.primary, size: large ? 34 : 24);
-    final texts = <Widget>[
-      Text(tool.$2,
-          style: large ? theme.textTheme.titleMedium : theme.textTheme.titleSmall,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis),
-      Text(tool.$3, style: theme.textTheme.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-    ];
-    return Card(
-      color: large ? theme.colorScheme.primaryContainer.withValues(alpha: 0.35) : null,
+    final scheme = theme.colorScheme;
+    final teacher = state.progress.teacherName.trim();
+    final school = state.progress.schoolName.trim();
+    final done = state.completedIn(state.termUnits);
+    final total = state.lessonsIn(state.termUnits);
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: <Color>[
+            scheme.primaryContainer.withValues(alpha: 0.72),
+            scheme.secondaryContainer.withValues(alpha: 0.55),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(AppRadii.xl),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: <Widget>[
+              SegmentedButton<int>(
+                segments: const <ButtonSegment<int>>[
+                  ButtonSegment<int>(value: 1, label: Text('الفصل الأول')),
+                  ButtonSegment<int>(value: 2, label: Text('الفصل الثاني')),
+                ],
+                selected: <int>{state.activeTerm},
+                onSelectionChanged: (Set<int> next) {
+                  if (next.isNotEmpty) {
+                    state.setActiveTerm(next.first);
+                  }
+                },
+              ),
+              Text(
+                'أنجزت ${toArabicDigits(done)} من ${toArabicDigits(total)} محطة',
+                style: theme.textTheme.labelMedium,
+              ),
+            ],
+          ),
+          if (teacher.isNotEmpty || school.isNotEmpty) ...<Widget>[
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              <String>[
+                if (teacher.isNotEmpty) 'الأستاذ: $teacher',
+                if (school.isNotEmpty) school,
+              ].join(' • '),
+              style: theme.textTheme.labelLarge?.copyWith(color: scheme.primary),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ToolActionCard extends StatelessWidget {
+  const _ToolActionCard({
+    required this.cardKey,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.accent,
+    required this.onTap,
+  });
+
+  final Key cardKey;
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Color accent;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Material(
+      key: cardKey,
+      color: scheme.surface,
+      borderRadius: BorderRadius.circular(AppRadii.lg),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(AppRadii.lg),
-        onTap: tool.$4,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: large
-              ? Column(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            border: Border.all(color: accent.withValues(alpha: 0.45)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
+                ),
+                child: Icon(icon, color: accent),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[icon, const SizedBox(height: AppSpacing.sm), ...texts],
-                )
-              : Row(
                   children: <Widget>[
-                    icon,
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: texts,
-                      ),
+                    Text(title, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(subtitle, style: theme.textTheme.bodySmall),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ResumeCard extends StatelessWidget {
+  const _ResumeCard({required this.unit});
+
+  final Unit unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Material(
+      color: scheme.surface,
+      borderRadius: BorderRadius.circular(AppRadii.lg),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => UnitScreen.open(context, unit.number),
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            border: Border.all(color: scheme.outlineVariant),
+          ),
+          child: Row(
+            children: <Widget>[
+              Icon(Icons.play_circle_outline, size: 30, color: scheme.primary),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text('متابعة الدراسة', style: theme.textTheme.labelMedium),
+                    Text(unit.displayTitle, style: theme.textTheme.titleMedium),
+                    Text(
+                      'SB ${unit.sbPages} • AB ${unit.abPages} • ${unit.lessons.length} درس',
+                      style: theme.textTheme.bodySmall,
                     ),
                   ],
                 ),
+              ),
+              const Icon(Icons.arrow_forward_ios, size: 16),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _UnitSummaryTile extends StatelessWidget {
+  const _UnitSummaryTile({required this.unit});
+
+  final Unit unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = AppColors.unitAccent(unit.number, theme.brightness);
+    final isRead = state.isUnitRead(unit.number);
+
+    return Material(
+      color: scheme.surface,
+      borderRadius: BorderRadius.circular(AppRadii.lg),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: ValueKey<String>('unit-card-${unit.number}'),
+        onTap: () => UnitScreen.open(context, unit.number),
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            border: Border.all(color: scheme.outlineVariant),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
+                ),
+                child: Text(
+                  toArabicDigits(unit.number),
+                  style: theme.textTheme.titleMedium?.copyWith(color: accent),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            unit.displayTitle,
+                            style: theme.textTheme.titleMedium,
+                          ),
+                        ),
+                        if (isRead)
+                          Icon(
+                            Icons.check_circle,
+                            size: 17,
+                            color: AppColors.resolveAccent('green', theme.brightness),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      'SB ${unit.sbPages} • AB ${unit.abPages}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    Text(
+                      'الفصل ${unit.term} • ${(state.unitProgress(unit) * 100).round()}٪ منجز',
+                      style: theme.textTheme.labelMedium?.copyWith(color: accent),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReferenceCard extends StatelessWidget {
+  const _ReferenceCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Material(
+      color: scheme.surface,
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+            border: Border.all(color: scheme.outlineVariant),
+          ),
+          child: Row(
+            children: <Widget>[
+              Icon(icon, color: scheme.secondary),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(title, style: theme.textTheme.titleSmall),
+                    Text(subtitle, style: theme.textTheme.bodySmall),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
         ),
       ),
     );

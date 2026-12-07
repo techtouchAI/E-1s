@@ -25,6 +25,7 @@ void main() {
   late PlanBook plans;
 
   setUpAll(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
     curriculum = Curriculum.fromJson(
       curriculum: _json('curriculum.json'),
       glossary: _json('glossary.json'),
@@ -130,9 +131,9 @@ void main() {
       }
     });
 
-    test('plan docx export', () {
-      final daily = PlanDocxBuilder.daily(plans.daily.take(3).toList(), const PlanHeader(school: 'Test'));
-      final annual = PlanDocxBuilder.annual(plans.annual, const PlanHeader(), plans.annualNotes);
+    test('plan docx export', () async {
+      final daily = await PlanDocxBuilder.daily(plans.daily.take(3).toList(), const PlanHeader(school: 'Test'));
+      final annual = await PlanDocxBuilder.annual(plans.annual, const PlanHeader(), plans.annualNotes);
       for (final bytes in <List<int>>[daily, annual]) {
         expect(ZipDecoder().decodeBytes(bytes).findFile('word/document.xml'), isNotNull);
       }

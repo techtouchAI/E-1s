@@ -1,39 +1,43 @@
 /// Word export of the Arabic daily plan (الخطة اليومية) and the annual plan
-/// (الخطة السنوية). Right-to-left tables with English book references kept
-/// in left-to-right runs.
+/// (الخطة السنوية). A single embedded Arabic-capable font renders the whole
+/// sheet; every run is marked right-to-left with an Arabic bidi language and
+/// every paragraph/section is marked bidi, so Arabic tables and mixed
+/// Arabic/English content order correctly in Word.
 library;
 
 import 'dart:convert';
-import 'dart:typed_data';
+
+import 'package:flutter/services.dart';
 
 import '../../domain/models/plan.dart';
-import 'exam_docx_builder.dart';
+import 'embedded_docx_fonts.dart';
 import 'stored_zip_writer.dart';
 
 abstract final class PlanDocxBuilder {
-  static const String _font = 'Times New Roman';
-  static final RegExp _arabic = RegExp('[\u0600-\u06FF]');
+  static const String _arabicFamily = 'Cairo';
 
-  static Uint8List daily(
+  static Future<Uint8List> daily(
     List<LessonPlan> plans,
     PlanHeader header, {
     PlanSheetSettings sheet = const PlanSheetSettings(),
-  }) {
+  }) async {
+    final faces = await _loadFaces();
     _size = sheet.bodyHalfPoints;
     final b = StringBuffer();
     for (var i = 0; i < plans.length; i++) {
       if (i > 0) b.write('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
       b.write(_dailyPage(plans[i], header, sheet));
     }
-    return _package(b.toString(), landscape: false, frame: sheet.pageFrame);
+    return _package(b.toString(), landscape: false, frame: sheet.pageFrame, faces: faces);
   }
 
-  static Uint8List annual(
+  static Future<Uint8List> annual(
     List<AnnualMonth> months,
     PlanHeader header,
     List<String> notes, {
     PlanSheetSettings sheet = const PlanSheetSettings(),
-  }) {
+  }) async {
+    final faces = await _loadFaces();
     _size = sheet.bodyHalfPoints;
     final b = StringBuffer()
       ..write(_p('الخطة السنوية لمادة اللغة الإنكليزية — الصف الأول المتوسط', bold: true, size: 32, jc: 'center', after: 120))
@@ -51,7 +55,16 @@ abstract final class PlanDocxBuilder {
     for (final note in notes) {
       b.write(_p('• $note', before: 60));
     }
-    return _package(b.toString(), landscape: true, frame: sheet.pageFrame);
+    return _package(b.toString(), landscape: true, frame: sheet.pageFrame, faces: faces);
+  }
+
+  static Future<EmbeddedDocxFonts> _loadFaces() async {
+    final regular = await rootBundle.load('assets/fonts/Cairo-Regular.ttf');
+    final bold = await rootBundle.load('assets/fonts/Cairo-Bold.ttf');
+    return EmbeddedDocxFonts(
+      regular: regular.buffer.asUint8List(),
+      bold: bold.buffer.asUint8List(),
+    );
   }
 
   static String _headerLine(PlanHeader h) => <String>[
@@ -104,25 +117,39 @@ abstract final class PlanDocxBuilder {
   static String _lines(List<String> lines, {bool bullet = true}) =>
       lines.map((l) => bullet ? '• $l' : l).join('\n');
 
+  static String _escape(String value) {
+    final safe = StringBuffer();
+    for (final rune in value.runes) {
+      if (rune < 32 && rune != 9 && rune != 10 && rune != 13) {
+        safe.writeCharCode(0x2400 + rune);
+      } else if (rune == 0xfffe || rune == 0xffff) {
+        safe.write('�');
+      } else {
+        safe.writeCharCode(rune);
+      }
+    }
+    return safe.toString()
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll('\'', '&apos;');
+  }
+
+  /// One run in the single embedded font, marked right-to-left with an
+  /// Arabic bidi language so mixed content orders correctly.
   static String _runs(String text, {bool bold = false, int? size}) {
     final sz = size ?? _size;
     final b = StringBuffer();
-    final lines = text.split('\n');
-    for (var li = 0; li < lines.length; li++) {
+    for (var li = 0; li < text.split('\n').length; li++) {
+      final line = text.split('\n')[li];
       if (li > 0) b.write('<w:r><w:br/></w:r>');
-      // Split into Arabic / non-Arabic runs so English stays LTR.
-      final line = lines[li];
-      final pattern = RegExp('([\u0600-\u06FF][\u0600-\u06FF\\s\\d،؛؟:.()\\-–]*)|([^\u0600-\u06FF]+)');
-      for (final m in pattern.allMatches(line)) {
-        final piece = m.group(0)!;
-        final rtl = _arabic.hasMatch(piece);
-        b
-          ..write('<w:r><w:rPr><w:rFonts w:ascii="$_font" w:hAnsi="$_font" w:cs="$_font"/>')
-          ..write(bold ? '<w:b/><w:bCs/>' : '')
-          ..write('<w:sz w:val="$sz"/><w:szCs w:val="$sz"/>')
-          ..write(rtl ? '<w:rtl/>' : '')
-          ..write('</w:rPr><w:t xml:space="preserve">${ExamDocxBuilder.xmlEscape(piece)}</w:t></w:r>');
-      }
+      b
+        ..write('<w:r><w:rPr><w:rFonts w:ascii="$_arabicFamily" w:hAnsi="$_arabicFamily" w:cs="$_arabicFamily"/>')
+        ..write(bold ? '<w:b/><w:bCs/>' : '')
+        ..write('<w:sz w:val="$sz"/><w:szCs w:val="$sz"/>')
+        ..write('<w:rtl/><w:lang w:bidi="ar-IQ"/>')
+        ..write('</w:rPr><w:t xml:space="preserve">${_escape(line)}</w:t></w:r>');
     }
     return b.toString();
   }
@@ -167,7 +194,7 @@ abstract final class PlanDocxBuilder {
     return b.toString();
   }
 
-  static Uint8List _package(String body, {required bool landscape, bool frame = false}) {
+  static Uint8List _package(String body, {required bool landscape, bool frame = false, required EmbeddedDocxFonts faces}) {
     const border = 'w:val="single" w:sz="12" w:space="18" w:color="154C79"';
     final pageBorders = frame
         ? '<w:pgBorders w:offsetFrom="text"><w:top $border/><w:left $border/>'
@@ -181,20 +208,40 @@ abstract final class PlanDocxBuilder {
         '<w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="567" w:footer="567" w:gutter="0"/>'
         '$pageBorders'
         '<w:bidi/></w:sectPr></w:body></w:document>';
+    const fontTable = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        '<w:font w:name="$_arabicFamily"><w:charset w:val="00"/><w:family w:val="auto"/>'
+        '${EmbeddedDocxFonts.fontTableElements}</w:font></w:fonts>';
     const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
         '<Default Extension="xml" ContentType="application/xml"/>'
+        '${EmbeddedDocxFonts.contentType}'
         '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+        '<Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/>'
+        '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>'
         '</Types>';
     const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
         '</Relationships>';
+    const documentRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rIdFont" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>'
+        '<Relationship Id="rIdSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>'
+        '</Relationships>';
+    const settings = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        '<w:embedTrueTypeFonts/></w:settings>';
     return buildStoredZip(<String, List<int>>{
       '[Content_Types].xml': utf8.encode(contentTypes),
       '_rels/.rels': utf8.encode(rels),
       'word/document.xml': utf8.encode(document),
+      'word/_rels/document.xml.rels': utf8.encode(documentRels),
+      'word/fontTable.xml': utf8.encode(fontTable),
+      'word/settings.xml': utf8.encode(settings),
+      ...faces.parts,
     });
   }
 }

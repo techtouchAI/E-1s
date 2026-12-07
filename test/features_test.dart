@@ -40,6 +40,7 @@ void main() {
       );
 
   setUpAll(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
     curriculum = Curriculum.fromJson(
       curriculum: _json('curriculum.json'),
       glossary: _json('glossary.json'),
@@ -82,6 +83,26 @@ void main() {
         app.adjustTextScale(-0.08);
       }
       expect(app.textScale, AppState.minTextScale);
+    });
+
+    test('default text scale is the previous minimum and the floor is lowered', () {
+      final app = newApp();
+      // Opens at the compact size (the old floor) so the app reads smaller by default.
+      expect(app.textScale, 0.85);
+      // The minimum is widened so the user can shrink the text further.
+      expect(AppState.minTextScale, 0.70);
+      expect(AppState.maxTextScale, 1.4);
+    });
+
+    test('persisted text scale is clamped to the widened range', () {
+      final tooLow = StudyProgress.fromJson(const <String, dynamic>{'textScale': 0.5});
+      expect(tooLow.textScale, AppState.minTextScale);
+      final tooHigh = StudyProgress.fromJson(const <String, dynamic>{'textScale': 2.0});
+      expect(tooHigh.textScale, AppState.maxTextScale);
+      final inRange = StudyProgress.fromJson(const <String, dynamic>{'textScale': 0.75});
+      expect(inRange.textScale, 0.75);
+      final missing = StudyProgress.fromJson(const <String, dynamic>{});
+      expect(missing.textScale, 0.85);
     });
   });
 
@@ -173,7 +194,7 @@ void main() {
   });
 
   group('plans', () {
-    test('sheet settings round-trip and hide sections in Word', () {
+    test('sheet settings round-trip and hide sections in Word', () async {
       const sheet = PlanSheetSettings(fontSizePt: 12, showHomework: false, showSignatures: false, pageFrame: true);
       final back = PlanSheetSettings.fromJson(jsonDecode(jsonEncode(sheet.toJson())) as Map<String, dynamic>);
       expect(back.fontSizePt, 12);
@@ -183,10 +204,10 @@ void main() {
           PlanSheetSettings.maxFontSize);
 
       final daily = plans.daily.take(2).toList();
-      final full = _documentXml(PlanDocxBuilder.daily(daily, const PlanHeader()));
+      final full = _documentXml(await PlanDocxBuilder.daily(daily, const PlanHeader()));
       expect(full, contains('الواجب البيتي'));
       expect(full, contains('توقيع المدرس'));
-      final bytes = PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
+      final bytes = await PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
       final trimmed = _documentXml(bytes);
       // The homework row is gone (the word can still appear inside the steps).
       int count(String xml, String word) => word.allMatches(xml).length;
@@ -212,6 +233,20 @@ void main() {
       final restored = StudyPlanState.fromJson(
           jsonDecode(StudyPlanStore.encode(app.planState)) as Map<String, dynamic>);
       expect(restored.sheet.watermark, isTrue);
+    });
+
+    test('plan Word export marks every run, paragraph and table as right-to-left', () async {
+      final daily = plans.daily.take(1).toList();
+      final xml = _documentXml(await PlanDocxBuilder.daily(daily, const PlanHeader()));
+      // Table direction visual flag so columns open right-to-left in Word.
+      expect(xml, contains('<w:bidiVisual/>'));
+      // Every paragraph starts on the right.
+      expect(xml, contains('<w:bidi/>'));
+      // Runs carry the RTL mark and an Arabic bidi language.
+      expect(xml, contains('<w:rtl/>'));
+      expect(xml, contains('<w:lang w:bidi="ar-IQ"/>'));
+      // Section-level bidi for the page body.
+      expect(xml, contains('<w:bidi/></w:sectPr>'));
     });
   });
 
@@ -242,15 +277,15 @@ void main() {
   });
 
   group('print documents', () {
-    test('student summary follows the paper order and exports to Word', () {
+    test('student summary follows the paper order and exports to Word', () async {
       final doc = PrintPlans.studentQuestions(curriculum: curriculum, bank: bank, units: <int>[1, 2]);
       // Units 1 and 2, then the items shared by every unit (spelling).
       expect(doc.sections.map((s) => s.heading), hasLength(3));
       expect(doc.sections.last.heading, 'أسئلة عامة لكل الوحدات');
       expect(doc.itemCount, greaterThan(20));
-      final noAnswers = _documentXml(PrintDocumentDocx.build(doc, const PrintOptions(showAnswers: false)));
+      final noAnswers = _documentXml(await PrintDocumentDocx.build(doc, const PrintOptions(showAnswers: false)));
       expect(noAnswers, isNot(contains('Answer:')));
-      final bytes = PrintDocumentDocx.build(doc, const PrintOptions(compact: true, bodySizePt: 12));
+      final bytes = await PrintDocumentDocx.build(doc, const PrintOptions(compact: true, bodySizePt: 12));
       final xml = _documentXml(bytes);
       expect(xml, contains('Answer:'));
       expect(xml, contains('w:sz w:val="24"'));
@@ -262,11 +297,11 @@ void main() {
       expect(grammarOnly.itemCount, lessThan(doc.itemCount));
     });
 
-    test('grammar summary and textbook solutions', () {
+    test('grammar summary and textbook solutions', () async {
       final grammar = PrintPlans.grammarSummary(curriculum: curriculum, units: <int>[1, 2, 3]);
       expect(grammar.isEmpty, isFalse);
       File('build/samples/grammar_summary.docx')
-          .writeAsBytesSync(PrintDocumentDocx.build(grammar, const PrintOptions()));
+          .writeAsBytesSync(await PrintDocumentDocx.build(grammar, const PrintOptions()));
 
       var total = 0;
       for (final unit in curriculum.units) {
@@ -276,7 +311,7 @@ void main() {
       expect(total, greaterThan(50));
       final unit1 = PrintPlans.unitSolutions(curriculum.unit(1)!);
       File('build/samples/unit_1_solutions.docx')
-          .writeAsBytesSync(PrintDocumentDocx.build(unit1, const PrintOptions()));
+          .writeAsBytesSync(await PrintDocumentDocx.build(unit1, const PrintOptions()));
       expect(PrintPlans.reviewQuestions(bank, 1), isNotEmpty);
     });
   });

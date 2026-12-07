@@ -9,6 +9,7 @@ import '../../core/widgets/empty_state.dart';
 import '../../data/local/file_exporter.dart';
 import '../../domain/models/saved_exam.dart';
 import '../state/app_state.dart';
+import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
 import '../widgets/exam_export.dart';
 import '../widgets/snack.dart';
@@ -103,7 +104,7 @@ class SavedScreen extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('محفوظاتي'),
+          title: const AppBarTitle(text: 'محفوظاتي'),
           actions: <Widget>[
             PopupMenuButton<String>(
               onSelected: (v) => v == 'export' ? exportBackup(context) : importBackup(context),

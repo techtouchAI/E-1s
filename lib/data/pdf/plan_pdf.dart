@@ -4,6 +4,42 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../domain/models/plan.dart';
 
+/// Builds a table laid out for right-to-left (Arabic) reading order.
+///
+/// The pdf `Table` widget lays columns out left-to-right regardless of the
+/// document direction, which misorders Arabic table columns. We therefore
+/// reverse the `columnWidths` and each row's cell list so the first logical
+/// column is rendered on the right.
+pw.Table _rtlTable({
+  Map<int, pw.TableColumnWidth>? columnWidths,
+  required List<pw.TableRow> children,
+  pw.TableBorder? border,
+}) {
+  Map<int, pw.TableColumnWidth>? reversedWidths;
+  if (columnWidths != null) {
+    final keys = columnWidths.keys.toList();
+    keys.sort();
+    reversedWidths = <int, pw.TableColumnWidth>{
+      for (var i = 0; i < keys.length; i++)
+        i: columnWidths[keys[keys.length - 1 - i]]!,
+    };
+  }
+  final rows = <pw.TableRow>[
+    for (final row in children)
+      pw.TableRow(
+        children: <pw.Widget>[
+          for (var i = row.children.length - 1; i >= 0; i--)
+            row.children[i],
+        ],
+      ),
+  ];
+  return pw.Table(
+    columnWidths: reversedWidths,
+    border: border,
+    children: rows,
+  );
+}
+
 /// PDF export of the Arabic daily and annual plans.
 abstract final class PlanPdf {
   static Future<(pw.Font, pw.Font, pw.Font)> _fonts() async {
@@ -100,7 +136,7 @@ abstract final class PlanPdf {
                 style: strong.copyWith(fontSize: 15), textDirection: pw.TextDirection.rtl),
           ),
           pw.SizedBox(height: 6),
-          pw.Table(
+          _rtlTable(
             border: pw.TableBorder.all(width: 0.6),
             children: <pw.TableRow>[
               pw.TableRow(children: <pw.Widget>[
@@ -116,7 +152,7 @@ abstract final class PlanPdf {
             ],
           ),
           pw.SizedBox(height: 6),
-          pw.Table(
+          _rtlTable(
             border: pw.TableBorder.all(width: 0.6),
             columnWidths: const <int, pw.TableColumnWidth>{
               0: pw.FixedColumnWidth(95),
@@ -134,7 +170,7 @@ abstract final class PlanPdf {
           pw.SizedBox(height: 6),
           pw.Text('خطوات سير الدرس', style: strong.copyWith(fontSize: 12), textDirection: pw.TextDirection.rtl),
           pw.SizedBox(height: 3),
-          pw.Table(
+          _rtlTable(
             border: pw.TableBorder.all(width: 0.6),
             columnWidths: const <int, pw.TableColumnWidth>{
               0: pw.FixedColumnWidth(80),
@@ -155,7 +191,7 @@ abstract final class PlanPdf {
           ),
           pw.SizedBox(height: 6),
           if (sheet.showAssessment || sheet.showHomework || (sheet.showNotes && plan.notes.trim().isNotEmpty))
-            pw.Table(
+            _rtlTable(
               border: pw.TableBorder.all(width: 0.6),
               columnWidths: const <int, pw.TableColumnWidth>{
                 0: pw.FixedColumnWidth(95),
@@ -212,7 +248,7 @@ abstract final class PlanPdf {
             ),
           ),
         pw.SizedBox(height: 8),
-        pw.Table(
+        _rtlTable(
           border: pw.TableBorder.all(width: 0.6),
           columnWidths: const <int, pw.TableColumnWidth>{
             0: pw.FixedColumnWidth(40),

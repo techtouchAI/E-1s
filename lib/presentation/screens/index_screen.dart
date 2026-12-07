@@ -5,6 +5,7 @@ import '../../core/theme/dimens.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
 import '../state/app_state.dart';
+import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
 import '../widgets/text_scale_controls.dart';
 import 'glossary_screen.dart';
@@ -44,7 +45,7 @@ class _IndexScreenState extends State<IndexScreen> {
     final showGrammar = _filter == _IndexFilter.all || _filter == _IndexFilter.grammar;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('الفهرست'),
+        title: const AppBarTitle(text: 'الفهرست'),
         actions: <Widget>[
           const TextScaleControls(),
           IconButton(

@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/theme/dimens.dart';
+import '../../core/utils/arabic_text.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/models/exam.dart';
 import '../../domain/models/print_document.dart';
+import '../../domain/models/question_print_settings.dart';
 import '../../domain/services/print_plans.dart';
 import '../state/app_state.dart';
 import '../widgets/print_document_export.dart';
 import '../widgets/text_scale_controls.dart';
 
-enum SummaryMode { questions, grammar }
-
 /// «ملخص للطالب»: pick units, question patterns and print options, then
 /// print or export a revision sheet (questions with model answers, or the
-/// grammar summaries only).
+/// grammar summaries only). Print options match the reference app: font
+/// family, body/heading sizes, compact spacing, margin presets and a page
+/// frame.
 class StudentSummaryScreen extends StatefulWidget {
   const StudentSummaryScreen({super.key});
 
@@ -27,14 +30,39 @@ class StudentSummaryScreen extends StatefulWidget {
 }
 
 class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
-  SummaryMode _mode = SummaryMode.questions;
+  QuestionPrintMode _mode = QuestionPrintMode.questionsAnswers;
   Set<int>? _units;
   final Set<ExamSource> _sources = printableSources.toSet();
   PrintOptions _options = const PrintOptions();
 
-  PrintDocument _document(AppState app) {
+  final TextEditingController _bodySize =
+      TextEditingController(text: '${const PrintOptions().bodySizePt.round()}');
+  final TextEditingController _headingSize =
+      TextEditingController(text: '${const PrintOptions().titleSizePt.round()}');
+
+  @override
+  void dispose() {
+    _bodySize.dispose();
+    _headingSize.dispose();
+    super.dispose();
+  }
+
+  PrintOptions? get _validOptions {
+    final body = parseIntegerDigits(_bodySize.text);
+    final heading = parseIntegerDigits(_headingSize.text);
+    if (body == null || heading == null ||
+        body < PrintOptions.minSize ||
+        body > PrintOptions.maxSize ||
+        heading < PrintOptions.minSize ||
+        heading > PrintOptions.maxSize) {
+      return null;
+    }
+    return _options.copyWith(bodySizePt: body.toDouble(), titleSizePt: heading.toDouble());
+  }
+
+  PrintDocument _document(AppState app, PrintOptions o) {
     final units = (_units ?? app.termUnitNumbers.toSet()).toList()..sort();
-    return _mode == SummaryMode.grammar
+    return _mode == QuestionPrintMode.summaryOnly
         ? PrintPlans.grammarSummary(curriculum: app.curriculum, units: units)
         : PrintPlans.studentQuestions(
             curriculum: app.curriculum,
@@ -47,27 +75,32 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
   String _baseName() {
     final units = (_units ?? const <int>{}).toList()..sort();
     final part = units.isEmpty ? 'term' : 'units_${units.join('-')}';
-    return _mode == SummaryMode.grammar ? 'English_1st_Int_grammar_$part' : 'English_1st_Int_review_$part';
+    return _mode == QuestionPrintMode.summaryOnly
+        ? 'English_1st_Int_grammar_$part'
+        : 'English_1st_Int_review_$part';
   }
 
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final units = _units ??= app.termUnitNumbers.toSet();
-    final doc = _document(app);
+    final options = _validOptions ?? const PrintOptions();
+    final doc = _document(app, options);
+    final isQuestions = _mode == QuestionPrintMode.questionsAnswers;
 
     Future<void> run(PrintDocumentAction action) => runPrintDocumentAction(
           context,
           document: doc,
-          options: _options,
+          options: options,
           baseName: _baseName(),
           action: action,
         );
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ملخص للطالب'),
+        title: const Text('ملخص للطالب (PDF A4)'),
         actions: const <Widget>[TextScaleControls()],
       ),
       body: ListView(
@@ -77,27 +110,38 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                const SectionHeader(
-                  title: 'نوع الملخص',
-                  subtitle: 'أسئلة وأجوبة نموذجية من بنك الأسئلة، أو ملخص القواعد فقط',
-                ),
-                SegmentedButton<SummaryMode>(
-                  segments: const <ButtonSegment<SummaryMode>>[
-                    ButtonSegment<SummaryMode>(
-                      value: SummaryMode.questions,
+                SegmentedButton<QuestionPrintMode>(
+                  segments: const <ButtonSegment<QuestionPrintMode>>[
+                    ButtonSegment<QuestionPrintMode>(
+                      value: QuestionPrintMode.questionsAnswers,
                       icon: Icon(Icons.quiz_outlined),
                       label: Text('أسئلة وأجوبة'),
                     ),
-                    ButtonSegment<SummaryMode>(
-                      value: SummaryMode.grammar,
+                    ButtonSegment<QuestionPrintMode>(
+                      value: QuestionPrintMode.summaryOnly,
                       icon: Icon(Icons.rule),
                       label: Text('ملخص القواعد فقط'),
                     ),
                   ],
-                  selected: <SummaryMode>{_mode},
+                  selected: <QuestionPrintMode>{_mode},
                   onSelectionChanged: (s) => setState(() => _mode = s.first),
                 ),
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: AppSpacing.md),
+                Container(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  decoration: BoxDecoration(
+                    color: scheme.secondaryContainer.withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
+                    border: Border.all(color: scheme.secondary.withValues(alpha: 0.28)),
+                  ),
+                  child: Text(
+                    isQuestions
+                        ? 'اختر وحدة أو أكثر وأنماط الأسئلة الرسمية لطباعة بنك الأسئلة المطابق لنماذج الأسئلة الوزارية بتنسيق A4 جاهز للطباعة أو الحفظ بصيغة PDF.'
+                        : 'اختر وحدة أو أكثر لطباعة ملخص القواعد فقط (القواعد والأمثلة) بدون أسئلة، بتنسيق A4 جاهز للطباعة أو الحفظ بصيغة PDF. كل موضوع يظهر بخط سميك.',
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xl),
                 SectionHeader(
                   title: 'الوحدات',
                   subtitle: 'تم تحديد ${units.length} من ${app.curriculum.units.length}',
@@ -107,8 +151,8 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                       for (final term in const <int>[1, 2])
                         ActionChip(
                           label: Text(AppState.termName(term)),
-                          onPressed: () => setState(
-                              () => _units = app.unitsOfTerm(term).map((u) => u.number).toSet()),
+                          onPressed: () =>
+                              setState(() => _units = app.unitsOfTerm(term).map((u) => u.number).toSet()),
                         ),
                       ActionChip(
                         label: const Text('الكل'),
@@ -132,7 +176,7 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                       ),
                   ],
                 ),
-                if (_mode == SummaryMode.questions) ...<Widget>[
+                if (isQuestions) ...<Widget>[
                   const SizedBox(height: AppSpacing.lg),
                   const SectionHeader(title: 'أنماط الأسئلة', subtitle: 'بترتيب أسئلة الورقة الوزارية'),
                   Wrap(
@@ -151,16 +195,20 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.lg),
-                const SectionHeader(title: 'خيارات الطباعة'),
+                SectionHeader(
+                  title: isQuestions ? 'إعدادات الخط والأجوبة النموذجية' : 'إعدادات الخط والتباعد',
+                  accent: scheme.primary,
+                ),
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.md),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        if (_mode == SummaryMode.questions)
+                        if (isQuestions)
                           SwitchListTile(
                             contentPadding: EdgeInsets.zero,
-                            title: const Text('إظهار الأجوبة النموذجية'),
+                            title: const Text('تضمين الأجوبة النموذجية تحت كل سؤال'),
                             value: _options.showAnswers,
                             onChanged: (v) => setState(() => _options = _options.copyWith(showAnswers: v)),
                           ),
@@ -171,27 +219,89 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                           value: _options.compact,
                           onChanged: (v) => setState(() => _options = _options.copyWith(compact: v)),
                         ),
-                        _slider(
-                          'حجم خط المتن: ${_options.bodySizePt.round()}',
-                          _options.bodySizePt,
-                          PrintOptions.minSize,
-                          18,
-                          (v) => setState(() => _options = _options.copyWith(bodySizePt: v)),
+                        const SizedBox(height: AppSpacing.sm),
+                        DropdownButtonFormField<QuestionPrintFont>(
+                          isExpanded: true,
+                          decoration: const InputDecoration(labelText: 'نوع الخط'),
+                          initialValue: _options.font,
+                          items: <DropdownMenuItem<QuestionPrintFont>>[
+                            for (final f in QuestionPrintFont.values)
+                              DropdownMenuItem<QuestionPrintFont>(
+                                value: f,
+                                child: Text(
+                                  f.label,
+                                  style: TextStyle(fontFamily: f.family),
+                                ),
+                              ),
+                          ],
+                          onChanged: (QuestionPrintFont? f) {
+                            if (f != null) setState(() => _options = _options.copyWith(font: f));
+                          },
                         ),
-                        _slider(
-                          'حجم خط العناوين: ${_options.titleSizePt.round()}',
-                          _options.titleSizePt,
-                          10,
-                          PrintOptions.maxSize,
-                          (v) => setState(() => _options = _options.copyWith(titleSizePt: v)),
+                        const SizedBox(height: AppSpacing.md),
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: TextField(
+                                controller: _bodySize,
+                                keyboardType: TextInputType.number,
+                                textDirection: TextDirection.ltr,
+                                inputFormatters: <TextInputFormatter>[
+                                  FilteringTextInputFormatter.allow(RegExp(r'[0-9٠-٩]')),
+                                ],
+                                decoration: const InputDecoration(labelText: 'حجم خط النص (٩–٢٤)'),
+                                onChanged: (_) => setState(() {}),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: TextField(
+                                controller: _headingSize,
+                                keyboardType: TextInputType.number,
+                                textDirection: TextDirection.ltr,
+                                inputFormatters: <TextInputFormatter>[
+                                  FilteringTextInputFormatter.allow(RegExp(r'[0-9٠-٩]')),
+                                ],
+                                decoration: const InputDecoration(labelText: 'حجم العناوين (٩–٢٤)'),
+                                onChanged: (_) => setState(() {}),
+                              ),
+                            ),
+                          ],
                         ),
-                        _slider(
-                          'هوامش الصفحة: ${_options.marginPt.round()} نقطة',
-                          _options.marginPt,
-                          18,
-                          72,
-                          (v) => setState(() => _options = _options.copyWith(marginPt: v)),
-                        ),
+                        if (!isQuestions) ...<Widget>[
+                          const SizedBox(height: AppSpacing.md),
+                          Text('هوامش الصفحة', style: theme.textTheme.titleSmall),
+                          const SizedBox(height: AppSpacing.xs),
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.sm,
+                            children: <Widget>[
+                              for (final preset in SheetMarginPreset.values)
+                                ChoiceChip(
+                                  label: Text(preset.label),
+                                  selected: _options.marginPreset == preset,
+                                  onSelected: (v) =>
+                                      setState(() => _options = _options.copyWith(marginPreset: preset)),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          Text('إطار الصفحة', style: theme.textTheme.titleSmall),
+                          const SizedBox(height: AppSpacing.xs),
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.sm,
+                            children: <Widget>[
+                              for (final style in SheetFrameStyle.values)
+                                ChoiceChip(
+                                  label: Text(style.label),
+                                  selected: _options.frameStyle == style,
+                                  onSelected: (v) =>
+                                      setState(() => _options = _options.copyWith(frameStyle: style)),
+                                ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -201,7 +311,7 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                   doc.isEmpty
                       ? 'لا يوجد محتوى بهذه الاختيارات'
                       : 'سيحتوي الملخص على ${doc.sections.length} وحدة'
-                          '${_mode == SummaryMode.questions ? ' و${doc.itemCount} سؤالاً' : ''}',
+                          '${isQuestions ? ' و${doc.itemCount} سؤالاً' : ''}',
                   style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary),
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -233,19 +343,4 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
       ),
     );
   }
-
-  Widget _slider(String label, double value, double min, double max, ValueChanged<double> onChanged) => Row(
-        children: <Widget>[
-          SizedBox(width: 170, child: Text(label)),
-          Expanded(
-            child: Slider(
-              value: value.clamp(min, max),
-              min: min,
-              max: max,
-              divisions: (max - min).round(),
-              onChanged: onChanged,
-            ),
-          ),
-        ],
-      );
 }

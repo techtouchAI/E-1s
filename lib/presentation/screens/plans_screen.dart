@@ -12,6 +12,7 @@ import '../../data/local/file_exporter.dart';
 import '../../data/pdf/plan_pdf.dart';
 import '../../domain/models/plan.dart';
 import '../state/app_state.dart';
+import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
 import '../widgets/snack.dart';
 import '../widgets/synced_text_field.dart';
@@ -21,7 +22,7 @@ Future<void> _exportDaily(BuildContext context, List<LessonPlan> plans, String b
   final header = state.header;
   return runWithProgress(context, () async {
     final bytes = format == ExportFormat.docx
-        ? PlanDocxBuilder.daily(plans, header, sheet: state.sheet)
+        ? await PlanDocxBuilder.daily(plans, header, sheet: state.sheet)
         : await PlanPdf.daily(plans, header, sheet: state.sheet);
     final outcome = await FileExporter.save(bytes, baseName: baseName, format: format);
     return outcome.message;
@@ -55,7 +56,7 @@ class PlanPreviewScreen extends StatelessWidget {
         ],
       ),
       body: Directionality(
-        textDirection: TextDirection.ltr,
+        textDirection: TextDirection.rtl,
         child: PdfPreview(
           // Rebuild when the sheet settings change.
           key: ValueKey<int>(AppScope.of(context).planState.sheet.toJson().toString().hashCode),
@@ -103,7 +104,7 @@ class _PlansAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return AppBar(
-      title: const Text('الخطط'),
+      title: const AppBarTitle(text: 'الخطط'),
       actions: <Widget>[
         IconButton(
           tooltip: 'إعدادات ورقة الخطة',
@@ -581,7 +582,7 @@ class _AnnualTab extends StatelessWidget {
           final header = app.planState.header;
           final sheet = app.planState.sheet;
           final bytes = format == ExportFormat.docx
-              ? PlanDocxBuilder.annual(months, header, app.plans.annualNotes, sheet: sheet)
+              ? await PlanDocxBuilder.annual(months, header, app.plans.annualNotes, sheet: sheet)
               : await PlanPdf.annual(months, header, app.plans.annualNotes, sheet: sheet);
           final outcome = await FileExporter.save(bytes, baseName: 'annual_plan_english_1st_int', format: format);
           return outcome.message;
