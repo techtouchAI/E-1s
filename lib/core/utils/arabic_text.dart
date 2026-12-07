@@ -39,3 +39,26 @@ String _digit(int d) {
       return '';
   }
 }
+
+/// Converts Arabic-Indic (`٠–٩`) and Eastern Arabic (`۰–۹`) digits to ASCII
+/// `0–9`.
+String toWesternDigits(String input) {
+  final buffer = StringBuffer();
+  for (final rune in input.runes) {
+    if (rune >= 0x0660 && rune <= 0x0669) {
+      buffer.writeCharCode(0x30 + (rune - 0x0660));
+    } else if (rune >= 0x06F0 && rune <= 0x06F9) {
+      buffer.writeCharCode(0x30 + (rune - 0x06F0));
+    } else {
+      buffer.writeCharCode(rune);
+    }
+  }
+  return buffer.toString();
+}
+
+/// Parses an integer written in Western or Arabic digits, or null.
+int? parseIntegerDigits(String raw) {
+  final cleaned = toWesternDigits(raw.trim());
+  if (cleaned.isEmpty) return null;
+  return int.tryParse(cleaned);
+}

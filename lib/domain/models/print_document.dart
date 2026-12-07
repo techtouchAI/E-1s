@@ -3,6 +3,8 @@
 /// (`PrintDocumentPdf`), so the preview counts and both files always agree.
 library;
 
+import 'question_print_settings.dart';
+
 enum PrintEntryKind {
   /// Numbered question / exercise item (English, LTR).
   item,
@@ -68,9 +70,12 @@ class PrintOptions {
   const PrintOptions({
     this.showAnswers = true,
     this.compact = false,
-    this.bodySizePt = 11,
-    this.titleSizePt = 14,
+    this.bodySizePt = 12,
+    this.titleSizePt = 15,
     this.marginPt = 36,
+    this.font = QuestionPrintFont.plex,
+    this.marginPreset = SheetMarginPreset.auto,
+    this.frameStyle = SheetFrameStyle.none,
   });
 
   static const double minSize = 9;
@@ -86,8 +91,20 @@ class PrintOptions {
   /// Page margin on every side, in points.
   final double marginPt;
 
-  double get lineGap => compact ? 0.5 : 2.5;
-  double get entryGap => compact ? 1 : 4;
+  /// The single font family used for the whole sheet (Arabic + Latin).
+  final QuestionPrintFont font;
+
+  /// Selected margin preset (summary sheet furniture).
+  final SheetMarginPreset marginPreset;
+
+  /// Optional hairline frame drawn along the page margins (summary only).
+  final SheetFrameStyle frameStyle;
+
+  double get lineGap => compact ? 1.5 : 4;
+  double get entryGap => compact ? 3 : 8;
+
+  /// Resolves the effective margin in points for the PDF renderer.
+  double get effectiveMarginPt => marginPreset.resolve(current: marginPt);
 
   PrintOptions copyWith({
     bool? showAnswers,
@@ -95,6 +112,9 @@ class PrintOptions {
     double? bodySizePt,
     double? titleSizePt,
     double? marginPt,
+    QuestionPrintFont? font,
+    SheetMarginPreset? marginPreset,
+    SheetFrameStyle? frameStyle,
   }) =>
       PrintOptions(
         showAnswers: showAnswers ?? this.showAnswers,
@@ -102,6 +122,9 @@ class PrintOptions {
         bodySizePt: bodySizePt ?? this.bodySizePt,
         titleSizePt: titleSizePt ?? this.titleSizePt,
         marginPt: marginPt ?? this.marginPt,
+        font: font ?? this.font,
+        marginPreset: marginPreset ?? this.marginPreset,
+        frameStyle: frameStyle ?? this.frameStyle,
       );
 }
 

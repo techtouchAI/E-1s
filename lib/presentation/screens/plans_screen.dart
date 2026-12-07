@@ -21,7 +21,7 @@ Future<void> _exportDaily(BuildContext context, List<LessonPlan> plans, String b
   final header = state.header;
   return runWithProgress(context, () async {
     final bytes = format == ExportFormat.docx
-        ? PlanDocxBuilder.daily(plans, header, sheet: state.sheet)
+        ? await PlanDocxBuilder.daily(plans, header, sheet: state.sheet)
         : await PlanPdf.daily(plans, header, sheet: state.sheet);
     final outcome = await FileExporter.save(bytes, baseName: baseName, format: format);
     return outcome.message;
@@ -581,7 +581,7 @@ class _AnnualTab extends StatelessWidget {
           final header = app.planState.header;
           final sheet = app.planState.sheet;
           final bytes = format == ExportFormat.docx
-              ? PlanDocxBuilder.annual(months, header, app.plans.annualNotes, sheet: sheet)
+              ? await PlanDocxBuilder.annual(months, header, app.plans.annualNotes, sheet: sheet)
               : await PlanPdf.annual(months, header, app.plans.annualNotes, sheet: sheet);
           final outcome = await FileExporter.save(bytes, baseName: 'annual_plan_english_1st_int', format: format);
           return outcome.message;
