@@ -35,6 +35,8 @@ jobs:
   analyze:
     name: Analyze and test
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Restore the Flutter SDK
