@@ -173,7 +173,7 @@ void main() {
   });
 
   group('plans', () {
-    test('sheet settings round-trip and hide sections in Word', () {
+    test('sheet settings round-trip and hide sections in Word', () async {
       const sheet = PlanSheetSettings(fontSizePt: 12, showHomework: false, showSignatures: false, pageFrame: true);
       final back = PlanSheetSettings.fromJson(jsonDecode(jsonEncode(sheet.toJson())) as Map<String, dynamic>);
       expect(back.fontSizePt, 12);
@@ -183,10 +183,10 @@ void main() {
           PlanSheetSettings.maxFontSize);
 
       final daily = plans.daily.take(2).toList();
-      final full = _documentXml(PlanDocxBuilder.daily(daily, const PlanHeader()));
+      final full = _documentXml(await PlanDocxBuilder.daily(daily, const PlanHeader()));
       expect(full, contains('الواجب البيتي'));
       expect(full, contains('توقيع المدرس'));
-      final bytes = PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
+      final bytes = await PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
       final trimmed = _documentXml(bytes);
       // The homework row is gone (the word can still appear inside the steps).
       int count(String xml, String word) => word.allMatches(xml).length;
@@ -242,15 +242,15 @@ void main() {
   });
 
   group('print documents', () {
-    test('student summary follows the paper order and exports to Word', () {
+    test('student summary follows the paper order and exports to Word', () async {
       final doc = PrintPlans.studentQuestions(curriculum: curriculum, bank: bank, units: <int>[1, 2]);
       // Units 1 and 2, then the items shared by every unit (spelling).
       expect(doc.sections.map((s) => s.heading), hasLength(3));
       expect(doc.sections.last.heading, 'أسئلة عامة لكل الوحدات');
       expect(doc.itemCount, greaterThan(20));
-      final noAnswers = _documentXml(PrintDocumentDocx.build(doc, const PrintOptions(showAnswers: false)));
+      final noAnswers = _documentXml(await PrintDocumentDocx.build(doc, const PrintOptions(showAnswers: false)));
       expect(noAnswers, isNot(contains('Answer:')));
-      final bytes = PrintDocumentDocx.build(doc, const PrintOptions(compact: true, bodySizePt: 12));
+      final bytes = await PrintDocumentDocx.build(doc, const PrintOptions(compact: true, bodySizePt: 12));
       final xml = _documentXml(bytes);
       expect(xml, contains('Answer:'));
       expect(xml, contains('w:sz w:val="24"'));
@@ -262,11 +262,11 @@ void main() {
       expect(grammarOnly.itemCount, lessThan(doc.itemCount));
     });
 
-    test('grammar summary and textbook solutions', () {
+    test('grammar summary and textbook solutions', () async {
       final grammar = PrintPlans.grammarSummary(curriculum: curriculum, units: <int>[1, 2, 3]);
       expect(grammar.isEmpty, isFalse);
       File('build/samples/grammar_summary.docx')
-          .writeAsBytesSync(PrintDocumentDocx.build(grammar, const PrintOptions()));
+          .writeAsBytesSync(await PrintDocumentDocx.build(grammar, const PrintOptions()));
 
       var total = 0;
       for (final unit in curriculum.units) {
@@ -276,7 +276,7 @@ void main() {
       expect(total, greaterThan(50));
       final unit1 = PrintPlans.unitSolutions(curriculum.unit(1)!);
       File('build/samples/unit_1_solutions.docx')
-          .writeAsBytesSync(PrintDocumentDocx.build(unit1, const PrintOptions()));
+          .writeAsBytesSync(await PrintDocumentDocx.build(unit1, const PrintOptions()));
       expect(PrintPlans.reviewQuestions(bank, 1), isNotEmpty);
     });
   });
