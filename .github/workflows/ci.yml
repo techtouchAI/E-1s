@@ -69,6 +69,16 @@ jobs:
           }' /tmp/analyze.txt
           grep -v '|' /tmp/analyze.txt || true
           exit $status
+      - name: Dump analyze output for diagnosis
+        if: failure()
+        run: |
+          git config user.name "ci-diagnostic"
+          git config user.email "ci-diagnostic@users.noreply.github.com"
+          cp /tmp/analyze.txt analyze-output.txt
+          git checkout -B ci/analyze-dump 2>/dev/null || git checkout -B ci/analyze-dump
+          git add analyze-output.txt
+          git commit -m "ci: dump analyze output" 2>/dev/null || true
+          git push -f origin ci/analyze-dump
       - name: Unit, widget and OOXML tests
         if: success() || failure()
         run: |
