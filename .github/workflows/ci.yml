@@ -35,6 +35,8 @@ jobs:
   analyze:
     name: Analyze and test
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Restore the Flutter SDK
@@ -81,6 +83,17 @@ jobs:
               while IFS= read -r line; do echo "::error title=flutter test::${line}"; done
           fi
           exit $status
+      - name: Dump analyze and test output for diagnosis
+        if: failure()
+        run: |
+          git config user.name "ci-diagnostic"
+          git config user.email "ci-diagnostic@users.noreply.github.com"
+          cp /tmp/analyze.txt analyze-output.txt
+          cp /tmp/test.txt test-output.txt 2>/dev/null || true
+          git checkout -B ci/analyze-dump 2>/dev/null || git checkout -B ci/analyze-dump
+          git add analyze-output.txt test-output.txt
+          git commit -m "ci: dump analyze and test output" 2>/dev/null || true
+          git push -f origin ci/analyze-dump
       - name: Upload sample exports
         if: always()
         uses: actions/upload-artifact@v4
