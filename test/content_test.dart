@@ -25,6 +25,7 @@ void main() {
   late PlanBook plans;
 
   setUpAll(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
     curriculum = Curriculum.fromJson(
       curriculum: _json('curriculum.json'),
       glossary: _json('glossary.json'),
