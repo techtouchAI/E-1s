@@ -5,6 +5,7 @@ import '../../core/theme/dimens.dart';
 import '../../core/utils/arabic_text.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
+import '../../domain/models/curriculum.dart';
 import '../state/app_state.dart';
 import '../widgets/app_emblem.dart';
 import '../widgets/text_scale_controls.dart';
@@ -283,7 +284,7 @@ class _HeroBanner extends StatelessWidget {
             runSpacing: AppSpacing.sm,
             children: <Widget>[
               SegmentedButton<int>(
-                segments: <ButtonSegment<int>>[
+                segments: const <ButtonSegment<int>>[
                   ButtonSegment<int>(value: 1, label: Text('الفصل الأول')),
                   ButtonSegment<int>(value: 2, label: Text('الفصل الثاني')),
                 ],
