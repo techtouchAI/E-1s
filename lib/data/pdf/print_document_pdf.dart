@@ -31,7 +31,7 @@ abstract final class PrintDocumentPdf {
     final headingSize = o.titleSizePt;
     final lineSpacing = o.lineGap;
     final itemGap = o.entryGap;
-    final headingGap = o.compact ? 6 : 10;
+    final headingGap = o.compact ? 6.0 : 10.0;
     final marginPt = o.effectiveMarginPt;
 
     pw.TextStyle baseStyle({double? size}) => pw.TextStyle(

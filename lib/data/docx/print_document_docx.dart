@@ -127,7 +127,9 @@ abstract final class PrintDocumentDocx {
     final runs = StringBuffer();
     for (var li = 0; li < text.split('\n').length; li++) {
       final line = text.split('\n')[li];
-      if (li > 0) runs.write('<w:r><w:br/></w:r>');
+      if (li > 0) {
+        runs.write('<w:r><w:br/></w:r>');
+      }
       runs.write('<w:r><w:rPr><w:rFonts w:ascii="$family" w:hAnsi="$family" w:cs="$family"/>');
       runs.write(bold ? '<w:b/><w:bCs/>' : '');
       runs.write(italic ? '<w:i/><w:iCs/>' : '');
@@ -152,8 +154,11 @@ abstract final class PrintDocumentDocx {
     if (indent > 0) {
       props.write('<w:ind w:right="$indent"/>');
     }
-    if (center) props.write('<w:jc w:val="center"/>');
-    else props.write('<w:jc w:val="right"/>');
+    if (center) {
+      props.write('<w:jc w:val="center"/>');
+    } else {
+      props.write('<w:jc w:val="right"/>');
+    }
     props.write('</w:pPr>');
     return '<w:p>$props${_run(text, size: size, family: family, bold: bold, italic: italic, color: color)}</w:p>';
   }

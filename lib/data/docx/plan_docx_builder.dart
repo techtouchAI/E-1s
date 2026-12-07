@@ -208,7 +208,7 @@ abstract final class PlanDocxBuilder {
         '<w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="567" w:footer="567" w:gutter="0"/>'
         '$pageBorders'
         '<w:bidi/></w:sectPr></w:body></w:document>';
-    final fontTable = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    const fontTable = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
         'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
         '<w:font w:name="$_arabicFamily"><w:charset w:val="00"/><w:family w:val="auto"/>'
