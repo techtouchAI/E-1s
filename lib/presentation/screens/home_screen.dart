@@ -140,7 +140,7 @@ class HomeScreen extends StatelessWidget {
 
                 if (resumeUnit != null) ...<Widget>[
                   const SizedBox(height: AppSpacing.xl),
-                  _ResumeCard(unit: resumeUnit!),
+                  _ResumeCard(unit: resumeUnit),
                 ],
 
                 // Units of active term
