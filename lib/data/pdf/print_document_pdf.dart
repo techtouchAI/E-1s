@@ -189,18 +189,20 @@ abstract final class PrintDocumentPdf {
 
     final document = pw.Document(title: doc.title, author: '1st Int');
     document.addPage(pw.MultiPage(
-      pageFormat: PdfPageFormat.a4,
-      margin: pw.EdgeInsets.all(marginPt),
-      textDirection: pw.TextDirection.rtl,
-      theme: pw.ThemeData.withFont(base: regular, bold: bold),
+      pageTheme: pw.PageTheme(
+        pageFormat: PdfPageFormat.a4,
+        margin: pw.EdgeInsets.all(marginPt),
+        textDirection: pw.TextDirection.rtl,
+        theme: pw.ThemeData.withFont(base: regular, bold: bold),
+        buildBackground: o.frameStyle == SheetFrameStyle.none ? null : frameBackground,
+      ),
       footer: (context) => pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: <pw.Widget>[
-          pw.Text('صفحة ${context.pageNumber} من ${context.pagesCount}', style: baseStyle(size: 8)),
-          text(doc.footer, baseStyle(size: 8)),
+          pw.Text('صفحة ${context.pageNumber} من ${context.pagesCount}', style: baseStyle(size: 8.0)),
+          text(doc.footer, baseStyle(size: 8.0)),
         ],
       ),
-      buildBackground: o.frameStyle == SheetFrameStyle.none ? null : frameBackground,
       build: (_) => widgets,
     ));
     return document.save();

@@ -6,7 +6,6 @@
 library;
 
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 
@@ -214,7 +213,7 @@ abstract final class PlanDocxBuilder {
         'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
         '<w:font w:name="$_arabicFamily"><w:charset w:val="00"/><w:family w:val="auto"/>'
         '${EmbeddedDocxFonts.fontTableElements}</w:font></w:fonts>';
-    final contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
         '<Default Extension="xml" ContentType="application/xml"/>'
@@ -223,11 +222,11 @@ abstract final class PlanDocxBuilder {
         '<Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/>'
         '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>'
         '</Types>';
-    final rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
         '</Relationships>';
-    final documentRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    const documentRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         '<Relationship Id="rIdFont" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>'
         '<Relationship Id="rIdSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>'

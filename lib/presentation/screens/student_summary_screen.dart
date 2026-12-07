@@ -36,9 +36,9 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
   PrintOptions _options = const PrintOptions();
 
   final TextEditingController _bodySize =
-      TextEditingController(text: '${PrintOptions().bodySizePt.round()}');
+      TextEditingController(text: '${const PrintOptions().bodySizePt.round()}');
   final TextEditingController _headingSize =
-      TextEditingController(text: '${PrintOptions().titleSizePt.round()}');
+      TextEditingController(text: '${const PrintOptions().titleSizePt.round()}');
 
   @override
   void dispose() {
@@ -223,7 +223,7 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                         DropdownButtonFormField<QuestionPrintFont>(
                           isExpanded: true,
                           decoration: const InputDecoration(labelText: 'نوع الخط'),
-                          value: _options.font,
+                          initialValue: _options.font,
                           items: <DropdownMenuItem<QuestionPrintFont>>[
                             for (final f in QuestionPrintFont.values)
                               DropdownMenuItem<QuestionPrintFont>(

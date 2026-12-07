@@ -5,7 +5,6 @@
 library;
 
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 
@@ -15,8 +14,6 @@ import 'embedded_docx_fonts.dart';
 import 'stored_zip_writer.dart';
 
 abstract final class PrintDocumentDocx {
-  static final RegExp _arabic = RegExp('[\\u0600-\\u06FF]');
-
   static Future<Uint8List> build(PrintDocument doc, PrintOptions options) async {
     final regular = await rootBundle.load(options.font.regularAsset);
     final bold = await rootBundle.load(options.font.boldAsset);
@@ -148,9 +145,13 @@ abstract final class PrintDocumentDocx {
       String color = '', int before = 0, int after = 60, int line = 240,
       int indent = 0, String shade = ''}) {
     final props = StringBuffer('<w:pPr><w:bidi/>');
-    if (shade.isNotEmpty) props.write('<w:shd w:val="clear" w:color="auto" w:fill="$shade"/>');
+    if (shade.isNotEmpty) {
+      props.write('<w:shd w:val="clear" w:color="auto" w:fill="$shade"/>');
+    }
     props.write('<w:spacing w:before="$before" w:after="$after" w:line="$line" w:lineRule="auto"/>');
-    if (indent > 0) props.write('<w:ind w:right="$indent"/>');
+    if (indent > 0) {
+      props.write('<w:ind w:right="$indent"/>');
+    }
     if (center) props.write('<w:jc w:val="center"/>');
     else props.write('<w:jc w:val="right"/>');
     props.write('</w:pPr>');
