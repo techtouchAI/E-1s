@@ -214,7 +214,7 @@ class AppState extends ChangeNotifier {
   void setTextScale(double scale) =>
       _update(_progress.copyWith(textScale: scale.clamp(minTextScale, maxTextScale).toDouble()));
 
-  static const double minTextScale = 0.85;
+  static const double minTextScale = 0.70;
   static const double maxTextScale = 1.4;
 
   /// Step used by the +/- buttons in the app bars.

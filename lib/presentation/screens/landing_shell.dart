@@ -38,6 +38,8 @@ class LandingShell extends StatelessWidget {
     final useRail = MediaQuery.sizeOf(context).width >= AppLayout.railBreakpoint;
     final index = state.navIndex;
     final body = IndexedStack(index: index, children: pages);
+    // Smaller label text so the bottom bar stays compact alongside the icons.
+    final navLabelStyle = Theme.of(context).textTheme.labelMedium;
     if (useRail) {
       return Scaffold(
         body: Row(
@@ -74,7 +76,7 @@ class LandingShell extends StatelessWidget {
                   NavigationRailDestination(
                     icon: Icon(d.$2),
                     selectedIcon: Icon(d.$3),
-                    label: Text(d.$1),
+                    label: Text(d.$1, style: navLabelStyle),
                   ),
               ],
             ),
@@ -86,14 +88,25 @@ class LandingShell extends StatelessWidget {
     }
     return Scaffold(
       body: body,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: index,
-        onDestinationSelected: state.selectNav,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        destinations: <NavigationDestination>[
-          for (final d in destinations)
-            NavigationDestination(icon: Icon(d.$2), selectedIcon: Icon(d.$3), label: d.$1),
-        ],
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          navigationBarTheme: Theme.of(context).navigationBarTheme.copyWith(
+            labelTextStyle: WidgetStateProperty.all(navLabelStyle),
+          ),
+        ),
+        child: NavigationBar(
+          selectedIndex: index,
+          onDestinationSelected: state.selectNav,
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          destinations: <NavigationDestination>[
+            for (final d in destinations)
+              NavigationDestination(
+                icon: Icon(d.$2),
+                selectedIcon: Icon(d.$3),
+                label: d.$1,
+              ),
+          ],
+        ),
       ),
     );
   }

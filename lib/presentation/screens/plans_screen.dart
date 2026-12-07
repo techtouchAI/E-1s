@@ -12,6 +12,7 @@ import '../../data/local/file_exporter.dart';
 import '../../data/pdf/plan_pdf.dart';
 import '../../domain/models/plan.dart';
 import '../state/app_state.dart';
+import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
 import '../widgets/snack.dart';
 import '../widgets/synced_text_field.dart';
@@ -55,7 +56,7 @@ class PlanPreviewScreen extends StatelessWidget {
         ],
       ),
       body: Directionality(
-        textDirection: TextDirection.ltr,
+        textDirection: TextDirection.rtl,
         child: PdfPreview(
           // Rebuild when the sheet settings change.
           key: ValueKey<int>(AppScope.of(context).planState.sheet.toJson().toString().hashCode),
@@ -103,7 +104,7 @@ class _PlansAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return AppBar(
-      title: const Text('الخطط'),
+      title: const AppBarTitle(text: 'الخطط'),
       actions: <Widget>[
         IconButton(
           tooltip: 'إعدادات ورقة الخطة',

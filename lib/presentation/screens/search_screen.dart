@@ -5,6 +5,7 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../domain/services/search_engine.dart';
 import '../state/app_state.dart';
+import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
 import '../widgets/text_scale_controls.dart';
 import 'glossary_screen.dart';
@@ -70,7 +71,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final hits = _termOnly ? all.where((h) => h.unit == 0 || terms.contains(h.unit)).toList() : all;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('البحث'),
+        title: const AppBarTitle(text: 'البحث'),
         actions: const <Widget>[TextScaleControls()],
       ),
       body: Column(

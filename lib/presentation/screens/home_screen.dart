@@ -7,7 +7,7 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/models/curriculum.dart';
 import '../state/app_state.dart';
-import '../widgets/app_emblem.dart';
+import '../widgets/app_bar_title.dart';
 import '../widgets/text_scale_controls.dart';
 import 'curriculum_intro_screen.dart';
 import 'exam_composer_screen.dart';
@@ -34,18 +34,7 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          children: <Widget>[
-            const AppEmblem(size: 34),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                '1st Int — ${state.termTitle}',
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
+        title: AppBarTitle(text: '1st Int — ${state.termTitle}'),
         actions: <Widget>[
           const TextScaleControls(),
           IconButton(

@@ -84,6 +84,26 @@ void main() {
       }
       expect(app.textScale, AppState.minTextScale);
     });
+
+    test('default text scale is the previous minimum and the floor is lowered', () {
+      final app = newApp();
+      // Opens at the compact size (the old floor) so the app reads smaller by default.
+      expect(app.textScale, 0.85);
+      // The minimum is widened so the user can shrink the text further.
+      expect(AppState.minTextScale, 0.70);
+      expect(AppState.maxTextScale, 1.4);
+    });
+
+    test('persisted text scale is clamped to the widened range', () {
+      final tooLow = StudyProgress.fromJson(const <String, dynamic>{'textScale': 0.5});
+      expect(tooLow.textScale, AppState.minTextScale);
+      final tooHigh = StudyProgress.fromJson(const <String, dynamic>{'textScale': 2.0});
+      expect(tooHigh.textScale, AppState.maxTextScale);
+      final inRange = StudyProgress.fromJson(const <String, dynamic>{'textScale': 0.75});
+      expect(inRange.textScale, 0.75);
+      final missing = StudyProgress.fromJson(const <String, dynamic>{});
+      expect(missing.textScale, 0.85);
+    });
   });
 
   group('saved papers', () {
@@ -213,6 +233,20 @@ void main() {
       final restored = StudyPlanState.fromJson(
           jsonDecode(StudyPlanStore.encode(app.planState)) as Map<String, dynamic>);
       expect(restored.sheet.watermark, isTrue);
+    });
+
+    test('plan Word export marks every run, paragraph and table as right-to-left', () async {
+      final daily = plans.daily.take(1).toList();
+      final xml = _documentXml(await PlanDocxBuilder.daily(daily, const PlanHeader()));
+      // Table direction visual flag so columns open right-to-left in Word.
+      expect(xml, contains('<w:bidiVisual/>'));
+      // Every paragraph starts on the right.
+      expect(xml, contains('<w:bidi/>'));
+      // Runs carry the RTL mark and an Arabic bidi language.
+      expect(xml, contains('<w:rtl/>'));
+      expect(xml, contains('<w:lang w:bidi="ar-IQ"/>'));
+      // Section-level bidi for the page body.
+      expect(xml, contains('<w:bidi/></w:sectPr>'));
     });
   });
 
