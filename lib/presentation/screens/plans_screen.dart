@@ -15,6 +15,7 @@ import '../../domain/models/plan_sheet.dart';
 import '../state/app_state.dart';
 import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
+import '../widgets/plan_sheet_composer.dart';
 import '../widgets/plan_sheet_view.dart';
 import '../widgets/sheet_quick_actions.dart';
 import '../widgets/snack.dart';
@@ -776,7 +777,12 @@ class _AnnualTabState extends State<_AnnualTab> {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool wide = constraints.maxWidth >= AppLayout.railBreakpoint;
-        final Widget summary = SingleChildScrollView(child: _AnnualSummary(annual: annual));
+        final Widget summary = SingleChildScrollView(
+          child: _AnnualSummary(
+            annual: annual,
+            onExport: (ExportFormat format) => _exportAnnual(context, annual, format),
+          ),
+        );
         final Widget surface = PlanSheetCanvas(
           compose: () => PlanSheetComposer.annual(
             annual,
@@ -828,9 +834,12 @@ class _AnnualTabState extends State<_AnnualTab> {
 
 /// The figures of the annual plan: units, lessons, periods and weeks per term.
 class _AnnualSummary extends StatelessWidget {
-  const _AnnualSummary({required this.annual});
+  const _AnnualSummary({required this.annual, required this.onExport});
 
   final AnnualPlan annual;
+
+  /// Exports the annual sheet as Word or PDF from the summary card.
+  final ValueChanged<ExportFormat> onExport;
 
   @override
   Widget build(BuildContext context) {
@@ -844,6 +853,26 @@ class _AnnualSummary extends StatelessWidget {
               '${annual.periodCount} حصة · ${annual.totalWeeks} أسبوعاً بواقع '
               '${annual.periodsPerWeek} حصص أسبوعياً',
         ),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: FilledButton.tonalIcon(
+                onPressed: () => onExport(ExportFormat.pdf),
+                icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                label: const Text('تصدير PDF'),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: FilledButton.tonalIcon(
+                onPressed: () => onExport(ExportFormat.docx),
+                icon: const Icon(Icons.description_outlined, size: 18),
+                label: const Text('تصدير Word'),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
         for (final int term in const <int>[1, 2])
           if (annual.unitsInTerm(term).isNotEmpty)
             Card(

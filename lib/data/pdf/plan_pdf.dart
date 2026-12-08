@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:typed_data';
 
+// `flutter/services` re-exports `Uint8List` and `Matrix4` (from vector_math),
+// which is everything the page layer needs besides the `pdf` package.
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:vector_math/vector_math_64.dart' show Matrix4;
 
 import '../../core/theme/plan_sheet_style.dart';
 import '../../domain/models/plan.dart';
@@ -53,6 +53,28 @@ abstract final class PlanPdf {
     );
   }
 
+  // --------------------------------------------------------------- matrices
+
+  /// Top-down page coordinates: move the origin to the top-left corner and
+  /// flip the y axis (native PDF space runs bottom-up).
+  static Matrix4 _flip(double dx, double dy) => Matrix4.identity()
+    ..translateByDouble(dx, dy, 0, 1)
+    ..scaleByDouble(1, -1, 1, 1);
+
+  /// Matrix of the rotated watermark: centre the text, rotate it with the
+  /// page diagonal and shift it back by half of its run.
+  static Matrix4 _watermarkMatrix(
+    double cx,
+    double cy,
+    double angle,
+    double runWidth,
+    double fontSize,
+  ) =>
+      Matrix4.identity()
+        ..translateByDouble(cx, cy, 0, 1)
+        ..rotateZ(angle)
+        ..translateByDouble(-runWidth / 2, -fontSize / 3, 0, 1);
+
   // ------------------------------------------------------------------ theme
 
   static pw.PageTheme _pageTheme({
@@ -77,9 +99,7 @@ abstract final class PlanPdf {
             final height = PdfPageFormat.a4.height;
             canvas
               ..saveContext()
-              ..setTransform(Matrix4.identity()
-                ..translate(0, height)
-                ..scale(1, -1));
+              ..setTransform(_flip(0, height));
             // Only vector work happens in the flipped (top-down) layer: text
             // and bitmaps drawn there would print mirrored, so the watermark
             // and the inserted pictures are painted afterwards, in the native
@@ -88,7 +108,7 @@ abstract final class PlanPdf {
             _paintShapeInserts(canvas, context.pageNumber, inserts);
             canvas.restoreContext();
             _paintWatermark(canvas, size, watermark, watermarkFont, context);
-            _paintImageInserts(canvas, context.pageNumber, inserts);
+            _paintImageInserts(canvas, context.pageNumber, inserts, context);
           },
         ),
       ),
@@ -147,11 +167,8 @@ abstract final class PlanPdf {
       ..setFillColor(_watermarkInk)
       ..setFont(font.getFont(context), fontSize);
     canvas
-      ..setTransform(Matrix4.identity()
-        ..translate(cx, cy)
-        ..rotateZ(angle)
-        ..translate(-runWidth / 2, -fontSize / 3))
-      ..drawString(name)
+      ..setTransform(_watermarkMatrix(cx, cy, angle, runWidth, fontSize))
+      ..drawString(font.getFont(context), fontSize, name, 0, 0)
       ..restoreContext();
   }
 
@@ -184,6 +201,7 @@ abstract final class PlanPdf {
     PdfGraphics canvas,
     int pageNumber,
     List<SheetInsert> inserts,
+    pw.Context context,
   ) {
     final pageHeight = PdfPageFormat.a4.height;
     for (final insert in inserts) {
@@ -194,7 +212,7 @@ abstract final class PlanPdf {
       final width = insert.widthPt;
       final height = insert.heightPt;
       final bottom = pageHeight - (insert.y ?? 0) - height;
-      final image = _decode(insert.imagePath);
+      final image = _decode(insert.imagePath, context, width, height);
       if (image == null) {
         _strokeBox(canvas, left, bottom, width, height);
         continue;
@@ -206,11 +224,14 @@ abstract final class PlanPdf {
   /// Decodes an inserted picture, or null when the file is missing or in a
   /// format the PDF writer cannot embed (the sheet then prints a placeholder
   /// frame instead of failing the whole export).
-  static pw.MemoryImage? _decode(String path) {
+  static PdfImage? _decode(String path, pw.Context context, double width, double height) {
     final bytes = _readImage(path);
     if (bytes == null) return null;
     try {
-      return pw.MemoryImage(bytes);
+      return pw.MemoryImage(bytes).resolve(
+        context,
+        PdfPoint(width <= 0 ? 1 : width, height <= 0 ? 1 : height),
+      );
     } catch (_) {
       return null;
     }
@@ -269,7 +290,7 @@ abstract final class PlanPdf {
           ..moveTo(cx, top)
           ..lineTo(right, bottom)
           ..lineTo(left, bottom)
-          ..close();
+          ..closePath();
         canvas.strokePath();
       case SheetShape.arrowRight:
         _arrow(canvas, tail: PdfPoint(left, cy), tip: PdfPoint(right, cy), width: width, height: height, horizontal: true);
@@ -285,7 +306,7 @@ abstract final class PlanPdf {
           ..lineTo(right, cy)
           ..lineTo(cx, bottom)
           ..lineTo(left, cy)
-          ..close();
+          ..closePath();
         canvas.strokePath();
       case SheetShape.flowData:
         final skew = width * 0.18;
@@ -294,7 +315,7 @@ abstract final class PlanPdf {
           ..lineTo(right, top)
           ..lineTo(right - skew, bottom)
           ..lineTo(left, bottom)
-          ..close();
+          ..closePath();
         canvas.strokePath();
       case SheetShape.flowDocument:
         canvas
@@ -303,7 +324,7 @@ abstract final class PlanPdf {
           ..lineTo(right, bottom - height * 0.18)
           ..curveTo(cx + width * 0.25, bottom - height * 0.34, right - width * 0.25, bottom - height * 0.34, cx, bottom - height * 0.1)
           ..curveTo(left + width * 0.25, bottom + height * 0.12, left + width * 0.1, bottom, left, bottom - height * 0.18)
-          ..close();
+          ..closePath();
         canvas.strokePath();
       case SheetShape.aidBook:
         canvas.drawRect(left, top, width, height);
@@ -652,7 +673,15 @@ abstract final class PlanPdf {
   }
 
   static pw.Widget _flowImage(SheetInsert insert, double width, double height) {
-    final image = _decode(insert.imagePath);
+    final bytes = _readImage(insert.imagePath);
+    pw.MemoryImage? image;
+    if (bytes != null) {
+      try {
+        image = pw.MemoryImage(bytes);
+      } catch (_) {
+        image = null;
+      }
+    }
     if (image == null) {
       return pw.CustomPaint(
         size: PdfPoint(width, height),

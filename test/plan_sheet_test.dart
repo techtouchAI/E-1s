@@ -93,7 +93,7 @@ void main() {
       expect(columns, contains(AnnualColumn.periods));
       expect(columns, contains(AnnualColumn.week));
       // Defaults hide the row number and the topic-area tag.
-      expect(columns, isNot(contains(AnnualColumn.index)));
+      expect(columns, isNot(contains(AnnualColumn.rowNumber)));
       final rows = AnnualTableLayout.rows(plans.annual, columns);
       expect(rows, hasLength(74));
       for (final row in rows) {

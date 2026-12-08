@@ -540,7 +540,7 @@ class PlanBook {
 
 /// Columns of the printed annual table, in the order of the Teacher's Guide.
 enum AnnualColumn {
-  index('#', '#'),
+  rowNumber('#', '#'),
   unit('Unit', 'الوحدة'),
   lesson('Lesson', 'الدرس'),
   focus('Topic area', 'المجال'),
@@ -557,8 +557,9 @@ enum AnnualColumn {
   /// Arabic caption shown in the sheet-settings chips.
   final String arabicLabel;
 
-  /// Column id used in the saved settings.
-  String get id => name;
+  /// Column id used in the saved settings: the name, except for [rowNumber]
+  /// whose id stays `index` so settings saved by earlier builds still open.
+  String get id => this == AnnualColumn.rowNumber ? 'index' : name;
 
   /// Columns the guide's Unit Summary states outright, plus the week the
   /// teacher fills in; these are shown by default so the table never opens

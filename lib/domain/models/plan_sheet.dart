@@ -8,7 +8,6 @@ library;
 
 import 'package:pdf/pdf.dart' show PdfPageFormat;
 
-import '../../core/theme/plan_sheet_style.dart';
 import '../models/plan.dart';
 
 /// Physical A4 size in PDF points (1/72 inch).
@@ -144,7 +143,7 @@ abstract final class AnnualTableLayout {
   static List<double> columnWidths(List<AnnualColumn> columns) => <double>[
         for (final column in columns)
           switch (column) {
-            AnnualColumn.index => 0.5,
+            AnnualColumn.rowNumber => 0.5,
             AnnualColumn.unit => 1.1,
             AnnualColumn.lesson => 0.6,
             AnnualColumn.focus => 1.0,
@@ -215,7 +214,7 @@ abstract final class AnnualTableLayout {
     required int week,
   }) {
     switch (column) {
-      case AnnualColumn.index:
+      case AnnualColumn.rowNumber:
         return PlanCell('$index', align: PlanCellAlign.center);
       case AnnualColumn.unit:
         // Every row names its unit: the first row carries the full title, the

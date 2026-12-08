@@ -2,11 +2,9 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import '../../core/theme/plan_sheet_style.dart';
-import '../../data/sheet_insert_image_cache.dart';
 import '../../data/sheet_insert_painter.dart';
 import '../../domain/models/plan.dart';
 import '../../domain/models/plan_sheet.dart';
-import '../../domain/models/sheet_insert.dart';
 
 /// Composes the A4 plan sheets as resolution-independent [ui.Picture]s.
 ///
@@ -531,11 +529,6 @@ class _SheetPainter {
       _inserts.add((insert.id, rect));
     }
   }
-
-  /// Pictures must be decoded before the sheet is composed; the caller warms
-  /// the cache (see [SheetInsertImageCache.warm]).
-  static Future<void> prepareInserts(Iterable<SheetInsert> inserts) =>
-      SheetInsertImageCache.warm(inserts);
 }
 
 /// Horizontal padding inside a painted cell.

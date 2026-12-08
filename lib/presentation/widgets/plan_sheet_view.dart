@@ -210,7 +210,7 @@ class _PlanSheetCanvasState extends State<PlanSheetCanvas> {
     _prepared = true;
     // Decode the pictures of the saved inserts before the first paint, so the
     // sheet opens with the pictures in place instead of their placeholders.
-    PlanSheetComposer.prepareInserts(AppScope.of(context).planState.sheet.inserts);
+    SheetInsertImageCache.warm(AppScope.of(context).planState.sheet.inserts);
   }
 
   @override
