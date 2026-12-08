@@ -4432,192 +4432,1001 @@
    "notes": ""
   }
  ],
- "annual": [
-  {
-   "month": "October",
-   "term": 1,
-   "weeks": [
-    "Orientation, course routines and distribution of books",
-    [
-     "Unit 1: L1 The holidays",
-     "L2 Richard in Iraq",
-     "L3 You were watching the flamingos"
-    ],
-    [
-     "L4 Whose scrapbooks are these?",
-     "L5 How often?"
-    ],
-    [
-     "L6 Bassem's scrapbook",
-     "L7 A special day",
-     "L8 A letter from Australia"
+ "annual": {
+  "periodsPerWeek": 5,
+  "source": "Schedule of the Teacher's Guide (Unit Summaries), five periods a week.",
+  "terms": [
+   {
+    "term": 1,
+    "units": [
+     {
+      "id": "u1",
+      "number": 1,
+      "title": "My spare time",
+      "term": 1,
+      "isReview": false,
+      "sbPages": "4–15",
+      "abPages": "4–21",
+      "lessons": [
+       {
+        "lessonId": "u1l1",
+        "label": "1",
+        "title": "The holidays",
+        "topicArea": "vocabulary",
+        "language": "Did you go away in the holidays? Yes, I did. / No, I didn't. What…",
+        "sb": "4",
+        "ab": "4–5",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1l2",
+        "label": "2",
+        "title": "Richard in Iraq",
+        "topicArea": "vocabulary",
+        "language": "The Citadel in Erbil is huge. I thought the football match was exciting.",
+        "sb": "5",
+        "ab": "6–7",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1l3",
+        "label": "3",
+        "title": "You were watching the flamingos",
+        "topicArea": "grammar",
+        "language": "We were sailing on the boat. You were watching the flamingos when…",
+        "sb": "6",
+        "ab": "8–9",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1l4",
+        "label": "4",
+        "title": "Whose scrapbooks are these?",
+        "topicArea": "vocabulary",
+        "language": "In my spare time, I like finding out about other countries. I enjoy…",
+        "sb": "7",
+        "ab": "10–11",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1l5",
+        "label": "5",
+        "title": "How often?",
+        "topicArea": "grammar",
+        "language": "My father always has a rest after lunch. We are never at home. How…",
+        "sb": "8",
+        "ab": "12–13",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1l6",
+        "label": "6",
+        "title": "Bassem's scrapbook",
+        "topicArea": "vocabulary",
+        "language": "What are you doing? Photographs of what? Where do you get the…",
+        "sb": "9",
+        "ab": "14–15",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1l7",
+        "label": "7",
+        "title": "A special day",
+        "topicArea": "vocabulary",
+        "language": "What did you do? Who was there? Where did you go? How did you feel…",
+        "sb": "10",
+        "ab": "16–17",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1l8",
+        "label": "8",
+        "title": "A letter from Australia",
+        "topicArea": "vocabulary",
+        "language": "Are you back at school now? What is your favourite food? Can you…",
+        "sb": "11",
+        "ab": "18–19",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1ru",
+        "label": "R",
+        "title": "Round up",
+        "topicArea": "revision",
+        "language": "Revision of the unit",
+        "sb": "12",
+        "ab": "20",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1st",
+        "label": "S",
+        "title": "My new friend, the swift",
+        "topicArea": "skills",
+        "language": "Reading for enjoyment",
+        "sb": "13",
+        "ab": "21",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u1p1",
+        "label": "P",
+        "title": "Me and my holidays",
+        "topicArea": "skills",
+        "language": "Project work",
+        "sb": "14–15",
+        "ab": "",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       }
+      ]
+     },
+     {
+      "id": "u2",
+      "number": 2,
+      "title": "Dates and seasons",
+      "term": 1,
+      "isReview": false,
+      "sbPages": "16–25",
+      "abPages": "22–39",
+      "lessons": [
+       {
+        "lessonId": "u2l1",
+        "label": "1",
+        "title": "Our four seasons",
+        "topicArea": "vocabulary",
+        "language": "In winter, it is always cold and it usually snows. What's the…",
+        "sb": "16",
+        "ab": "22–23",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2l2",
+        "label": "2",
+        "title": "What will we do?",
+        "topicArea": "vocabulary",
+        "language": "What will we do tomorrow morning? We can make balls of snow to…",
+        "sb": "17",
+        "ab": "24–25",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2l3",
+        "label": "3",
+        "title": "The months of the year",
+        "topicArea": "vocabulary",
+        "language": "When does it snow? Which is the coldest month? Which is the hottest…",
+        "sb": "18",
+        "ab": "26–27",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2l4",
+        "label": "4",
+        "title": "What's the date?",
+        "topicArea": "grammar",
+        "language": "When is your birthday? My birthday is the twenty-eighth of February.…",
+        "sb": "19",
+        "ab": "28–29",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2l5",
+        "label": "5",
+        "title": "Life in Boronuk",
+        "topicArea": "vocabulary",
+        "language": "In winter, the temperature can go as low as -67°C. Drinking water…",
+        "sb": "20",
+        "ab": "30–31",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2l6",
+        "label": "6",
+        "title": "Different schools",
+        "topicArea": "vocabulary",
+        "language": "There are three terms in the school year in England. We don't have…",
+        "sb": "21",
+        "ab": "32–33",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2l7",
+        "label": "7",
+        "title": "Bobsleighing: the fastest winter sport",
+        "topicArea": "vocabulary",
+        "language": "How fast can a bobsleigh travel? It's much faster than a car driving…",
+        "sb": "22",
+        "ab": "34–35",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2l8",
+        "label": "8",
+        "title": "Eid al-Fitr",
+        "topicArea": "vocabulary",
+        "language": "What's Eid al-Fitr? It's a festival at the end of Ramadan. In…",
+        "sb": "23",
+        "ab": "36–37",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2ru",
+        "label": "R",
+        "title": "Round up",
+        "topicArea": "revision",
+        "language": "Revision of the unit",
+        "sb": "24",
+        "ab": "38",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u2st",
+        "label": "S",
+        "title": "New Year's Day in London",
+        "topicArea": "skills",
+        "language": "Reading for enjoyment",
+        "sb": "25",
+        "ab": "39",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       }
+      ]
+     },
+     {
+      "id": "u3",
+      "number": 3,
+      "title": "What have you done today?",
+      "term": 1,
+      "isReview": false,
+      "sbPages": "26–37",
+      "abPages": "40–57",
+      "lessons": [
+       {
+        "lessonId": "u3l1",
+        "label": "1",
+        "title": "I've finished my work",
+        "topicArea": "grammar",
+        "language": "I've cleaned the windows. He has not washed the car. Is there…",
+        "sb": "26",
+        "ab": "40–41",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3l2",
+        "label": "2",
+        "title": "Many hands make light work",
+        "topicArea": "vocabulary",
+        "language": "Have you done your chores? Yes, father. I've made my bed, I've swept…",
+        "sb": "27",
+        "ab": "42–43",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3l3",
+        "label": "3",
+        "title": "Good Gwen and Lazy Len",
+        "topicArea": "grammar",
+        "language": "Have you washed the vegetables? Yes, I have. Has Len washed the car?…",
+        "sb": "28",
+        "ab": "44–45",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3l4",
+        "label": "4",
+        "title": "The Hippo Roller",
+        "topicArea": "vocabulary",
+        "language": "How does the Hippo Roller make life easier? The best ideas are often…",
+        "sb": "29",
+        "ab": "46–47",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3l5",
+        "label": "5",
+        "title": "What's the matter?",
+        "topicArea": "vocabulary",
+        "language": "What's the matter, Yassir? Why are you so happy, Muna? Dad phoned.…",
+        "sb": "30",
+        "ab": "48–49",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3l6",
+        "label": "6",
+        "title": "Helping Gran",
+        "topicArea": "vocabulary",
+        "language": "Noor was helping her grandmother make a video call. She only saw an…",
+        "sb": "31",
+        "ab": "50–51",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3l7",
+        "label": "7",
+        "title": "The hungry fox",
+        "topicArea": "grammar",
+        "language": "The bird sang beautifully. The fox laughed loudly. He was angry. He…",
+        "sb": "32",
+        "ab": "52–53",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3l8",
+        "label": "8",
+        "title": "Once upon a time",
+        "topicArea": "vocabulary",
+        "language": "A wolf! A wolf! We don't believe you. That's not funny.",
+        "sb": "33",
+        "ab": "54–55",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3ru",
+        "label": "R",
+        "title": "Round up",
+        "topicArea": "revision",
+        "language": "Revision of the unit",
+        "sb": "34",
+        "ab": "56",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3st",
+        "label": "S",
+        "title": "The bear that wasn't a bear",
+        "topicArea": "skills",
+        "language": "Reading for enjoyment",
+        "sb": "35",
+        "ab": "57",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u3p2",
+        "label": "P",
+        "title": "My moods and feelings",
+        "topicArea": "skills",
+        "language": "Project work",
+        "sb": "36–37",
+        "ab": "",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       }
+      ]
+     },
+     {
+      "id": "u4",
+      "number": 4,
+      "title": "Review",
+      "term": 1,
+      "isReview": true,
+      "sbPages": "38–41",
+      "abPages": "58–65",
+      "lessons": [
+       {
+        "lessonId": "u4l1",
+        "label": "1",
+        "title": "Lazy Len's day",
+        "topicArea": "vocabulary",
+        "language": "He sang badly. He ate his breakfast quickly. He did his homework…",
+        "sb": "38",
+        "ab": "58",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u4l2",
+        "label": "2",
+        "title": "Khalid's birthday present",
+        "topicArea": "vocabulary",
+        "language": "What's the matter? Why are you angry? I haven't bought him a present…",
+        "sb": "39",
+        "ab": "59",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u4l3",
+        "label": "3",
+        "title": "The monkey in the café",
+        "topicArea": "vocabulary",
+        "language": "Suddenly, a monkey came in through the door. It's starving. It wants…",
+        "sb": "40",
+        "ab": "60",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u4l4",
+        "label": "4",
+        "title": "Writing a story",
+        "topicArea": "vocabulary",
+        "language": "We were in the desert. We were thirsty. We found some water. Then we…",
+        "sb": "41",
+        "ab": "61",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u4x",
+        "label": "X",
+        "title": "Extra activities (Units 1–4)",
+        "topicArea": "revision",
+        "language": "Extra activities",
+        "sb": "",
+        "ab": "62–65",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       }
+      ]
+     }
     ]
-   ]
-  },
-  {
-   "month": "November",
-   "term": 1,
-   "weeks": [
-    [
-     "Round up",
-     "Story: My new friend, the swift",
-     "Project 1"
-    ],
-    [
-     "Unit 2: L1 Our four seasons",
-     "L2 What will we do?"
-    ],
-    [
-     "L3 The months of the year",
-     "L4 What's the date?",
-     "L5 Life in Boronuk"
-    ],
-    [
-     "L6 Different schools",
-     "L7 Bobsleighing: the fastest winter sport"
+   },
+   {
+    "term": 2,
+    "units": [
+     {
+      "id": "u5",
+      "number": 5,
+      "title": "Other countries",
+      "term": 2,
+      "isReview": false,
+      "sbPages": "42–53",
+      "abPages": "66–83",
+      "lessons": [
+       {
+        "lessonId": "u5l1",
+        "label": "1",
+        "title": "Other countries",
+        "topicArea": "vocabulary",
+        "language": "Where do you come from? I come from France. You can see elephants in…",
+        "sb": "42",
+        "ab": "66–67",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5l2",
+        "label": "2",
+        "title": "Our world",
+        "topicArea": "grammar",
+        "language": "Have you ever been to Spain? Yes, I have. / No, I haven't. Laith has…",
+        "sb": "43",
+        "ab": "68–69",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5l3",
+        "label": "3",
+        "title": "Granny's box of memories",
+        "topicArea": "grammar",
+        "language": "Have you been to Singapore? Yes. I went before you were born. I've…",
+        "sb": "44",
+        "ab": "70–71",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5l4",
+        "label": "4",
+        "title": "We've been everywhere",
+        "topicArea": "vocabulary",
+        "language": "I've been to England and I've been to France. I've also been in a plane.",
+        "sb": "45",
+        "ab": "72–73",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5l5",
+        "label": "5",
+        "title": "Four countries (Part A)",
+        "topicArea": "vocabulary",
+        "language": "India is a big country with a huge population. Agriculture is the…",
+        "sb": "46",
+        "ab": "74–75",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5l6",
+        "label": "6",
+        "title": "Four countries (Part B)",
+        "topicArea": "vocabulary",
+        "language": "Which country is bigger – Oman or Japan? Iraq is hotter than England.",
+        "sb": "47",
+        "ab": "76–77",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5l7",
+        "label": "7",
+        "title": "Things to do in Iraq",
+        "topicArea": "vocabulary",
+        "language": "Have you visited the Hawizeh Marshes? Have you eaten masgouf? It's…",
+        "sb": "48",
+        "ab": "78–79",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5l8",
+        "label": "8",
+        "title": "Have you ever been to Indonesia?",
+        "topicArea": "vocabulary",
+        "language": "Have you ever seen an ape? Indonesia is famous for its volcanoes.…",
+        "sb": "49",
+        "ab": "80–81",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5ru",
+        "label": "R",
+        "title": "Round up",
+        "topicArea": "revision",
+        "language": "Revision of the unit",
+        "sb": "50",
+        "ab": "82",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5st",
+        "label": "S",
+        "title": "Carrie in the jungle",
+        "topicArea": "skills",
+        "language": "Reading for enjoyment",
+        "sb": "51",
+        "ab": "83",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u5p3",
+        "label": "P",
+        "title": "My experiences",
+        "topicArea": "skills",
+        "language": "Project work",
+        "sb": "52–53",
+        "ab": "",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       }
+      ]
+     },
+     {
+      "id": "u6",
+      "number": 6,
+      "title": "Friends abroad",
+      "term": 2,
+      "isReview": false,
+      "sbPages": "54–63",
+      "abPages": "84–101",
+      "lessons": [
+       {
+        "lessonId": "u6l1",
+        "label": "1",
+        "title": "A Japanese pen friend",
+        "topicArea": "vocabulary",
+        "language": "Would you like to be my pen friend? I am a Japanese boy and I am…",
+        "sb": "54",
+        "ab": "84–85",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6l2",
+        "label": "2",
+        "title": "Linking things",
+        "topicArea": "vocabulary",
+        "language": "I'm tired as well as thirsty. I'm thirsty because it's hot. I don't…",
+        "sb": "55",
+        "ab": "86–87",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6l3",
+        "label": "3",
+        "title": "Samar's pen friend",
+        "topicArea": "vocabulary",
+        "language": "Who are you writing to? Where does she live? In Canada. She's…",
+        "sb": "56",
+        "ab": "88–89",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6l4",
+        "label": "4",
+        "title": "Which one is Yuki?",
+        "topicArea": "vocabulary",
+        "language": "I am quite short and I have short black hair. I will be wearing a…",
+        "sb": "57",
+        "ab": "90–91",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6l5",
+        "label": "5",
+        "title": "Fuad meets Yuki",
+        "topicArea": "vocabulary",
+        "language": "This is my father. Dad, this is Mr Salim and this is Fuad. How do…",
+        "sb": "58",
+        "ab": "92–93",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6l6",
+        "label": "6",
+        "title": "Fuad's first meal in Japan (Part A)",
+        "topicArea": "vocabulary",
+        "language": "We don't sit on chairs when we eat. We kneel on the floor. In Japan,…",
+        "sb": "59",
+        "ab": "94–95",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6l7",
+        "label": "7",
+        "title": "Fuad's first meal in Japan (Part B)",
+        "topicArea": "vocabulary",
+        "language": "It's harder with chopsticks. We don't cook it. This is raw fish.…",
+        "sb": "60",
+        "ab": "96–97",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6l8",
+        "label": "8",
+        "title": "A postcard from Fuad",
+        "topicArea": "vocabulary",
+        "language": "Japan is wonderful. They've taken me everywhere. I've visited…",
+        "sb": "61",
+        "ab": "98–99",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6ru",
+        "label": "R",
+        "title": "Round up",
+        "topicArea": "revision",
+        "language": "Revision of the unit",
+        "sb": "62",
+        "ab": "100",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u6st",
+        "label": "S",
+        "title": "A wolf in the forest",
+        "topicArea": "skills",
+        "language": "Reading for enjoyment",
+        "sb": "63",
+        "ab": "101",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       }
+      ]
+     },
+     {
+      "id": "u7",
+      "number": 7,
+      "title": "Danger!",
+      "term": 2,
+      "isReview": false,
+      "sbPages": "64–75",
+      "abPages": "102–119",
+      "lessons": [
+       {
+        "lessonId": "u7l1",
+        "label": "1",
+        "title": "Instructions",
+        "topicArea": "vocabulary",
+        "language": "Keep off the grass. Don't write in this space. Add water and mix…",
+        "sb": "64",
+        "ab": "102–103",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7l2",
+        "label": "2",
+        "title": "Warnings to children",
+        "topicArea": "grammar",
+        "language": "She might burn herself. She might cut herself. She might fall.",
+        "sb": "65",
+        "ab": "104–105",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7l3",
+        "label": "3",
+        "title": "Watch out!",
+        "topicArea": "vocabulary",
+        "language": "Most accidents happen at home. Never let children play with matches.…",
+        "sb": "66",
+        "ab": "106–107",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7l4",
+        "label": "4",
+        "title": "Going fishing",
+        "topicArea": "vocabulary",
+        "language": "What will you do if the boat sinks? If the boat sinks, we'll swim.…",
+        "sb": "67",
+        "ab": "108–109",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7l5",
+        "label": "5",
+        "title": "If you do that …",
+        "topicArea": "grammar",
+        "language": "If you stand on the ball, you will fall. If I miss the first bus, I…",
+        "sb": "68",
+        "ab": "110–111",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7l6",
+        "label": "6",
+        "title": "What will we do if …?",
+        "topicArea": "vocabulary",
+        "language": "What will we do if we get lost? We'll look at the map. What will we…",
+        "sb": "69",
+        "ab": "112–113",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7l7",
+        "label": "7",
+        "title": "Danger!",
+        "topicArea": "vocabulary",
+        "language": "Saad, where's Amal? Have you seen her? I've filled the bath with…",
+        "sb": "70",
+        "ab": "114–115",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7l8",
+        "label": "8",
+        "title": "Road safety",
+        "topicArea": "vocabulary",
+        "language": "Always wear a seat belt. Always use a zebra crossing. Look both ways…",
+        "sb": "71",
+        "ab": "116–117",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7ru",
+        "label": "R",
+        "title": "Round up",
+        "topicArea": "revision",
+        "language": "Revision of the unit",
+        "sb": "72",
+        "ab": "118",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7st",
+        "label": "S",
+        "title": "Danger at sea",
+        "topicArea": "skills",
+        "language": "Reading for enjoyment",
+        "sb": "73",
+        "ab": "119",
+        "periods": 1,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u7p4",
+        "label": "P",
+        "title": "How to stay safe",
+        "topicArea": "skills",
+        "language": "Project work",
+        "sb": "74–75",
+        "ab": "",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       }
+      ]
+     },
+     {
+      "id": "u8",
+      "number": 8,
+      "title": "Review",
+      "term": 2,
+      "isReview": true,
+      "sbPages": "76–79",
+      "abPages": "120–127",
+      "lessons": [
+       {
+        "lessonId": "u8l1",
+        "label": "1",
+        "title": "Pronunciation",
+        "topicArea": "vocabulary",
+        "language": "Can you use a computer? Yes, of course I can. Have you ever been ice…",
+        "sb": "76",
+        "ab": "120",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u8l2",
+        "label": "2",
+        "title": "Pen friends",
+        "topicArea": "vocabulary",
+        "language": "I'm looking for a pen friend. I'd like a pen friend anywhere in the…",
+        "sb": "77",
+        "ab": "121",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u8l3",
+        "label": "3",
+        "title": "Keep listening!",
+        "topicArea": "vocabulary",
+        "language": "You're not listening to me, Ahmed. Yes, I am, sir. What did you say?…",
+        "sb": "78",
+        "ab": "122",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u8l4",
+        "label": "4",
+        "title": "A different kind of holiday",
+        "topicArea": "vocabulary",
+        "language": "Last summer, I went to Amadiya in Duhok. It was a holiday I'll never…",
+        "sb": "79",
+        "ab": "123",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       },
+       {
+        "lessonId": "u8x",
+        "label": "X",
+        "title": "Extra activities (Units 5–8)",
+        "topicArea": "revision",
+        "language": "Extra activities",
+        "sb": "",
+        "ab": "124–127",
+        "periods": 2,
+        "week": "",
+        "notes": ""
+       }
+      ]
+     }
     ]
-   ]
-  },
-  {
-   "month": "December",
-   "term": 1,
-   "weeks": [
-    [
-     "L8 Eid al-Fitr",
-     "Round up",
-     "Story: New Year's Day in London"
-    ],
-    [
-     "Unit 3: L1 I've finished my work",
-     "L2 Many hands make light work",
-     "L3 Good Gwen and Lazy Len"
-    ],
-    [
-     "L4 The Hippo Roller",
-     "L5 What's the matter?"
-    ],
-    [
-     "L6 Helping Gran",
-     "L7 The hungry fox",
-     "L8 Once upon a time"
-    ]
-   ]
-  },
-  {
-   "month": "January",
-   "term": 1,
-   "weeks": [
-    [
-     "Round up",
-     "Story: The bear that wasn't a bear",
-     "Project 2"
-    ],
-    [
-     "Unit 4: L1 Lazy Len's day",
-     "L2 Khalid's birthday present"
-    ],
-    [
-     "L3 The monkey in the café",
-     "L4 Writing a story",
-     "Extra activities (Units 1–4)"
-    ],
-    "General revision and mid-year examinations"
-   ]
-  },
-  {
-   "month": "February",
-   "term": 2,
-   "weeks": [
-    "Mid-year holiday",
-    [
-     "Unit 5: L1 Other countries",
-     "L2 Our world",
-     "L3 Granny's box of memories"
-    ],
-    [
-     "L4 We've been everywhere",
-     "L5 Four countries (Part A)",
-     "L6 Four countries (Part B)"
-    ],
-    [
-     "L7 Things to do in Iraq",
-     "L8 Have you ever been to Indonesia?",
-     "Round up"
-    ]
-   ]
-  },
-  {
-   "month": "March",
-   "term": 2,
-   "weeks": [
-    [
-     "Story: Carrie in the jungle",
-     "Project 3"
-    ],
-    [
-     "Unit 6: L1 A Japanese pen friend",
-     "L2 Linking things",
-     "L3 Samar's pen friend"
-    ],
-    [
-     "L4 Which one is Yuki?",
-     "L5 Fuad meets Yuki",
-     "L6 Fuad's first meal in Japan (Part A)"
-    ],
-    [
-     "L7 Fuad's first meal in Japan (Part B)",
-     "L8 A postcard from Fuad",
-     "Round up"
-    ]
-   ]
-  },
-  {
-   "month": "April",
-   "term": 2,
-   "weeks": [
-    [
-     "Story: A wolf in the forest",
-     "Unit 7: L1 Instructions",
-     "L2 Warnings to children"
-    ],
-    [
-     "L3 Watch out!",
-     "L4 Going fishing",
-     "L5 If you do that …"
-    ],
-    [
-     "L6 What will we do if …?",
-     "L7 Danger!"
-    ],
-    [
-     "L8 Road safety",
-     "Round up",
-     "Story: Danger at sea"
-    ]
-   ]
-  },
-  {
-   "month": "May",
-   "term": 2,
-   "weeks": [
-    [
-     "Project 4",
-     "Unit 8: L1 Pronunciation",
-     "L2 Pen friends"
-    ],
-    [
-     "L3 Keep listening!",
-     "L4 A different kind of holiday",
-     "Extra activities (Units 5–8)"
-    ],
-    "General revision",
-    "Final examinations"
-   ]
-  }
- ],
- "annualNotes": [
-  "The first intermediate English course is planned for five periods per week. Allow approximately two periods for each lesson: Student’s Book followed by Activity Book.",
-  "Term 1 covers Units 1–4 (Unit 4 is a review); Term 2 covers Units 5–8 (Unit 8 is a review), following the Teacher’s Guide.",
-  "Adjust the sequence to the official school calendar, public holidays and learners’ progress."
- ]
+   }
+  ],
+  "notes": [
+   "Each row is one lesson of the Teacher's Guide schedule, with the periods the guide allows it (1/2 = two periods: Student's Book then Activity Book).",
+   "The Week column is counted from the periods (five a week, restarted every term), so no row is left blank; a week you type by hand always replaces the counted one.",
+   "Term 1 covers Units 1–4 (Unit 4 is the review unit); Term 2 covers Units 5–8 (Unit 8 is the review unit)."
+  ]
+ }
 }

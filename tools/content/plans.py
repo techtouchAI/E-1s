@@ -8,6 +8,8 @@ pages, audio tracks, language, vocabulary and activity references.
 
 AIDS_BASE = ["Student's Book", "Activity Book", "board and coloured markers"]
 
+KIND_CODE = {'lesson': 'l', 'roundUp': 'ru', 'story': 'st', 'project': 'p', 'extra': 'x'}
+
 
 def _intro(lesson, previous):
     previous_prompt = f"Briefly review {previous!r}, then " if previous else ""
@@ -141,54 +143,134 @@ def daily_plan(unit, lesson, lesson_id, previous_title):
     return plan
 
 
-MONTHS_T1 = ['October', 'November', 'December', 'January']
-MONTHS_T2 = ['February', 'March', 'April', 'May']
+# --------------------------------------------------------------------------
+# Annual (term) plan — the Teacher's Guide's unit-by-unit schedule.
+#
+# The guide states the annual schedule explicitly, not as a calendar: every
+# unit opens with a *Unit Summary* table (Lesson | Materials | Topic area |
+# Activities | Language) whose rows carry the lesson number and the periods
+# (`1/2` = two periods), and the introduction says the course is planned for
+# five periods a week, Units 1–4 in the first term and 5–8 in the second.
+# The annual plan is therefore that table, filled in row by row, with the week
+# of every row counted from the cumulative periods (and restarted each term);
+# the empty `week` field means "count it", never "leave a hole".
+# --------------------------------------------------------------------------
+
+PERIODS_PER_WEEK = 5
+
+# The guide numbers a Round up as lesson 9, the Story time as 10 and the
+# Project as 11 (Unit 1 Summary); the review units run 1–7 including the
+# Extra activities.
+PERIODS_BY_LESSON_NUMBER = {
+    'lesson': 2,
+    'roundUp': 1,
+    'story': 1,
+    'project': 2,
+    'extra': 2,
+}
+
+# Language focus per lesson kind, from the guide's *Language* column of the
+# Unit Summary (which names a length per row, not per activity).
+LANGUAGE_BY_LESSON_KIND = {
+    'roundUp': 'Revision of the unit',
+    'story': 'Reading for enjoyment',
+    'project': 'Project work',
+    'extra': 'Revision and consolidation',
+}
 
 
-def _distribute(entries, weeks):
-    out, total, start = [], len(entries), 0
-    for week in range(weeks):
-        end = round(total * (week + 1) / weeks)
-        out.append(entries[start:end])
-        start = end
-    return out
+def _periods(lesson, class_count):
+    if lesson['kind'] == 'lesson' and class_count == 4:
+        # Review unit: each lesson is a double period, the extras close it.
+        return 2
+    return PERIODS_BY_LESSON_NUMBER[lesson['kind']]
 
 
-def _label(unit, lesson):
+def _lesson_label(lesson):
     if lesson['kind'] == 'lesson':
-        return f"L{lesson['number']} {lesson['title']}"
+        return str(lesson['number'])
     if lesson['kind'] == 'roundUp':
-        return 'Round up'
+        return 'R'
     if lesson['kind'] == 'story':
-        return f"Story: {lesson['title']}"
+        return 'S'
     if lesson['kind'] == 'project':
-        return f"Project {lesson['number']}"
-    return lesson['title']
+        return 'P'
+    return 'X'
+
+
+def _topic_area(lesson):
+    if lesson['kind'] in ('roundUp', 'extra'):
+        return 'revision'
+    if lesson['kind'] in ('story', 'project'):
+        return 'skills'
+    kinds = {section['kind'] for section in lesson['sections']}
+    if lesson['language']:
+        if kinds & {'grammar'}:
+            return 'grammar'
+        return 'vocabulary' if lesson['vocabulary'] else 'grammar'
+    if 'pronunciation' in kinds:
+        return 'pronunciation'
+    return 'skills'
+
+
+def _language_focus(lesson):
+    if lesson['kind'] in LANGUAGE_BY_LESSON_KIND and lesson['kind'] != 'extra':
+        return LANGUAGE_BY_LESSON_KIND[lesson['kind']]
+    if lesson['kind'] == 'extra':
+        return 'Extra activities'
+    language = (lesson['language'] or '').replace('\n', ' ').strip()
+    if not language:
+        return 'Skills practice'
+    if len(language) > 72:
+        language = language[:69].rsplit(' ', 1)[0] + '…'
+    return language
 
 
 def annual(units):
-    rows = []
-    for term, months in ((1, MONTHS_T1), (2, MONTHS_T2)):
-        term_units = [unit for _, unit in sorted(units.items()) if unit['term'] == term]
-        entries = []
-        for unit in term_units:
-            labels = [_label(unit, lesson) for lesson in unit['lessons']]
-            if labels:
-                labels[0] = f"Unit {unit['number']}: {labels[0]}"
-            entries += labels
-        if term == 1:
-            weeks = ['Orientation, course routines and distribution of books'] + _distribute(entries, 14) + ['General revision and mid-year examinations']
-        else:
-            weeks = ['Mid-year holiday'] + _distribute(entries, 13) + ['General revision', 'Final examinations']
-        for index, month in enumerate(months):
-            rows.append({'month': month, 'term': term, 'weeks': weeks[index * 4:(index + 1) * 4]})
-    return rows
+    terms = {1: [], 2: []}
+    for number in sorted(units):
+        unit = units[number]
+        class_count = sum(1 for lesson in unit['lessons'] if lesson['kind'] == 'lesson')
+        lessons = []
+        for lesson in unit['lessons']:
+            lessons.append({
+                'lessonId': f"u{unit['number']}{KIND_CODE[lesson['kind']]}"
+                            f"{lesson['number'] if lesson['kind'] in ('lesson', 'project') else ''}",
+                'label': _lesson_label(lesson),
+                'title': lesson['title'],
+                'topicArea': _topic_area(lesson),
+                'language': _language_focus(lesson),
+                'sb': lesson['sb'],
+                'ab': lesson['ab'],
+                'periods': _periods(lesson, class_count),
+                'week': '',
+                'notes': '',
+            })
+        terms[unit['term']].append({
+            'id': f"u{unit['number']}",
+            'number': unit['number'],
+            'title': unit['title'],
+            'term': unit['term'],
+            'isReview': unit['isReview'],
+            'sbPages': unit['sbPages'],
+            'abPages': unit['abPages'],
+            'lessons': lessons,
+        })
+    return {
+        'periodsPerWeek': PERIODS_PER_WEEK,
+        'source': "Schedule of the Teacher's Guide (Unit Summaries), five periods a week.",
+        'terms': [{'term': term, 'units': terms[term]} for term in (1, 2)],
+        'notes': ANNUAL_NOTES,
+    }
 
 
 ANNUAL_NOTES = [
-    'The first intermediate English course is planned for five periods per week. Allow approximately two periods for each lesson: Student’s Book followed by Activity Book.',
-    'Term 1 covers Units 1–4 (Unit 4 is a review); Term 2 covers Units 5–8 (Unit 8 is a review), following the Teacher’s Guide.',
-    'Adjust the sequence to the official school calendar, public holidays and learners’ progress.',
+    "Each row is one lesson of the Teacher's Guide schedule, with the periods the guide "
+    "allows it (1/2 = two periods: Student's Book then Activity Book).",
+    'The Week column is counted from the periods (five a week, restarted every term), so '
+    'no row is left blank; a week you type by hand always replaces the counted one.',
+    'Term 1 covers Units 1–4 (Unit 4 is the review unit); Term 2 covers Units 5–8 '
+    '(Unit 8 is the review unit).',
 ]
 
 
@@ -202,4 +284,4 @@ def build(curriculum, units):
                           and item['title'] == lesson['title'])
             daily.append(daily_plan(unit, source, lesson['id'], previous))
             previous = lesson['title']
-    return {'daily': daily, 'annual': annual(units), 'annualNotes': ANNUAL_NOTES}
+    return {'daily': daily, 'annual': annual(units)}
