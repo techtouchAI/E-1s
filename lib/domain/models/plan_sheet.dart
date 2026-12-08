@@ -338,7 +338,7 @@ List<PlanBlock> dailyBlocks(
   return <PlanBlock>[
     PlanTitleBlock(title, meta: meta),
     ...fields,
-    if (plan.steps.isNotEmpty) PlanHeadingBlock('Lesson Procedure'),
+    if (plan.steps.isNotEmpty) const PlanHeadingBlock('Lesson Procedure'),
     if (plan.steps.isNotEmpty) PlanStepsBlock(plan.steps),
     if (settings.showSignatures)
       const PlanSignatureBlock("Teacher's signature", "Supervisor's signature"),

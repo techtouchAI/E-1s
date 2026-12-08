@@ -78,7 +78,7 @@ void main() {
               number: 1,
               title: 'Unit',
               term: 1,
-              lessons: const <AnnualLesson>[
+              lessons: <AnnualLesson>[
                 AnnualLesson(lessonId: 'a', label: '1', title: 'A', periods: 2, week: 'W3'),
               ],
             ),

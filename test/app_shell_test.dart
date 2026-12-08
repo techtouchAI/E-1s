@@ -122,14 +122,23 @@ void main() {
           ),
         ),
       );
+      // The Scaffold scales its floating action button in, so let that
+      // entrance animation finish before tapping anything.
+      await tester.pumpAndSettle();
+      final Finder action = find.byTooltip('Zoom to fit');
       // Closed: the action is painted but ignores pointers.
-      expect(find.byTooltip('Zoom to fit'), findsOneWidget);
-      await tester.tap(find.byTooltip('Zoom to fit'), warnIfMissed: false);
+      expect(action, findsOneWidget);
+      await tester.tap(action, warnIfMissed: false);
+      await tester.pumpAndSettle();
       expect(zoomed, 0);
       // Open, then the same tap runs the action.
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Zoom to fit'));
+      final IgnorePointer gate = tester.widget<IgnorePointer>(
+        find.ancestor(of: action, matching: find.byType(IgnorePointer)).first,
+      );
+      expect(gate.ignoring, isFalse);
+      await tester.tap(action, warnIfMissed: false);
       await tester.pumpAndSettle();
       expect(zoomed, 1);
     });
