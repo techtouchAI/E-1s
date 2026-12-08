@@ -77,8 +77,21 @@ jobs:
           status=$?
           cat /tmp/test.txt
           if [ $status -ne 0 ]; then
-            grep -nE 'Error|error:|Expected|Actual|Which|FAILED|\.dart:[0-9]+' /tmp/test.txt | head -40 |
-              while IFS= read -r line; do echo "::error title=flutter test::${line}"; done
+            python3 - <<'PY'
+          from pathlib import Path
+
+          lines = Path('/tmp/test.txt').read_text(errors='replace').splitlines()
+          anchors = ('Expected:', 'Actual:', 'Which:', 'Error:', 'FAILED')
+          indexes = [i for i, line in enumerate(lines) if any(anchor in line for anchor in anchors)]
+          if indexes:
+              start = max(0, indexes[0] - 5)
+              end = min(len(lines), indexes[0] + 30)
+              message = '\n'.join(lines[start:end])
+          else:
+              message = '\n'.join(lines[-35:])
+          message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f'::error title=Flutter test failure::{message}')
+          PY
           fi
           exit $status
       - name: Upload sample exports
