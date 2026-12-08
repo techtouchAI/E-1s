@@ -13,6 +13,7 @@ import 'package:first_int/domain/models/plan.dart';
 import 'package:first_int/domain/models/print_document.dart';
 import 'package:first_int/domain/models/progress.dart';
 import 'package:first_int/domain/models/saved_exam.dart';
+import 'package:first_int/domain/models/sheet_insert.dart';
 import 'package:first_int/domain/services/print_plans.dart';
 import 'package:first_int/presentation/state/app_state.dart';
 import 'package:first_int/presentation/state/exam_composer.dart';
@@ -213,26 +214,46 @@ void main() {
     });
 
     test('sheet settings round-trip and hide sections in Word', () async {
-      const sheet = PlanSheetSettings(fontSizePt: 12, showHomework: false, showSignatures: false, pageFrame: true);
+      const sheet = PlanSheetSettings(
+        fontSizePt: 12,
+        showHomework: false,
+        showSignatures: false,
+        frameStyle: SheetFrameStyle.doubleLine,
+        inserts: <SheetInsert>[
+          SheetInsert(id: 's1', kind: SheetInsertKind.shape, shape: SheetShape.arrowRight),
+        ],
+      );
       final back = PlanSheetSettings.fromJson(jsonDecode(jsonEncode(sheet.toJson())) as Map<String, dynamic>);
       expect(back.fontSizePt, 12);
       expect(back.showHomework, isFalse);
-      expect(back.pageFrame, isTrue);
+      expect(back.frameStyle, SheetFrameStyle.doubleLine);
+      expect(back.inserts.single.shape, SheetShape.arrowRight);
       expect(PlanSheetSettings.fromJson(const <String, dynamic>{'fontSizePt': 40}).fontSizePt,
           PlanSheetSettings.maxFontSize);
 
       final daily = plans.daily.take(2).toList();
       final full = _documentXml(await PlanDocxBuilder.daily(daily, const PlanHeader()));
-      expect(full, contains('Homework'));
-      expect(full, contains('Teacher’s Signature'));
+      // The sheet now labels the sections the same way the preview does.
+      expect(full, contains('Learning Objectives'));
+      expect(full, contains('Lesson Procedure'));
+      // Word runs escape the apostrophe, so the signature captions are
+      // matched in their escaped form.
+      expect(full, contains('Teacher&apos;s signature'));
+      expect(full, contains('Supervisor&apos;s signature'));
+      expect(full, contains('DAILY TEACHING PLAN'));
+      expect(full, isNot(contains('Elements added to the sheet')));
       final bytes = await PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
       final trimmed = _documentXml(bytes);
-      // The homework row is gone (the word can still appear inside the steps).
       int count(String xml, String word) => RegExp(RegExp.escape(word)).allMatches(xml).length;
+      // A sheet keeps the vocabulary of both lessons unless it is hidden.
+      expect(count(trimmed, 'Key Vocabulary'), count(full, 'Key Vocabulary'));
       expect(count(trimmed, 'Homework'), count(full, 'Homework') - daily.length);
-      expect(trimmed, isNot(contains('Teacher’s Signature')));
+      expect(trimmed, isNot(contains('Supervisor&apos;s signature')));
+      // The inserted elements cannot be pinned in Word, so they are listed.
+      expect(trimmed, contains('Elements added to the sheet'));
+      // The frame is a page border in the chosen style.
       expect(trimmed, contains('w:pgBorders'));
-      expect(trimmed, contains('w:sz w:val="24"'));
+      expect(trimmed, contains('w:val="double"'));
       File('build/samples/daily_plans_sheet.docx').writeAsBytesSync(bytes);
     });
 
@@ -264,11 +285,16 @@ void main() {
       expect(xml, isNot(contains('<w:rtl/>')));
     });
 
-    test('annual Word export is portrait and divides the year across two pages', () async {
-      final xml = _documentXml(await PlanDocxBuilder.annual(plans.annual, const PlanHeader(), plans.annualNotes));
+    test('annual Word export prints the guide schedule on two terms', () async {
+      final xml = _documentXml(await PlanDocxBuilder.annual(plans.annual, const PlanHeader()));
       expect(xml, contains('ANNUAL TEACHING PLAN'));
-      expect(xml, contains('OCTOBER'));
-      expect(RegExp('w:type="page"').allMatches(xml), hasLength(1));
+      // The table is the guide's schedule: a header row, both terms and the
+      // periods column, with the header repeated on continuation pages.
+      expect(xml, contains('Language focus'));
+      expect(xml, contains('Periods'));
+      expect(xml, contains('Term 1'));
+      expect(xml, contains('Term 2'));
+      expect(xml, contains('<w:tblHeader/>'));
       expect(xml, contains('w:w="11906" w:h="16838"'));
     });
   });

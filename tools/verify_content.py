@@ -259,16 +259,6 @@ def check_plans(plans, lesson_ids):
     extra = planned - lesson_ids
     if extra:
         err(f'plans: plans for unknown lessons {sorted(extra)}')
-    def text_values(value):
-        if isinstance(value, str):
-            yield value
-        elif isinstance(value, list):
-            for item in value:
-                yield from text_values(item)
-        elif isinstance(value, dict):
-            for item in value.values():
-                yield from text_values(item)
-
     for p in daily:
         where = f'plan/{p.get("lessonId")}'
         for text in text_values(p):
@@ -282,16 +272,102 @@ def check_plans(plans, lesson_ids):
         if total != 45:
             err(f'{where}: steps add up to {total} minutes, expected 45')
         str_list(p.get('objectives'), where + '.objectives', allow_empty=False)
-    annual = plans.get('annual', [])
-    if len(annual) != 8:
-        err('plans: annual plan should have 8 months')
-    for m in annual:
-        if any(re.search(r'[\u0600-\u06ff]', text) for text in text_values(m)):
-            err(f'plan/annual/{m.get("month")}: plan content must be English only')
-        if len(m.get('weeks', [])) != 4:
-            err(f'plans: {m.get("month")} should have 4 weeks')
-        if m.get('term') not in (1, 2):
-            err(f'plans: {m.get("month")} bad term')
+    check_annual(plans.get('annual'), lesson_ids)
+
+
+def text_values(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from text_values(item)
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from text_values(item)
+
+
+def check_annual(annual, lesson_ids):
+    """The annual plan is the Guide's unit-by-unit schedule: every library
+    lesson appears exactly once, units keep the Guide's order, each row
+    states its periods, and the sheet has no month grid with blank weeks."""
+    if not isinstance(annual, dict):
+        err('plans: annual plan should be an object')
+        return
+    periods_per_week = annual.get('periodsPerWeek')
+    if not isinstance(periods_per_week, int) or not 1 <= periods_per_week <= 12:
+        err(f'plans: annual periodsPerWeek should be 1..12, got {periods_per_week!r}')
+    nonempty_str(annual.get('source'), 'plan/annual.source')
+    str_list(annual.get('notes'), 'plan/annual.notes', allow_empty=False)
+    terms = annual.get('terms')
+    if not isinstance(terms, list) or [t.get('term') for t in terms] != [1, 2]:
+        err('plans: annual plan should list terms 1 and 2 in order')
+        return
+    scheduled = []
+    numbers = []
+    for term in terms:
+        units = term.get('units')
+        if not isinstance(units, list) or not units:
+            err(f'plan/annual/term{term.get("term")}: no units')
+            continue
+        for unit in units:
+            where = f'plan/annual/{unit.get("id")}'
+            if any(re.search(r'[\u0600-\u06ff]', text) for text in text_values(unit)):
+                err(f'{where}: plan content must be English only')
+            if unit.get('term') != term.get('term'):
+                err(f'{where}: unit term does not match its term section')
+            nonempty_str(unit.get('title'), where + '.title')
+            if not isinstance(unit.get('number'), int) or unit['number'] < 1:
+                err(f'{where}: bad unit number')
+            else:
+                numbers.append(unit['number'])
+            for unit_key in ('sbPages', 'abPages'):
+                nonempty_str(unit.get(unit_key), f'{where}.{unit_key}')
+            lessons = unit.get('lessons')
+            if not isinstance(lessons, list) or not lessons:
+                err(f'{where}: no lessons')
+                continue
+            for row in lessons:
+                row_where = f'{where}/{row.get("label") or row.get("lessonId")}'
+                nonempty_str(row.get('title'), row_where + '.title')
+                nonempty_str(row.get('label'), row_where + '.label')
+                nonempty_str(row.get('language'), row_where + '.language')
+                if row.get('topicArea') not in ('vocabulary', 'grammar', 'pronunciation',
+                                                'skills', 'revision'):
+                    err(f'{row_where}: bad topicArea {row.get("topicArea")!r}')
+                periods = row.get('periods')
+                if not isinstance(periods, int) or not 1 <= periods <= 4:
+                    err(f'{row_where}: periods should be 1..4, got {periods!r}')
+                if row.get('week') != '':
+                    err(f'{row_where}: the week column starts empty for the teacher')
+                scheduled.append(row.get('lessonId'))
+    if sorted(numbers) != sorted(set(numbers)):
+        err('plans: a unit appears twice in the annual plan')
+    if sorted(scheduled) != sorted(lesson_ids):
+        missing = sorted(set(lesson_ids) - set(scheduled))
+        extra = sorted(set(scheduled) - set(lesson_ids))
+        if missing:
+            err(f'plans: annual plan is missing {missing}')
+        if extra:
+            err(f'plans: annual plan lists unknown lessons {extra}')
+        if not missing and not extra:
+            err('plans: a lesson appears twice in the annual plan')
+    weeks = {}
+    for term in terms:
+        total = 0
+        for unit in term.get('units', []):
+            for row in unit.get('lessons', []):
+                total += row.get('periods', 0)
+        weeks[term.get('term')] = total
+    lessons = sum(len(u.get('lessons', [])) for t in terms for u in t.get('units', []))
+    periods = sum(r.get('periods', 0) for t in terms
+                  for u in t.get('units', []) for r in u.get('lessons', []))
+    if periods_per_week and lessons and not periods:
+        err('plans: annual plan states no periods at all')
+    # The sheet counts a week per `periodsPerWeek` periods: every term must be
+    # long enough for the counted week numbers to be meaningful.
+    for term_number, term_periods in weeks.items():
+        if periods_per_week and term_periods and term_periods < periods_per_week:
+            err(f'plan/annual/term{term_number}: fewer periods than one teaching week')
 
 
 def main():

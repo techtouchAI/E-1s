@@ -54,7 +54,19 @@ void main() {
           expect(plan!.steps.fold<int>(0, (s, step) => s + step.minutes), 45);
         }
       }
-      expect(plans.annual, hasLength(8));
+      // The annual plan is the guide's unit schedule: 8 units, one row per
+      // lesson, no month grid with invented weeks.
+      expect(plans.annual.units, hasLength(8));
+      expect(plans.annual.lessonCount, 74);
+      expect(plans.annual.periodsPerWeek, 5);
+      expect(plans.annual.notes, isNotEmpty);
+      for (final unit in plans.annual.units) {
+        expect(unit.lessons, isNotEmpty, reason: unit.displayTitle);
+        expect(unit.lessons.every((lesson) => lesson.periods >= 1), isTrue,
+            reason: unit.displayTitle);
+        expect(unit.lessons.every((lesson) => lesson.language.trim().isNotEmpty), isTrue,
+            reason: unit.displayTitle);
+      }
     });
 
     test('glossary has Arabic meanings', () {
@@ -133,7 +145,7 @@ void main() {
 
     test('plan docx export', () async {
       final daily = await PlanDocxBuilder.daily(plans.daily.take(3).toList(), const PlanHeader(school: 'Test'));
-      final annual = await PlanDocxBuilder.annual(plans.annual, const PlanHeader(), plans.annualNotes);
+      final annual = await PlanDocxBuilder.annual(plans.annual, const PlanHeader());
       for (final bytes in <List<int>>[daily, annual]) {
         expect(ZipDecoder().decodeBytes(bytes).findFile('word/document.xml'), isNotNull);
       }

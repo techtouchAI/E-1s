@@ -14,6 +14,7 @@ import '../../domain/models/exam.dart';
 import '../../domain/models/plan.dart';
 import '../../domain/models/progress.dart';
 import '../../domain/models/saved_exam.dart';
+import '../../domain/models/sheet_insert.dart';
 import '../../domain/services/search_engine.dart';
 
 class AppState extends ChangeNotifier {
@@ -407,8 +408,24 @@ class AppState extends ChangeNotifier {
 
   void setPlanSheet(PlanSheetSettings sheet) => _setPlanState(_planState.copyWith(sheet: sheet));
 
-  /// «إعادة ضبط الخطط»: drops every edited daily plan (header and sheet
-  /// settings stay).
+  /// Moves or resizes one element of the sheet (a viewer drag or the width
+  /// slider of the toolbox).
+  void placePlanInsert(String id, int pageIndex, Rect rect) => setPlanSheet(
+        _planState.sheet.withPlacedInsert(id, pageIndex, rect.left, rect.top, rect.width, rect.height),
+      );
+
+  /// Deletes one element of the sheet.
+  void removePlanInsert(String id) => setPlanSheet(_planState.sheet.removeInsert(id));
+
+  /// Swaps the drawing of a shape element.
+  void changePlanInsertShape(String id, SheetShape shape) =>
+      setPlanSheet(_planState.sheet.withInsertShape(id, shape));
+
+  /// Adds (or replaces) one element of the sheet.
+  void addPlanInsert(SheetInsert insert) => setPlanSheet(_planState.sheet.withInsert(insert));
+
+  /// Drops every edited daily plan (header, sheet settings and inserted
+  /// elements stay).
   void resetAllPlans() =>
       _setPlanState(_planState.copyWith(edited: const <String, LessonPlan>{}));
 
