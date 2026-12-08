@@ -208,6 +208,7 @@ void main() {
       expect(visible.objectives, original.objectives);
       expect(visible.steps.first.title, original.steps.first.title);
       expect(visible.steps.first.text, original.steps.first.text);
+      expect(visible.steps, hasLength(original.steps.length));
       expect(app.isPlanEdited(original.lessonId), isTrue);
     });
 

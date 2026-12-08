@@ -355,16 +355,24 @@ class AppState extends ChangeNotifier {
     // editor. Keep English user edits, but replace legacy Arabic fields with
     // their guide-aligned English defaults so this section remains English-only.
     String english(String value, String fallback) => _containsArabic(value) ? fallback : value;
-    List<String> englishList(List<String> values, List<String> fallback) => <String>[
-          for (var i = 0; i < values.length; i++)
-            if (values[i].trim().isNotEmpty)
-              english(values[i], i < fallback.length ? fallback[i] : ''),
-        ].where((value) => value.trim().isNotEmpty).toList(growable: false);
+    List<String> englishList(List<String> values, List<String> fallback) {
+      // Legacy list fields were commonly edited as a whole; if any entry is
+      // Arabic, restore the complete English source list rather than returning
+      // a truncated list of the few entries that happened to survive migration.
+      if (values.any(_containsArabic)) return List<String>.of(fallback, growable: false);
+      return values.where((value) => value.trim().isNotEmpty).toList(growable: false);
+    }
+
+    final stepCount = edited.steps.length > original.steps.length ? edited.steps.length : original.steps.length;
     final steps = <PlanStep>[
-      for (var i = 0; i < edited.steps.length; i++)
-        edited.steps[i].copyWith(
-          title: english(edited.steps[i].title, i < original.steps.length ? original.steps[i].title : ''),
-          text: english(edited.steps[i].text, i < original.steps.length ? original.steps[i].text : ''),
+      for (var i = 0; i < stepCount; i++)
+        (i < edited.steps.length ? edited.steps[i] : original.steps[i]).copyWith(
+          title: i < edited.steps.length
+              ? english(edited.steps[i].title, i < original.steps.length ? original.steps[i].title : '')
+              : original.steps[i].title,
+          text: i < edited.steps.length
+              ? english(edited.steps[i].text, i < original.steps.length ? original.steps[i].text : '')
+              : original.steps[i].text,
         ),
     ];
     return edited.copyWith(
