@@ -136,7 +136,7 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                   ),
                   child: Text(
                     isQuestions
-                        ? 'اختر وحدة أو أكثر وأنماط الأسئلة الرسمية لطباعة بنك الأسئلة المطابق لنماذج الأسئلة الوزارية بتنسيق A4 جاهز للطباعة أو الحفظ بصيغة PDF.'
+                        ? 'اختر وحدة أو أكثر وأنماط الأسئلة الرسمية لطباعة بنك الأسئلة وفق النمط الرسمي بتنسيق A4 جاهز للطباعة أو الحفظ بصيغة PDF.'
                         : 'اختر وحدة أو أكثر لطباعة ملخص القواعد فقط (القواعد والأمثلة) بدون أسئلة، بتنسيق A4 جاهز للطباعة أو الحفظ بصيغة PDF. كل موضوع يظهر بخط سميك.',
                     style: theme.textTheme.bodyMedium,
                   ),
@@ -178,7 +178,7 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                 ),
                 if (isQuestions) ...<Widget>[
                   const SizedBox(height: AppSpacing.lg),
-                  const SectionHeader(title: 'أنماط الأسئلة', subtitle: 'بترتيب أسئلة الورقة الوزارية'),
+                  const SectionHeader(title: 'أنماط الأسئلة', subtitle: 'بترتيب أسئلة الورقة الرسمية'),
                   Wrap(
                     spacing: AppSpacing.sm,
                     runSpacing: AppSpacing.sm,

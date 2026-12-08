@@ -51,7 +51,7 @@ lib/
 
 - `PrintDocument` = عنوان + أقسام + بنود (سؤال وجوابه، فقرة، ملاحظة عربية، جدول).
 - `PrintPlans` يبني منه:
-  - `studentQuestions`: أسئلة وأجوبة بترتيب الورقة الوزارية؛
+  - `studentQuestions`: أسئلة وأجوبة بترتيب الورقة الرسمية؛
   - `grammarSummary`: ملخص القواعد؛
   - `unitSolutions`: حلول الكتاب من دليل المدرس.
 - يُصدَّر عبر `PrintDocumentDocx` و`PrintDocumentPdf`، وتعرضه `PrintDocumentPreviewScreen` للطباعة. الخيارات في `PrintOptions`: الأجوبة، والتباعد، والخطوط، والهوامش.
@@ -70,7 +70,7 @@ lib/
 
 ## الاختبارات وCI
 
-- `test/content_test.dart`: المحتوى، والقالب الوزاري، والمولّد، وتصدير Word، والمخازن.
+- `test/content_test.dart`: المحتوى، والقالب الرسمي، والمولّد، وتصدير Word، والمخازن.
 - `test/features_test.dart`: الفصل، والمفضلة، والحفظ التلقائي، والاستعادة، والتباعد، وإعدادات ورقة الخطة، والنسخ التلقائي، ومستندات الطباعة.
 - `tools/verify_content.py` و`tools/test_content.py`: فحص JSON بلغة Python.
 - CI على GitHub Actions:

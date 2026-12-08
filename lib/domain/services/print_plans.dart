@@ -7,7 +7,7 @@ import '../models/exam.dart';
 import '../models/print_document.dart';
 
 /// Question patterns offered on the student-summary screen, in the order of
-/// the ministerial paper.
+/// the official paper.
 const List<ExamSource> printableSources = <ExamSource>[
   ExamSource.passage,
   ExamSource.textbook,

@@ -1,5 +1,4 @@
-/// Arabic daily lesson plans (الخطة اليومية) and the annual plan (الخطة
-/// السنوية) bundled in `assets/content/plans.json`.
+/// English daily and annual teaching plans bundled in `assets/content/plans.json`.
 library;
 
 List<String> _ls(Object? v) => v is List
@@ -78,23 +77,23 @@ class LessonPlan {
   final String title;
   final String pages;
 
-  /// الأهداف السلوكية (Arabic).
+  /// Learning outcomes for the lesson.
   final List<String> objectives;
   final List<String> vocabulary;
 
   /// التراكيب اللغوية (English examples).
   final List<String> structures;
 
-  /// الوسائل التعليمية.
+  /// Teaching aids used in the lesson.
   final List<String> aids;
 
-  /// خطوات سير الدرس.
+  /// Guide-aligned lesson procedure stages.
   final List<PlanStep> steps;
 
-  /// التقويم.
+  /// Formative assessment guidance.
   final String assessment;
 
-  /// الواجب البيتي.
+  /// Homework.
   final String homework;
   final String notes;
 
@@ -151,7 +150,7 @@ class AnnualMonth {
         weeks: _ls(json['weeks']),
       );
 
-  /// Arabic month name (تشرين الأول …).
+  /// English month name.
   final String month;
   final int term;
 
@@ -170,7 +169,7 @@ class PlanHeader {
   const PlanHeader({
     this.school = '',
     this.teacher = '',
-    this.className = 'الأول المتوسط',
+    this.className = 'First Intermediate',
     this.section = '',
     this.date = '',
   });
@@ -178,10 +177,18 @@ class PlanHeader {
   factory PlanHeader.fromJson(Map<String, dynamic> json) => PlanHeader(
         school: _s(json['school']),
         teacher: _s(json['teacher']),
-        className: json['className'] is String ? json['className'] as String : 'الأول المتوسط',
+        className: _englishClassName(json['className']),
         section: _s(json['section']),
         date: _s(json['date']),
       );
+
+  static String _englishClassName(Object? value) {
+    final raw = _s(value).trim();
+    if (raw.isEmpty || raw == 'الأول المتوسط' || raw == 'الاول المتوسط' || raw == 'الصف الأول المتوسط') {
+      return 'First Intermediate';
+    }
+    return raw;
+  }
 
   final String school;
   final String teacher;

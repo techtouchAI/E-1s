@@ -20,7 +20,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const List<(IconData, String)> _features = <(IconData, String)>[
     (Icons.menu_book, 'دروس الكتاب الثمانية مع حلول دليل المدرس'),
-    (Icons.auto_awesome, 'مولّد أسئلة بنمط الامتحان الوزاري (70 درجة) إلى Word و PDF'),
+    (Icons.auto_awesome, 'مولّد أسئلة بنمط الامتحان الرسمي (70 درجة) إلى Word و PDF'),
     (Icons.summarize_outlined, 'ملخصات للطالب وخطط يومية وسنوية جاهزة للطباعة'),
     (Icons.translate, 'معجم المفردات بالعربي، بحث شامل، واختبارات قصيرة'),
   ];

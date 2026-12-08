@@ -9,37 +9,37 @@ library;
 enum QuestionPrintFont {
   plex(
     'IBMPlexSansArabic',
-    'IBM Plex Sans Arabic (واضح وحديث)',
+    'Plex',
     'assets/fonts/IBMPlexSansArabic-Regular.ttf',
     'assets/fonts/IBMPlexSansArabic-Bold.ttf',
   ),
   amiri(
     'Amiri',
-    'Amiri (نسخ مطبعي كلاسيكي)',
+    'Amiri',
     'assets/fonts/Amiri-Regular.ttf',
     'assets/fonts/Amiri-Bold.ttf',
   ),
   cairo(
     'Cairo',
-    'Cairo (عصري متوازن)',
+    'Cairo',
     'assets/fonts/Cairo-Regular.ttf',
     'assets/fonts/Cairo-Bold.ttf',
   ),
   tajawal(
     'Tajawal',
-    'Tajawal (مريح للقراءة)',
+    'Tajawal',
     'assets/fonts/Tajawal-Regular.ttf',
     'assets/fonts/Tajawal-Bold.ttf',
   ),
   almarai(
     'Almarai',
-    'Almarai (مختصر أنيق)',
+    'Almarai',
     'assets/fonts/Almarai-Regular.ttf',
     'assets/fonts/Almarai-Bold.ttf',
   ),
   kufi(
     'NotoKufiArabic',
-    'Noto Kufi Arabic (كوفي هندسي)',
+    'Kufi',
     'assets/fonts/NotoKufiArabic-Regular.ttf',
     'assets/fonts/NotoKufiArabic-Bold.ttf',
   );

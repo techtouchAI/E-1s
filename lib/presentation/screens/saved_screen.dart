@@ -142,7 +142,7 @@ class _ExamsTab extends StatelessWidget {
       return EmptyState(
         icon: Icons.description_outlined,
         title: 'لا توجد أوراق محفوظة',
-        message: 'أنشئ ورقة أسئلة بنمط الامتحان الوزاري واحفظها هنا لتعديلها وتصديرها لاحقاً.',
+        message: 'أنشئ ورقة أسئلة بنمط الامتحان الرسمي واحفظها هنا لتعديلها وتصديرها لاحقاً.',
         action: FilledButton.icon(
           onPressed: () => ExamComposerScreen.openNew(context),
           icon: const Icon(Icons.auto_awesome),

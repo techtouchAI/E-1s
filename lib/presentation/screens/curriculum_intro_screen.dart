@@ -91,7 +91,7 @@ class CurriculumIntroScreen extends StatelessWidget {
                 ],
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  'توزيع الدرجات مأخوذ من ورقة الامتحان الوزاري للأول المتوسط 2023–2024، '
+                  'توزيع الدرجات مأخوذ من نموذج الامتحان الرسمي للأول المتوسط 2023–2024، '
                   'ومولّد الأسئلة يلتزم بالترتيب والدرجات نفسها.',
                   style: theme.textTheme.bodySmall,
                 ),

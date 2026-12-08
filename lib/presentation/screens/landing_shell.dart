@@ -20,7 +20,7 @@ class LandingShell extends StatelessWidget {
     ('البحث', Icons.search_outlined, Icons.search),
     ('محفوظاتي', Icons.bookmarks_outlined, Icons.bookmarks),
     ('الاختبار', Icons.quiz_outlined, Icons.quiz),
-    ('الخطط', Icons.calendar_month_outlined, Icons.calendar_month),
+    ('Plans', Icons.calendar_month_outlined, Icons.calendar_month),
   ];
 
   static const List<Widget> pages = <Widget>[
@@ -39,7 +39,11 @@ class LandingShell extends StatelessWidget {
     final index = state.navIndex;
     final body = IndexedStack(index: index, children: pages);
     // Smaller label text so the bottom bar stays compact alongside the icons.
-    final navLabelStyle = Theme.of(context).textTheme.labelMedium;
+    final navLabelStyle = Theme.of(context).textTheme.labelSmall?.copyWith(
+      fontSize: 9,
+      height: 1,
+      letterSpacing: -0.25,
+    );
     if (useRail) {
       return Scaffold(
         body: Row(

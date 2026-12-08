@@ -11,7 +11,7 @@ import '../widgets/exam_paper_preview.dart';
 import '../widgets/snack.dart';
 import '../widgets/synced_text_field.dart';
 
-/// «مولّد الأسئلة»: builds a paper in the official ministerial layout, lets
+/// «مولّد الأسئلة»: builds a paper in the official exam layout, lets
 /// the teacher edit every line, previews it live and exports Word/PDF.
 class ExamComposerScreen extends StatefulWidget {
   const ExamComposerScreen({super.key, required this.composer});
@@ -45,26 +45,12 @@ class ExamComposerScreen extends StatefulWidget {
         showSnack(context, 'لا توجد قوالب أسئلة');
         return;
       }
-      final template = templates.length == 1
-          ? templates.first
-          : await showDialog<ExamTemplate>(
-              context: context,
-              builder: (context) => SimpleDialog(
-                title: const Text('اختر نموذج الورقة'),
-                children: <Widget>[
-                  for (final t in templates)
-                    SimpleDialogOption(
-                      onPressed: () => Navigator.pop(context, t),
-                      child: ListTile(
-                        title: Text(t.label),
-                        subtitle: Text(t.description),
-                        trailing: Text('${t.paper.totalDegree} درجة'),
-                      ),
-                    ),
-                ],
-              ),
-            );
-      if (template == null || !context.mounted) return;
+      // Start directly in the editor with the official final-exam layout.
+      // Other layouts remain available from the editor's change-template menu.
+      final template = templates.firstWhere(
+        (item) => item.id == 'final',
+        orElse: () => templates.first,
+      );
       composer = ExamComposer.fromTemplate(app, template);
       composer.generate();
     }
@@ -279,7 +265,7 @@ class _Editor extends StatelessWidget {
               children: <Widget>[
                 const SectionHeader(
                   title: 'التوليد الذكي للامتحان',
-                  subtitle: 'ولّد نسخة امتحانية متوازنة ومتجددة من بنك الأسئلة بضغطة واحدة، بترتيب الأسئلة الوزارية ودرجاتها',
+                  subtitle: 'ولّد نسخة امتحانية متوازنة ومتجددة من بنك الأسئلة بضغطة واحدة، بترتيب الأسئلة الرسمية ودرجاتها',
                 ),
                 Wrap(
                   spacing: 6,
@@ -520,7 +506,7 @@ class _StyleEditor extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: style.isCompactSpacing ? null : () => composer.updateStyle(style.compactSpacing()),
                 icon: const Icon(Icons.compress),
-                label: const Text('استعادة التباعد المضغوط (مثل الورقة الوزارية)'),
+                label: const Text('استعادة التباعد المضغوط (مثل الورقة الرسمية)'),
               ),
             ),
           ],
@@ -645,6 +631,7 @@ class _QuestionEditor extends StatelessWidget {
                 child: SyncedTextField(
                   value: q.title,
                   label: 'عنوان السؤال',
+                  maxLines: 2,
                   onChanged: (v) => composer.updateQuestion(qi, q.copyWith(title: v)),
                 ),
               ),
@@ -667,6 +654,7 @@ class _QuestionEditor extends StatelessWidget {
           SyncedTextField(
             value: q.heading,
             label: 'عنوان فوق السؤال (اختياري)',
+            maxLines: 2,
             onChanged: (v) => composer.updateQuestion(qi, q.copyWith(heading: v)),
           ),
           Row(
@@ -726,13 +714,16 @@ class _PartEditor extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: 2,
             children: <Widget>[
               Chip(
                 visualDensity: VisualDensity.compact,
                 label: Text('${part.label.isEmpty ? '' : '${part.label} • '}${part.source.label}'),
               ),
-              const Spacer(),
               if (fromBank)
                 TextButton.icon(
                   onPressed: () => composer.regeneratePart(qi, pi),
@@ -744,6 +735,7 @@ class _PartEditor extends StatelessWidget {
           SyncedTextField(
             value: part.instruction,
             label: pi == 0 ? 'التعليمة (مثل: (Choose 5))' : 'نص الجزء',
+            maxLines: 3,
             onChanged: (v) => composer.updatePart(qi, pi, part.copyWith(instruction: v)),
           ),
           if (part.source == ExamSource.passage || part.hasPassage) ...<Widget>[
@@ -820,7 +812,7 @@ class _ItemEditor extends StatelessWidget {
                 SyncedTextField(
                   value: item.text,
                   label: 'الفقرة',
-                  maxLines: 3,
+                  maxLines: 5,
                   onChanged: (v) => composer.updateItem(qi, pi, ii, item.copyWith(text: v)),
                 ),
                 const SizedBox(height: 4),

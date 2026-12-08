@@ -346,8 +346,50 @@ class AppState extends ChangeNotifier {
   }
 
   // ----------------------------------------------------------------- plans
-  LessonPlan? lessonPlan(String lessonId) =>
-      _planState.edited[lessonId] ?? plans.dailyFor(lessonId);
+  LessonPlan? lessonPlan(String lessonId) {
+    final original = plans.dailyFor(lessonId);
+    final edited = _planState.edited[lessonId];
+    if (edited == null || original == null) return edited ?? original;
+
+    // Existing installs may contain Arabic text saved by the previous plan
+    // editor. Keep English user edits, but replace legacy Arabic fields with
+    // their guide-aligned English defaults so this section remains English-only.
+    String english(String value, String fallback) => _containsArabic(value) ? fallback : value;
+    List<String> englishList(List<String> values, List<String> fallback) {
+      // Legacy list fields were commonly edited as a whole; if any entry is
+      // Arabic, restore the complete English source list rather than returning
+      // a truncated list of the few entries that happened to survive migration.
+      if (values.any(_containsArabic)) return List<String>.of(fallback, growable: false);
+      return values.where((value) => value.trim().isNotEmpty).toList(growable: false);
+    }
+
+    final stepCount = edited.steps.length > original.steps.length ? edited.steps.length : original.steps.length;
+    final steps = <PlanStep>[
+      for (var i = 0; i < stepCount; i++)
+        (i < edited.steps.length ? edited.steps[i] : original.steps[i]).copyWith(
+          title: i < edited.steps.length
+              ? english(edited.steps[i].title, i < original.steps.length ? original.steps[i].title : '')
+              : original.steps[i].title,
+          text: i < edited.steps.length
+              ? english(edited.steps[i].text, i < original.steps.length ? original.steps[i].text : '')
+              : original.steps[i].text,
+        ),
+    ];
+    return edited.copyWith(
+      objectives: englishList(edited.objectives, original.objectives),
+      vocabulary: englishList(edited.vocabulary, original.vocabulary),
+      structures: englishList(edited.structures, original.structures),
+      aids: englishList(edited.aids, original.aids),
+      steps: steps,
+      assessment: english(edited.assessment, original.assessment),
+      homework: english(edited.homework, original.homework),
+      notes: english(edited.notes, original.notes),
+    );
+  }
+
+  static final RegExp _arabicScript = RegExp(r'[\u0600-\u06ff]');
+
+  static bool _containsArabic(String value) => _arabicScript.hasMatch(value);
 
   bool isPlanEdited(String lessonId) => _planState.edited.containsKey(lessonId);
 

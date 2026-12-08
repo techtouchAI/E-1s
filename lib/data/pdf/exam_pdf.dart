@@ -102,14 +102,12 @@ abstract final class ExamPdf {
         case LayoutBlockKind.titleRow:
           widgets.add(pw.Padding(
             padding: const pw.EdgeInsets.only(top: 2, bottom: 3),
-            child: pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.stretch,
               children: <pw.Widget>[
-                pw.Expanded(
-                  child: marked(block.text, style(bold: true), forceUnderline: block.underline),
-                ),
+                marked(block.text, style(bold: true), forceUnderline: block.underline),
                 if (block.right.isNotEmpty)
-                  pw.Text(block.right, style: style(bold: true)),
+                  pw.Align(alignment: pw.Alignment.centerRight, child: pw.Text(block.right, style: style(bold: true))),
               ],
             ),
           ));

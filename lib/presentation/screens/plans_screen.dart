@@ -20,13 +20,34 @@ import '../widgets/synced_text_field.dart';
 Future<void> _exportDaily(BuildContext context, List<LessonPlan> plans, String baseName, ExportFormat format) {
   final state = AppScope.read(context).planState;
   final header = state.header;
-  return runWithProgress(context, () async {
-    final bytes = format == ExportFormat.docx
-        ? await PlanDocxBuilder.daily(plans, header, sheet: state.sheet)
-        : await PlanPdf.daily(plans, header, sheet: state.sheet);
-    final outcome = await FileExporter.save(bytes, baseName: baseName, format: format);
-    return outcome.message;
-  });
+  return runWithProgress(
+    context,
+    () async {
+      final bytes = format == ExportFormat.docx
+          ? await PlanDocxBuilder.daily(plans, header, sheet: state.sheet)
+          : await PlanPdf.daily(plans, header, sheet: state.sheet);
+      final outcome = await FileExporter.save(bytes, baseName: baseName, format: format);
+      return _planExportMessage(outcome);
+    },
+    preparingMessage: 'Preparing the daily plan…',
+    errorMessage: (error) => 'Could not export the daily plan: $error',
+  );
+}
+
+String _planExportMessage(ExportOutcome outcome) => switch (outcome.kind) {
+      ExportOutcomeKind.savedToFile => 'Saved: ${outcome.filePath ?? ''}',
+      ExportOutcomeKind.shared => 'The file is ready to share.',
+      ExportOutcomeKind.cancelled => 'Export cancelled.',
+    };
+
+void _previewCurrentPlan(BuildContext context, AppState app, LessonPlan plan) {
+  PlanPreviewScreen.open(
+    context,
+    'Daily Plan Preview',
+    () => PlanPdf.daily(<LessonPlan>[app.lessonPlan(plan.lessonId) ?? plan],
+        app.planState.header, sheet: app.planState.sheet),
+    'daily_plan_${plan.lessonId}',
+  );
 }
 
 /// A4 print preview of plans with the current sheet settings.
@@ -44,20 +65,20 @@ class PlanPreviewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
-        actions: <Widget>[
-          IconButton(
-            tooltip: 'إعدادات الورقة',
-            icon: const Icon(Icons.tune),
-            onPressed: () => _PlansAppBar.openSheetSettings(context),
-          ),
-        ],
-      ),
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: PdfPreview(
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(title),
+          actions: <Widget>[
+            IconButton(
+              tooltip: 'Page Settings',
+              icon: const Icon(Icons.tune),
+              onPressed: () => _PlansAppBar.openSheetSettings(context),
+            ),
+          ],
+        ),
+        body: PdfPreview(
           // Rebuild when the sheet settings change.
           key: ValueKey<int>(AppScope.of(context).planState.sheet.toJson().toString().hashCode),
           build: (_) => builder(),
@@ -71,17 +92,20 @@ class PlanPreviewScreen extends StatelessWidget {
   }
 }
 
-/// «الخطط»: Arabic daily lesson plans and the annual plan.
+/// English-only daily and annual teaching plans.
 class PlansScreen extends StatelessWidget {
   const PlansScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: _PlansAppBar(),
-        body: TabBarView(children: <Widget>[_DailyTab(), _AnnualTab()]),
+    return const Directionality(
+      textDirection: TextDirection.ltr,
+      child: DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: _PlansAppBar(),
+          body: TabBarView(children: <Widget>[_DailyTab(), _AnnualTab()]),
+        ),
       ),
     );
   }
@@ -97,61 +121,72 @@ class _PlansAppBar extends StatelessWidget implements PreferredSizeWidget {
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
-        builder: (_) => const _SheetSettingsSheet(),
+        builder: (_) => const Directionality(
+          textDirection: TextDirection.ltr,
+          child: _SheetSettingsSheet(),
+        ),
       );
 
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return AppBar(
-      title: const AppBarTitle(text: 'الخطط'),
+      title: const AppBarTitle(text: 'Teaching Plans'),
       actions: <Widget>[
         IconButton(
-          tooltip: 'إعدادات ورقة الخطة',
+          tooltip: 'Plan Page Settings',
           icon: const Icon(Icons.tune),
           onPressed: () => openSheetSettings(context),
         ),
         PopupMenuButton<String>(
-          tooltip: 'المزيد',
+          tooltip: 'More',
           onSelected: (v) async {
             if (v != 'reset') return;
             final ok = await showDialog<bool>(
               context: context,
-              builder: (context) => AlertDialog(
-                title: const Text('إعادة ضبط جميع الخطط؟'),
-                content: Text('ستُحذف تعديلاتك على ${app.editedPlanCount} خطة يومية وتعود الخطط إلى نسختها الأصلية. '
-                    'تبقى بيانات المدرسة وإعدادات الورقة كما هي.'),
-                actions: <Widget>[
-                  TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('إلغاء')),
-                  FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('إعادة الضبط')),
-                ],
+              builder: (context) => Directionality(
+                textDirection: TextDirection.ltr,
+                child: AlertDialog(
+                  title: const Text('Reset all plans?'),
+                  content: Text(
+                    'Your edits to ${app.editedPlanCount} daily plans will be removed and the original plans restored. '
+                    'School details and page settings will remain unchanged.',
+                  ),
+                  actions: <Widget>[
+                    TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+                    FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Reset')),
+                  ],
+                ),
               ),
             );
             if (ok == true) {
               app.resetAllPlans();
-              if (context.mounted) showSnack(context, 'تمت إعادة جميع الخطط إلى نسختها الأصلية');
+              if (context.mounted) showSnack(context, 'All plans have been restored to their original versions.');
             }
           },
           itemBuilder: (context) => <PopupMenuEntry<String>>[
             PopupMenuItem<String>(
               value: 'reset',
               enabled: app.editedPlanCount > 0,
-              child: Text('إعادة ضبط جميع الخطط (${app.editedPlanCount} معدّلة)'),
+              child: Text('Reset all plans (${app.editedPlanCount} edited)'),
             ),
           ],
         ),
         IconButton(
-          tooltip: 'بيانات الخطة (المدرسة والمدرس)',
+          tooltip: 'Plan Details (School and Teacher)',
           icon: const Icon(Icons.badge_outlined),
           onPressed: () => showModalBottomSheet<void>(
             context: context,
             isScrollControlled: true,
             showDragHandle: true,
-            builder: (_) => const _HeaderSheet(),
+            builder: (_) => const Directionality(
+              textDirection: TextDirection.ltr,
+              child: _HeaderSheet(),
+            ),
           ),
         ),
       ],
-      bottom: const TabBar(tabs: <Widget>[Tab(text: 'الخطة اليومية'), Tab(text: 'الخطة السنوية')]),
+      bottom: const TabBar(tabs: <Widget>[Tab(text: 'Daily Plan'), Tab(text: 'Annual Plan')]),
     );
   }
 }
@@ -168,7 +203,7 @@ class _HeaderSheet extends StatelessWidget {
           child: SyncedTextField(
             value: value,
             label: label,
-            english: false,
+            english: true,
             onChanged: (v) => app.setPlanHeader(next(v)),
           ),
         );
@@ -179,12 +214,12 @@ class _HeaderSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const SectionHeader(title: 'بيانات تُطبع على الخطط'),
-          field('المدرسة', h.school, (v) => h.copyWith(school: v)),
-          field('اسم المدرس', h.teacher, (v) => h.copyWith(teacher: v)),
-          field('الصف', h.className, (v) => h.copyWith(className: v)),
-          field('الشعبة', h.section, (v) => h.copyWith(section: v)),
-          field('التاريخ', h.date, (v) => h.copyWith(date: v)),
+          const SectionHeader(title: 'Details printed on the plans'),
+          field('School', h.school, (v) => h.copyWith(school: v)),
+          field('Teacher', h.teacher, (v) => h.copyWith(teacher: v)),
+          field('Class', h.className, (v) => h.copyWith(className: v)),
+          field('Section', h.section, (v) => h.copyWith(section: v)),
+          field('Date', h.date, (v) => h.copyWith(date: v)),
         ],
       ),
     );
@@ -213,12 +248,12 @@ class _SheetSettingsSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             const SectionHeader(
-              title: 'إعدادات ورقة الخطة',
-              subtitle: 'تُطبَّق على المعاينة وملفات Word و PDF',
+              title: 'Plan Page Settings',
+              subtitle: 'Applied to the preview and Word/PDF exports',
             ),
             Row(
               children: <Widget>[
-                SizedBox(width: 120, child: Text('حجم الخط: ${sheet.fontSizePt.toStringAsFixed(1)}')),
+                SizedBox(width: 120, child: Text('Font size: ${sheet.fontSizePt.toStringAsFixed(1)} pt')),
                 Expanded(
                   child: Slider(
                     value: sheet.fontSizePt,
@@ -231,21 +266,21 @@ class _SheetSettingsSheet extends StatelessWidget {
               ],
             ),
             const Divider(),
-            Text('أقسام الخطة اليومية', style: Theme.of(context).textTheme.titleSmall),
-            flag('المفردات', sheet.showVocabulary, (v) => sheet.copyWith(showVocabulary: v)),
-            flag('التراكيب اللغوية', sheet.showStructures, (v) => sheet.copyWith(showStructures: v)),
-            flag('الوسائل التعليمية', sheet.showAids, (v) => sheet.copyWith(showAids: v)),
-            flag('التقويم', sheet.showAssessment, (v) => sheet.copyWith(showAssessment: v)),
-            flag('الواجب البيتي', sheet.showHomework, (v) => sheet.copyWith(showHomework: v)),
-            flag('الملاحظات', sheet.showNotes, (v) => sheet.copyWith(showNotes: v)),
-            flag('سطر التواقيع', sheet.showSignatures, (v) => sheet.copyWith(showSignatures: v)),
+            Text('Daily Plan Sections', style: Theme.of(context).textTheme.titleSmall),
+            flag('Vocabulary', sheet.showVocabulary, (v) => sheet.copyWith(showVocabulary: v)),
+            flag('Target Language', sheet.showStructures, (v) => sheet.copyWith(showStructures: v)),
+            flag('Teaching Aids', sheet.showAids, (v) => sheet.copyWith(showAids: v)),
+            flag('Assessment', sheet.showAssessment, (v) => sheet.copyWith(showAssessment: v)),
+            flag('Homework', sheet.showHomework, (v) => sheet.copyWith(showHomework: v)),
+            flag('Notes', sheet.showNotes, (v) => sheet.copyWith(showNotes: v)),
+            flag('Signature Line', sheet.showSignatures, (v) => sheet.copyWith(showSignatures: v)),
             const Divider(),
-            flag('إطار حول الصفحة', sheet.pageFrame, (v) => sheet.copyWith(pageFrame: v)),
-            flag('علامة مائية باسم المدرس (PDF والطباعة)', sheet.watermark, (v) => sheet.copyWith(watermark: v)),
+            flag('Page Border', sheet.pageFrame, (v) => sheet.copyWith(pageFrame: v)),
+            flag('Teacher-name watermark (PDF and print)', sheet.watermark, (v) => sheet.copyWith(watermark: v)),
             TextButton.icon(
               onPressed: () => update(const PlanSheetSettings()),
               icon: const Icon(Icons.restart_alt),
-              label: const Text('استعادة الإعدادات الافتراضية'),
+              label: const Text('Restore Default Settings'),
             ),
           ],
         ),
@@ -296,30 +331,30 @@ class _DailyTabState extends State<_DailyTab> {
               ),
               const SizedBox(height: AppSpacing.md),
               if (plans.isEmpty)
-                const EmptyState(icon: Icons.event_note, title: 'لا توجد خطط', message: 'لا توجد خطط لهذه الوحدة.')
+                const EmptyState(icon: Icons.event_note, title: 'No Plans', message: 'There are no plans for this unit.')
               else ...<Widget>[
                 Row(
                   children: <Widget>[
                     Expanded(
-                      child: Text('${plans.length} خطة يومية للوحدة $_unit', style: theme.textTheme.titleSmall),
+                      child: Text('${plans.length} daily plans for Unit $_unit', style: theme.textTheme.titleSmall),
                     ),
                     IconButton(
-                      tooltip: 'معاينة A4 وطباعة خطط الوحدة',
+                      tooltip: 'Preview and print unit plans (A4)',
                       icon: const Icon(Icons.print_outlined),
                       onPressed: () => PlanPreviewScreen.open(
                         context,
-                        'خطط الوحدة $_unit',
+                        'Unit $_unit Plans',
                         () => PlanPdf.daily(plans, app.planState.header, sheet: app.planState.sheet),
                         'daily_plans_unit_$_unit',
                       ),
                     ),
                     PopupMenuButton<ExportFormat>(
-                      tooltip: 'تصدير خطط الوحدة',
+                      tooltip: 'Export Unit Plans',
                       icon: const Icon(Icons.ios_share),
                       onSelected: (f) => _exportDaily(context, plans, 'daily_plans_unit_$_unit', f),
                       itemBuilder: (context) => const <PopupMenuEntry<ExportFormat>>[
-                        PopupMenuItem<ExportFormat>(value: ExportFormat.docx, child: Text('خطط الوحدة — Word')),
-                        PopupMenuItem<ExportFormat>(value: ExportFormat.pdf, child: Text('خطط الوحدة — PDF')),
+                        PopupMenuItem<ExportFormat>(value: ExportFormat.docx, child: Text('Unit Plans — Word')),
+                        PopupMenuItem<ExportFormat>(value: ExportFormat.pdf, child: Text('Unit Plans — PDF')),
                       ],
                     ),
                   ],
@@ -329,11 +364,11 @@ class _DailyTabState extends State<_DailyTab> {
                     margin: const EdgeInsets.only(bottom: 6),
                     child: ListTile(
                       leading: Icon(app.isPlanEdited(lesson.id) ? Icons.edit_note : Icons.event_note_outlined),
-                      title: EnglishText(lesson.displayTitle, textAlign: TextAlign.right, maxLines: 2,
+                      title: EnglishText(lesson.displayTitle, textAlign: TextAlign.left, maxLines: 2,
                           style: theme.textTheme.titleSmall),
                       subtitle: Text(
-                        '${lesson.pagesLabel}${app.isPlanEdited(lesson.id) ? ' • معدّلة' : ''}',
-                        textDirection: TextDirection.rtl,
+                        '${lesson.pagesLabel}${app.isPlanEdited(lesson.id) ? ' • Edited' : ''}',
+                        textDirection: TextDirection.ltr,
                       ),
                       trailing: const Icon(Icons.chevron_left),
                       onTap: () => DailyPlanScreen.open(context, lesson.id),
@@ -370,7 +405,13 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
     final theme = Theme.of(context);
     final plan = app.lessonPlan(widget.lessonId);
     if (plan == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('لا توجد خطة لهذا الدرس')));
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: Scaffold(
+          appBar: AppBar(),
+          body: const Center(child: Text('No plan is available for this lesson.')),
+        ),
+      );
     }
     String lines(List<String> v) => v.join('\n');
     List<String> split(String v) => v.split('\n').where((l) => l.trim().isNotEmpty).toList();
@@ -388,7 +429,7 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
         );
 
     Widget listOrField(String title, List<String> value, LessonPlan Function(List<String>) apply,
-        {bool english = false}) {
+        {bool english = true}) {
       if (_editing) {
         return section(
           title,
@@ -407,7 +448,7 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             for (final v in value)
-              english ? EnglishText(v) : Text('• $v', style: theme.textTheme.bodyMedium),
+              EnglishText('• $v', style: theme.textTheme.bodyMedium),
           ],
         ),
       );
@@ -417,19 +458,21 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
       if (_editing) {
         return section(
           title,
-          SyncedTextField(value: value, maxLines: 6, english: false, onChanged: (v) => app.savePlan(apply(v))),
+          SyncedTextField(value: value, maxLines: 6, english: true, onChanged: (v) => app.savePlan(apply(v))),
         );
       }
       if (value.trim().isEmpty) return const SizedBox.shrink();
-      return section(title, Text(value, style: theme.textTheme.bodyMedium));
+      return section(title, EnglishText(value, style: theme.textTheme.bodyMedium));
     }
 
-    return Scaffold(
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
       appBar: AppBar(
-        title: const Text('الخطة اليومية'),
+        title: const Text('Daily Plan'),
         actions: <Widget>[
           IconButton(
-            tooltip: _editing ? 'إنهاء التعديل' : 'تعديل الخطة',
+            tooltip: _editing ? 'Finish Editing' : 'Edit Plan',
             icon: Icon(_editing ? Icons.check : Icons.edit_outlined),
             onPressed: () => setState(() => _editing = !_editing),
           ),
@@ -437,13 +480,7 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
             onSelected: (v) {
               switch (v) {
                 case 'preview':
-                  PlanPreviewScreen.open(
-                    context,
-                    'معاينة الخطة اليومية',
-                    () => PlanPdf.daily(<LessonPlan>[app.lessonPlan(widget.lessonId) ?? plan],
-                        app.planState.header, sheet: app.planState.sheet),
-                    'daily_plan_${plan.lessonId}',
-                  );
+                  _previewCurrentPlan(context, app, plan);
                 case 'docx':
                   _exportDaily(context, <LessonPlan>[plan], 'daily_plan_${plan.lessonId}', ExportFormat.docx);
                 case 'pdf':
@@ -453,14 +490,19 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
               }
             },
             itemBuilder: (context) => <PopupMenuEntry<String>>[
-              const PopupMenuItem<String>(value: 'preview', child: Text('معاينة A4 / طباعة')),
-              const PopupMenuItem<String>(value: 'docx', child: Text('تصدير Word')),
-              const PopupMenuItem<String>(value: 'pdf', child: Text('تصدير PDF')),
+              const PopupMenuItem<String>(value: 'preview', child: Text('Preview A4 / Print')),
+              const PopupMenuItem<String>(value: 'docx', child: Text('Export Word')),
+              const PopupMenuItem<String>(value: 'pdf', child: Text('Export PDF')),
               if (app.isPlanEdited(plan.lessonId))
-                const PopupMenuItem<String>(value: 'reset', child: Text('استعادة الخطة الأصلية')),
+                const PopupMenuItem<String>(value: 'reset', child: Text('Restore Original Plan')),
             ],
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _previewCurrentPlan(context, app, plan),
+        icon: const Icon(Icons.visibility_outlined),
+        label: const Text('Preview A4'),
       ),
       body: ListView(
         padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xxl),
@@ -471,15 +513,15 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 EnglishText(plan.title, style: theme.textTheme.headlineMedium),
-                Text('الوحدة ${plan.unit}${plan.pages.isEmpty ? '' : ' • ${plan.pages}'} • ${plan.totalMinutes} دقيقة',
-                    style: theme.textTheme.bodySmall),
+                Text('Unit ${plan.unit}${plan.pages.isEmpty ? '' : ' • ${plan.pages}'} • ${plan.totalMinutes} minutes',
+                    style: theme.textTheme.bodySmall, textDirection: TextDirection.ltr),
                 const SizedBox(height: AppSpacing.lg),
-                listOrField('الأهداف السلوكية', plan.objectives, (v) => plan.copyWith(objectives: v)),
-                listOrField('المفردات', plan.vocabulary, (v) => plan.copyWith(vocabulary: v), english: true),
-                listOrField('التراكيب اللغوية', plan.structures, (v) => plan.copyWith(structures: v), english: true),
-                listOrField('الوسائل التعليمية', plan.aids, (v) => plan.copyWith(aids: v)),
+                listOrField('Learning Objectives', plan.objectives, (v) => plan.copyWith(objectives: v)),
+                listOrField('Vocabulary', plan.vocabulary, (v) => plan.copyWith(vocabulary: v), english: true),
+                listOrField('Target Language', plan.structures, (v) => plan.copyWith(structures: v), english: true),
+                listOrField('Teaching Aids', plan.aids, (v) => plan.copyWith(aids: v)),
                 section(
-                  'خطوات سير الدرس',
+                  'Lesson Procedure',
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
@@ -496,8 +538,8 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
                                           Expanded(
                                             child: SyncedTextField(
                                               value: plan.steps[i].title,
-                                              label: 'الخطوة',
-                                              english: false,
+                                              label: 'Stage',
+                                              english: true,
                                               onChanged: (v) => app.savePlan(plan.copyWith(
                                                   steps: _replace(plan.steps, i, plan.steps[i].copyWith(title: v)))),
                                             ),
@@ -507,7 +549,7 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
                                             width: 80,
                                             child: SyncedTextField(
                                               value: '${plan.steps[i].minutes}',
-                                              label: 'دقائق',
+                                              label: 'Minutes',
                                               keyboardType: TextInputType.number,
                                               onChanged: (v) {
                                                 final n = int.tryParse(v.trim());
@@ -523,8 +565,8 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
                                       const SizedBox(height: 6),
                                       SyncedTextField(
                                         value: plan.steps[i].text,
-                                        label: 'الإجراءات',
-                                        english: false,
+                                        label: 'Teaching Procedures',
+                                        english: true,
                                         maxLines: 8,
                                         onChanged: (v) => app.savePlan(plan.copyWith(
                                             steps: _replace(plan.steps, i, plan.steps[i].copyWith(text: v)))),
@@ -536,15 +578,15 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
                                     children: <Widget>[
                                       Row(
                                         children: <Widget>[
-                                          Expanded(child: Text(plan.steps[i].title, style: theme.textTheme.titleSmall)),
+                                          Expanded(child: EnglishText(plan.steps[i].title, style: theme.textTheme.titleSmall)),
                                           if (plan.steps[i].minutes > 0)
                                             Chip(
                                               visualDensity: VisualDensity.compact,
-                                              label: Text('${plan.steps[i].minutes} د'),
+                                              label: Text('${plan.steps[i].minutes} min'),
                                             ),
                                         ],
                                       ),
-                                      Text(plan.steps[i].text, style: theme.textTheme.bodyMedium),
+                                      EnglishText(plan.steps[i].text, style: theme.textTheme.bodyMedium),
                                     ],
                                   ),
                           ),
@@ -552,13 +594,14 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
                     ],
                   ),
                 ),
-                textOrField('التقويم', plan.assessment, (v) => plan.copyWith(assessment: v)),
-                textOrField('الواجب البيتي', plan.homework, (v) => plan.copyWith(homework: v)),
-                textOrField('ملاحظات', plan.notes, (v) => plan.copyWith(notes: v)),
+                textOrField('Assessment', plan.assessment, (v) => plan.copyWith(assessment: v)),
+                textOrField('Homework', plan.homework, (v) => plan.copyWith(homework: v)),
+                textOrField('Notes', plan.notes, (v) => plan.copyWith(notes: v)),
               ],
             ),
           ),
         ],
+      ),
       ),
     );
   }
@@ -576,17 +619,26 @@ class _AnnualTab extends StatelessWidget {
     final theme = Theme.of(context);
     final months = app.plans.annual;
     if (months.isEmpty) {
-      return const EmptyState(icon: Icons.calendar_month, title: 'لا توجد خطة سنوية', message: '');
+      return const EmptyState(icon: Icons.calendar_month, title: 'No Annual Plan', message: '');
     }
-    Future<void> export(ExportFormat format) => runWithProgress(context, () async {
-          final header = app.planState.header;
-          final sheet = app.planState.sheet;
-          final bytes = format == ExportFormat.docx
-              ? await PlanDocxBuilder.annual(months, header, app.plans.annualNotes, sheet: sheet)
-              : await PlanPdf.annual(months, header, app.plans.annualNotes, sheet: sheet);
-          final outcome = await FileExporter.save(bytes, baseName: 'annual_plan_english_1st_int', format: format);
-          return outcome.message;
-        });
+    Future<void> export(ExportFormat format) => runWithProgress(
+          context,
+          () async {
+            final header = app.planState.header;
+            final sheet = app.planState.sheet;
+            final bytes = format == ExportFormat.docx
+                ? await PlanDocxBuilder.annual(months, header, app.plans.annualNotes, sheet: sheet)
+                : await PlanPdf.annual(months, header, app.plans.annualNotes, sheet: sheet);
+            final outcome = await FileExporter.save(
+              bytes,
+              baseName: 'annual_plan_english_1st_int',
+              format: format,
+            );
+            return _planExportMessage(outcome);
+          },
+          preparingMessage: 'Preparing the annual plan…',
+          errorMessage: (error) => 'Could not export the annual plan: $error',
+        );
     return ListView(
       padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xxl),
       children: <Widget>[
@@ -601,29 +653,29 @@ class _AnnualTab extends StatelessWidget {
                   FilledButton.icon(
                     onPressed: () => PlanPreviewScreen.open(
                       context,
-                      'معاينة الخطة السنوية',
+                      'Annual Plan Preview',
                       () => PlanPdf.annual(months, app.planState.header, app.plans.annualNotes,
                           sheet: app.planState.sheet),
                       'annual_plan_english_1st_int',
                     ),
                     icon: const Icon(Icons.print_outlined),
-                    label: const Text('معاينة A4 / طباعة'),
+                    label: const Text('Preview A4 / Print'),
                   ),
                   FilledButton.tonalIcon(
                     onPressed: () => export(ExportFormat.docx),
                     icon: const Icon(Icons.description_outlined),
-                    label: const Text('تصدير Word'),
+                    label: const Text('Export Word'),
                   ),
                   FilledButton.tonalIcon(
                     onPressed: () => export(ExportFormat.pdf),
                     icon: const Icon(Icons.picture_as_pdf_outlined),
-                    label: const Text('تصدير PDF'),
+                    label: const Text('Export PDF'),
                   ),
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
               for (final term in const <int>[1, 2]) ...<Widget>[
-                SectionHeader(title: term == 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني'),
+                SectionHeader(title: term == 1 ? 'Term 1' : 'Term 2'),
                 for (final m in months.where((m) => m.term == term))
                   Card(
                     margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -642,7 +694,7 @@ class _AnnualTab extends StatelessWidget {
                                 children: <Widget>[
                                   SizedBox(
                                     width: 78,
-                                    child: Text('الأسبوع ${w + 1}', style: theme.textTheme.labelMedium),
+                                    child: Text('Week ${w + 1}', style: theme.textTheme.labelMedium),
                                   ),
                                   Expanded(child: Text(m.weeks[w], style: theme.textTheme.bodyMedium)),
                                 ],

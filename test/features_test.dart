@@ -194,6 +194,24 @@ void main() {
   });
 
   group('plans', () {
+    test('legacy Arabic plan edits fall back to the English guide-aligned copy', () {
+      final app = newApp();
+      final original = plans.daily.first;
+      final legacy = original.copyWith(
+        objectives: const <String>['أن يطبق الطالب أهداف الدرس.'],
+        steps: <PlanStep>[
+          original.steps.first.copyWith(title: 'التمهيد', text: 'تحية الطلاب وشرح موضوع الدرس.'),
+        ],
+      );
+      app.savePlan(legacy);
+      final visible = app.lessonPlan(original.lessonId)!;
+      expect(visible.objectives, original.objectives);
+      expect(visible.steps.first.title, original.steps.first.title);
+      expect(visible.steps.first.text, original.steps.first.text);
+      expect(visible.steps, hasLength(original.steps.length));
+      expect(app.isPlanEdited(original.lessonId), isTrue);
+    });
+
     test('sheet settings round-trip and hide sections in Word', () async {
       const sheet = PlanSheetSettings(fontSizePt: 12, showHomework: false, showSignatures: false, pageFrame: true);
       final back = PlanSheetSettings.fromJson(jsonDecode(jsonEncode(sheet.toJson())) as Map<String, dynamic>);
@@ -205,14 +223,14 @@ void main() {
 
       final daily = plans.daily.take(2).toList();
       final full = _documentXml(await PlanDocxBuilder.daily(daily, const PlanHeader()));
-      expect(full, contains('الواجب البيتي'));
-      expect(full, contains('توقيع المدرس'));
+      expect(full, contains('Homework'));
+      expect(full, contains('Teacher’s Signature'));
       final bytes = await PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
       final trimmed = _documentXml(bytes);
       // The homework row is gone (the word can still appear inside the steps).
-      int count(String xml, String word) => word.allMatches(xml).length;
-      expect(count(trimmed, 'الواجب البيتي'), count(full, 'الواجب البيتي') - daily.length);
-      expect(trimmed, isNot(contains('توقيع المدرس')));
+      int count(String xml, String word) => RegExp(RegExp.escape(word)).allMatches(xml).length;
+      expect(count(trimmed, 'Homework'), count(full, 'Homework') - daily.length);
+      expect(trimmed, isNot(contains('Teacher’s Signature')));
       expect(trimmed, contains('w:pgBorders'));
       expect(trimmed, contains('w:sz w:val="24"'));
       File('build/samples/daily_plans_sheet.docx').writeAsBytesSync(bytes);
@@ -235,18 +253,23 @@ void main() {
       expect(restored.sheet.watermark, isTrue);
     });
 
-    test('plan Word export marks every run, paragraph and table as right-to-left', () async {
+    test('plan Word export is English and uses left-to-right layout', () async {
       final daily = plans.daily.take(1).toList();
       final xml = _documentXml(await PlanDocxBuilder.daily(daily, const PlanHeader()));
-      // Table direction visual flag so columns open right-to-left in Word.
-      expect(xml, contains('<w:bidiVisual/>'));
-      // Every paragraph starts on the right.
-      expect(xml, contains('<w:bidi/>'));
-      // Runs carry the RTL mark and an Arabic bidi language.
-      expect(xml, contains('<w:rtl/>'));
-      expect(xml, contains('<w:lang w:bidi="ar-IQ"/>'));
-      // Section-level bidi for the page body.
-      expect(xml, contains('<w:bidi/></w:sectPr>'));
+      expect(xml, contains('DAILY TEACHING PLAN'));
+      expect(xml, contains('Learning Objectives'));
+      expect(xml, contains('w:ascii="Arimo"'));
+      expect(xml, contains('<w:lang w:val="en-US"/>'));
+      expect(xml, isNot(contains('<w:bidi/>')));
+      expect(xml, isNot(contains('<w:rtl/>')));
+    });
+
+    test('annual Word export is portrait and divides the year across two pages', () async {
+      final xml = _documentXml(await PlanDocxBuilder.annual(plans.annual, const PlanHeader(), plans.annualNotes));
+      expect(xml, contains('ANNUAL TEACHING PLAN'));
+      expect(xml, contains('OCTOBER'));
+      expect(RegExp('w:type="page"').allMatches(xml), hasLength(1));
+      expect(xml, contains('w:w="11906" w:h="16838"'));
     });
   });
 

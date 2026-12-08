@@ -6,17 +6,22 @@ void showSnack(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-Future<void> runWithProgress(BuildContext context, Future<String?> Function() task) async {
+Future<void> runWithProgress(
+  BuildContext context,
+  Future<String?> Function() task, {
+  String preparingMessage = 'جارٍ التجهيز…',
+  String Function(Object error)? errorMessage,
+}) async {
   final messenger = ScaffoldMessenger.of(context);
-  messenger.showSnackBar(const SnackBar(
-    content: Text('جارٍ التجهيز…'),
-    duration: Duration(seconds: 20),
+  messenger.showSnackBar(SnackBar(
+    content: Text(preparingMessage),
+    duration: const Duration(seconds: 20),
   ));
   String? message;
   try {
     message = await task();
   } catch (error) {
-    message = 'تعذّر إكمال العملية: $error';
+    message = errorMessage?.call(error) ?? 'تعذّر إكمال العملية: $error';
   }
   messenger.hideCurrentSnackBar();
   if (message != null && message.isNotEmpty) {

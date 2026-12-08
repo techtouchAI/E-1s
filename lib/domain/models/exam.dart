@@ -55,7 +55,7 @@ enum ItemStyle {
 /// Fonts offered for the printed paper; the Word file names the font and the
 /// in-app preview uses the bundled metric-compatible face.
 enum ExamFont {
-  timesNewRoman('Times New Roman', 'Tinos', 'Times New Roman (الرسمي)'),
+  timesNewRoman('Times New Roman', 'Tinos', 'Times'),
   arial('Arial', 'Arimo', 'Arial');
 
   const ExamFont(this.wordName, this.previewFamily, this.label);

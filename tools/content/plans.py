@@ -1,151 +1,154 @@
-"""Generates the Arabic daily plans (one per lesson) and the annual plan.
+"""Generate English-only daily and annual teaching plans.
 
-Daily plans follow the lesson procedure of the Teacher's Guide (introduce
-the topic → present → practise → Activity Book → transfer / round off) and
-use the lesson's own pages, tracks, language and vocabulary. A lesson can
-override any field with ``L(..., plan={...})``.
+Daily procedures follow the Teacher's Guide sequence: introduce the topic,
+present language in context, practise, use the Activity Book, then transfer
+learning and assess it. Plan content is generated from the lesson's actual
+pages, audio tracks, language, vocabulary and activity references.
 """
 
-AIDS_BASE = ['كتاب الطالب', 'كتاب النشاط', 'السبورة والأقلام الملونة']
-
-SECTION_AR = {
-    'dialogue': 'الحوار',
-    'reading': 'النص',
-    'grammar': 'القاعدة',
-    'vocabulary': 'المفردات',
-    'exercise': 'التمرين',
-    'listening': 'الاستماع',
-    'pronunciation': 'اللفظ',
-    'writing': 'الكتابة',
-    'tip': 'الملاحظة',
-    'text': 'النشاط',
-}
+AIDS_BASE = ["Student's Book", "Activity Book", "board and coloured markers"]
 
 
 def _intro(lesson, previous):
-    prev = f'مراجعة سريعة لدرس «{previous}» بأسئلة شفوية، ثم ' if previous else ''
-    return (f'تحية الطلاب وتهيئة الصف. {prev}عرض صور الصفحة {lesson["sb"]} من كتاب الطالب '
-            'وطرح أسئلة بسيطة عنها لإثارة اهتمام الطلاب بموضوع الدرس.')
+    previous_prompt = f"Briefly review {previous!r}, then " if previous else ""
+    return (f"Greet the class and prepare learners for the lesson. {previous_prompt}"
+            f"Use the illustrations and prompts on Student's Book page {lesson['sb']} "
+            "to elicit what students already know and introduce the topic.")
 
 
 def _presentation(lesson):
-    kinds = [s['kind'] for s in lesson['sections']]
-    parts = []
+    kinds = {section['kind'] for section in lesson['sections']}
     tracks = lesson['tracks']
-    track_text = f' (المسار الصوتي {"، ".join(str(t) for t in tracks)})' if tracks else ''
+    audio = f"track{'s' if len(tracks) != 1 else ''} {', '.join(map(str, tracks))}"
+    parts = []
     if lesson['kind'] == 'story':
-        parts.append(f'يستمع الطلاب إلى القصة{track_text} مع متابعة الكتاب، ثم قراءة صامتة لمعرفة الفكرة العامة، '
-                     'ثم قراءة جهرية من المدرس وبعض الطلاب مع شرح المفردات الجديدة بالصور والأمثلة.')
+        parts.append(f"Students listen to the story ({audio}) while following the book, identify its main idea, then read it aloud and clarify new words from context.")
     elif lesson['kind'] == 'project':
-        parts.append('يشرح المدرس فكرة المشروع ويعرض نموذجاً منه، ويوضّح الأدوات المطلوبة وخطوات العمل، '
-                     'ثم يوزّع الطلاب على مجموعات صغيرة.')
+        parts.append("Explain the project outcome, show a simple model, clarify the materials and stages, and organise students into small groups.")
     elif lesson['kind'] == 'roundUp':
-        parts.append('مراجعة منظّمة للغة الوحدة: يكتب المدرس على السبورة أمثلة كل وظيفة لغوية في صفحة Round up '
-                     'ويطلب من الطلاب تكوين جمل مشابهة شفوياً.')
+        parts.append("Review the unit's key language and functions. Elicit examples, model accurate forms on the board and invite students to make similar sentences.")
     else:
         if 'dialogue' in kinds:
-            parts.append(f'يستمع الطلاب إلى الحوار{track_text} مع متابعة الكتاب، ثم يقرؤه المدرس ويؤدّيه الطلاب في أزواج.')
+            parts.append((f"Students listen to the dialogue ({audio}) while following the book; model it, check meaning, and have pairs practise the roles.") if tracks else
+                         "Model the dialogue, check meaning and have pairs practise the roles.")
         elif 'reading' in kinds:
-            parts.append(f'قراءة صامتة للنص{track_text} للإجابة عن سؤال عام، ثم قراءة جهرية وشرح المفردات الجديدة.')
+            parts.append((f"Students listen to or read the text ({audio}) for its main idea, then read selected parts aloud and work out new words from context.") if tracks else
+                         "Students read the text for its main idea, then read selected parts aloud and work out new words from context.")
         elif tracks:
-            parts.append(f'يستمع الطلاب{track_text} ويرددون الكلمات والجمل الجديدة بعد المدرس.')
-        if 'grammar' in kinds or lesson['language']:
-            parts.append('يكتب المدرس أمثلة اللغة المستهدفة على السبورة ويستنتج القاعدة بمشاركة الطلاب '
-                         'مع توضيح المعنى بالعربية عند الحاجة.')
+            parts.append(f"Play {audio}. Students listen for key information, repeat useful language and compare answers.")
+        if lesson['language']:
+            parts.append("Elicit the target form from the examples, clarify meaning and pronunciation, and record the model language on the board.")
     if lesson['vocabulary']:
-        parts.append('المفردات الجديدة: ' + ' – '.join(lesson['vocabulary']) + '.')
-    return ' '.join(parts)
+        parts.append("Teach and check key vocabulary in context: " + " – ".join(lesson['vocabulary']) + ".")
+    return " ".join(parts)
 
 
 def _practice(lesson):
-    titles = []
-    for s in lesson['sections']:
-        if s['kind'] in ('exercise', 'writing', 'pronunciation') and s['ref'].startswith('SB'):
-            titles.append(f'{s["ref"]}: {s["title"]}')
+    refs = [f"{s['ref']}: {s['title']}" for s in lesson['sections']
+            if s['kind'] in ('exercise', 'writing', 'pronunciation') and s['ref'].startswith('SB')]
     if lesson['kind'] == 'project':
-        return 'تعمل المجموعات على إعداد الملصق باتباع خطوات الكتاب، والمدرس يتجوّل للتوجيه والمساعدة في اللغة.'
-    if not titles:
-        return ('تدريب الطلاب على اللغة الجديدة بأسئلة وأجوبة في أزواج ومجموعات، '
-                'مع متابعة المدرس وتصحيح الأخطاء.')
-    return 'تنفيذ تمارين كتاب الطالب بشكل فردي ثم ثنائي مع التصحيح الجماعي: ' + ' • '.join(titles)
+        return "Groups plan and produce their project using the book stages. Monitor collaboration and support accurate English without taking over the task."
+    if refs:
+        return "Students complete the relevant Student's Book tasks individually, then compare and check answers in pairs: " + "; ".join(refs)
+    return "Use guided question-and-answer, pair work and short individual tasks to practise the new language. Monitor learning and give focused feedback."
 
 
 def _activity_book(lesson):
     if not lesson['ab']:
         return ''
-    return (f'حل تمارين كتاب النشاط ص {lesson["ab"]} (أو جزء منها) داخل الصف، '
-            'ومتابعة الإجابات على السبورة، وتأجيل ما تبقّى إلى الواجب البيتي.')
+    return (f"Students complete suitable tasks on Activity Book pages {lesson['ab']} independently or in pairs. Check answers together and assign unfinished work for homework.")
 
 
 def _transfer(lesson):
     if lesson['kind'] == 'story':
-        return 'مناقشة أحداث القصة وشخصياتها والدرس المستفاد منها، وطرح أسئلة True/False وأسئلة Wh عنها.'
+        return "Students retell the main events, describe the characters and support their answers with evidence from the story. End with a brief comprehension check."
     if lesson['kind'] == 'project':
-        return 'تعرض كل مجموعة ملصقها أمام الصف وتتحدث عنه بجمل قصيرة، ويعلَّق أفضل عمل في الصف.'
-    return 'ربط الدرس بحياة الطلاب: يتحدث كل طالب عن نفسه بجملة أو جملتين مستخدماً لغة الدرس، ثم تلخيص ما تعلّموه.'
+        return "Groups present their work in short, clear English. Peers ask questions and give constructive feedback; display completed work where appropriate."
+    if lesson['kind'] == 'roundUp':
+        return "Students complete a short mixed review task and explain one answer. Use the results to identify language that needs further practice."
+    return "Students use the target language in a personal or real-life example, then share it with a partner. Review the lesson's success criteria and check understanding."
+
+
+def _objectives(lesson):
+    outcomes = []
+    if lesson['language']:
+        sample = lesson['language'].replace('\n', ' ').strip()
+        if len(sample) > 105:
+            sample = sample[:102].rsplit(' ', 1)[0] + '…'
+        outcomes.append(f"Use the target language accurately in context, for example: {sample}")
+    else:
+        outcomes.append("Identify and use the lesson's key language and functions in context.")
+    if lesson['vocabulary']:
+        outcomes.append("Understand and use key lesson vocabulary in spoken and written activities.")
+    if lesson['kind'] == 'story':
+        outcomes.append("Identify the main idea, sequence key events and answer comprehension questions using evidence from the text.")
+    elif lesson['kind'] == 'project':
+        outcomes.append("Collaborate to plan, create and present a project using clear English.")
+    elif lesson['kind'] == 'roundUp':
+        outcomes.append("Review and apply the unit's language skills in integrated tasks.")
+    elif 'writing' in {s['kind'] for s in lesson['sections']}:
+        outcomes.append("Complete a short written task, then check spelling, punctuation and language accuracy.")
+    else:
+        outcomes.append("Listen, speak, read or write to complete the lesson tasks and communicate meaning.")
+    return outcomes
 
 
 def daily_plan(unit, lesson, lesson_id, previous_title):
     aids = list(AIDS_BASE)
     if lesson['tracks']:
-        aids.append('جهاز التسجيل / المسارات الصوتية ' + '، '.join(str(t) for t in lesson['tracks']))
-    aids.append('بطاقات المفردات والصور')
+        aids.append("audio tracks " + ", ".join(map(str, lesson['tracks'])))
+    aids.append("pictures and vocabulary cards")
     if lesson['kind'] == 'project':
-        aids += ['ورق مقوّى، مجلات وصور، مقص، صمغ، أقلام ملونة']
+        aids += ["card, magazines or printed pictures, scissors, glue and coloured pens"]
     steps = [
-        {'title': 'التمهيد', 'minutes': 5, 'text': _intro(lesson, previous_title)},
-        {'title': 'العرض', 'minutes': 15, 'text': _presentation(lesson)},
-        {'title': 'التدريب', 'minutes': 12, 'text': _practice(lesson)},
+        {'title': 'Warm-up and Introduction', 'minutes': 5, 'text': _intro(lesson, previous_title)},
+        {'title': 'Presentation', 'minutes': 15, 'text': _presentation(lesson)},
+        {'title': 'Guided Practice', 'minutes': 12, 'text': _practice(lesson)},
     ]
-    ab = _activity_book(lesson)
-    if ab:
-        steps.append({'title': 'كتاب النشاط', 'minutes': 8, 'text': ab})
-    steps.append({'title': 'النشاط الختامي', 'minutes': 5 if ab else 13, 'text': _transfer(lesson)})
+    activity_book = _activity_book(lesson)
+    if activity_book:
+        steps.append({'title': 'Activity Book', 'minutes': 8, 'text': activity_book})
+    steps.append({'title': 'Transfer and Closure', 'minutes': 5 if activity_book else 13, 'text': _transfer(lesson)})
     structures = []
     if lesson['language']:
-        structures = [s.strip() for s in lesson['language'].replace('? ', '?|').replace('. ', '.|').split('|') if s.strip()]
+        structures = [part.strip() for part in lesson['language'].replace('? ', '?|').replace('. ', '.|').split('|') if part.strip()]
     title = {
-        'lesson': f'Unit {unit["number"]} – Lesson {lesson["number"]}: {lesson["title"]}',
-        'roundUp': f'Unit {unit["number"]} – Round up',
-        'story': f'Unit {unit["number"]} – Story time: {lesson["title"]}',
-        'project': f'Unit {unit["number"]} – Project {lesson["number"]}: {lesson["title"]}',
-        'extra': f'Unit {unit["number"]} – {lesson["title"]}',
+        'lesson': f"Unit {unit['number']} – Lesson {lesson['number']}: {lesson['title']}",
+        'roundUp': f"Unit {unit['number']} – Round up",
+        'story': f"Unit {unit['number']} – Story time: {lesson['title']}",
+        'project': f"Unit {unit['number']} – Project {lesson['number']}: {lesson['title']}",
+        'extra': f"Unit {unit['number']} – {lesson['title']}",
     }[lesson['kind']]
-    pages = ' / '.join(p for p in (f'SB {lesson["sb"]}' if lesson['sb'] else '',
-                                    f'AB {lesson["ab"]}' if lesson['ab'] else '') if p)
-    objectives = lesson['objectives'] or ['أن يتعرف الطالب على لغة الدرس ويستخدمها في مواقف تواصلية.']
+    pages = ' / '.join(page for page in (f"SB {lesson['sb']}" if lesson['sb'] else '',
+                                         f"AB {lesson['ab']}" if lesson['ab'] else '') if page)
     plan = {
         'lessonId': lesson_id,
         'unit': unit['number'],
         'title': title,
         'pages': pages,
-        'objectives': objectives,
+        'objectives': _objectives(lesson),
         'vocabulary': lesson['vocabulary'],
         'structures': structures,
         'aids': aids,
         'steps': steps,
-        'assessment': 'أسئلة شفوية سريعة عن محتوى الدرس، وملاحظة أداء الطلاب في العمل الثنائي، '
-                      'وتصحيح إجاباتهم في التمارين.',
-        'homework': (f'إكمال تمارين كتاب النشاط ص {lesson["ab"]} ' if lesson['ab'] else '')
-                    + ('وكتابة خمس جمل عن نفسك باستخدام لغة الدرس.' if lesson['kind'] == 'lesson'
-                       else 'ومراجعة مفردات الدرس.'),
+        'assessment': "Use focused oral questions, pair-work observation and the lesson tasks to check understanding, pronunciation and accurate use of the target language. Give immediate, supportive feedback.",
+        'homework': (f"Complete the assigned Activity Book work on pages {lesson['ab']}. " if lesson['ab'] else '')
+                    + ("Write a short paragraph using the lesson language." if lesson['kind'] == 'lesson'
+                       else "Review the key vocabulary and prepare to use it in the next lesson."),
         'notes': '',
     }
     plan.update(lesson.get('plan') or {})
     return plan
 
 
-MONTHS_T1 = ['تشرين الأول', 'تشرين الثاني', 'كانون الأول', 'كانون الثاني']
-MONTHS_T2 = ['شباط', 'آذار', 'نيسان', 'أيار']
+MONTHS_T1 = ['October', 'November', 'December', 'January']
+MONTHS_T2 = ['February', 'March', 'April', 'May']
 
 
 def _distribute(entries, weeks):
-    """Splits ``entries`` into ``weeks`` consecutive groups (as even as possible)."""
-    out = []
-    total = len(entries)
-    start = 0
-    for w in range(weeks):
-        end = round(total * (w + 1) / weeks)
+    out, total, start = [], len(entries), 0
+    for week in range(weeks):
+        end = round(total * (week + 1) / weeks)
         out.append(entries[start:end])
         start = end
     return out
@@ -153,43 +156,39 @@ def _distribute(entries, weeks):
 
 def _label(unit, lesson):
     if lesson['kind'] == 'lesson':
-        return f'L{lesson["number"]} {lesson["title"]}'
+        return f"L{lesson['number']} {lesson['title']}"
     if lesson['kind'] == 'roundUp':
         return 'Round up'
     if lesson['kind'] == 'story':
-        return f'Story: {lesson["title"]}'
+        return f"Story: {lesson['title']}"
     if lesson['kind'] == 'project':
-        return f'Project {lesson["number"]}'
+        return f"Project {lesson['number']}"
     return lesson['title']
 
 
 def annual(units):
     rows = []
     for term, months in ((1, MONTHS_T1), (2, MONTHS_T2)):
-        term_units = [u for n, u in sorted(units.items()) if u['term'] == term]
+        term_units = [unit for _, unit in sorted(units.items()) if unit['term'] == term]
         entries = []
-        for u in term_units:
-            labels = [_label(u, l) for l in u['lessons']]
+        for unit in term_units:
+            labels = [_label(unit, lesson) for lesson in unit['lessons']]
             if labels:
-                labels[0] = f'U{u["number"]}: {labels[0]}'
+                labels[0] = f"Unit {unit['number']}: {labels[0]}"
             entries += labels
         if term == 1:
-            teaching_weeks = 14  # wk 1 = orientation; last wk = mid-year exams
-            groups = _distribute(entries, teaching_weeks)
-            weeks = ['تهيئة الطلاب ومراجعة ما سبق وتوزيع الكتب'] + ['، '.join(g) for g in groups] + ['مراجعة عامة وامتحانات نصف السنة']
+            weeks = ['Orientation, course routines and distribution of books'] + _distribute(entries, 14) + ['General revision and mid-year examinations']
         else:
-            teaching_weeks = 13  # wk 1 = mid-year holiday; last 2 wks = revision & final exams
-            groups = _distribute(entries, teaching_weeks)
-            weeks = ['عطلة نصف السنة'] + ['، '.join(g) for g in groups] + ['مراجعة عامة', 'الامتحانات النهائية']
-        for i, month in enumerate(months):
-            rows.append({'month': month, 'term': term, 'weeks': weeks[i * 4:(i + 1) * 4]})
+            weeks = ['Mid-year holiday'] + _distribute(entries, 13) + ['General revision', 'Final examinations']
+        for index, month in enumerate(months):
+            rows.append({'month': month, 'term': term, 'weeks': weeks[index * 4:(index + 1) * 4]})
     return rows
 
 
 ANNUAL_NOTES = [
-    'حصص اللغة الإنكليزية للصف الأول المتوسط: خمس حصص أسبوعياً؛ يُخصَّص لكل درس حصتان تقريباً (كتاب الطالب ثم كتاب النشاط).',
-    'الفصل الأول: الوحدات 1–4 (الوحدة 4 مراجعة)، والفصل الثاني: الوحدات 5–8 (الوحدة 8 مراجعة) وفق دليل المدرس.',
-    'يمكن للمدرس تعديل التوزيع بحسب التقويم المدرسي والعطل الرسمية.',
+    'The first intermediate English course is planned for five periods per week. Allow approximately two periods for each lesson: Student’s Book followed by Activity Book.',
+    'Term 1 covers Units 1–4 (Unit 4 is a review); Term 2 covers Units 5–8 (Unit 8 is a review), following the Teacher’s Guide.',
+    'Adjust the sequence to the official school calendar, public holidays and learners’ progress.',
 ]
 
 
@@ -198,9 +197,9 @@ def build(curriculum, units):
     for unit in curriculum['units']:
         previous = ''
         for lesson in unit['lessons']:
-            source = next(l for l in units[unit['number']]['lessons']
-                          if l['kind'] == lesson['kind'] and l['number'] == lesson['number']
-                          and l['title'] == lesson['title'])
+            source = next(item for item in units[unit['number']]['lessons']
+                          if item['kind'] == lesson['kind'] and item['number'] == lesson['number']
+                          and item['title'] == lesson['title'])
             daily.append(daily_plan(unit, source, lesson['id'], previous))
             previous = lesson['title']
     return {'daily': daily, 'annual': annual(units), 'annualNotes': ANNUAL_NOTES}
