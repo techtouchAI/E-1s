@@ -540,18 +540,22 @@ class PlanBook {
 
 /// Columns of the printed annual table, in the order of the Teacher's Guide.
 enum AnnualColumn {
-  index('#'),
-  unit('Unit'),
-  lesson('Lesson'),
-  focus('Topic area'),
-  language('Language focus'),
-  pages('Pages'),
-  periods('Periods'),
-  week('Week');
+  index('#', '#'),
+  unit('Unit', 'الوحدة'),
+  lesson('Lesson', 'الدرس'),
+  focus('Topic area', 'المجال'),
+  language('Language focus', 'المحتوى اللغوي'),
+  pages('Pages', 'الصفحات'),
+  periods('Periods', 'الحصص'),
+  week('Week', 'الأسبوع');
 
-  const AnnualColumn(this.label);
+  const AnnualColumn(this.label, this.arabicLabel);
 
+  /// English caption printed in the sheet's header row.
   final String label;
+
+  /// Arabic caption shown in the sheet-settings chips.
+  final String arabicLabel;
 
   /// Column id used in the saved settings.
   String get id => name;

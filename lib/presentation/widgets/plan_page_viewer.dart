@@ -165,6 +165,12 @@ class _PlanPageViewerState extends State<PlanPageViewer>
   String? _activeInsertId;
   String? _selectedInsertId;
 
+  /// Geometry being dragged right now. It is painted over the composed page
+  /// and only stored when the gesture ends, so a drag never re-lays out the
+  /// whole sheet on every frame.
+  String? _liveInsertId;
+  Rect? _liveRect;
+
   MouseCursor _cursor = SystemMouseCursors.basic;
 
   double get _scale => _view.value.scale;
@@ -319,10 +325,11 @@ class _PlanPageViewerState extends State<PlanPageViewer>
   }
 
   void _onScaleEnd(ScaleEndDetails details) {
-    if (_insertGesture != null) {
+    final insertGesture = _insertGesture;
+    if (insertGesture != null) {
       _insertGesture = null;
-      widget.onInsertDragEnd?.call();
       setState(() => _activeInsertId = null);
+      _commitLiveInsert(insertGesture.pageIndex);
       return;
     }
     final velocity = details.velocity.pixelsPerSecond;
@@ -467,7 +474,26 @@ class _PlanPageViewerState extends State<PlanPageViewer>
       next.width,
       next.height,
     );
-    widget.onInsertChanged!(gesture.id, gesture.pageIndex, next);
+    setState(() {
+      _liveInsertId = gesture.id;
+      _liveRect = next;
+    });
+  }
+
+  /// Stores the geometry the gesture produced, once, and clears the preview.
+  void _commitLiveInsert(int pageIndex) {
+    final id = _liveInsertId;
+    final rect = _liveRect;
+    if (id != null && rect != null) {
+      widget.onInsertChanged?.call(id, pageIndex, rect);
+    }
+    if (_liveInsertId != null || _liveRect != null) {
+      setState(() {
+        _liveInsertId = null;
+        _liveRect = null;
+      });
+    }
+    widget.onInsertDragEnd?.call();
   }
 
   void _selectInsert(String? id) {
@@ -497,7 +523,7 @@ class _PlanPageViewerState extends State<PlanPageViewer>
   static const double _toolbarMaxWidth = 480;
 
   /// Contextual toolbar of the selected insert, floating over the sheet.
-  Widget? _insertToolbar(ThemeData theme, Size size) {
+  Widget? _insertToolbar(ThemeData theme, Size size, _View view) {
     final id = _selectedInsertId;
     if (id == null || widget.onInsertDelete == null) return null;
     Rect? geometry;
@@ -511,8 +537,9 @@ class _PlanPageViewerState extends State<PlanPageViewer>
       }
     }
     if (geometry == null) return null;
+    if (_liveInsertId == id && _liveRect != null) geometry = _liveRect!;
     final scene = _pageRect(pageIndex).topLeft + geometry.bottomRight;
-    final screen = scene * _scale + _view.value.offset;
+    final screen = scene * view.scale + view.offset;
     final shape = _shapeOf(id);
     return Positioned(
       left: (screen.dx - 200).clamp(4.0, math.max(4.0, size.width - 404)).toDouble(),
@@ -526,7 +553,7 @@ class _PlanPageViewerState extends State<PlanPageViewer>
           child: Row(
             children: <Widget>[
               IconButton(
-                tooltip: 'Delete element',
+                tooltip: 'حذف العنصر',
                 onPressed: () {
                   widget.onInsertDelete!(id);
                   _selectInsert(null);
@@ -535,7 +562,7 @@ class _PlanPageViewerState extends State<PlanPageViewer>
               ),
               if (shape != null)
                 PopupMenuButton<SheetShape>(
-                  tooltip: 'Change shape',
+                  tooltip: 'تغيير الشكل',
                   onSelected: (next) => widget.onInsertShapeChanged?.call(id, next),
                   itemBuilder: (BuildContext context) => <PopupMenuEntry<SheetShape>>[
                     for (final option in SheetShape.values)
@@ -551,13 +578,12 @@ class _PlanPageViewerState extends State<PlanPageViewer>
                     final height = geometry!.width > 0
                         ? geometry.height * (width / geometry.width)
                         : geometry.height;
-                    widget.onInsertChanged!(
-                      id,
-                      pageIndex,
-                      Rect.fromLTWH(geometry.left, geometry.top, width, height),
-                    );
+                    setState(() {
+                      _liveInsertId = id;
+                      _liveRect = Rect.fromLTWH(geometry.left, geometry.top, width, height);
+                    });
                   },
-                  onChangeEnd: (_) => widget.onInsertDragEnd?.call(),
+                  onChangeEnd: (_) => _commitLiveInsert(pageIndex),
                 ),
               ),
             ],
@@ -581,10 +607,10 @@ class _PlanPageViewerState extends State<PlanPageViewer>
           focusNode: _focusNode,
           child: Semantics(
             container: true,
-            label: widget.semanticLabel ?? 'A4 sheet',
+            label: widget.semanticLabel ?? 'ورقة A4',
             hint: widget.onInsertChanged == null
                 ? null
-                : 'Drag an inserted element to move it, or its corner handle to resize it',
+                : 'اسحب أي عنصر لإزاحته، أو مقبض زاويته لتحجيمه',
             child: Listener(
               onPointerSignal: _onPointerSignal,
               child: MouseRegion(
@@ -607,6 +633,8 @@ class _PlanPageViewerState extends State<PlanPageViewer>
                         shadowColor: theme.shadowColor,
                         showInserts: widget.onInsertChanged != null,
                         activeInsertId: _activeInsertId ?? _selectedInsertId,
+                        liveInsertId: _liveInsertId,
+                        liveRect: _liveRect,
                       ),
                     ),
                   ),
@@ -616,9 +644,19 @@ class _PlanPageViewerState extends State<PlanPageViewer>
           ),
         ),
       );
-      final toolbar = _insertToolbar(theme, size);
-      if (toolbar == null) return content;
-      return Stack(fit: StackFit.expand, children: <Widget>[content, toolbar]);
+      if (_selectedInsertId == null) return content;
+      // The toolbar follows the sheet while it is panned or zoomed.
+      return Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          content,
+          ValueListenableBuilder<_View>(
+            valueListenable: _view,
+            builder: (BuildContext context, _View view, Widget? _) =>
+                _insertToolbar(theme, size, view) ?? const SizedBox.shrink(),
+          ),
+        ],
+      );
     });
   }
 }
@@ -634,6 +672,8 @@ class _PagesPainter extends CustomPainter {
     required this.shadowColor,
     this.showInserts = false,
     this.activeInsertId,
+    this.liveInsertId,
+    this.liveRect,
   }) : super(repaint: view);
 
   final List<PlanSheetPage> pages;
@@ -641,6 +681,10 @@ class _PagesPainter extends CustomPainter {
   final Color shadowColor;
   final bool showInserts;
   final String? activeInsertId;
+
+  /// The element being dragged right now and its uncommitted geometry.
+  final String? liveInsertId;
+  final Rect? liveRect;
 
   static const Color _insertColor = Color(0xff154c79);
 
@@ -662,8 +706,9 @@ class _PagesPainter extends CustomPainter {
       canvas.drawPicture(page.picture);
       if (showInserts) {
         final stroke = math.max(1.0, 1.4 / current.scale);
-        for (final (id, insertRect) in page.inserts) {
-          final active = id == activeInsertId;
+        for (final (id, composedRect) in page.inserts) {
+          final insertRect = id == liveInsertId && liveRect != null ? liveRect! : composedRect;
+          final active = id == activeInsertId || id == liveInsertId;
           canvas.drawRect(
             insertRect.deflate(stroke / 2),
             Paint()
@@ -698,7 +743,9 @@ class _PagesPainter extends CustomPainter {
       !identical(oldDelegate.pages, pages) ||
       oldDelegate.shadowColor != shadowColor ||
       oldDelegate.showInserts != showInserts ||
-      oldDelegate.activeInsertId != activeInsertId;
+      oldDelegate.activeInsertId != activeInsertId ||
+      oldDelegate.liveInsertId != liveInsertId ||
+      oldDelegate.liveRect != liveRect;
 }
 
 /// Compact floating zoom control: zoom out, the current zoom (tap for the
@@ -723,13 +770,13 @@ class PlanZoomBar extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             IconButton(
-              tooltip: 'Zoom out',
+              tooltip: 'تصغير',
               visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.zoom_out),
               onPressed: controller.canZoomOut ? controller.zoomOut : null,
             ),
             Tooltip(
-              message: 'Actual printed size',
+              message: 'حجم الطباعة الحقيقي',
               child: InkWell(
                 key: const ValueKey<String>('plan-zoom-level'),
                 customBorder: const StadiumBorder(),
@@ -747,7 +794,7 @@ class PlanZoomBar extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: 'Zoom in',
+              tooltip: 'تكبير',
               visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.zoom_in),
               onPressed: controller.canZoomIn ? controller.zoomIn : null,
@@ -755,7 +802,7 @@ class PlanZoomBar extends StatelessWidget {
             if (onFitWidth != null) ...<Widget>[
               const VerticalDivider(width: 1, indent: 8, endIndent: 8),
               IconButton(
-                tooltip: 'Fit width',
+                tooltip: 'ملاءمة العرض',
                 visualDensity: VisualDensity.compact,
                 icon: const Icon(Icons.fit_screen_outlined),
                 onPressed: onFitWidth,

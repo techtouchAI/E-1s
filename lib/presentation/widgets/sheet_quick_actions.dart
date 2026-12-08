@@ -302,7 +302,7 @@ class PlanSheetSettingsPanel extends StatelessWidget {
             children: <Widget>[
               for (final column in AnnualColumn.values)
                 FilterChip(
-                  label: Text(column.label),
+                  label: Text(column.arabicLabel),
                   selected: settings.showsColumn(column),
                   onSelected: (bool selected) {
                     final next = <String>{...settings.annualColumns};

@@ -15,6 +15,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../core/theme/dimens.dart';
 import '../../data/sheet_insert_image_cache.dart';
+import '../../domain/models/plan_sheet.dart';
 import '../../domain/models/sheet_insert.dart';
 
 /// The three starting sizes in PDF points: (width, height).
@@ -99,11 +100,19 @@ class SheetInsertControls extends StatelessWidget {
         id: 'shape_${DateTime.now().microsecondsSinceEpoch}',
         kind: SheetInsertKind.shape,
         shape: shape,
+        // A new element lands in the middle of the first page, so it is
+        // visible on the sheet straight away and can be dragged from there.
+        x: _centered(PlanSheetGeometry.pageWidth, size.$1),
+        y: PlanSheetGeometry.pageHeight * 0.45,
         widthPt: size.$1,
         heightPt: size.$2,
       ),
     ]);
   }
+
+  /// Left edge that centres an element [width] points wide on a page.
+  static double _centered(double pageWidth, double width) =>
+      ((pageWidth - width) / 2).roundToDouble();
 
   void _resize(SheetInsert insert, double width) {
     onChanged(<SheetInsert>[

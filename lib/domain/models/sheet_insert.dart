@@ -17,27 +17,34 @@ enum SheetInsertKind {
 }
 
 /// The predefined shape palette offered by the insert toolbox.
+///
+/// [label] is the Arabic name shown in the interface (the application is
+/// Arabic) while [englishLabel] is what the sheet itself prints in the Word
+/// list of elements — the sheet content stays English.
 enum SheetShape {
-  line('Line'),
-  rectangle('Rectangle'),
-  ellipse('Ellipse'),
-  triangle('Triangle'),
-  arrowRight('Arrow right'),
-  arrowLeft('Arrow left'),
-  arrowUp('Arrow up'),
-  arrowDown('Arrow down'),
-  flowProcess('Flowchart: process'),
-  flowDecision('Flowchart: decision'),
-  flowDocument('Flowchart: document'),
-  flowData('Flowchart: data'),
-  aidBook('Aid: book'),
-  aidBoard('Aid: board'),
-  aidScreen('Aid: screen');
+  line('خط', 'Line'),
+  rectangle('مستطيل', 'Rectangle'),
+  ellipse('قطع ناقص', 'Ellipse'),
+  triangle('مثلث', 'Triangle'),
+  arrowRight('سهم إلى اليمين', 'Arrow right'),
+  arrowLeft('سهم إلى اليسار', 'Arrow left'),
+  arrowUp('سهم إلى الأعلى', 'Arrow up'),
+  arrowDown('سهم إلى الأسفل', 'Arrow down'),
+  flowProcess('مخطط: عملية', 'Flowchart: process'),
+  flowDecision('مخطط: قرار', 'Flowchart: decision'),
+  flowDocument('مخطط: مستند', 'Flowchart: document'),
+  flowData('مخطط: بيانات', 'Flowchart: data'),
+  aidBook('وسيلة: كتاب', 'Aid: book'),
+  aidBoard('وسيلة: سبورة', 'Aid: board'),
+  aidScreen('وسيلة: شاشة', 'Aid: screen');
 
-  const SheetShape(this.label);
+  const SheetShape(this.label, this.englishLabel);
 
-  /// Short English name shown on the toolbox chip and in the inserts list.
+  /// Arabic name shown on the toolbox menu and in the elements list.
   final String label;
+
+  /// English name printed on the sheet (Word list of elements).
+  final String englishLabel;
 }
 
 /// One inserted element: its kind, geometry in PDF points, and either the
@@ -122,8 +129,12 @@ class SheetInsert {
       heightPt > 0 &&
       (kind == SheetInsertKind.shape || imagePath.isNotEmpty);
 
-  /// Short English name for the inserts list.
-  String get label => kind == SheetInsertKind.image ? 'Picture' : shape.label;
+  /// Arabic name for the interface: «صورة» or the shape's Arabic name.
+  String get label => kind == SheetInsertKind.image ? 'صورة' : shape.label;
+
+  /// English name printed on the sheet itself.
+  String get englishLabel =>
+      kind == SheetInsertKind.image ? 'Picture' : shape.englishLabel;
 
   SheetInsert copyWith({
     String? id,
@@ -199,20 +210,20 @@ class SheetInsert {
 /// Border drawn along the page margins of a plan sheet.
 enum SheetFrameStyle {
   /// No frame (the plain sheet).
-  none('None'),
+  none('بلا إطار'),
 
   /// One continuous hairline.
-  solid('Solid'),
+  solid('خط مفرد'),
 
   /// A thin outer line with a thicker inner line.
-  doubleLine('Double'),
+  doubleLine('خط مزدوج'),
 
   /// Dashed hairline.
-  dashed('Dashed');
+  dashed('خط متقطّع');
 
   const SheetFrameStyle(this.label);
 
-  /// Short English name shown on the frame chips.
+  /// Arabic name shown on the frame chips.
   final String label;
 
   /// Clearance between the content box and the frame, in points.
@@ -237,14 +248,14 @@ enum SheetFrameStyle {
 /// are fixed point sizes applied identically to the preview, the PDF and the
 /// Word export.
 enum SheetMarginPreset {
-  auto('Auto'),
-  normal('Normal'),
-  tight('Tight'),
-  moderate('Moderate');
+  auto('تلقائي'),
+  normal('عادي'),
+  tight('ضيّق'),
+  moderate('متوسط');
 
   const SheetMarginPreset(this.label);
 
-  /// Short English name shown on the margin chips.
+  /// Arabic name shown on the margin chips.
   final String label;
 
   /// The margin in PDF points for this preset, keeping [current] when the

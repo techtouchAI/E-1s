@@ -858,6 +858,15 @@ class _AnnualSummary extends StatelessWidget {
                       style: theme.textTheme.titleSmall,
                       textDirection: TextDirection.ltr,
                     ),
+                    Text(
+                      'الفصل $term: ${annual.unitsInTerm(term).length} وحدات · '
+                      '${AnnualTableLayout.termLessons(annual, term)} درساً · '
+                      '${AnnualTableLayout.termPeriods(annual, term)} حصة · '
+                      '${annual.weeksInTerm(term)} أسبوعاً',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                     const SizedBox(height: AppSpacing.xs),
                     for (final AnnualUnit unit in annual.unitsInTerm(term))
                       Padding(

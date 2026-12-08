@@ -25,8 +25,10 @@ abstract final class PlanDocxBuilder {
   static const int _pageWidth = 11906;
   static const int _pageHeight = 16838;
 
-  /// Page margins in twips (the 28 pt classic margin of the sheet).
-  static const int _margin = 794;
+  /// Page margin in twips: the sheet margin of the settings, or the classic
+  /// 28 pt when the margin preset keeps the renderer's own value.
+  static int _marginFor(PlanSheetSettings sheet) =>
+      (sheet.resolveMargin(28) * 20).round();
 
   static Future<Uint8List> daily(
     List<LessonPlan> plans,
@@ -79,7 +81,7 @@ abstract final class PlanDocxBuilder {
               <List<String>>[
                 <String>[label, value],
               ],
-              _widths(<double>[108, 1]),
+              _widths(<double>[108, 1], sheet),
               headerColumn: true,
               sheet: sheet,
             ));
@@ -92,7 +94,7 @@ abstract final class PlanDocxBuilder {
               for (final step in steps)
                 <String>[step.title, step.minutes > 0 ? '${step.minutes}' : '', step.text],
             ],
-            _widths(<double>[108, 46, 1]),
+            _widths(<double>[108, 46, 1], sheet),
             headerRows: 1,
             sheet: sheet,
           ));
@@ -103,7 +105,10 @@ abstract final class PlanDocxBuilder {
               columns,
               for (final row in rows) <String>[for (final cell in row.cells) cell.text],
             ],
-            _widths(widths.length == columns.length ? widths : List<double>.filled(columns.length, 1)),
+            _widths(
+              widths.length == columns.length ? widths : List<double>.filled(columns.length, 1),
+              sheet,
+            ),
             headerRows: 1,
             sheet: sheet,
           ));
@@ -150,8 +155,8 @@ abstract final class PlanDocxBuilder {
 
   /// Twip widths of the table columns: the label columns keep their points,
   /// the flex column takes what remains of the content width.
-  static List<int> _widths(List<double> ratios) {
-    const content = _pageWidth - 2 * _margin;
+  static List<int> _widths(List<double> ratios, PlanSheetSettings sheet) {
+    final content = _pageWidth - 2 * _marginFor(sheet);
     final fixed = ratios.where((ratio) => ratio > 10).fold<double>(0, (sum, ratio) => sum + ratio);
     final flex = ratios.where((ratio) => ratio <= 10).fold<double>(0, (sum, ratio) => sum + ratio);
     if (flex <= 0) {
@@ -209,7 +214,7 @@ abstract final class PlanDocxBuilder {
     if (valid.isEmpty) return '';
     final counted = <String, int>{};
     for (final SheetInsert insert in valid) {
-      counted.update(insert.label, (int value) => value + 1, ifAbsent: () => 1);
+      counted.update(insert.englishLabel, (int value) => value + 1, ifAbsent: () => 1);
     }
     final summary = <String>[
       for (final MapEntry<String, int> entry in counted.entries)
@@ -296,6 +301,7 @@ abstract final class PlanDocxBuilder {
     required PlanSheetSettings sheet,
     required EmbeddedDocxFonts faces,
   }) {
+    final margin = _marginFor(sheet);
     final borderValue = sheet.frameStyle.docxBorderValue;
     final border = 'w:val="$borderValue" w:sz="8" w:space="18" w:color="7D97AD"';
     final pageBorders = borderValue == null
@@ -305,7 +311,7 @@ abstract final class PlanDocxBuilder {
     final document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
         '<w:body>$body<w:sectPr><w:pgSz w:w="$_pageWidth" w:h="$_pageHeight"/>'
-        '<w:pgMar w:top="$_margin" w:right="$_margin" w:bottom="$_margin" w:left="$_margin" '
+        '<w:pgMar w:top="$margin" w:right="$margin" w:bottom="$margin" w:left="$margin" '
         'w:header="567" w:footer="567" w:gutter="0"/>'
         '$pageBorders'
         '</w:sectPr></w:body></w:document>';
@@ -342,6 +348,7 @@ abstract final class PlanDocxBuilder {
       'word/_rels/document.xml.rels': utf8.encode(documentRels),
       'word/fontTable.xml': utf8.encode(fontTable),
       'word/settings.xml': utf8.encode(settings),
+      // The embedded fonts and their relationship part.
       ...faces.parts,
     });
   }
