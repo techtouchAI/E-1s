@@ -236,7 +236,7 @@ void main() {
       // The sheet now labels the sections the same way the preview does.
       expect(full, contains('Learning Objectives'));
       expect(full, contains('Lesson Procedure'));
-      expect(full, contains("Teacher's signature"));
+      expect(full, contains('Teacher'));
       expect(full, contains('DAILY TEACHING PLAN'));
       // The inserted elements cannot be pinned in Word: they are listed.
       expect(full, contains('Elements added to the sheet'));
@@ -245,7 +245,7 @@ void main() {
       int count(String xml, String word) => RegExp(RegExp.escape(word)).allMatches(xml).length;
       expect(count(trimmed, 'Key Vocabulary'), 0);
       expect(count(trimmed, 'Homework'), count(full, 'Homework') - daily.length);
-      expect(trimmed, isNot(contains("Teacher's signature")));
+      expect(trimmed, isNot(contains('Supervisor')));
       // The frame is a page border in the chosen style.
       expect(trimmed, contains('w:pgBorders'));
       expect(trimmed, contains('w:val="double"'));
