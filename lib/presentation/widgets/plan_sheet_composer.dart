@@ -5,6 +5,7 @@ import '../../core/theme/plan_sheet_style.dart';
 import '../../data/sheet_insert_painter.dart';
 import '../../domain/models/plan.dart';
 import '../../domain/models/plan_sheet.dart';
+import '../../domain/models/sheet_insert.dart';
 
 /// Composes the A4 plan sheets as resolution-independent [ui.Picture]s.
 ///

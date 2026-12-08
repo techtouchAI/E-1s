@@ -203,7 +203,10 @@ void main() {
       expect(labels, contains('Notes'));
       for (final table in blocks.whereType<PlanTableBlock>()) {
         expect(table.columns, contains('Periods'));
-        expect(table.rows.first.cells.every((cell) => cell.head), isTrue);
+        // The header row stays a plain list of captions on the block; it is the
+        // renderer that tints and repeats it. Body rows never print blank.
+        expect(table.rows, isNotEmpty);
+        expect(table.rows.first.cells.every((cell) => cell.text.trim().isNotEmpty), isTrue);
       }
     });
 

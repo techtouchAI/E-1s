@@ -1,6 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+// `flutter/services` exports the keyboard tables; `flutter/scheduler` the
+// `Ticker` that drives the pan inertia.
 import 'package:flutter/services.dart';
 
 import '../../domain/models/sheet_insert.dart';
@@ -575,12 +579,14 @@ class _PlanPageViewerState extends State<PlanPageViewer>
                   min: _toolbarMinWidth,
                   max: _toolbarMaxWidth,
                   onChanged: (double width) {
-                    final height = geometry!.width > 0
-                        ? geometry.height * (width / geometry.width)
-                        : geometry.height;
+                    final current = geometry;
+                    if (current == null) return;
+                    final height = current.width > 0
+                        ? current.height * (width / current.width)
+                        : current.height;
                     setState(() {
                       _liveInsertId = id;
-                      _liveRect = Rect.fromLTWH(geometry.left, geometry.top, width, height);
+                      _liveRect = Rect.fromLTWH(current.left, current.top, width, height);
                     });
                   },
                   onChangeEnd: (_) => _commitLiveInsert(pageIndex),
