@@ -405,9 +405,12 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
     final theme = Theme.of(context);
     final plan = app.lessonPlan(widget.lessonId);
     if (plan == null) {
-      return const Directionality(
+      return Directionality(
         textDirection: TextDirection.ltr,
-        child: Scaffold(appBar: AppBar(), body: Center(child: Text('No plan is available for this lesson.'))),
+        child: Scaffold(
+          appBar: AppBar(),
+          body: const Center(child: Text('No plan is available for this lesson.')),
+        ),
       );
     }
     String lines(List<String> v) => v.join('\n');
