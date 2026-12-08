@@ -236,16 +236,20 @@ void main() {
       // The sheet now labels the sections the same way the preview does.
       expect(full, contains('Learning Objectives'));
       expect(full, contains('Lesson Procedure'));
-      expect(full, contains('Teacher'));
+      // Word runs escape the apostrophe, so the signature captions are
+      // matched in their escaped form.
+      expect(full, contains('Teacher&apos;s signature'));
+      expect(full, contains('Supervisor&apos;s signature'));
       expect(full, contains('DAILY TEACHING PLAN'));
-      // The inserted elements cannot be pinned in Word: they are listed.
-      expect(full, contains('Elements added to the sheet'));
+      expect(full, isNot(contains('Elements added to the sheet')));
       final bytes = await PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
       final trimmed = _documentXml(bytes);
       int count(String xml, String word) => RegExp(RegExp.escape(word)).allMatches(xml).length;
       expect(count(trimmed, 'Key Vocabulary'), 0);
       expect(count(trimmed, 'Homework'), count(full, 'Homework') - daily.length);
-      expect(trimmed, isNot(contains('Supervisor')));
+      expect(trimmed, isNot(contains('Supervisor&apos;s signature')));
+      // The inserted elements cannot be pinned in Word, so they are listed.
+      expect(trimmed, contains('Elements added to the sheet'));
       // The frame is a page border in the chosen style.
       expect(trimmed, contains('w:pgBorders'));
       expect(trimmed, contains('w:val="double"'));

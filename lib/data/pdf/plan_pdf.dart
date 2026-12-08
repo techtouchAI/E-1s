@@ -660,9 +660,7 @@ abstract final class PlanPdf {
                   final height = size.y;
                   canvas
                     ..saveContext()
-                    ..setTransform(Matrix4.identity()
-                      ..translate(0, height)
-                      ..scale(1, -1));
+                    ..setTransform(_flip(0, height));
                   _paintShape(canvas, insert.shape, 0, 0, size.x, size.y);
                   canvas.restoreContext();
                 },

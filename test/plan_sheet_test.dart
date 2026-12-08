@@ -70,7 +70,7 @@ void main() {
       final unit5 = rows.firstWhere((row) => row.cells[0].text.startsWith('Unit 5'));
       expect(unit5.cells[2].text, '1');
       // A week typed by the teacher always wins over the counted one.
-      final typed = AnnualPlan(
+      const typed = AnnualPlan(
         terms: <int, List<AnnualUnit>>{
           1: <AnnualUnit>[
             AnnualUnit(

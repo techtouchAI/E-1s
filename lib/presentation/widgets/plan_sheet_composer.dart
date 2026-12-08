@@ -368,7 +368,7 @@ class _SheetPainter {
       body.dispose();
       return;
     }
-    final labelWidth = PlanSheetStyle.dailyLabelWidth;
+    const labelWidth = PlanSheetStyle.dailyLabelWidth;
     final valueWidth = _contentWidth - labelWidth;
     final head = _text(label, settings.fontSizePt, bold: true, width: labelWidth - 8);
     final body = _text(value, settings.fontSizePt, width: valueWidth - 8);
@@ -387,8 +387,8 @@ class _SheetPainter {
   }
 
   void _steps(List<PlanStep> steps) {
-    final labelWidth = PlanSheetStyle.dailyLabelWidth;
-    final minutesWidth = PlanSheetStyle.dailyMinutesWidth;
+    const labelWidth = PlanSheetStyle.dailyLabelWidth;
+    const minutesWidth = PlanSheetStyle.dailyMinutesWidth;
     final textWidth = _contentWidth - labelWidth - minutesWidth;
     final pad = settings.rowSpacingPt / 2 + PlanSheetStyle.cellPaddingY;
     final headers = <String>['Stage', 'Minutes', 'Teaching and Learning Procedures'];
