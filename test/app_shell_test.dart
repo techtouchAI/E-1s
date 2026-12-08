@@ -125,20 +125,20 @@ void main() {
       // The Scaffold scales its floating action button in, so let that
       // entrance animation finish before tapping anything.
       await tester.pumpAndSettle();
+      final Finder sheet = find.byType(RadialActions);
       final Finder action = find.byTooltip('Zoom to fit');
-      // Closed: the action is painted but ignores pointers.
+      // The gate closest to the action decides whether a tap reaches it.
+      IgnorePointer gate() => tester.widget<IgnorePointer>(
+            find.ancestor(of: action, matching: find.byType(IgnorePointer)).first,
+          );
+      // Closed: the action is painted, but its node ignores pointers.
       expect(action, findsOneWidget);
-      await tester.tap(action, warnIfMissed: false);
+      expect(gate().ignoring, isTrue);
+      // Open: the «+» makes the action tappable and runs it.
+      await tester.tap(find.descendant(of: sheet, matching: find.byType(FloatingActionButton)));
       await tester.pumpAndSettle();
-      expect(zoomed, 0);
-      // Open, then the same tap runs the action.
-      await tester.tap(find.byType(FloatingActionButton));
-      await tester.pumpAndSettle();
-      final IgnorePointer gate = tester.widget<IgnorePointer>(
-        find.ancestor(of: action, matching: find.byType(IgnorePointer)).first,
-      );
-      expect(gate.ignoring, isFalse);
-      await tester.tap(action, warnIfMissed: false);
+      expect(gate().ignoring, isFalse);
+      await tester.tap(action);
       await tester.pumpAndSettle();
       expect(zoomed, 1);
     });
