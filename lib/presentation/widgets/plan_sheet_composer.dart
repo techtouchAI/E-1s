@@ -241,7 +241,7 @@ class _SheetPainter {
       ..translate(PlanSheetGeometry.pageWidth / 2, PlanSheetGeometry.pageHeight / 2)
       ..rotate(-angle)
       ..translate(-width / 2, fontSize / 3);
-    probe.paint(canvas, ui.Offset.zero);
+    _paintLine(probe, canvas, 0, 0);
     canvas.restore();
     probe.dispose();
   }
@@ -254,11 +254,15 @@ class _SheetPainter {
       align: ui.TextAlign.right,
       width: _contentWidth,
     );
-    footer.paint(canvas, ui.Offset(_margin, PlanSheetGeometry.pageHeight - _margin - footer.height - 2));
+    _paintLine(footer, canvas, _margin, PlanSheetGeometry.pageHeight - _margin - footer.height - 2);
     footer.dispose();
   }
 
   // ------------------------------------------------------------------ text
+
+  /// Paints a laid-out line at ([x], [y]).
+  void _paintLine(ui.Paragraph paragraph, ui.Canvas canvas, double x, double y) =>
+      canvas.drawParagraph(paragraph, ui.Offset(x, y));
 
   ui.Paragraph _text(
     String text,
@@ -328,10 +332,10 @@ class _SheetPainter {
     final rect = ui.Rect.fromLTWH(_margin, _cursor, _contentWidth, height);
     canvas.drawRect(rect, ui.Paint()..color = PlanSheetStyle.band);
     var y = _cursor + 7;
-    title.paint(canvas, ui.Offset(_margin + 8, y));
+    _paintLine(title, canvas, _margin + 8, y);
     y += title.height;
     for (final line in lines) {
-      line.paint(canvas, ui.Offset(_margin + 8, y));
+      _paintLine(line, canvas, _margin + 8, y);
       y += line.height;
       line.dispose();
     }
@@ -348,7 +352,7 @@ class _SheetPainter {
       ui.Rect.fromLTWH(_margin, y + 1, 3, paragraph.height - 2),
       ui.Paint()..color = PlanSheetStyle.band,
     );
-    paragraph.paint(canvas, ui.Offset(_margin + 7, y));
+    _paintLine(paragraph, canvas, _margin + 7, y);
     _cursor = y + paragraph.height + 4;
     paragraph.dispose();
   }
@@ -359,7 +363,7 @@ class _SheetPainter {
     if (label.trim().isEmpty) {
       final body = _text(value, settings.fontSizePt);
       _ensure(body.height + 2 * pad + 2);
-      body.paint(canvas, ui.Offset(_margin, _cursor + pad));
+      _paintLine(body, canvas, _margin, _cursor + pad);
       _cursor += body.height + 2 * pad + 2 + settings.rowSpacingPt;
       body.dispose();
       return;
@@ -374,8 +378,8 @@ class _SheetPainter {
     _cellBackground(canvas, ui.Rect.fromLTWH(_margin, _cursor, labelWidth, height), PlanSheetStyle.headFill);
     canvas.drawLine(ui.Offset(_margin + labelWidth, _cursor), ui.Offset(_margin + labelWidth, _cursor + height),
         _rulePaint);
-    head.paint(canvas, ui.Offset(_margin + SheetPlanPadding.x, _cursor + pad + PlanSheetStyle.cellPaddingY));
-    body.paint(canvas, ui.Offset(_margin + labelWidth + SheetPlanPadding.x, _cursor + pad + PlanSheetStyle.cellPaddingY));
+    _paintLine(head, canvas, _margin + SheetPlanPadding.x, _cursor + pad + PlanSheetStyle.cellPaddingY);
+    _paintLine(body, canvas, _margin + labelWidth + SheetPlanPadding.x, _cursor + pad + PlanSheetStyle.cellPaddingY);
     _cellBorder(canvas, rect);
     _cursor += height + settings.rowSpacingPt;
     head.dispose();
@@ -470,7 +474,7 @@ class _SheetPainter {
       if (cell.fill != null) {
         _cellBackground(canvas, ui.Rect.fromLTWH(x, _cursor, cell.width, height), cell.fill!);
       }
-      paragraphs[i].paint(canvas, ui.Offset(x + SheetPlanPadding.x, _cursor + pad));
+      _paintLine(paragraphs[i], canvas, x + SheetPlanPadding.x, _cursor + pad);
       paragraphs[i].dispose();
       x += cell.width;
     }
@@ -486,8 +490,8 @@ class _SheetPainter {
     final height = math.max(a.height, b.height);
     _ensure(height + 14);
     _cursor += 14;
-    a.paint(canvas, ui.Offset(_margin, _cursor));
-    b.paint(canvas, ui.Offset(_margin + half, _cursor));
+    _paintLine(a, canvas, _margin, _cursor);
+    _paintLine(b, canvas, _margin + half, _cursor);
     _cursor += height;
     a.dispose();
     b.dispose();
