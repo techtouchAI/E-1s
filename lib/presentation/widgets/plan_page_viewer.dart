@@ -278,7 +278,24 @@ class _PlanPageViewerState extends State<PlanPageViewer>
     } else {
       _view.value = _clamp(_view.value);
     }
-    widget.controller?._changed();
+    _notifyController();
+  }
+
+  /// Tells the controller that the view changed without breaking the build
+  /// phase: the viewport is measured while laying out (inside a
+  /// [LayoutBuilder]), and rebuilding a listener then throws. The zoom bar is
+  /// refreshed on the next frame instead.
+  void _notifyController() {
+    final controller = widget.controller;
+    if (controller == null) return;
+    final scheduler = SchedulerBinding.instance;
+    if (scheduler.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      scheduler.addPostFrameCallback((_) {
+        if (mounted) controller._changed();
+      });
+    } else {
+      controller._changed();
+    }
   }
 
   void _zoomTo(double scale, {Offset? focal}) {

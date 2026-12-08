@@ -245,7 +245,8 @@ void main() {
       final bytes = await PlanDocxBuilder.daily(daily, const PlanHeader(), sheet: sheet);
       final trimmed = _documentXml(bytes);
       int count(String xml, String word) => RegExp(RegExp.escape(word)).allMatches(xml).length;
-      expect(count(trimmed, 'Key Vocabulary'), 0);
+      // A sheet keeps the vocabulary of both lessons unless it is hidden.
+      expect(count(trimmed, 'Key Vocabulary'), count(full, 'Key Vocabulary'));
       expect(count(trimmed, 'Homework'), count(full, 'Homework') - daily.length);
       expect(trimmed, isNot(contains('Supervisor&apos;s signature')));
       // The inserted elements cannot be pinned in Word, so they are listed.
