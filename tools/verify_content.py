@@ -259,8 +259,22 @@ def check_plans(plans, lesson_ids):
     extra = planned - lesson_ids
     if extra:
         err(f'plans: plans for unknown lessons {sorted(extra)}')
+    def text_values(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, list):
+            for item in value:
+                yield from text_values(item)
+        elif isinstance(value, dict):
+            for item in value.values():
+                yield from text_values(item)
+
     for p in daily:
         where = f'plan/{p.get("lessonId")}'
+        for text in text_values(p):
+            if re.search(r'[\u0600-\u06ff]', text):
+                err(f'{where}: plan content must be English only')
+                break
         nonempty_str(p.get('title'), where + '.title')
         if not p.get('steps'):
             err(f'{where}: no steps')
@@ -272,6 +286,8 @@ def check_plans(plans, lesson_ids):
     if len(annual) != 8:
         err('plans: annual plan should have 8 months')
     for m in annual:
+        if any(re.search(r'[\u0600-\u06ff]', text) for text in text_values(m)):
+            err(f'plan/annual/{m.get("month")}: plan content must be English only')
         if len(m.get('weeks', [])) != 4:
             err(f'plans: {m.get("month")} should have 4 weeks')
         if m.get('term') not in (1, 2):

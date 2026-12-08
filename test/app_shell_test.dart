@@ -49,7 +49,7 @@ void main() {
   }
 
   group('plan preview direction', () {
-    testWidgets('wraps the PDF preview in right-to-left directionality', (WidgetTester tester) async {
+    testWidgets('wraps the PDF preview in left-to-right directionality', (WidgetTester tester) async {
       // A minimal, valid one-page PDF so PdfPreview does not choke on bad bytes.
       final pw.Document document = pw.Document()
         ..addPage(pw.MultiPage(build: (context) => <pw.Widget>[]));
@@ -57,7 +57,7 @@ void main() {
       await pumpShell(
         tester,
         child: PlanPreviewScreen(
-          title: 'معاينة الخطة',
+          title: 'Daily Plan Preview',
           builder: () async => pdfBytes,
           fileName: 'plan',
         ),
@@ -68,7 +68,7 @@ void main() {
           matching: find.byType(Directionality),
         ),
       ) as Directionality;
-      expect(directionality.textDirection, TextDirection.rtl);
+      expect(directionality.textDirection, TextDirection.ltr);
     });
   });
 
@@ -87,7 +87,7 @@ void main() {
   });
 
   group('bottom bar label size', () {
-    testWidgets('navigation bar labels use the smaller labelMedium style', (WidgetTester tester) async {
+    testWidgets('navigation bar labels use compact single-line text', (WidgetTester tester) async {
       // Default test surface (800 px) is below the rail breakpoint, so the
       // mobile NavigationBar is shown.
       await tester.binding.setSurfaceSize(const Size(800, 600));

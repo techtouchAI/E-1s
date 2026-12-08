@@ -171,7 +171,7 @@ def _paper(template_id, header, units):
 TEMPLATES = [
     {
         'id': 'final',
-        'label': 'امتحان نهاية السنة (النموذج الوزاري)',
+        'label': 'امتحان نهاية السنة (النموذج الرسمي)',
         'description': 'ترتيب أسئلة امتحان الأول المتوسط 2023–2024 وتوزيع درجاته — 7 أسئلة، 70 درجة، كل الوحدات.',
         'paper': _paper('final', {
             'examTitle': 'Final Exam of English',
@@ -185,7 +185,7 @@ TEMPLATES = [
     {
         'id': 'midyear',
         'label': 'امتحان نصف السنة (الوحدات 1–4)',
-        'description': 'النموذج الوزاري نفسه بترتيبه ودرجاته، مقصوراً على وحدات الفصل الأول.',
+        'description': 'النموذج الرسمي نفسه بترتيبه ودرجاته، مقصوراً على وحدات الفصل الأول.',
         'paper': _paper('midyear', {
             'examTitle': 'Mid-year Exam of English',
             'academicYear': '(2025- 2026)',
@@ -198,7 +198,7 @@ TEMPLATES = [
     {
         'id': 'second_role',
         'label': 'امتحان الدور الثاني',
-        'description': 'النموذج الوزاري لامتحان الدور الثاني — كل الوحدات.',
+        'description': 'النموذج الرسمي لامتحان الدور الثاني — كل الوحدات.',
         'paper': _paper('second_role', {
             'examTitle': 'Final Exam of English',
             'academicYear': '(2025- 2026)',

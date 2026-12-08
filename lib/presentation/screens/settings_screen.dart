@@ -155,7 +155,7 @@ class SettingsScreen extends StatelessWidget {
                 Text(
                   '1st Int — رفيق المدرّس والطالب لمنهج English for Iraq للصف الأول المتوسط. '
                   'المحتوى مأخوذ من كتاب الطالب وكتاب النشاط ودليل المدرس، وأوراق الأسئلة '
-                  'مبنية على نمط الامتحان الوزاري للصف الأول المتوسط.',
+                  'مبنية على نمط الامتحان الرسمي للصف الأول المتوسط.',
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: AppSpacing.lg),

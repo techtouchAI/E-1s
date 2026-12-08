@@ -4,8 +4,8 @@
 ///
 /// * A4 portrait, margins 765 (top/bottom) and 822 (left/right) twips;
 /// * a borderless 3 × 2 header table (left / centre / right aligned);
-/// * every question title as a borderless 2-cell table: bold title on the
-///   left, bold `(10M)` right-aligned in the second cell;
+/// * every question title on its own full-width line, with its mark on the
+///   following right-aligned line;
 /// * passage and items at 11.5 pt, instructions bold, word box centred bold;
 /// * an empty paragraph with a single bottom border between questions;
 /// * `Good Luck` centred bold, then the Arabic signature table.
@@ -267,19 +267,11 @@ class _Writer {
           after: 100,
         );
       case LayoutBlockKind.titleRow:
-        const left = ExamDocxBuilder.contentWidth - ExamDocxBuilder.degreeColumn;
         final title = block.underline
             ? markedRuns(block.text, bold: true).replaceAll('<w:u w:val="none"/>', '<w:u w:val="single"/>')
             : markedRuns(block.text, bold: true);
-        return table(
-          const <int>[left, ExamDocxBuilder.degreeColumn],
-          <List<String>>[
-            <String>[
-              paragraph(title, jc: 'left', after: 60),
-              paragraph(block.right.isEmpty ? '' : run(block.right, bold: true), jc: 'right', after: 60),
-            ],
-          ],
-        );
+        return paragraph(title, jc: 'left', after: 20) +
+            (block.right.isEmpty ? '' : paragraph(run(block.right, bold: true), jc: 'right', after: 60));
       case LayoutBlockKind.passage:
         return paragraph(markedRuns(block.text), jc: 'both', after: 40);
       case LayoutBlockKind.instruction:

@@ -346,8 +346,42 @@ class AppState extends ChangeNotifier {
   }
 
   // ----------------------------------------------------------------- plans
-  LessonPlan? lessonPlan(String lessonId) =>
-      _planState.edited[lessonId] ?? plans.dailyFor(lessonId);
+  LessonPlan? lessonPlan(String lessonId) {
+    final original = plans.dailyFor(lessonId);
+    final edited = _planState.edited[lessonId];
+    if (edited == null || original == null) return edited ?? original;
+
+    // Existing installs may contain Arabic text saved by the previous plan
+    // editor. Keep English user edits, but replace legacy Arabic fields with
+    // their guide-aligned English defaults so this section remains English-only.
+    String english(String value, String fallback) => _containsArabic(value) ? fallback : value;
+    List<String> englishList(List<String> values, List<String> fallback) => <String>[
+          for (var i = 0; i < values.length; i++)
+            if (values[i].trim().isNotEmpty)
+              english(values[i], i < fallback.length ? fallback[i] : ''),
+        ].where((value) => value.trim().isNotEmpty).toList(growable: false);
+    final steps = <PlanStep>[
+      for (var i = 0; i < edited.steps.length; i++)
+        edited.steps[i].copyWith(
+          title: english(edited.steps[i].title, i < original.steps.length ? original.steps[i].title : ''),
+          text: english(edited.steps[i].text, i < original.steps.length ? original.steps[i].text : ''),
+        ),
+    ];
+    return edited.copyWith(
+      objectives: englishList(edited.objectives, original.objectives),
+      vocabulary: englishList(edited.vocabulary, original.vocabulary),
+      structures: englishList(edited.structures, original.structures),
+      aids: englishList(edited.aids, original.aids),
+      steps: steps,
+      assessment: english(edited.assessment, original.assessment),
+      homework: english(edited.homework, original.homework),
+      notes: english(edited.notes, original.notes),
+    );
+  }
+
+  static final RegExp _arabicScript = RegExp(r'[\u0600-\u06ff]');
+
+  static bool _containsArabic(String value) => _arabicScript.hasMatch(value);
 
   bool isPlanEdited(String lessonId) => _planState.edited.containsKey(lessonId);
 

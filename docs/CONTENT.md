@@ -8,7 +8,7 @@
 | `grammar.json` | `tools/content/grammar.py` | موضوعات القواعد: العنوان الإنكليزي والعربي، والشرح بالعربي، والقواعد، والأمثلة، والجداول، والتنبيهات |
 | `glossary.json` | `tools/content/glossary.py` + `tg_wordlist.json` | أكثر من 680 كلمة بمعناها العربي ووحدتها ودرسها |
 | `exam_bank.json` | `tools/content/templates.py`، `spelling.py`، وأقسام البنك في ملفات الوحدات | قوالب الامتحان الثلاثة، والقطع الخارجية، وبنود الأسئلة حسب النمط |
-| `plans.json` | `tools/content/plans.py` | خطة يومية (45 دقيقة) لكل محطة بالعربية، والخطة السنوية |
+| `plans.json` | `tools/content/plans.py` | English 45-minute daily plans for every lesson and the annual schedule |
 
 ## بنك الأسئلة
 
@@ -39,7 +39,7 @@
 ```bash
 # عدّل ملفات tools/content/*.py ثم:
 python3 tools/build_content.py        # يولّد assets/content/*.json
-python3 tools/verify_content.py       # الأشكال والمراجع والقالب الوزاري
+python3 tools/verify_content.py       # الأشكال والمراجع والقالب الرسمي
 python3 -m unittest discover -s tools -p 'test_content.py' -v
 flutter test
 ```

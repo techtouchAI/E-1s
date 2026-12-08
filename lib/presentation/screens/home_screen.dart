@@ -7,7 +7,6 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/models/curriculum.dart';
 import '../state/app_state.dart';
-import '../widgets/app_bar_title.dart';
 import '../widgets/text_scale_controls.dart';
 import 'curriculum_intro_screen.dart';
 import 'exam_composer_screen.dart';
@@ -34,7 +33,7 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: AppBarTitle(text: '1st Int — ${state.termTitle}'),
+        title: const Text('1st Int'),
         actions: <Widget>[
           const TextScaleControls(),
           IconButton(
@@ -70,7 +69,7 @@ class HomeScreen extends StatelessWidget {
                       icon: Icons.description_outlined,
                       title: 'توليد أسئلة امتحان رسمي (Word)',
                       subtitle:
-                          'بنمط الامتحان الوزاري (٧٠ درجة) بصيغة .docx قابلة للتعديل',
+                          'بنمط الامتحان الرسمي (٧٠ درجة) بصيغة .docx قابلة للتعديل',
                       accent: scheme.primary,
                       onTap: () => ExamComposerScreen.openNew(context),
                     );
@@ -95,9 +94,8 @@ class HomeScreen extends StatelessWidget {
                     final planCard = _ToolActionCard(
                       cardKey: const ValueKey<String>('open-plans'),
                       icon: Icons.calendar_month_outlined,
-                      title: 'الخطط اليومية والسنوية',
-                      subtitle:
-                          'خطط تدريس يومية وسنوية جاهزة للطباعة على ورق A4',
+                      title: 'Daily and Annual Plans',
+                      subtitle: 'English teaching plans formatted for A4 printing',
                       accent: scheme.tertiary,
                       onTap: () => state.selectNav(5),
                     );
@@ -216,7 +214,7 @@ class HomeScreen extends StatelessWidget {
                 _ReferenceCard(
                   icon: Icons.menu_book_outlined,
                   title: 'مقدمة المنهج وتوزيع الدرجات',
-                  subtitle: 'الوحدات والدرجات الوزارية للفصل الدراسي',
+                  subtitle: 'الوحدات والدرجات الرسمية للفصل الدراسي',
                   onTap: () => CurriculumIntroScreen.open(context),
                 ),
                 const SizedBox(height: AppSpacing.sm),

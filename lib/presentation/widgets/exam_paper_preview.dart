@@ -133,11 +133,12 @@ class _PaperBody extends StatelessWidget {
         case LayoutBlockKind.titleRow:
           children.add(Padding(
             padding: const EdgeInsets.only(top: 2, bottom: 3),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Expanded(child: marked(block.text, style(bold: true), underline: block.underline)),
-                if (block.right.isNotEmpty) Text(block.right, style: style(bold: true)),
+                marked(block.text, style(bold: true), underline: block.underline),
+                if (block.right.isNotEmpty)
+                  Align(alignment: Alignment.centerRight, child: Text(block.right, style: style(bold: true))),
               ],
             ),
           ));

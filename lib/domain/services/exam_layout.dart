@@ -8,7 +8,7 @@ enum LayoutBlockKind {
   /// Underlined section heading above a question (`Unseen passage`).
   heading,
 
-  /// `Q1/ …` on the left and `(10M)` on the right.
+  /// Full-width question title on its own line, with its mark on the following line.
   titleRow,
 
   /// A passage line (regular weight).
@@ -42,7 +42,7 @@ class LayoutBlock {
   final LayoutBlockKind kind;
   final String text;
 
-  /// Right-aligned degree of a title row.
+  /// Right-aligned degree displayed on the line after the title.
   final String right;
   final bool underline;
 }
