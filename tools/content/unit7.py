@@ -254,6 +254,10 @@ BANK = bank(
         ('How long did they wait for help?', 'About three hours.'),
         ('How did the coastguards know where to look?', 'Because Tom told them where they were going.'),
         ('Dave said: "Thanks, Tom. You ' + B + ' my life."', 'saved'),
+        ('What is the story about?', 'How the boys got into trouble when the weather changed.'),
+        ('How did the wind and waves change?', 'The wind got stronger and stronger, and the waves got bigger and bigger.'),
+        ("Why did Tom say Dave would wear a life jacket next time?", 'Dave had refused to wear a life jacket; Tom should have insisted.'),
+        ('What type of helicopter rescued the boys?', 'A coastguard helicopter.'),
     ],
     writing=[
         ('Write about how to stay safe at home.',

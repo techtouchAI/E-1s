@@ -55,9 +55,116 @@ def build_curriculum():
     }
 
 
+# The exam-focused reading list follows the teacher's supplied syllabus image.
+# Lesson content remains complete for study; only the generated exam passage pool
+# is narrowed to these six prescribed Student's Book readings.
+REQUIRED_PASSAGES = {
+    1: {
+        'title': 'A letter from Australia', 'lesson': 8,
+        'section': 'Read the letter and answer the questions.',
+        'extra_questions': [
+            ('How long did Karen stay with Jane?', 'For two weeks.'),
+        ],
+    },
+    2: {
+        'title': 'Different schools', 'lesson': 6,
+        'section': 'Read and answer the question.',
+        'extra_questions': [
+            ('How many weeks’ holiday do students have in summer?', 'Six weeks.'),
+        ],
+    },
+    3: {
+        'title': 'Helping Gran', 'lesson': 6,
+        'section': 'Listen, read and answer the question.',
+        'extra_questions': [
+            ('What award did Gran receive?', 'A gold medal for her contribution to mathematics.'),
+            ('Who helped Gran answer the video call?', 'Noor.'),
+        ],
+    },
+    5: {
+        'title': 'Four countries', 'lesson': 5,
+        'sections': ('INDIA', 'OMAN'),
+        'questions': [
+            ('Which country is bigger – Oman or Japan?', 'Japan.'),
+            ('Which country has a larger population – India or France?', 'India.'),
+            ('Which country is the biggest?', 'India.'),
+            ('What do farmers in India grow?', 'Rice, tea, cotton and many other things.'),
+            ('What can visitors do in Oman?', 'Buy jewellery, visit old forts, swim, sail and climb.'),
+            ('What is the most important part of India’s economy?', 'Agriculture.'),
+        ],
+    },
+    6: {
+        'title': 'A Japanese pen friend', 'lesson': 1,
+        'section': 'Read the letter and answer the questions in your Activity Book.',
+        'extra_questions': [],
+    },
+    7: {
+        'title': 'Going fishing', 'lesson': 4,
+        'section': 'Listen and read. Then answer the questions in your Activity Book.',
+        'questions': [
+            ('Do Ahmed and Khalid want to buy a boat?', 'No, they want to hire a boat.'),
+            ('Where is Mazin’s shop?', 'Near the sea in Um Qasr.'),
+            ('What does Mazin say the boys need?', 'Life jackets, a compass and a pair of oars.'),
+            ('How much do the boys pay Mazin?', 'Nothing; he gives them everything free if they take him fishing.'),
+            ('What will the boys do if they get lost?', 'They will use a compass.'),
+            ('What will the boys do if the motor stops?', 'They will row.'),
+        ],
+    },
+}
+
+REQUIRED_WRITING = {
+    # unit: a distinctive phrase from the prescribed paragraph topic.
+    1: 'letter to karen',
+    2: 'eid al-fitr',
+    3: 'short story',
+    5: 'country you would like to visit',
+    6: 'letter to yuki',
+    7: 'crossing the street',
+}
+
+
+def _lesson_sections(unit_number, lesson_number):
+    module = next(m for m in UNITS if m.UNIT['number'] == unit_number)
+    lesson = next(l for l in module.UNIT['lessons'] if l['number'] == lesson_number)
+    return lesson['sections']
+
+
+def _required_passages():
+    passages = []
+    for unit_number, spec in REQUIRED_PASSAGES.items():
+        sections = _lesson_sections(unit_number, spec['lesson'])
+        if 'sections' in spec:
+            selected = [s for s in sections if s['title'] in spec['sections']]
+            paragraphs = [s['body'] for s in selected if s['body'].strip()]
+            questions = spec['questions']
+        else:
+            section = next(s for s in sections if s['title'] == spec['section'])
+            if unit_number == 7:
+                # The prescribed lesson is a dialogue rather than a prose block.
+                paragraphs = [section['body'], *section['items']]
+                questions = spec['questions']
+            else:
+                paragraphs = [section['body']]
+                questions = list(zip(section['items'], section['answers']))
+                questions.extend(spec['extra_questions'])
+        # Use a fresh namespace so saved exams referring to the removed generic
+        # passages cannot accidentally resolve to these new syllabus passages.
+        pid = f'req-pa{unit_number}-01'
+        passages.append({
+            'id': pid,
+            'title': spec['title'],
+            'units': [unit_number],
+            'paragraphs': paragraphs,
+            'questions': [
+                {'id': f'{pid}-q{index}', 'unit': unit_number, 'text': question, 'answer': answer}
+                for index, (question, answer) in enumerate(questions, start=1)
+            ],
+        })
+    return passages
+
+
 def build_bank():
     items = {k: [] for k in ('textbook', 'grammar', 'vocabulary', 'spelling', 'punctuation', 'story', 'writing')}
-    passages = []
     prefix = {'textbook': 't', 'grammar': 'g', 'vocabulary': 'v', 'spelling': 's',
               'punctuation': 'p', 'story': 'st', 'writing': 'w'}
 
@@ -93,22 +200,30 @@ def build_bank():
             add('punctuation', n, q, a)
         for q, a in b['story']:
             add('story', n, q, a, story_titles[0] if story_titles else '')
-        for w in b['writing']:
+
+        writing_items = list(b['writing'])
+        focused_topic = REQUIRED_WRITING.get(n, '')
+        if focused_topic and not any(
+            focused_topic in (w if isinstance(w, str) else w[0]).lower()
+            for w in writing_items
+        ):
+            prompt = {
+                3: 'Write a short story.',
+                5: 'Write about a country you would like to visit.',
+                7: 'Write a paragraph about crossing the street.',
+            }[n]
+            writing_items.append((prompt, ''))
+        for w in writing_items:
             prompt, model = (w, '') if isinstance(w, str) else w
-            add('writing', n, prompt, model)
-        for i, (title, lines, questions) in enumerate(b['passages'], start=1):
-            pid = f'pa{n}-{i:02d}'
-            passages.append({
-                'id': pid,
-                'title': title,
-                'units': [n],
-                'paragraphs': lines,
-                'questions': [
-                    {'id': f'{pid}-q{j}', 'unit': n, 'text': q, 'answer': a}
-                    for j, (q, a) in enumerate(questions, start=1)
-                ],
-            })
-    return {'version': 1, 'templates': TEMPLATES, 'passages': passages, 'items': items}
+            tag = 'examRequired' if focused_topic and focused_topic in prompt.lower() else ''
+            add('writing', n, prompt, model, tag)
+
+    return {
+        'version': 1,
+        'templates': TEMPLATES,
+        'passages': _required_passages(),
+        'items': items,
+    }
 
 
 def _lesson_texts():

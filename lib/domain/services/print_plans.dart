@@ -138,15 +138,18 @@ abstract final class PrintPlans {
   }
 
   /// Review questions shown on the unit screen («أسئلة المراجعة والاختبار
-  /// الذاتي»): textbook, grammar, vocabulary and story items of the unit.
-  static List<BankItem> reviewQuestions(ExamBank bank, int unit) => bank.items
-      .where((i) =>
-          i.unit == unit &&
-          (i.source == ExamSource.textbook ||
-              i.source == ExamSource.grammar ||
-              i.source == ExamSource.vocabulary ||
-              i.source == ExamSource.story))
-      .toList(growable: false);
+  /// الذاتي»): textbook, grammar, vocabulary, required reading and story items.
+  static List<BankItem> reviewQuestions(ExamBank bank, int unit) => <BankItem>[
+        ...bank.items.where((i) =>
+            i.unit == unit &&
+            (i.source == ExamSource.textbook ||
+                i.source == ExamSource.grammar ||
+                i.source == ExamSource.vocabulary ||
+                i.source == ExamSource.story)),
+        ...bank.passages
+            .where((passage) => passage.units.contains(unit))
+            .expand((passage) => passage.questions),
+      ];
 
   static String _unitsLine(List<int> units) {
     final sorted = List<int>.of(units)..sort();

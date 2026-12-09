@@ -12,6 +12,7 @@ import 'package:first_int/domain/models/plan.dart';
 import 'package:first_int/domain/models/progress.dart';
 import 'package:first_int/domain/services/exam_generator.dart';
 import 'package:first_int/domain/services/exam_layout.dart';
+import 'package:first_int/domain/services/print_plans.dart';
 import 'package:first_int/domain/services/quiz_builder.dart';
 import 'package:first_int/domain/services/search_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,6 +85,28 @@ void main() {
       final questions = QuizBuilder.build(curriculum: curriculum, bank: bank, units: const <int>[1], count: 10, random: Random(1));
       expect(questions, isNotEmpty);
     });
+
+    test('required reading and story questions are available in quizzes', () {
+      final questions = QuizBuilder.build(
+        curriculum: curriculum,
+        bank: bank,
+        units: const <int>[1],
+        count: 10,
+        kinds: const <QuizKind>{QuizKind.reading, QuizKind.story},
+        random: Random(4),
+      );
+      expect(questions, hasLength(10));
+      expect(questions.map((question) => question.kind).toSet(),
+          containsAll(<QuizKind>{QuizKind.reading, QuizKind.story}));
+      expect(questions.every((question) => question.unit == 1), isTrue);
+      expect(questions.every((question) => question.options.length >= 3), isTrue);
+    });
+
+    test('required reading questions appear in unit review questions', () {
+      final questions = PrintPlans.reviewQuestions(bank, 1);
+      expect(questions.any((question) => question.source == ExamSource.passage), isTrue);
+      expect(questions.where((question) => question.source == ExamSource.passage), hasLength(6));
+    });
   });
 
   group('exam', () {
@@ -121,6 +144,36 @@ void main() {
             .where((id) => id.isNotEmpty)
             .toList();
         expect(ids.toSet().length, ids.length, reason: 'no duplicates');
+      }
+    });
+
+    test('generated exams use only prescribed passages and writing topics', () {
+      final layout = bank.template('final')!.paper;
+      for (final units in <List<int>>[
+        <int>[1, 2, 3, 4],
+        <int>[5, 6, 7, 8],
+      ]) {
+        final paper = ExamGenerator.generate(
+          layout: layout,
+          bank: bank,
+          units: units,
+          random: Random(9),
+        );
+        final passagePart = paper.questions.first.parts.first;
+        final selectedPassage = bank.passages.firstWhere(
+          (passage) => passage.id == passagePart.passageId,
+        );
+        expect(
+          selectedPassage.units.every(units.contains),
+          isTrue,
+          reason: 'Q1 must use a syllabus passage from $units',
+        );
+        final writing = paper.questions.last.parts.first.items;
+        for (final item in writing) {
+          final bankItem = bank.items.firstWhere((candidate) => candidate.id == item.bankId);
+          expect(bankItem.tag, 'examRequired');
+          expect(units, contains(bankItem.unit));
+        }
       }
     });
 

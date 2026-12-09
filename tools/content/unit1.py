@@ -370,6 +370,13 @@ BANK = bank(
         ('Swifts often put their feet on the ground. (True / False)', 'False – they almost never put their feet on the ground.'),
         ('The narrator made holes in the box so there was plenty of ' + B + '.', 'air'),
         ('How did the narrator feel when the bird flew away?', 'Sad, but also happy because he helped it get strong again.'),
+        ('There was a cat nearby waiting to eat the swift. (True / False)', 'False – the narrator was worried that a cat might find the bird.'),
+        ('When the narrator unwrapped the swift, it did not move. (True / False)', 'False – it jumped out of the scarf.'),
+        ('Swifts like places with little noise. (True / False)', 'True – they left the bird in a quiet place.'),
+        ('The narrator wanted the bird to fly away. (True / False)', 'False – it was a surprise.'),
+        ('What is the story about?', 'The narrator found an injured bird and looked after it.'),
+        ('Where is the story set?', "Near the narrator's home."),
+        ('When did the story happen?', 'Last month.'),
     ],
     writing=[
         ('Write a paragraph about your holidays.',

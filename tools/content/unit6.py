@@ -248,6 +248,13 @@ BANK = bank(
         ('How long did they follow the wolf?', 'About two hours.'),
         ('Where did the wolf take them?', 'To a road and a village.'),
         ('John Harper is (Canadian – Japanese).', 'Canadian'),
+        ('John Harper was sailing his boat. (True / False)', 'False – he was flying his small plane.'),
+        ('Suddenly, the plane caught fire. (True / False)', 'False – the engine stopped.'),
+        ('The family knew how to get home. (True / False)', "False – they didn't know where they were."),
+        ('The family ran away from the wolf. (True / False)', 'False – they followed the wolf.'),
+        ('The wolf waited in the village. (True / False)', 'False – the wolf disappeared.'),
+        ('What happened to them?', 'The wolf led the family to a village where they could phone for help.'),
+        ('What is the story about?', 'A family lost after a plane crash who were helped by a wolf.'),
     ],
     writing=[
         ('Write a letter to Yuki.',

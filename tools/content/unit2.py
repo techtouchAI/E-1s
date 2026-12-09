@@ -317,6 +317,10 @@ BANK = bank(
         ('They could see all of London from the top. (True / False)', 'False – they could see nothing but snow.'),
         ('What do people in London do at midnight on New Year\'s Eve?', 'They hold hands and sing a special song.'),
         ('Halla was frightened at the top of the wheel. (True / False)', 'False – she said "No".'),
+        ('What is the story about?', 'A ride on the London Eye on a snowy day.'),
+        ('Why were the streets quiet?', "It was New Year's Day, a public holiday."),
+        ('What is the name of the last day of the year?', "New Year's Eve."),
+        ('Why did Yassir not answer Halla when she asked if he was frightened?', 'Maybe he was frightened, disappointed, or both.'),
     ],
     writing=[
         ('Write about the four seasons in Iraq.',

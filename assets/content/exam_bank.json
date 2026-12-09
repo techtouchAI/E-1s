@@ -939,410 +939,316 @@
  ],
  "passages": [
   {
-   "id": "pa1-01",
-   "title": "Ali's holiday",
+   "id": "req-pa1-01",
+   "title": "A letter from Australia",
    "units": [
     1
    ],
    "paragraphs": [
-    "Ali is thirteen years old. He lives in Baghdad with his family. Last summer he went to a village by the river with his",
-    "uncle. Every morning they went fishing, and in the afternoon Ali swam in the river with his cousins. One evening they",
-    "were sitting by the river when it started to rain. They ran back to the house and had dinner together. Ali thinks",
-    "it was his best holiday because he learnt to fish and made new friends."
+    "19 Harbour Street, Sydney, Australia\n\nDear Halla,\nAre you back at school now? I went back last week after a wonderful holiday. I went camping with my family and then I stayed with my friend, Jane, for two weeks. We had a great time. We often walked in the parks and took pictures. One day, we went to the museum. Is there one in Baghdad? Sometimes we went to the cinema in the evenings, but we usually stayed in and watched videos or played games. Everyone liked fish, so, for dinner, we often had fish cooked on a barbecue. What is your favourite food?\nIn my spare time, I like collecting photographs of countries around the world. I don't have any of Iraq. Can you send me some, please?\nWhat did you do in the holidays? And what do you do in your spare time? Please write and tell me everything.\nBye for now,\nKaren"
    ],
    "questions": [
     {
-     "id": "pa1-01-q1",
+     "id": "req-pa1-01-q1",
      "unit": 1,
-     "text": "Ali lives in ..................",
-     "answer": "Baghdad"
+     "text": "Where does Karen come from?",
+     "answer": "She comes from Sydney, Australia."
     },
     {
-     "id": "pa1-01-q2",
+     "id": "req-pa1-01-q2",
      "unit": 1,
-     "text": "Ali went to the village with his father. (True / False)",
-     "answer": "False – he went with his uncle."
+     "text": "Who is Jane?",
+     "answer": "Jane is Karen's friend."
     },
     {
-     "id": "pa1-01-q3",
+     "id": "req-pa1-01-q3",
      "unit": 1,
-     "text": "Ali is (thirteen - fifteen) years old.",
-     "answer": "thirteen"
+     "text": "What does Karen like to eat?",
+     "answer": "She likes fish (cooked on a barbecue)."
     },
     {
-     "id": "pa1-01-q4",
+     "id": "req-pa1-01-q4",
      "unit": 1,
-     "text": "What did they do every morning?",
-     "answer": "They went fishing."
+     "text": "What does she do in her spare time?",
+     "answer": "She likes collecting photographs of countries around the world."
     },
     {
-     "id": "pa1-01-q5",
+     "id": "req-pa1-01-q5",
      "unit": 1,
-     "text": "What happened one evening?",
-     "answer": "It started to rain while they were sitting by the river."
+     "text": "How many questions does Karen ask?",
+     "answer": "Six questions."
     },
     {
-     "id": "pa1-01-q6",
+     "id": "req-pa1-01-q6",
      "unit": 1,
-     "text": "Ali learnt to ................. in the holidays.",
-     "answer": "fish"
+     "text": "How long did Karen stay with Jane?",
+     "answer": "For two weeks."
     }
    ]
   },
   {
-   "id": "pa1-02",
-   "title": "Huda's hobby",
-   "units": [
-    1
-   ],
-   "paragraphs": [
-    "Huda is a student in the first intermediate class. In her spare time she enjoys collecting stamps. She has more than",
-    "three hundred stamps from twenty countries. Her uncle works in an airport, so he often brings her stamps from other",
-    "countries. Huda usually puts her new stamps in her book on Fridays. She never takes them to school because she",
-    "doesn't want to lose them. She wants to visit some of these countries one day."
-   ],
-   "questions": [
-    {
-     "id": "pa1-02-q1",
-     "unit": 1,
-     "text": "Huda enjoys collecting ..................",
-     "answer": "stamps"
-    },
-    {
-     "id": "pa1-02-q2",
-     "unit": 1,
-     "text": "Huda has stamps from (twenty - thirty) countries.",
-     "answer": "twenty"
-    },
-    {
-     "id": "pa1-02-q3",
-     "unit": 1,
-     "text": "Where does Huda's uncle work?",
-     "answer": "He works in an airport."
-    },
-    {
-     "id": "pa1-02-q4",
-     "unit": 1,
-     "text": "Huda takes her stamps to school. (True / False)",
-     "answer": "False – she never takes them to school."
-    },
-    {
-     "id": "pa1-02-q5",
-     "unit": 1,
-     "text": "When does Huda put her new stamps in her book?",
-     "answer": "On Fridays."
-    },
-    {
-     "id": "pa1-02-q6",
-     "unit": 1,
-     "text": "Huda wants to ................. some of these countries.",
-     "answer": "visit"
-    }
-   ]
-  },
-  {
-   "id": "pa2-01",
-   "title": "Winter in Erbil",
+   "id": "req-pa2-01",
+   "title": "Different schools",
    "units": [
     2
    ],
    "paragraphs": [
-    "Sara lives in Erbil in the north of Iraq. Winter there is colder than in Baghdad. In January it often rains and",
-    "sometimes it snows on the mountains. Last year, on the 15th of January, Sara and her brother went to the mountains",
-    "with their father. They made balls of snow and threw them at each other. They wore warm coats and gloves.",
-    "Sara thinks winter is the best season because she loves the snow."
+    "One afternoon, Yassir was playing in the park. It was December and it was windy. Another boy was playing on a skateboard. He was playing alone. He was not from Iraq.\n'Hello,' said Yassir. 'My name's Yassir. Where are you from?'\nThe other boy was from England and his name was Simon. 'My father works in Basra,' he said. 'I'm on holiday here.'\n'On holiday!' said Yassir. 'Don't you go to school?'\n'Yes,' said Simon, 'but we have holidays now.'\n'Holidays in December!' said Yassir.\nSimon explained. There are three terms in the school year in England – the autumn term, the spring term and the summer term. The students have two weeks' holiday at Christmas and two weeks' holiday in spring. They also have six weeks' holiday in summer. The school year begins in September.\n'And we have one week's holiday in the middle of each term. That's called a half-term holiday,' Simon added. 'What about you?'\n'We don't have terms. We have semesters,' Yassir began. 'Some of our holidays are at the same time every year. Iraqi Armed Forces Day, for example. But other holidays are at different times every year. Eid al-Fitr, for example.'\n'What's Eid al-Fitr?' asked Simon."
    ],
    "questions": [
     {
-     "id": "pa2-01-q1",
+     "id": "req-pa2-01-q1",
      "unit": 2,
-     "text": "Sara lives in ..................",
-     "answer": "Erbil"
+     "text": "Which holidays are at the same time every year in Iraq?",
+     "answer": "Iraqi Armed Forces Day (6th January), for example."
     },
     {
-     "id": "pa2-01-q2",
+     "id": "req-pa2-01-q2",
      "unit": 2,
-     "text": "Winter in Erbil is colder than in Baghdad. (True / False)",
-     "answer": "True"
+     "text": "Where is Simon from?",
+     "answer": "He is from England."
     },
     {
-     "id": "pa2-01-q3",
+     "id": "req-pa2-01-q3",
      "unit": 2,
-     "text": "It sometimes (snows - rains) on the mountains.",
-     "answer": "snows"
+     "text": "Where does Simon's father work?",
+     "answer": "He works in Basra."
     },
     {
-     "id": "pa2-01-q4",
+     "id": "req-pa2-01-q4",
      "unit": 2,
-     "text": "When did Sara go to the mountains?",
-     "answer": "On the 15th of January last year."
+     "text": "How many terms are there in the school year in England?",
+     "answer": "Three: the autumn term, the spring term and the summer term."
     },
     {
-     "id": "pa2-01-q5",
+     "id": "req-pa2-01-q5",
      "unit": 2,
-     "text": "What did they wear?",
-     "answer": "They wore warm coats and gloves."
-    },
-    {
-     "id": "pa2-01-q6",
-     "unit": 2,
-     "text": "Sara thinks ................. is the best season.",
-     "answer": "winter"
-    }
-   ]
-  },
-  {
-   "id": "pa2-02",
-   "title": "A school in England",
-   "units": [
-    2
-   ],
-   "paragraphs": [
-    "Tom is twelve years old. He goes to a school in London. His school year begins in September and has three terms.",
-    "Tom has two weeks' holiday at Christmas and six weeks' holiday in summer. In the middle of each term he has a",
-    "one-week holiday. Tom's favourite season is summer because he can play football in the park every day.",
-    "He doesn't like winter because it is cold and dark early in the evening."
-   ],
-   "questions": [
-    {
-     "id": "pa2-02-q1",
-     "unit": 2,
-     "text": "Tom goes to a school in ..................",
-     "answer": "London"
-    },
-    {
-     "id": "pa2-02-q2",
-     "unit": 2,
-     "text": "Tom's school year has two semesters. (True / False)",
-     "answer": "False – it has three terms."
-    },
-    {
-     "id": "pa2-02-q3",
-     "unit": 2,
-     "text": "Tom has (six - two) weeks' holiday in summer.",
-     "answer": "six"
-    },
-    {
-     "id": "pa2-02-q4",
-     "unit": 2,
-     "text": "When does Tom's school year begin?",
+     "text": "When does the school year begin in England?",
      "answer": "In September."
     },
     {
-     "id": "pa2-02-q5",
+     "id": "req-pa2-01-q6",
      "unit": 2,
-     "text": "Why does Tom like summer?",
-     "answer": "Because he can play football in the park every day."
-    },
-    {
-     "id": "pa2-02-q6",
-     "unit": 2,
-     "text": "Tom doesn't like ..................",
-     "answer": "winter"
+     "text": "How many weeks’ holiday do students have in summer?",
+     "answer": "Six weeks."
     }
    ]
   },
   {
-   "id": "pa3-01",
-   "title": "Zaid helps his mother",
+   "id": "req-pa3-01",
+   "title": "Helping Gran",
    "units": [
     3
    ],
    "paragraphs": [
-    "Zaid is fourteen years old. He lives in Najaf with his parents and his little sister, Rana. Every Friday Zaid helps",
-    "his mother in the house. Today he has already swept the floor and cleaned the windows. He has also watered the",
-    "plants in the garden. Rana has tidied her room, but she hasn't washed the dishes yet. Their mother is very happy,",
-    "so she has given them some pocket money. They want to buy a new football."
+    "Noor was helping her grandmother make a video call, but it wasn't going very well. Gran was asking lots of questions. 'What do I speak into?'\n'Just speak normally,' Noor said patiently, trying to sound calm.\n'I need to tidy up. I don't want my house to be a mess,' said Gran as she picked up the books on the table.\n'It's fine, Gran. She can only see the room behind you.' Noor giggled.\n'Oh, OK,' Gran said, pushing the books behind the laptop. 'But how do I know I'm calling the right person?' Gran was getting a little anxious. 'Do I have a link? Where's my link? I don't have a link, do I?' Gran was sounding very nervous now.\nLuckily, the computer started making a ringing noise. Phew! thought Noor.\n'Hello, hello? She can't hear me. What's the matter?' asked Gran. Noor moved Gran's finger and helped her click on the Answer button.\n'Mum, move the screen. I can only see the top of your head,' said Aunt Dana. Gran looked at Noor who quickly moved the screen.\nAs Gran was talking, Noor looked around the room and found a box. She opened it and saw a big gold medal. On one side it said: Awarded to Mariyam Hussain Khalil for her contribution to mathematics.\nNoor felt embarrassed. When she looked at Gran she saw an old woman who couldn't use a computer. She didn't see the strong woman with the sharp mind. 'I can only hope I will be as successful as her,' she thought."
    ],
    "questions": [
     {
-     "id": "pa3-01-q1",
+     "id": "req-pa3-01-q1",
      "unit": 3,
-     "text": "Zaid lives in ..................",
-     "answer": "Najaf"
+     "text": "Why does Gran need Noor's help?",
+     "answer": "Because she doesn't know how to make a video call."
     },
     {
-     "id": "pa3-01-q2",
+     "id": "req-pa3-01-q2",
      "unit": 3,
-     "text": "Zaid helps his mother every Friday. (True / False)",
-     "answer": "True"
+     "text": "What did Noor find in the box?",
+     "answer": "A big gold medal (for Gran's contribution to mathematics)."
     },
     {
-     "id": "pa3-01-q3",
+     "id": "req-pa3-01-q3",
      "unit": 3,
-     "text": "Rana is Zaid's (sister - cousin).",
-     "answer": "sister"
+     "text": "Why did Noor feel embarrassed?",
+     "answer": "Because she only saw an old woman who couldn't use a computer, not the strong woman with a sharp mind."
     },
     {
-     "id": "pa3-01-q4",
+     "id": "req-pa3-01-q4",
      "unit": 3,
-     "text": "What has Zaid done today?",
-     "answer": "He has swept the floor, cleaned the windows and watered the plants."
+     "text": "Was Noor a good helper? Why?",
+     "answer": "Yes – she was patient and calm and helped Gran answer the call."
     },
     {
-     "id": "pa3-01-q5",
+     "id": "req-pa3-01-q5",
      "unit": 3,
-     "text": "Rana has washed the dishes. (True / False)",
-     "answer": "False – she hasn't washed them yet."
+     "text": "What award did Gran receive?",
+     "answer": "A gold medal for her contribution to mathematics."
     },
     {
-     "id": "pa3-01-q6",
+     "id": "req-pa3-01-q6",
      "unit": 3,
-     "text": "What do they want to buy?",
-     "answer": "A new football."
+     "text": "Who helped Gran answer the video call?",
+     "answer": "Noor."
     }
    ]
   },
   {
-   "id": "pa5-01",
-   "title": "A visit to Babylon",
+   "id": "req-pa5-01",
+   "title": "Four countries",
    "units": [
     5
    ],
    "paragraphs": [
-    "Last spring, Hassan and his family visited Babylon. It is an ancient city near Hilla, about 100 kilometres south of Baghdad.",
-    "They saw the famous Ishtar Gate and the old walls of the city. Hassan took a lot of photographs. His sister, Zahra,",
-    "bought a small model of the lion of Babylon. Hassan has been to many places in Iraq, but he thinks Babylon is the most",
-    "interesting. He has never been to another country, but he wants to visit Egypt one day."
+    "India is a big country with a huge population. About one thousand million people live there. Agriculture is the most important part of the economy. The people are mainly farmers and they grow rice, tea, cotton and many other things. There is also quite a lot of industry. They make cars, buses and clothes. Visitors to India can do lots of things. They can ride elephants, look at wild animals and climb mountains.",
+    "Oman is not very big and it has quite a small population. The oil industry is important, but agriculture is more important. Most people work as farmers or fishermen. The farmers grow fruit and vegetables. Visitors to Oman can buy jewellery and visit interesting old forts. They can also go swimming, sailing and climbing."
    ],
    "questions": [
     {
-     "id": "pa5-01-q1",
+     "id": "req-pa5-01-q1",
      "unit": 5,
-     "text": "Babylon is near ..................",
-     "answer": "Hilla"
+     "text": "Which country is bigger – Oman or Japan?",
+     "answer": "Japan."
     },
     {
-     "id": "pa5-01-q2",
+     "id": "req-pa5-01-q2",
      "unit": 5,
-     "text": "Hassan visited Babylon last spring. (True / False)",
-     "answer": "True"
+     "text": "Which country has a larger population – India or France?",
+     "answer": "India."
     },
     {
-     "id": "pa5-01-q3",
+     "id": "req-pa5-01-q3",
      "unit": 5,
-     "text": "Zahra bought a model of the (lion - gate).",
-     "answer": "lion"
+     "text": "Which country is the biggest?",
+     "answer": "India."
     },
     {
-     "id": "pa5-01-q4",
+     "id": "req-pa5-01-q4",
      "unit": 5,
-     "text": "What did they see in Babylon?",
-     "answer": "The Ishtar Gate and the old walls of the city."
+     "text": "What do farmers in India grow?",
+     "answer": "Rice, tea, cotton and many other things."
     },
     {
-     "id": "pa5-01-q5",
+     "id": "req-pa5-01-q5",
      "unit": 5,
-     "text": "Hassan has been to Egypt. (True / False)",
-     "answer": "False – he has never been to another country."
+     "text": "What can visitors do in Oman?",
+     "answer": "Buy jewellery, visit old forts, swim, sail and climb."
     },
     {
-     "id": "pa5-01-q6",
+     "id": "req-pa5-01-q6",
      "unit": 5,
-     "text": "Hassan thinks Babylon is the most ..................",
-     "answer": "interesting"
+     "text": "What is the most important part of India’s economy?",
+     "answer": "Agriculture."
     }
    ]
   },
   {
-   "id": "pa6-01",
-   "title": "A pen friend from Egypt",
+   "id": "req-pa6-01",
+   "title": "A Japanese pen friend",
    "units": [
     6
    ],
    "paragraphs": [
-    "My name is Layla. I'm thirteen years old and I live in Mosul. Last year I advertised in a magazine for a pen friend.",
-    "A girl from Cairo wrote to me. Her name is Mona and she is twelve. She likes drawing and collecting stamps. Mona",
-    "sent me some photographs of the Pyramids and the River Nile. Next summer, I will be visiting her with my parents.",
-    "We will be staying in Cairo for two weeks. I can't wait to meet her!"
+    "PO Box 261, Soma, Honshu, Japan — 12th April\n\nDear Fuad,\nI read your name in a magazine. Would you like to be my pen friend? I hope so. I am a Japanese boy and I am thirteen years old. As you can see, I live in a small town called Soma. My house is very near the sea. My favourite pastimes are fishing and collecting stamps.\nWhat is Iraq like? Japan is not very big, but it is very beautiful. There are a number of large cities as well as small towns and villages. We have many mountains, rivers and lakes. Japan is very green because it rains a lot in summer. The wettest month is September. In winter, it is very cold, and sometimes it snows.\nWould you like to visit Japan one day? There are lots of interesting things to see and do. For example, you can visit Disneyland, go to a baseball match or learn to do judo. You can also visit lovely gardens or go to see a traditional Japanese play.\nPlease write and tell me all about yourself and your country.\nYours,\nYuki"
    ],
    "questions": [
     {
-     "id": "pa6-01-q1",
+     "id": "req-pa6-01-q1",
      "unit": 6,
-     "text": "Layla lives in ..................",
-     "answer": "Mosul"
+     "text": "How did Yuki find Fuad's name?",
+     "answer": "He read it in a magazine (Fuad advertised for a pen friend)."
     },
     {
-     "id": "pa6-01-q2",
+     "id": "req-pa6-01-q2",
      "unit": 6,
-     "text": "Mona is (twelve - thirteen) years old.",
-     "answer": "twelve"
+     "text": "How old is Yuki?",
+     "answer": "He is thirteen years old."
     },
     {
-     "id": "pa6-01-q3",
+     "id": "req-pa6-01-q3",
      "unit": 6,
-     "text": "Mona comes from Cairo. (True / False)",
-     "answer": "True"
+     "text": "Where does Yuki live?",
+     "answer": "In a small town called Soma, very near the sea."
     },
     {
-     "id": "pa6-01-q4",
+     "id": "req-pa6-01-q4",
      "unit": 6,
-     "text": "How did Layla find a pen friend?",
-     "answer": "She advertised in a magazine."
+     "text": "What are Yuki's favourite pastimes?",
+     "answer": "Fishing and collecting stamps."
     },
     {
-     "id": "pa6-01-q5",
+     "id": "req-pa6-01-q5",
      "unit": 6,
-     "text": "What did Mona send to Layla?",
-     "answer": "Photographs of the Pyramids and the River Nile."
+     "text": "Why is Japan very green?",
+     "answer": "Because it rains a lot in summer."
     },
     {
-     "id": "pa6-01-q6",
+     "id": "req-pa6-01-q6",
      "unit": 6,
-     "text": "Layla will be staying in Cairo for one month. (True / False)",
-     "answer": "False – for two weeks."
+     "text": "Which is the wettest month in Japan?",
+     "answer": "September."
+    },
+    {
+     "id": "req-pa6-01-q7",
+     "unit": 6,
+     "text": "Would you like a pen friend? From which country? Why?",
+     "answer": "e.g. Yes – from Japan, because it is beautiful."
     }
    ]
   },
   {
-   "id": "pa7-01",
-   "title": "A day at the beach",
+   "id": "req-pa7-01",
+   "title": "Going fishing",
    "units": [
     7
    ],
    "paragraphs": [
-    "Last Friday, Omar and his family went to the beach near Basra. Before he went into the sea, his father said,",
-    "\"If you swim too far, you will be in danger. Stay near the lifeguard.\" Omar swam and played with his brother.",
-    "At midday, the sun was very hot, so his mother told them to wear their hats. Suddenly, Omar's little brother cut",
-    "himself on a sharp shell. Luckily, the lifeguard had a first aid box. Omar learnt that the sea can be dangerous."
+    "Mazin has a shop near the sea in Um Qasr. When people want to go fishing, they can buy or hire everything they need in his shop. Khalid and Ahmed are going fishing. They are in Mazin's shop.",
+    "Khalid: Hi, Mazin! We'd like to hire a boat.",
+    "Mazin: OK. But fishing is dangerous. Have you got everything?",
+    "Ahmed: I think so.",
+    "Mazin: What will you do if the boat sinks?",
+    "Ahmed: If the boat sinks, we'll swim.",
+    "Mazin: Yes, but you'll need these life jackets.",
+    "Ahmed: Oh, yes. Thanks.",
+    "Mazin: What will you do if you get lost?",
+    "Khalid: If we get lost, we'll use a compass.",
+    "Mazin: Right. Here you are. One compass.",
+    "Khalid: Thanks.",
+    "Mazin: Now, what will you do if the motor stops?",
+    "Ahmed: If the motor stops, we'll row.",
+    "Mazin: OK. So, you'll need oars, won't you?",
+    "Ahmed: Oh, yes.",
+    "Mazin: Right. One pair of oars. I think you'll be safe now.",
+    "Khalid: How much is that, Mazin?",
+    "Mazin: Let me see … Well, if you take me fishing, I'll give you everything free.",
+    "Khalid: Fantastic! Let's go!"
    ],
    "questions": [
     {
-     "id": "pa7-01-q1",
+     "id": "req-pa7-01-q1",
      "unit": 7,
-     "text": "Omar went to the beach last ..................",
-     "answer": "Friday"
+     "text": "Do Ahmed and Khalid want to buy a boat?",
+     "answer": "No, they want to hire a boat."
     },
     {
-     "id": "pa7-01-q2",
+     "id": "req-pa7-01-q2",
      "unit": 7,
-     "text": "Omar's father told him to stay near the lifeguard. (True / False)",
-     "answer": "True"
+     "text": "Where is Mazin’s shop?",
+     "answer": "Near the sea in Um Qasr."
     },
     {
-     "id": "pa7-01-q3",
+     "id": "req-pa7-01-q3",
      "unit": 7,
-     "text": "Omar's brother cut himself on a (shell - knife).",
-     "answer": "shell"
+     "text": "What does Mazin say the boys need?",
+     "answer": "Life jackets, a compass and a pair of oars."
     },
     {
-     "id": "pa7-01-q4",
+     "id": "req-pa7-01-q4",
      "unit": 7,
-     "text": "Why did his mother tell them to wear hats?",
-     "answer": "Because the sun was very hot."
+     "text": "How much do the boys pay Mazin?",
+     "answer": "Nothing; he gives them everything free if they take him fishing."
     },
     {
-     "id": "pa7-01-q5",
+     "id": "req-pa7-01-q5",
      "unit": 7,
-     "text": "Who had a first aid box?",
-     "answer": "The lifeguard."
+     "text": "What will the boys do if they get lost?",
+     "answer": "They will use a compass."
     },
     {
-     "id": "pa7-01-q6",
+     "id": "req-pa7-01-q6",
      "unit": 7,
-     "text": "What did Omar learn?",
-     "answer": "That the sea can be dangerous."
+     "text": "What will the boys do if the motor stops?",
+     "answer": "They will row."
     }
    ]
   }
@@ -4209,6 +4115,55 @@
     "tag": "My new friend, the swift"
    },
    {
+    "id": "st1-10",
+    "unit": 1,
+    "text": "There was a cat nearby waiting to eat the swift. (True / False)",
+    "answer": "False – the narrator was worried that a cat might find the bird.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-11",
+    "unit": 1,
+    "text": "When the narrator unwrapped the swift, it did not move. (True / False)",
+    "answer": "False – it jumped out of the scarf.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-12",
+    "unit": 1,
+    "text": "Swifts like places with little noise. (True / False)",
+    "answer": "True – they left the bird in a quiet place.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-13",
+    "unit": 1,
+    "text": "The narrator wanted the bird to fly away. (True / False)",
+    "answer": "False – it was a surprise.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-14",
+    "unit": 1,
+    "text": "What is the story about?",
+    "answer": "The narrator found an injured bird and looked after it.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-15",
+    "unit": 1,
+    "text": "Where is the story set?",
+    "answer": "Near the narrator's home.",
+    "tag": "My new friend, the swift"
+   },
+   {
+    "id": "st1-16",
+    "unit": 1,
+    "text": "When did the story happen?",
+    "answer": "Last month.",
+    "tag": "My new friend, the swift"
+   },
+   {
     "id": "st2-01",
     "unit": 2,
     "text": "Who are the characters in the story \"New Year's Day in London\"?",
@@ -4269,6 +4224,34 @@
     "unit": 2,
     "text": "Halla was frightened at the top of the wheel. (True / False)",
     "answer": "False – she said \"No\".",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-10",
+    "unit": 2,
+    "text": "What is the story about?",
+    "answer": "A ride on the London Eye on a snowy day.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-11",
+    "unit": 2,
+    "text": "Why were the streets quiet?",
+    "answer": "It was New Year's Day, a public holiday.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-12",
+    "unit": 2,
+    "text": "What is the name of the last day of the year?",
+    "answer": "New Year's Eve.",
+    "tag": "New Year's Day in London"
+   },
+   {
+    "id": "st2-13",
+    "unit": 2,
+    "text": "Why did Yassir not answer Halla when she asked if he was frightened?",
+    "answer": "Maybe he was frightened, disappointed, or both.",
     "tag": "New Year's Day in London"
    },
    {
@@ -4335,6 +4318,41 @@
     "tag": "The bear that wasn't a bear"
    },
    {
+    "id": "st3-10",
+    "unit": 3,
+    "text": "What is the story about?",
+    "answer": "Three girls are camping at night when they hear a noise outside their tent.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-11",
+    "unit": 3,
+    "text": "Why were the girls nervous?",
+    "answer": "They heard strange noises outside the tent.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-12",
+    "unit": 3,
+    "text": "Which animals did the girls think were making the scratching noise?",
+    "answer": "A mouse, a fox and a bear.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-13",
+    "unit": 3,
+    "text": "Why didn't any of the girls want to look outside?",
+    "answer": "They were all too scared.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
+    "id": "st3-14",
+    "unit": 3,
+    "text": "What made the scratching noise?",
+    "answer": "It is not clear; it was probably a branch of a tree touching the tent.",
+    "tag": "The bear that wasn't a bear"
+   },
+   {
     "id": "st5-01",
     "unit": 5,
     "text": "What is Carrie looking for?",
@@ -4388,6 +4406,48 @@
     "unit": 5,
     "text": "Carrie typed: \"Yes, Dad. I've just been to the .................!\"",
     "answer": "jungle",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-09",
+    "unit": 5,
+    "text": "What is Carrie doing?",
+    "answer": "She has just finished playing a computer game and is talking to her dad.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-10",
+    "unit": 5,
+    "text": "What is the story about?",
+    "answer": "Carrie is in a wheelchair and cannot speak; she is playing a video game.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-11",
+    "unit": 5,
+    "text": "What does Carrie do when she sees a spider? Why?",
+    "answer": "She looks down to control her character in the game with her eyes.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-12",
+    "unit": 5,
+    "text": "Why is Carrie looking for a key?",
+    "answer": "The key will help her win the game.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-13",
+    "unit": 5,
+    "text": "What happened when Carrie picked up the key?",
+    "answer": "The game finished.",
+    "tag": "Carrie in the jungle"
+   },
+   {
+    "id": "st5-14",
+    "unit": 5,
+    "text": "How does Carrie answer her dad?",
+    "answer": "She types a message using her eyes.",
     "tag": "Carrie in the jungle"
    },
    {
@@ -4454,6 +4514,55 @@
     "tag": "A wolf in the forest"
    },
    {
+    "id": "st6-10",
+    "unit": 6,
+    "text": "John Harper was sailing his boat. (True / False)",
+    "answer": "False – he was flying his small plane.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-11",
+    "unit": 6,
+    "text": "Suddenly, the plane caught fire. (True / False)",
+    "answer": "False – the engine stopped.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-12",
+    "unit": 6,
+    "text": "The family knew how to get home. (True / False)",
+    "answer": "False – they didn't know where they were.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-13",
+    "unit": 6,
+    "text": "The family ran away from the wolf. (True / False)",
+    "answer": "False – they followed the wolf.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-14",
+    "unit": 6,
+    "text": "The wolf waited in the village. (True / False)",
+    "answer": "False – the wolf disappeared.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-15",
+    "unit": 6,
+    "text": "What happened to them?",
+    "answer": "The wolf led the family to a village where they could phone for help.",
+    "tag": "A wolf in the forest"
+   },
+   {
+    "id": "st6-16",
+    "unit": 6,
+    "text": "What is the story about?",
+    "answer": "A family lost after a plane crash who were helped by a wolf.",
+    "tag": "A wolf in the forest"
+   },
+   {
     "id": "st7-01",
     "unit": 7,
     "text": "Who are the characters in the story \"Danger at sea\"?",
@@ -4515,6 +4624,34 @@
     "text": "Dave said: \"Thanks, Tom. You ................. my life.\"",
     "answer": "saved",
     "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-10",
+    "unit": 7,
+    "text": "What is the story about?",
+    "answer": "How the boys got into trouble when the weather changed.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-11",
+    "unit": 7,
+    "text": "How did the wind and waves change?",
+    "answer": "The wind got stronger and stronger, and the waves got bigger and bigger.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-12",
+    "unit": 7,
+    "text": "Why did Tom say Dave would wear a life jacket next time?",
+    "answer": "Dave had refused to wear a life jacket; Tom should have insisted.",
+    "tag": "Danger at sea"
+   },
+   {
+    "id": "st7-13",
+    "unit": 7,
+    "text": "What type of helicopter rescued the boys?",
+    "answer": "A coastguard helicopter.",
+    "tag": "Danger at sea"
    }
   ],
   "writing": [
@@ -4534,7 +4671,8 @@
     "id": "w1-03",
     "unit": 1,
     "text": "Write a letter to Karen. Tell her about your holidays and what you do in your spare time.",
-    "answer": "Dear Karen, Thank you for your letter. In the holidays I visited my grandparents in a village by the river. In my spare time I like collecting stamps. I will send you some photographs of Iraq. Please write soon. Bye for now, Halla"
+    "answer": "Dear Karen, Thank you for your letter. In the holidays I visited my grandparents in a village by the river. In my spare time I like collecting stamps. I will send you some photographs of Iraq. Please write soon. Bye for now, Halla",
+    "tag": "examRequired"
    },
    {
     "id": "w1-04",
@@ -4557,7 +4695,8 @@
     "id": "w2-03",
     "unit": 2,
     "text": "Write about Eid al-Fitr.",
-    "answer": "Eid al-Fitr is a festival at the end of Ramadan. In Ramadan, we fast from dawn to dusk. On the day of Eid, first we pray, then we visit our relatives and friends. We wear new clothes and say \"Eid mubarak!\""
+    "answer": "Eid al-Fitr is a festival at the end of Ramadan. In Ramadan, we fast from dawn to dusk. On the day of Eid, first we pray, then we visit our relatives and friends. We wear new clothes and say \"Eid mubarak!\"",
+    "tag": "examRequired"
    },
    {
     "id": "w2-04",
@@ -4585,6 +4724,12 @@
     "id": "w3-04",
     "unit": 3,
     "text": "Write a paragraph about your moods and feelings."
+   },
+   {
+    "id": "w3-05",
+    "unit": 3,
+    "text": "Write a short story.",
+    "tag": "examRequired"
    },
    {
     "id": "w4-01",
@@ -4615,10 +4760,17 @@
     "answer": "I have been to Basra and Erbil. I have visited the Iraq Museum and I have seen very old things there. I have eaten masgouf, but I have never been to the Hawizeh Marshes. I hope to visit them one day."
    },
    {
+    "id": "w5-04",
+    "unit": 5,
+    "text": "Write about a country you would like to visit.",
+    "tag": "examRequired"
+   },
+   {
     "id": "w6-01",
     "unit": 6,
     "text": "Write a letter to Yuki.",
-    "answer": "Dear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old and I live in Baghdad. Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. Would you like to visit Iraq one day? You can see Babylon and eat masgouf. Please write soon. Yours, Fuad"
+    "answer": "Dear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old and I live in Baghdad. Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. Would you like to visit Iraq one day? You can see Babylon and eat masgouf. Please write soon. Yours, Fuad",
+    "tag": "examRequired"
    },
    {
     "id": "w6-02",
@@ -4647,6 +4799,12 @@
     "id": "w7-03",
     "unit": 7,
     "text": "Write what you will do if you get lost in a city."
+   },
+   {
+    "id": "w7-04",
+    "unit": 7,
+    "text": "Write a paragraph about crossing the street.",
+    "tag": "examRequired"
    },
    {
     "id": "w8-01",

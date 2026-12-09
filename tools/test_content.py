@@ -83,6 +83,42 @@ class ContentTest(unittest.TestCase):
                 if source != 'writing':
                     self.assertTrue(item.get('answer', '').strip(), item['id'])
 
+    def test_exam_passages_match_the_supplied_syllabus_image(self):
+        expected = [
+            (1, 'A letter from Australia'),
+            (2, 'Different schools'),
+            (3, 'Helping Gran'),
+            (5, 'Four countries'),
+            (6, 'A Japanese pen friend'),
+            (7, 'Going fishing'),
+        ]
+        actual = [(p['units'][0], p['title']) for p in self.bank['passages']]
+        self.assertEqual(actual, expected)
+        for passage in self.bank['passages']:
+            self.assertGreaterEqual(len(passage['questions']), 6, passage['title'])
+            self.assertTrue(all(line.strip() for line in passage['paragraphs']), passage['title'])
+
+    def test_only_syllabus_paragraph_topics_are_exam_eligible(self):
+        required = {
+            1: 'letter to karen',
+            2: 'eid al-fitr',
+            3: 'short story',
+            5: 'country you would like to visit',
+            6: 'letter to yuki',
+            7: 'crossing the street',
+        }
+        eligible = [i for i in self.items('writing') if i.get('tag') == 'examRequired']
+        self.assertEqual(len(eligible), len(required))
+        self.assertEqual({i['unit'] for i in eligible}, set(required))
+        for unit, phrase in required.items():
+            item = next(i for i in eligible if i['unit'] == unit)
+            self.assertIn(phrase, item['text'].lower())
+
+    def test_story_bank_contains_only_required_story_units(self):
+        stories = self.items('story')
+        self.assertEqual({item['unit'] for item in stories}, {1, 2, 3, 5, 6, 7})
+        self.assertTrue(all(item.get('tag') for item in stories))
+
     def test_templates_follow_the_official_marks(self):
         for template in self.bank['templates']:
             degrees = [q['degree'] for q in template['paper']['questions']]

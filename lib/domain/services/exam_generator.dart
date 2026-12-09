@@ -77,17 +77,24 @@ abstract final class ExamGenerator {
       case ExamSource.spelling:
       case ExamSource.punctuation:
       case ExamSource.story:
-      case ExamSource.writing:
         final picks = pickBalanced(
           bank.itemsFor(part.source, units: units),
           count,
           rnd,
           used,
-          groupBy: part.source == ExamSource.grammar ||
-                  part.source == ExamSource.spelling
-              ? (item) => item.tag
-              : null,
         );
+        if (picks.isEmpty) return part;
+        return part.copyWith(
+          items: picks.map((p) => p.toExamItem()).toList(growable: false),
+        );
+      case ExamSource.writing:
+        // The teacher's image marks only six paragraph topics as exam scope.
+        // Keep all other writing activities available for study, but do not
+        // pull them into generated exam papers.
+        final required = bank
+            .itemsFor(part.source, units: units)
+            .where((item) => item.tag == 'examRequired');
+        final picks = pickBalanced(required.toList(), count, rnd, used);
         if (picks.isEmpty) return part;
         return part.copyWith(
           items: picks.map((p) => p.toExamItem()).toList(growable: false),

@@ -313,6 +313,11 @@ BANK = bank(
         ('Where was all their food?', 'Inside the tent with them.'),
         ('What did Rachel see in the morning?', 'She didn\'t see any sign of a bear, a fox or a mouse.'),
         ('The girls held hands ' + B + '. (tightly – slowly)', 'tightly'),
+        ('What is the story about?', 'Three girls are camping at night when they hear a noise outside their tent.'),
+        ('Why were the girls nervous?', 'They heard strange noises outside the tent.'),
+        ('Which animals did the girls think were making the scratching noise?', 'A mouse, a fox and a bear.'),
+        ("Why didn't any of the girls want to look outside?", 'They were all too scared.'),
+        ('What made the scratching noise?', 'It is not clear; it was probably a branch of a tree touching the tent.'),
     ],
     writing=[
         ('Write about the chores you do at home.',

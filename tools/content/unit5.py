@@ -266,6 +266,12 @@ BANK = bank(
         ('How did Carrie move in the game?', 'With her eyes.'),
         ('What words appeared on the screen at the end?', 'GAME OVER.'),
         ('Carrie typed: "Yes, Dad. I\'ve just been to the ' + B + '!"', 'jungle'),
+        ('What is Carrie doing?', 'She has just finished playing a computer game and is talking to her dad.'),
+        ('What is the story about?', 'Carrie is in a wheelchair and cannot speak; she is playing a video game.'),
+        ('What does Carrie do when she sees a spider? Why?', 'She looks down to control her character in the game with her eyes.'),
+        ('Why is Carrie looking for a key?', 'The key will help her win the game.'),
+        ('What happened when Carrie picked up the key?', 'The game finished.'),
+        ('How does Carrie answer her dad?', 'She types a message using her eyes.'),
     ],
     writing=[
         ('Write about your country "Iraq".',
