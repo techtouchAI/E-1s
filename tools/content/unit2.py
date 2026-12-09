@@ -248,7 +248,7 @@ UNIT = unit(
                      'and took us back to the ground. It was still snowing. It snowed all day. No, I\'ll never forget New Year\'s Day in London!',
                 items=['What did Yassir see from the top of the big wheel?', 'Was he happy that he went on the London Eye?',
                        'Would you like to go on the London Eye?'],
-                answers=['Nothing but snow.', 'No – they couldn\'t see the famous view; he will never forget it.', 'e.g. Yes, I would.']),
+                answers=['Nothing but snow / a white cloud.', 'Possible answers: he was disappointed because he could not see the famous view; he was frightened at first but happy afterwards; or he was frightened and did not like it.', 'e.g. Yes, I would.']),
           ]),
     ],
 )
@@ -314,11 +314,12 @@ BANK = bank(
         ('The London Eye is next to the River ' + B + '.', 'Thames'),
         ('Why were there not many people in the street?', 'Because the evening before was New Year\'s Eve and people went to bed late.'),
         ('What happened when the cabin door closed?', 'It started to snow.'),
+        ('Was Yassir happy that he went on the London Eye?', 'Possible answers: he was disappointed because he could not see the famous view; he was frightened at first but happy afterwards; or he was frightened and did not like it.'),
         ('They could see all of London from the top. (True / False)', 'False – they could see nothing but snow.'),
         ('What do people in London do at midnight on New Year\'s Eve?', 'They hold hands and sing a special song.'),
         ('Halla was frightened at the top of the wheel. (True / False)', 'False – she said "No".'),
         ('What is the story about?', 'A ride on the London Eye on a snowy day.'),
-        ('Why were the streets quiet?', "It was New Year's Day, a public holiday."),
+        ('Why were the streets quiet?', "It was New Year's Day, a public holiday, and people had gone to bed late after New Year's Eve."),
         ('What is the name of the last day of the year?', "New Year's Eve."),
         ('Why did Yassir not answer Halla when she asked if he was frightened?', 'Maybe he was frightened, disappointed, or both.'),
     ],
@@ -329,9 +330,11 @@ BANK = bank(
         ('Write about your school year.',
          'Our school year begins in October. We have two semesters. We have a holiday in the middle of the year. '
          'Some of our holidays are at the same time every year, like Iraqi Armed Forces Day on the 6th of January.'),
-        ('Write about Eid al-Fitr.',
-         'Eid al-Fitr is a festival at the end of Ramadan. In Ramadan, we fast from dawn to dusk. On the day of Eid, '
-         'first we pray, then we visit our relatives and friends. We wear new clothes and say "Eid mubarak!"'),
+        ('Write to an English friend about Eid al-Fitr. Write two paragraphs. Paragraph 1: Explain Eid al-Fitr. '
+         'Paragraph 2: Write about the last Eid. What did you and your family do?',
+         'Eid al-Fitr is a festival at the end of Ramadan. During Ramadan, Muslims fast from dawn to dusk. '
+         'On Eid, we pray and visit our relatives.\n\nLast Eid, I wore new clothes and visited my grandparents with my family. '
+         'We ate lunch together and wished each other Eid mubarak.'),
         ('Write a paragraph about your birthday.', ''),
     ],
     punctuation=[
@@ -340,29 +343,5 @@ BANK = bank(
         ('simon is from england', 'Simon is from England.'),
         ('when is eid al-fitr', 'When is Eid al-Fitr?'),
         ('the london eye is next to the river thames', 'The London Eye is next to the River Thames.'),
-    ],
-    passages=[
-        ('Winter in Erbil',
-         ['Sara lives in Erbil in the north of Iraq. Winter there is colder than in Baghdad. In January it often rains and',
-          'sometimes it snows on the mountains. Last year, on the 15th of January, Sara and her brother went to the mountains',
-          'with their father. They made balls of snow and threw them at each other. They wore warm coats and gloves.',
-          'Sara thinks winter is the best season because she loves the snow.'],
-         [('Sara lives in ' + B + '.', 'Erbil'),
-          ('Winter in Erbil is colder than in Baghdad. (True / False)', 'True'),
-          ('It sometimes (snows - rains) on the mountains.', 'snows'),
-          ('When did Sara go to the mountains?', 'On the 15th of January last year.'),
-          ('What did they wear?', 'They wore warm coats and gloves.'),
-          ('Sara thinks ' + B + ' is the best season.', 'winter')]),
-        ('A school in England',
-         ['Tom is twelve years old. He goes to a school in London. His school year begins in September and has three terms.',
-          'Tom has two weeks\' holiday at Christmas and six weeks\' holiday in summer. In the middle of each term he has a',
-          'one-week holiday. Tom\'s favourite season is summer because he can play football in the park every day.',
-          'He doesn\'t like winter because it is cold and dark early in the evening.'],
-         [('Tom goes to a school in ' + B + '.', 'London'),
-          ('Tom\'s school year has two semesters. (True / False)', 'False – it has three terms.'),
-          ('Tom has (six - two) weeks\' holiday in summer.', 'six'),
-          ('When does Tom\'s school year begin?', 'In September.'),
-          ('Why does Tom like summer?', 'Because he can play football in the park every day.'),
-          ('Tom doesn\'t like ' + B + '.', 'winter')]),
     ],
 )

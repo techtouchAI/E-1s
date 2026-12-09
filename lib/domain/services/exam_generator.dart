@@ -44,7 +44,13 @@ abstract final class ExamGenerator {
       case ExamSource.custom:
         return part;
       case ExamSource.passage:
-        final passages = bank.passagesFor(units: units);
+        final selectedPassages = bank.passagesFor(units: units);
+        // Review-only units have no row in the supplied syllabus image. If
+        // selected alone, fill from the approved syllabus pool, never from an
+        // obsolete generic passage embedded in the template.
+        final passages = selectedPassages.isEmpty
+            ? bank.passagesFor()
+            : selectedPassages;
         if (passages.isEmpty) return part;
         final passage = passages[rnd.nextInt(passages.length)];
         final questions = List<BankItem>.of(passage.questions);
@@ -77,12 +83,11 @@ abstract final class ExamGenerator {
       case ExamSource.spelling:
       case ExamSource.punctuation:
       case ExamSource.story:
-        final picks = pickBalanced(
-          bank.itemsFor(part.source, units: units),
-          count,
-          rnd,
-          used,
-        );
+        final selectedStories = bank.itemsFor(part.source, units: units);
+        final stories = selectedStories.isEmpty
+            ? bank.itemsFor(part.source)
+            : selectedStories;
+        final picks = pickBalanced(stories, count, rnd, used);
         if (picks.isEmpty) return part;
         return part.copyWith(
           items: picks.map((p) => p.toExamItem()).toList(growable: false),
@@ -91,10 +96,22 @@ abstract final class ExamGenerator {
         // The teacher's image marks only six paragraph topics as exam scope.
         // Keep all other writing activities available for study, but do not
         // pull them into generated exam papers.
-        final required = bank
-            .itemsFor(part.source, units: units)
-            .where((item) => item.tag == 'examRequired');
-        final picks = pickBalanced(required.toList(), count, rnd, used);
+        final allRequired = bank
+            .itemsFor(part.source)
+            .where((item) => item.tag == 'examRequired')
+            .toList(growable: false);
+        final selectedRequired = allRequired
+            .where((item) => units.isEmpty || units.contains(item.unit))
+            .toList(growable: false);
+        var picks = pickBalanced(selectedRequired, count, rnd, used);
+        if (picks.length < count) {
+          // One unit may have only one selected paragraph topic; fill the
+          // remaining choice(s) from the same approved six-topic syllabus.
+          picks = <BankItem>[
+            ...picks,
+            ...pickBalanced(allRequired, count - picks.length, rnd, used),
+          ];
+        }
         if (picks.isEmpty) return part;
         return part.copyWith(
           items: picks.map((p) => p.toExamItem()).toList(growable: false),

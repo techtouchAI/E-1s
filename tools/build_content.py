@@ -7,6 +7,7 @@ byte-identical files (CI checks ``git diff --exit-code assets/``).
     python3 tools/build_content.py --check  # fail if the assets are stale
 """
 
+import copy
 import importlib
 import json
 import os
@@ -55,57 +56,83 @@ def build_curriculum():
     }
 
 
-# The exam-focused reading list follows the teacher's supplied syllabus image.
-# Lesson content remains complete for study; only the generated exam passage pool
-# is narrowed to these six prescribed Student's Book readings.
+# This is the exam-only scope identified by the supplied syllabus image.
+# The rest of each lesson remains intact for study and teacher resources.
 REQUIRED_PASSAGES = {
     1: {
-        'title': 'A letter from Australia', 'lesson': 8,
-        'section': 'Read the letter and answer the questions.',
-        'extra_questions': [
+        'title': 'A letter from Australia', 'lessons': (8,),
+        'sections': ('Read the letter and answer the questions.',),
+        'questions': [
+            ('Where does Karen come from?', 'From Australia.'),
+            ('Who is Jane?', "She is Karen's friend."),
+            ('What does Karen like to eat?', 'Fish.'),
+            ('What does she do in her spare time?', 'Collecting photographs of countries.'),
+            ('How many questions does Karen ask?', 'Six.'),
             ('How long did Karen stay with Jane?', 'For two weeks.'),
         ],
     },
     2: {
-        'title': 'Different schools', 'lesson': 6,
-        'section': 'Read and answer the question.',
-        'extra_questions': [
-            ('How many weeks’ holiday do students have in summer?', 'Six weeks.'),
+        'title': 'Different schools', 'lessons': (6,),
+        'sections': ('Read and answer the question.',),
+        'questions': [
+            ('What season is it?', 'Winter.'),
+            ('Who is Simon playing with?', 'Nobody; he is playing alone.'),
+            ('Who speaks first?', 'Yassir.'),
+            ('Who is on holiday?', 'Simon.'),
+            ('What are the three parts of the school year in England called?', 'Terms.'),
+            ('How many half-term holidays does Simon have in a year?', 'Three.'),
+            ("How many weeks' holiday does Simon have every year?", 'Thirteen.'),
         ],
     },
     3: {
-        'title': 'Helping Gran', 'lesson': 6,
-        'section': 'Listen, read and answer the question.',
-        'extra_questions': [
-            ('What award did Gran receive?', 'A gold medal for her contribution to mathematics.'),
-            ('Who helped Gran answer the video call?', 'Noor.'),
+        'title': 'Helping Gran', 'lessons': (6,),
+        'sections': ('Listen, read and answer the question.',),
+        'questions': [
+            ("Why does Gran need Noor's help?", "Because she doesn't know how to use a computer."),
+            ('Was Noor a good helper? Why?', 'Yes. She was patient and helped Gran make the video call.'),
+            ('Does Noor like helping her grandmother? How do you know?', 'Yes. She helps Gran patiently and calmly.'),
+            ("How does Gran feel about making a video call?", 'She feels that it is difficult.'),
+            ('Why does Noor feel embarrassed?', 'She sees Gran’s gold medal and realizes Gran is a successful woman with a sharp mind.'),
+            ('What did Noor find in the box?', 'A gold medal awarded to Gran for her contribution to mathematics.'),
         ],
     },
     5: {
-        'title': 'Four countries', 'lesson': 5,
-        'sections': ('INDIA', 'OMAN'),
+        'title': 'Four countries', 'lessons': (5, 6),
+        'sections': ('INDIA', 'OMAN', 'JAPAN', 'FRANCE'),
         'questions': [
             ('Which country is bigger – Oman or Japan?', 'Japan.'),
             ('Which country has a larger population – India or France?', 'India.'),
             ('Which country is the biggest?', 'India.'),
             ('What do farmers in India grow?', 'Rice, tea, cotton and many other things.'),
             ('What can visitors do in Oman?', 'Buy jewellery, visit old forts, swim, sail and climb.'),
-            ('What is the most important part of India’s economy?', 'Agriculture.'),
+            ('What does Japan make?', 'Cars, computers and things for the home.'),
+            ('What is France famous for?', 'Its shops and restaurants.'),
+            ('Which country do some people say is the most beautiful in Europe?', 'France.'),
         ],
     },
     6: {
-        'title': 'A Japanese pen friend', 'lesson': 1,
-        'section': 'Read the letter and answer the questions in your Activity Book.',
-        'extra_questions': [],
+        'title': 'A Japanese pen friend', 'lessons': (1,),
+        'sections': ('Read the letter and answer the questions in your Activity Book.',),
+        'questions': [
+            ('How old is Yuki?', 'Thirteen (13).'),
+            ("What is Yuki's nationality?", 'Japanese.'),
+            ('Where does Yuki live?', 'Soma.'),
+            ("What are Yuki's favourite pastimes?", 'Fishing and collecting stamps.'),
+            ("What is the size of Japan?", 'It is not very big.'),
+            ('How is the weather in Japan?', 'Rainy in summer and snowy in winter.'),
+            ('What things make Japan beautiful?', 'The mountains, rivers and lakes; it is very green.'),
+            ('What can visitors do in Japan?', 'Visit Disneyland, learn judo, visit lovely gardens or see a traditional Japanese play.'),
+        ],
     },
     7: {
-        'title': 'Going fishing', 'lesson': 4,
-        'section': 'Listen and read. Then answer the questions in your Activity Book.',
+        'title': 'Going fishing', 'lessons': (4,),
+        'sections': ('Listen and read. Then answer the questions in your Activity Book.',),
+        'dialogue': True,
         'questions': [
-            ('Do Ahmed and Khalid want to buy a boat?', 'No, they want to hire a boat.'),
-            ('Where is Mazin’s shop?', 'Near the sea in Um Qasr.'),
-            ('What does Mazin say the boys need?', 'Life jackets, a compass and a pair of oars.'),
-            ('How much do the boys pay Mazin?', 'Nothing; he gives them everything free if they take him fishing.'),
+            ('Do Ahmed and Khalid want to buy a boat?', 'No. They want to hire one.'),
+            ('Mazin says fishing is dangerous. What does he say can happen?', 'The boat can sink, they can get lost, and the motor can stop.'),
+            ('What does Mazin say the boys need?', 'Life jackets, oars and a compass.'),
+            ('How much do they pay Mazin?', 'Nothing. He gives them everything free.'),
             ('What will the boys do if they get lost?', 'They will use a compass.'),
             ('What will the boys do if the motor stops?', 'They will row.'),
         ],
@@ -113,51 +140,69 @@ REQUIRED_PASSAGES = {
 }
 
 REQUIRED_WRITING = {
-    # unit: a distinctive phrase from the prescribed paragraph topic.
-    1: 'letter to karen',
-    2: 'eid al-fitr',
-    3: 'short story',
-    5: 'country you would like to visit',
-    6: 'letter to yuki',
-    7: 'crossing the street',
+    1: {
+        'match': 'letter to karen',
+        'prompt': 'Write the letter to Karen.',
+    },
+    2: {
+        'match': 'write to an english friend about eid al-fitr',
+        'prompt': 'Write to an English friend about Eid al-Fitr. Write two paragraphs. Paragraph 1: Explain Eid al-Fitr. Paragraph 2: Write about the last Eid. What did you and your family do?',
+    },
+    3: {
+        'match': 'write your own story about a boy or girl who tells lies',
+        'prompt': 'Write your own story about a boy or girl who tells lies. Begin: “Once upon a time …” What did they do, see or hear? Was it true? Did people believe them? What happened at the end? How did they feel?',
+    },
+    5: {
+        'match': 'write about a country that you would like to visit',
+        'prompt': 'Write about a country that you would like to visit. Paragraph 1: What do you know about it—where it is, how big it is, how many people live there, what they grow and make. Paragraph 2: Why would you like to visit it? What places would you see?',
+    },
+    6: {
+        'match': 'imagine yuki is your penfriend',
+        'prompt': 'Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter, make notes, draft and check your spelling, punctuation and grammar. Add your address and the date.',
+    },
+    7: {
+        'match': 'write a paragraph about one of the pictures above',
+        'prompt': 'Write a paragraph about one of the pictures above (road safety).',
+    },
 }
 
 
-def _lesson_sections(unit_number, lesson_number):
+def _lesson_sections(unit_number, lesson_numbers):
     module = next(m for m in UNITS if m.UNIT['number'] == unit_number)
-    lesson = next(l for l in module.UNIT['lessons'] if l['number'] == lesson_number)
-    return lesson['sections']
+    selected = set(lesson_numbers)
+    return [
+        section
+        for lesson in module.UNIT['lessons']
+        if lesson['number'] in selected
+        for section in lesson['sections']
+    ]
 
 
 def _required_passages():
     passages = []
     for unit_number, spec in REQUIRED_PASSAGES.items():
-        sections = _lesson_sections(unit_number, spec['lesson'])
-        if 'sections' in spec:
-            selected = [s for s in sections if s['title'] in spec['sections']]
-            paragraphs = [s['body'] for s in selected if s['body'].strip()]
-            questions = spec['questions']
-        else:
-            section = next(s for s in sections if s['title'] == spec['section'])
-            if unit_number == 7:
-                # The prescribed lesson is a dialogue rather than a prose block.
-                paragraphs = [section['body'], *section['items']]
-                questions = spec['questions']
-            else:
-                paragraphs = [section['body']]
-                questions = list(zip(section['items'], section['answers']))
-                questions.extend(spec['extra_questions'])
-        # Use a fresh namespace so saved exams referring to the removed generic
-        # passages cannot accidentally resolve to these new syllabus passages.
+        sections = _lesson_sections(unit_number, spec['lessons'])
+        selected = [section for section in sections if section['title'] in spec['sections']]
+        if len(selected) != len(spec['sections']):
+            raise ValueError(f'Incomplete required passage source for unit {unit_number}')
+        paragraphs = []
+        for section in selected:
+            paragraphs.extend(
+                [section['body'], *section['items']]
+                if spec.get('dialogue')
+                else [section['body']]
+            )
+        # Use a new namespace so old saved papers cannot map deleted generic
+        # passage IDs to the curated syllabus content.
         pid = f'req-pa{unit_number}-01'
         passages.append({
             'id': pid,
             'title': spec['title'],
             'units': [unit_number],
-            'paragraphs': paragraphs,
+            'paragraphs': [paragraph for paragraph in paragraphs if paragraph.strip()],
             'questions': [
                 {'id': f'{pid}-q{index}', 'unit': unit_number, 'text': question, 'answer': answer}
-                for index, (question, answer) in enumerate(questions, start=1)
+                for index, (question, answer) in enumerate(spec['questions'], start=1)
             ],
         })
     return passages
@@ -202,26 +247,42 @@ def build_bank():
             add('story', n, q, a, story_titles[0] if story_titles else '')
 
         writing_items = list(b['writing'])
-        focused_topic = REQUIRED_WRITING.get(n, '')
-        if focused_topic and not any(
+        writing_spec = REQUIRED_WRITING.get(n)
+        focused_topic = writing_spec['match'] if writing_spec else ''
+        if writing_spec and not any(
             focused_topic in (w if isinstance(w, str) else w[0]).lower()
             for w in writing_items
         ):
-            prompt = {
-                3: 'Write a short story.',
-                5: 'Write about a country you would like to visit.',
-                7: 'Write a paragraph about crossing the street.',
-            }[n]
-            writing_items.append((prompt, ''))
+            writing_items.append((writing_spec['prompt'], ''))
         for w in writing_items:
             prompt, model = (w, '') if isinstance(w, str) else w
             tag = 'examRequired' if focused_topic and focused_topic in prompt.lower() else ''
             add('writing', n, prompt, model, tag)
 
+    passages = _required_passages()
+    templates = copy.deepcopy(TEMPLATES)
+    first_passage = passages[0]
+    first_questions = first_passage['questions']
+    for template in templates:
+        question = template['paper']['questions'][0]
+        question['heading'] = 'Required textbook passage'
+        part = question['parts'][0]
+        part['passageId'] = first_passage['id']
+        part['passageTitle'] = first_passage['title']
+        part['passage'] = first_passage['paragraphs']
+        part['items'] = [
+            {
+                'text': item['text'],
+                'answer': item['answer'],
+                'bankId': item['id'],
+            }
+            for item in first_questions[:len(part['items'])]
+        ]
+
     return {
         'version': 1,
-        'templates': TEMPLATES,
-        'passages': _required_passages(),
+        'templates': templates,
+        'passages': passages,
         'items': items,
     }
 

@@ -266,6 +266,9 @@ BANK = bank(
         ('Write about road safety.',
          'Always look both ways before you cross the road and use a zebra crossing. Walk on the pavement, not in the road. '
          'Always wear a seat belt in the car. If you ride a bike, hold the handlebars and wear a helmet.'),
+        ('Write a paragraph about one of the pictures above (road safety).',
+         'Always use a zebra crossing and look both ways before crossing. Walk on the pavement, never play or run in the street, '
+         'and keep both hands on the bicycle handlebars. In a car, always wear a seat belt.'),
         ('Write what you will do if you get lost in a city.', ''),
     ],
     punctuation=[
@@ -273,18 +276,5 @@ BANK = bank(
         ('don\'t play with matches', 'Don\'t play with matches.'),
         ('what will you do if the boat sinks', 'What will you do if the boat sinks?'),
         ('mazin has a shop in um qasr', 'Mazin has a shop in Um Qasr.'),
-    ],
-    passages=[
-        ('A day at the beach',
-         ['Last Friday, Omar and his family went to the beach near Basra. Before he went into the sea, his father said,',
-          '"If you swim too far, you will be in danger. Stay near the lifeguard." Omar swam and played with his brother.',
-          'At midday, the sun was very hot, so his mother told them to wear their hats. Suddenly, Omar\'s little brother cut',
-          'himself on a sharp shell. Luckily, the lifeguard had a first aid box. Omar learnt that the sea can be dangerous.'],
-         [('Omar went to the beach last ' + B + '.', 'Friday'),
-          ('Omar\'s father told him to stay near the lifeguard. (True / False)', 'True'),
-          ('Omar\'s brother cut himself on a (shell - knife).', 'shell'),
-          ('Why did his mother tell them to wear hats?', 'Because the sun was very hot.'),
-          ('Who had a first aid box?', 'The lifeguard.'),
-          ('What did Omar learn?', 'That the sea can be dangerous.')]),
     ],
 )

@@ -94,18 +94,57 @@ class ContentTest(unittest.TestCase):
         ]
         actual = [(p['units'][0], p['title']) for p in self.bank['passages']]
         self.assertEqual(actual, expected)
+        by_unit = {p['units'][0]: p for p in self.bank['passages']}
         for passage in self.bank['passages']:
             self.assertGreaterEqual(len(passage['questions']), 6, passage['title'])
             self.assertTrue(all(line.strip() for line in passage['paragraphs']), passage['title'])
 
+        required_questions = {
+            2: {
+                'What season is it?',
+                'Who is Simon playing with?',
+                'Who speaks first?',
+                "How many weeks' holiday does Simon have every year?",
+            },
+            3: {
+                'Does Noor like helping her grandmother? How do you know?',
+                "How does Gran feel about making a video call?",
+                'Why does Noor feel embarrassed?',
+            },
+            6: {
+                "What is Yuki's nationality?",
+                "What is the size of Japan?",
+                'How is the weather in Japan?',
+                'What can visitors do in Japan?',
+            },
+            7: {
+                'Mazin says fishing is dangerous. What does he say can happen?',
+            },
+        }
+        for unit, questions in required_questions.items():
+            actual_questions = {q['text'] for q in by_unit[unit]['questions']}
+            self.assertTrue(questions <= actual_questions, f'unit {unit}: {questions - actual_questions}')
+
+        for template in self.bank['templates']:
+            question = template['paper']['questions'][0]
+            part = question['parts'][0]
+            self.assertEqual(question['heading'], 'Required textbook passage')
+            self.assertEqual(part['passageTitle'], expected[0][1])
+            self.assertNotIn('Adam', ' '.join(part['passage']))
+            self.assertEqual(len(part['items']), 6)
+
+        countries = ' '.join(by_unit[5]['paragraphs']).lower()
+        for country in ('india', 'oman', 'japan', 'france'):
+            self.assertIn(country, countries)
+
     def test_only_syllabus_paragraph_topics_are_exam_eligible(self):
         required = {
             1: 'letter to karen',
-            2: 'eid al-fitr',
-            3: 'short story',
-            5: 'country you would like to visit',
-            6: 'letter to yuki',
-            7: 'crossing the street',
+            2: 'write to an english friend about eid al-fitr',
+            3: 'write your own story about a boy or girl who tells lies',
+            5: 'write about a country that you would like to visit',
+            6: 'imagine yuki is your penfriend',
+            7: 'write a paragraph about one of the pictures above',
         }
         eligible = [i for i in self.items('writing') if i.get('tag') == 'examRequired']
         self.assertEqual(len(eligible), len(required))
@@ -114,10 +153,24 @@ class ContentTest(unittest.TestCase):
             item = next(i for i in eligible if i['unit'] == unit)
             self.assertIn(phrase, item['text'].lower())
 
-    def test_story_bank_contains_only_required_story_units(self):
+    def test_story_bank_contains_only_required_story_units_and_handout_questions(self):
         stories = self.items('story')
         self.assertEqual({item['unit'] for item in stories}, {1, 2, 3, 5, 6, 7})
         self.assertTrue(all(item.get('tag') for item in stories))
+        by_unit = {
+            unit: {item['text'] for item in stories if item['unit'] == unit}
+            for unit in {1, 2, 3, 5, 6, 7}
+        }
+        required = {
+            1: {'What is the story about?', 'Where is the story set?', 'When did the story happen?'},
+            2: {'What is the story about?', 'Why did Yassir not answer Halla when she asked if he was frightened?'},
+            3: {'Do you think the girls should look outside the tent? Why?', 'What made the scratching noise?'},
+            5: {'What does Carrie do when she sees a spider? Why?', 'How does Carrie answer her dad?'},
+            6: {'John Harper was sailing his boat. (True / False)', 'What happened to them?'},
+            7: {'How did the wind and waves change?', 'What type of helicopter rescued the boys?'},
+        }
+        for unit, questions in required.items():
+            self.assertTrue(questions <= by_unit[unit], f'unit {unit}: {questions - by_unit[unit]}')
 
     def test_templates_follow_the_official_marks(self):
         for template in self.bank['templates']:

@@ -5,7 +5,7 @@ library;
 import '../models/exam.dart';
 
 enum LayoutBlockKind {
-  /// Underlined section heading above a question (`Unseen passage`).
+  /// Underlined section heading above a question (`Required textbook passage`).
   heading,
 
   /// Full-width question title on its own line, with its mark on the following line.

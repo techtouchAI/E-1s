@@ -257,10 +257,11 @@ BANK = bank(
         ('What is the story about?', 'A family lost after a plane crash who were helped by a wolf.'),
     ],
     writing=[
-        ('Write a letter to Yuki.',
-         'Dear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old and I live in Baghdad. '
-         'Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. Would you like to visit Iraq one day? '
-         'You can see Babylon and eat masgouf. Please write soon. Yours, Fuad'),
+        ('Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter, make notes, draft and check '
+         'your spelling, punctuation and grammar. Add your address and the date.',
+         'Baghdad, Iraq — 20th May\n\nDear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old '
+         'and I live in Baghdad. Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. '
+         'Would you like to visit Iraq one day? You can see Babylon and eat masgouf. Please write soon.\n\nYours, Fuad'),
         ('Write a postcard to your friend from a holiday.',
          'Hi Ali, Erbil is wonderful. I\'ve visited the Citadel. That was fantastic. I\'ve also been to the mountains and I\'ve eaten delicious food. '
          'I\'ve bought a present for you. See you soon. Ahmed'),
@@ -271,18 +272,5 @@ BANK = bank(
         ('fuad sent a postcard to salih in basra', 'Fuad sent a postcard to Salih in Basra.'),
         ('how do you do mr ono', 'How do you do, Mr Ono?'),
         ('yuki lives in soma japan', 'Yuki lives in Soma, Japan.'),
-    ],
-    passages=[
-        ('A pen friend from Egypt',
-         ['My name is Layla. I\'m thirteen years old and I live in Mosul. Last year I advertised in a magazine for a pen friend.',
-          'A girl from Cairo wrote to me. Her name is Mona and she is twelve. She likes drawing and collecting stamps. Mona',
-          'sent me some photographs of the Pyramids and the River Nile. Next summer, I will be visiting her with my parents.',
-          'We will be staying in Cairo for two weeks. I can\'t wait to meet her!'],
-         [('Layla lives in ' + B + '.', 'Mosul'),
-          ('Mona is (twelve - thirteen) years old.', 'twelve'),
-          ('Mona comes from Cairo. (True / False)', 'True'),
-          ('How did Layla find a pen friend?', 'She advertised in a magazine.'),
-          ('What did Mona send to Layla?', 'Photographs of the Pyramids and the River Nile.'),
-          ('Layla will be staying in Cairo for one month. (True / False)', 'False – for two weeks.')]),
     ],
 )

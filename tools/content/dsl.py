@@ -58,7 +58,7 @@ def unit(number, title, *, review=False, sb, ab, lexical=(), communicative=(),
 
 
 def bank(*, textbook=(), grammar=(), vocabulary=(), spelling=(), punctuation=(),
-         story=(), writing=(), passages=()):
+         story=(), writing=()):
     """Question-bank entries of one unit.
 
     * textbook / story: ``(question, answer)``
@@ -66,7 +66,6 @@ def bank(*, textbook=(), grammar=(), vocabulary=(), spelling=(), punctuation=(),
     * vocabulary: ``(sentence with a blank, word)``
     * punctuation: ``(lower-case sentence, corrected sentence)``
     * writing: ``prompt`` or ``(prompt, model answer)``
-    * passages: ``(title, [paragraph lines], [(question, answer), …])``
     """
     return {
         'textbook': list(textbook),
@@ -76,7 +75,6 @@ def bank(*, textbook=(), grammar=(), vocabulary=(), spelling=(), punctuation=(),
         'punctuation': list(punctuation),
         'story': list(story),
         'writing': list(writing),
-        'passages': list(passages),
     }
 
 

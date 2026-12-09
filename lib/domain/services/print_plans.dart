@@ -38,7 +38,7 @@ abstract final class PrintPlans {
         if (source == ExamSource.passage) {
           for (final passage in bank.passages.where((p) => p.units.contains(unit.number))) {
             entries
-              ..add(PrintEntry.subtitle(passage.title.isEmpty ? 'Unseen passage' : passage.title,
+              ..add(PrintEntry.subtitle(passage.title.isEmpty ? 'Textbook passage' : passage.title,
                   note: source.label))
               ..addAll(passage.paragraphs.map(PrintEntry.paragraph))
               ..addAll(passage.questions.map((q) => PrintEntry.item(q.text, answer: q.answer)));
@@ -173,7 +173,7 @@ abstract final class PrintPlans {
       case ExamSource.writing:
         return 'Writing: write a paragraph.';
       case ExamSource.passage:
-        return 'Unseen passage';
+        return 'Required textbook passage';
       case ExamSource.custom:
         return '';
     }

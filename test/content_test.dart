@@ -110,7 +110,7 @@ void main() {
   });
 
   group('exam', () {
-    test('official template reproduces the 2023–2024 paper', () {
+    test('official template preserves the 2023–2024 layout and marks', () {
       final template = bank.template('final')!;
       final paper = template.paper;
       expect(paper.questions, hasLength(7));
@@ -152,6 +152,9 @@ void main() {
       for (final units in <List<int>>[
         <int>[1, 2, 3, 4],
         <int>[5, 6, 7, 8],
+        <int>[1],
+        <int>[4],
+        <int>[8],
       ]) {
         final paper = ExamGenerator.generate(
           layout: layout,
@@ -163,16 +166,35 @@ void main() {
         final selectedPassage = bank.passages.firstWhere(
           (passage) => passage.id == passagePart.passageId,
         );
+        final scopedPassages = bank.passages
+            .where((passage) => passage.units.every(units.contains))
+            .toList();
+        final allowedPassages = scopedPassages.isEmpty ? bank.passages : scopedPassages;
         expect(
-          selectedPassage.units.every(units.contains),
+          allowedPassages.any((passage) => passage.id == selectedPassage.id),
           isTrue,
-          reason: 'Q1 must use a syllabus passage from $units',
+          reason: 'Q1 must use the curated syllabus pool for $units',
         );
+        expect(passagePart.passageTitle, isNot('Adam\'s lunch'));
+
         final writing = paper.questions.last.parts.first.items;
+        final selectedWriting = bank.items
+            .where((item) => item.source == ExamSource.writing &&
+                item.tag == 'examRequired' && units.contains(item.unit))
+            .toList();
+        final allowedWriting = selectedWriting.length >= writing.length
+            ? selectedWriting
+            : bank.items.where((item) => item.source == ExamSource.writing &&
+                item.tag == 'examRequired').toList();
         for (final item in writing) {
           final bankItem = bank.items.firstWhere((candidate) => candidate.id == item.bankId);
           expect(bankItem.tag, 'examRequired');
-          expect(units, contains(bankItem.unit));
+          expect(allowedWriting.any((candidate) => candidate.id == item.bankId), isTrue);
+        }
+        for (final item in paper.questions[5].parts.first.items) {
+          final bankItem = bank.items.firstWhere((candidate) => candidate.id == item.bankId);
+          expect(bankItem.source, ExamSource.story);
+          expect(const <int>{1, 2, 3, 5, 6, 7}, contains(bankItem.unit));
         }
       }
     });
