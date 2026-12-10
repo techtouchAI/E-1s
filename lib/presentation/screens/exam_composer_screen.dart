@@ -120,44 +120,20 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
       builder: (context, _) {
         final wide = MediaQuery.sizeOf(context).width >= AppLayout.wideBreakpoint;
         final editor = _Editor(composer: c);
-        final preview = Column(
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.md,
-                AppSpacing.md,
-                0,
-              ),
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 4,
-                children: <Widget>[
-                  Text('معاينة ورقة A4 • المجموع الكلي: ${c.paper.totalDegree} درجة',
-                      style: Theme.of(context).textTheme.titleSmall),
-                  IconButton(
-                    tooltip: 'عرض بكامل الشاشة',
-                    icon: const Icon(Icons.fullscreen),
-                    onPressed: _openFullScreen,
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      const Text('الأجوبة'),
-                      Switch(value: _previewAnswers, onChanged: (v) => setState(() => _previewAnswers = v)),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            // The preview takes all the remaining height: its own scroll view
-            // then shows every A4 page in full (page 2 used to be clipped by a
-            // fixed 760 px box inside an outer list).
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: ExamPdfPreview(paper: c.paper, withAnswers: _previewAnswers),
-              ),
+        // Everything about the preview — «الأجوبة», the download button, the
+        // full-screen button and the zoom controls — lives on the preview's
+        // single toolbar line, so it never wraps onto extra rows.
+        final preview = ExamPdfPreview(
+          paper: c.paper,
+          withAnswers: _previewAnswers,
+          showAnswersToggle: true,
+          onAnswersChanged: (v) => setState(() => _previewAnswers = v),
+          actions: <Widget>[
+            IconButton(
+              tooltip: 'عرض بكامل الشاشة',
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.fullscreen, size: 20),
+              onPressed: _openFullScreen,
             ),
           ],
         );

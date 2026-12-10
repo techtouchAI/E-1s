@@ -122,6 +122,32 @@ abstract final class ExamLayout {
     return out;
   }
 
+  /// The same blocks as [blocks], grouped per question: a heading, its title,
+  /// every part, its items and the closing rule travel together.
+  ///
+  /// Paginated renderers use these groups to keep a question whole: when a
+  /// group does not fit in the space left at the bottom of a page, the whole
+  /// group moves to the next page instead of being cut in two.
+  static List<List<LayoutBlock>> groupedBlocks(ExamPaper paper, {bool withAnswers = false}) {
+    final out = <List<LayoutBlock>>[];
+    var current = <LayoutBlock>[];
+    for (final block in blocks(paper, withAnswers: withAnswers)) {
+      if (block.kind == LayoutBlockKind.closing) {
+        if (current.isNotEmpty) out.add(current);
+        current = <LayoutBlock>[];
+        out.add(<LayoutBlock>[block]);
+        continue;
+      }
+      current.add(block);
+      if (block.kind == LayoutBlockKind.separator) {
+        out.add(current);
+        current = <LayoutBlock>[];
+      }
+    }
+    if (current.isNotEmpty) out.add(current);
+    return out;
+  }
+
   /// Splits `_word_` markup into (text, underlined) runs.
   static List<(String, bool)> underlineRuns(String text) {
     final runs = <(String, bool)>[];

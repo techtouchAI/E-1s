@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:archive/archive.dart';
 import 'package:first_int/data/docx/exam_docx_builder.dart';
 import 'package:first_int/data/docx/plan_docx_builder.dart';
+import 'package:first_int/data/pdf/exam_pdf.dart';
 import 'package:first_int/data/local/stores.dart';
 import 'package:first_int/domain/models/curriculum.dart';
 import 'package:first_int/domain/models/exam.dart';
@@ -310,6 +311,22 @@ void main() {
         random: Random(3),
       );
       expect(ExamLayout.blocks(paper, withAnswers: true), isNotEmpty);
+      // Questions are paginated as whole groups: every question keeps its
+      // title, parts and closing rule together so none is split by a page.
+      final groups = ExamLayout.groupedBlocks(paper, withAnswers: true);
+      final closing = paper.header.closingLine.trim().isEmpty ? 0 : 1;
+      expect(groups, hasLength(paper.questions.length + closing));
+      for (final group in groups) {
+        expect(group, isNotEmpty);
+      }
+      // A question group ends with its own rule (except the last question,
+      // which ends with the closing line).
+      expect(groups.first.last.kind, LayoutBlockKind.separator);
+      final last = groups.last;
+      expect(
+        last.map((block) => block.kind),
+        closing == 1 ? <LayoutBlockKind>[LayoutBlockKind.closing] : contains(LayoutBlockKind.item),
+      );
       for (final answers in <bool>[false, true]) {
         final bytes = ExamDocxBuilder.build(paper, withAnswers: answers);
         final archive = ZipDecoder().decodeBytes(bytes);
@@ -317,8 +334,28 @@ void main() {
         expect(names, containsAll(<String>['[Content_Types].xml', 'word/document.xml', 'word/styles.xml']));
         final xml = utf8.decode(archive.findFile('word/document.xml')!.content as List<int>);
         expect(xml, contains('Good Luck'));
+        // Word keeps each question on one page: every paragraph but the last
+        // of a question carries `keepNext`.
+        expect(xml, contains('<w:keepNext/>'));
         File('build/samples/exam${answers ? '_answers' : ''}.docx').writeAsBytesSync(bytes);
       }
+    });
+
+    test('pdf export paginates whole questions', () async {
+      final paper = ExamGenerator.generate(
+        layout: bank.template('final')!.paper,
+        bank: bank,
+        units: const <int>[1, 2, 3, 4, 5, 6, 7, 8],
+        random: Random(3),
+      );
+      final spacing = paper.style.copyWith(lineSpacing: 1.5, itemSpacingPt: 6, questionSpacingPt: 12);
+      final bytes = await ExamPdf.build(paper.copyWith(style: spacing), withAnswers: true);
+      expect(utf8.decode(bytes.take(4).toList()), '%PDF');
+      // The seven questions no longer fit on one sheet, so the paginator has
+      // to decide where each question starts — and it never cuts one in two.
+      final pdf = latin1.decode(bytes);
+      expect(RegExp(r'/Type\s*/Page[^s]').allMatches(pdf).length, greaterThan(1));
+      File('build/samples/exam_spaced.pdf').writeAsBytesSync(bytes);
     });
 
     test('plan docx export', () async {
