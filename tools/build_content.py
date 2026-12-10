@@ -90,9 +90,9 @@ REQUIRED_PASSAGES = {
         'questions': [
             ("Why does Gran need Noor's help?", "Because she doesn't know how to use a computer."),
             ('Was Noor a good helper? Why?', 'Yes. She was patient and helped Gran make the video call.'),
-            ('Does Noor like helping her grandmother? How do you know?', 'Yes. She helps Gran patiently and calmly.'),
+            ('Does Noor like helping her grandmother? How do you know?', 'No. She becomes angry and impatient, although she still helps Gran with the call.'),
             ("How does Gran feel about making a video call?", 'She feels that it is difficult.'),
-            ('Why does Noor feel embarrassed?', 'She sees Gran’s gold medal and realizes Gran is a successful woman with a sharp mind.'),
+            ('Why does Noor feel embarrassed?', 'Because she saw Gran’s gold medal and realized that Gran was a strong, successful woman with a sharp mind.'),
             ('What did Noor find in the box?', 'A gold medal awarded to Gran for her contribution to mathematics.'),
         ],
     },
@@ -146,19 +146,19 @@ REQUIRED_WRITING = {
     },
     2: {
         'match': 'write to an english friend about eid al-fitr',
-        'prompt': 'Write to an English friend about Eid al-Fitr. Write two paragraphs. Paragraph 1: Explain Eid al-Fitr. Paragraph 2: Write about the last Eid. What did you and your family do?',
+        'prompt': 'Write to an English friend about Eid al-Fitr. Write two paragraphs. Paragraph 1: Explain Eid al-Fitr. Paragraph 2: Write about the last Eid (what did you and your family do?). Make a plan: write notes of your ideas, number them in the best order, then look back at Writing tip 1 on page 5.',
     },
     3: {
-        'match': 'write your own story about a boy or girl who tells lies',
-        'prompt': 'Write your own story about a boy or girl who tells lies. Begin: “Once upon a time …” What did they do, see or hear? Was it true? Did people believe them? What happened at the end? How did they feel?',
+        'match': 'write your own story.',
+        'prompt': 'Write your own story. With a partner, write a short story about a boy or girl who tells lies. Begin: “Once upon a time …” What has he or she done, seen or heard? Is it true? Do people believe the boy or girl? What happens at the end? How does the boy or girl feel?',
     },
     5: {
         'match': 'write about a country that you would like to visit',
-        'prompt': 'Write about a country that you would like to visit. Paragraph 1: What do you know about it—where it is, how big it is, how many people live there, what they grow and make. Paragraph 2: Why would you like to visit it? What places would you see?',
+        'prompt': 'Write about a country that you would like to visit. First, make notes. Paragraph 1: Write what you know about the country: where it is, how big it is, how many people live there, what they grow there and what they make. Paragraph 2: Write why you would like to visit this country and the places you would like to see.',
     },
     6: {
         'match': 'imagine yuki is your penfriend',
-        'prompt': 'Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter, make notes, draft and check your spelling, punctuation and grammar. Add your address and the date.',
+        'prompt': 'Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter; make notes about what you will tell him in each paragraph; write a draft; check and correct spelling, punctuation and grammar; read it to a partner and improve it; then write the final copy in your best handwriting. Remember to add your address and the date.',
     },
     7: {
         'match': 'write a paragraph about one of the pictures above',

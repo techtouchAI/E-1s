@@ -257,8 +257,9 @@ BANK = bank(
         ('What is the story about?', 'A family lost after a plane crash who were helped by a wolf.'),
     ],
     writing=[
-        ('Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter, make notes, draft and check '
-         'your spelling, punctuation and grammar. Add your address and the date.',
+        ('Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter; make notes about what you '
+         'will tell him in each paragraph; write a draft; check and correct spelling, punctuation and grammar; read it to a partner '
+         'and improve it; then write the final copy in your best handwriting. Remember to add your address and the date.',
          'Baghdad, Iraq — 20th May\n\nDear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old '
          'and I live in Baghdad. Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. '
          'Would you like to visit Iraq one day? You can see Babylon and eat masgouf. Please write soon.\n\nYours, Fuad'),

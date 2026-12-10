@@ -279,10 +279,10 @@ BANK = bank(
          'Agriculture is important: farmers grow dates, rice and vegetables. The oil industry is very important too. '
          'Visitors can see Babylon, Hatra and Ur, and eat masgouf. I love my country.'),
         ('Write about a country you have visited or want to visit.', ''),
-        ('Write about a country that you would like to visit. Paragraph 1: Write what you know about the country—where it is, '
-         'how big it is, how many people live there, what they grow and what they make. Paragraph 2: Write why you would like '
-         'to visit it and what places you would like to see.',
-         'Japan is an island country in Asia. It is not very big, but it has many mountains, rivers and lakes. It is very green. '
+        ('Write about a country that you would like to visit. First, make notes. Paragraph 1: Write what you know about the country: '
+         'where it is, how big it is, how many people live there, what they grow there and what they make. '
+         'Paragraph 2: Write why you would like to visit this country and the places you would like to see.',
+         'Japan is an island country in Asia. It is not very big, and about 126 million people live there. It has many mountains, rivers and lakes. '
          'Farmers grow rice and vegetables, and Japan makes cars and computers.\n\nI would like to visit Japan because I want to see its beautiful gardens and old temples. '
          'I would also like to visit Disneyland and watch a traditional Japanese play.'),
         ('Write about the places you have visited and things you have done.',

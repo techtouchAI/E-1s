@@ -199,6 +199,27 @@ void main() {
       }
     });
 
+    test('all eligible passage questions can be selected across generated exams', () {
+      final layout = bank.template('final')!.paper;
+      final passageOnly = layout.copyWith(questions: <ExamQuestion>[layout.questions.first]);
+      for (final unit in <int>[2, 5, 6]) {
+        final source = bank.passages.singleWhere((passage) => passage.units.contains(unit));
+        final seen = <String>{};
+        for (var seed = 0; seed < 128; seed++) {
+          final generated = ExamGenerator.generate(
+            layout: passageOnly,
+            bank: bank,
+            units: <int>[unit],
+            random: Random(seed),
+          );
+          final items = generated.questions.single.parts.single.items;
+          expect(items, hasLength(6));
+          seen.addAll(items.map((item) => item.bankId));
+        }
+        expect(seen, containsAll(source.questions.map((question) => question.id)), reason: 'unit $unit');
+      }
+    });
+
     test('layout and docx export', () {
       final paper = ExamGenerator.generate(
         layout: bank.template('final')!.paper,

@@ -1078,7 +1078,7 @@
      "id": "req-pa3-01-q3",
      "unit": 3,
      "text": "Does Noor like helping her grandmother? How do you know?",
-     "answer": "Yes. She helps Gran patiently and calmly."
+     "answer": "No. She becomes angry and impatient, although she still helps Gran with the call."
     },
     {
      "id": "req-pa3-01-q4",
@@ -1090,7 +1090,7 @@
      "id": "req-pa3-01-q5",
      "unit": 3,
      "text": "Why does Noor feel embarrassed?",
-     "answer": "She sees Gran’s gold medal and realizes Gran is a successful woman with a sharp mind."
+     "answer": "Because she saw Gran’s gold medal and realized that Gran was a strong, successful woman with a sharp mind."
     },
     {
      "id": "req-pa3-01-q6",
@@ -4746,7 +4746,7 @@
    {
     "id": "w2-03",
     "unit": 2,
-    "text": "Write to an English friend about Eid al-Fitr. Write two paragraphs. Paragraph 1: Explain Eid al-Fitr. Paragraph 2: Write about the last Eid. What did you and your family do?",
+    "text": "Write to an English friend about Eid al-Fitr. Write two paragraphs. Paragraph 1: Explain Eid al-Fitr. Paragraph 2: Write about the last Eid. What did you and your family do? Make a plan: write notes of your ideas, number them in the best order, then look back at Writing tip 1 on page 5.",
     "answer": "Eid al-Fitr is a festival at the end of Ramadan. During Ramadan, Muslims fast from dawn to dusk. On Eid, we pray and visit our relatives.\n\nLast Eid, I wore new clothes and visited my grandparents with my family. We ate lunch together and wished each other Eid mubarak.",
     "tag": "examRequired"
    },
@@ -4775,7 +4775,7 @@
    {
     "id": "w3-04",
     "unit": 3,
-    "text": "Write your own story about a boy or girl who tells lies. Begin: “Once upon a time …” What did they do, see or hear? Was it true? Did people believe them? What happened at the end? How did they feel?",
+    "text": "Write your own story. With a partner, write a short story about a boy or girl who tells lies. Begin: “Once upon a time …” What has he or she done, seen or heard? Is it true? Do people believe the boy or girl? What happens at the end? How does the boy or girl feel?",
     "answer": "Once upon a time, a boy was looking after some sheep. He was bored, so he shouted, “A wolf!” The villagers ran to help, but there was no wolf. One day a wolf really came. The boy shouted again, but nobody believed him. The wolf killed the sheep, and the boy felt very sorry.",
     "tag": "examRequired"
    },
@@ -4809,8 +4809,8 @@
    {
     "id": "w5-03",
     "unit": 5,
-    "text": "Write about a country that you would like to visit. Paragraph 1: Write what you know about the country—where it is, how big it is, how many people live there, what they grow and what they make. Paragraph 2: Write why you would like to visit it and what places you would like to see.",
-    "answer": "Japan is an island country in Asia. It is not very big, but it has many mountains, rivers and lakes. It is very green. Farmers grow rice and vegetables, and Japan makes cars and computers.\n\nI would like to visit Japan because I want to see its beautiful gardens and old temples. I would also like to visit Disneyland and watch a traditional Japanese play.",
+    "text": "Write about a country that you would like to visit. First, make notes. Paragraph 1: Write what you know about the country: where it is, how big it is, how many people live there, what they grow there and what they make. Paragraph 2: Write why you would like to visit this country and the places you would like to see.",
+    "answer": "Japan is an island country in Asia. It is not very big, and about 126 million people live there. It has many mountains, rivers and lakes. Farmers grow rice and vegetables, and Japan makes cars and computers.\n\nI would like to visit Japan because I want to see its beautiful gardens and old temples. I would also like to visit Disneyland and watch a traditional Japanese play.",
     "tag": "examRequired"
    },
    {
@@ -4822,7 +4822,7 @@
    {
     "id": "w6-01",
     "unit": 6,
-    "text": "Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter, make notes, draft and check your spelling, punctuation and grammar. Add your address and the date.",
+    "text": "Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter; make notes about what you will tell him in each paragraph; write a draft; check and correct spelling, punctuation and grammar; read it to a partner and improve it; then write the final copy in your best handwriting. Remember to add your address and the date.",
     "answer": "Baghdad, Iraq — 20th May\n\nDear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old and I live in Baghdad. Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. Would you like to visit Iraq one day? You can see Babylon and eat masgouf. Please write soon.\n\nYours, Fuad",
     "tag": "examRequired"
    },

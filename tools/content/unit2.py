@@ -331,7 +331,8 @@ BANK = bank(
          'Our school year begins in October. We have two semesters. We have a holiday in the middle of the year. '
          'Some of our holidays are at the same time every year, like Iraqi Armed Forces Day on the 6th of January.'),
         ('Write to an English friend about Eid al-Fitr. Write two paragraphs. Paragraph 1: Explain Eid al-Fitr. '
-         'Paragraph 2: Write about the last Eid. What did you and your family do?',
+         'Paragraph 2: Write about the last Eid. What did you and your family do? Make a plan: write notes of your ideas, '
+         'number them in the best order, then look back at Writing tip 1 on page 5.',
          'Eid al-Fitr is a festival at the end of Ramadan. During Ramadan, Muslims fast from dawn to dusk. '
          'On Eid, we pray and visit our relatives.\n\nLast Eid, I wore new clothes and visited my grandparents with my family. '
          'We ate lunch together and wished each other Eid mubarak.'),

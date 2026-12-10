@@ -328,8 +328,9 @@ BANK = bank(
          'Today I have got up early and I have had breakfast with my family. I have gone to school and I have studied English. '
          'I have done my homework, but I haven\'t watched TV yet.'),
         ('Write a story using these words: desert – thirsty – water – snake – helicopter.', ''),
-        ('Write your own story about a boy or girl who tells lies. Begin: “Once upon a time …” '
-         'What did they do, see or hear? Was it true? Did people believe them? What happened at the end? How did they feel?',
+        ('Write your own story. With a partner, write a short story about a boy or girl who tells lies. Begin: “Once upon a time …” '
+         'What has he or she done, seen or heard? Is it true? Do people believe the boy or girl? '
+         'What happens at the end? How does the boy or girl feel?',
          'Once upon a time, a boy was looking after some sheep. He was bored, so he shouted, “A wolf!” '
          'The villagers ran to help, but there was no wolf. One day a wolf really came. The boy shouted again, '
          'but nobody believed him. The wolf killed the sheep, and the boy felt very sorry.'),

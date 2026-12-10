@@ -53,7 +53,7 @@ abstract final class ExamGenerator {
             : selectedPassages;
         if (passages.isEmpty) return part;
         final passage = passages[rnd.nextInt(passages.length)];
-        final questions = List<BankItem>.of(passage.questions);
+        final questions = List<BankItem>.of(passage.questions)..shuffle(rnd);
         final take = min(count, questions.length);
         return part.copyWith(
           passageId: passage.id,

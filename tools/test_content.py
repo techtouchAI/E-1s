@@ -125,6 +125,10 @@ class ContentTest(unittest.TestCase):
             actual_questions = {q['text'] for q in by_unit[unit]['questions']}
             self.assertTrue(questions <= actual_questions, f'unit {unit}: {questions - actual_questions}')
 
+        gran_questions = {q['text']: q['answer'] for q in by_unit[3]['questions']}
+        self.assertTrue(gran_questions['Does Noor like helping her grandmother? How do you know?'].startswith('No.'))
+        self.assertIn('gold medal', gran_questions['Why does Noor feel embarrassed?'].lower())
+
         for template in self.bank['templates']:
             question = template['paper']['questions'][0]
             part = question['parts'][0]
@@ -141,7 +145,7 @@ class ContentTest(unittest.TestCase):
         required = {
             1: 'letter to karen',
             2: 'write to an english friend about eid al-fitr',
-            3: 'write your own story about a boy or girl who tells lies',
+            3: 'write your own story.',
             5: 'write about a country that you would like to visit',
             6: 'imagine yuki is your penfriend',
             7: 'write a paragraph about one of the pictures above',
@@ -152,6 +156,16 @@ class ContentTest(unittest.TestCase):
         for unit, phrase in required.items():
             item = next(i for i in eligible if i['unit'] == unit)
             self.assertIn(phrase, item['text'].lower())
+
+        prompts = {item['unit']: item['text'].lower() for item in eligible}
+        for phrase in ('two paragraphs', 'last eid', 'number them in the best order'):
+            self.assertIn(phrase, prompts[2])
+        for phrase in ('with a partner', 'tells lies', 'once upon a time'):
+            self.assertIn(phrase, prompts[3])
+        for phrase in ('paragraph 1', 'how many people live', 'what they grow', 'what they make', 'paragraph 2'):
+            self.assertIn(phrase, prompts[5])
+        for phrase in ('read it to a partner', 'final copy', 'your address', 'the date'):
+            self.assertIn(phrase, prompts[6])
 
     def test_story_bank_contains_only_required_story_units_and_handout_questions(self):
         stories = self.items('story')
