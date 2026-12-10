@@ -266,6 +266,12 @@ BANK = bank(
         ('How did Carrie move in the game?', 'With her eyes.'),
         ('What words appeared on the screen at the end?', 'GAME OVER.'),
         ('Carrie typed: "Yes, Dad. I\'ve just been to the ' + B + '!"', 'jungle'),
+        ('What is Carrie doing?', 'She has just finished playing a computer game and is talking to her dad.'),
+        ('What is the story about?', 'Carrie is in a wheelchair and cannot speak; she is playing a video game.'),
+        ('What does Carrie do when she sees a spider? Why?', 'She looks down to control her character in the game with her eyes.'),
+        ('Why is Carrie looking for a key?', 'The key will help her win the game.'),
+        ('What happened when Carrie picked up the key?', 'The game finished.'),
+        ('How does Carrie answer her dad?', 'She types a message using her eyes.'),
     ],
     writing=[
         ('Write about your country "Iraq".',
@@ -273,6 +279,12 @@ BANK = bank(
          'Agriculture is important: farmers grow dates, rice and vegetables. The oil industry is very important too. '
          'Visitors can see Babylon, Hatra and Ur, and eat masgouf. I love my country.'),
         ('Write about a country you have visited or want to visit.', ''),
+        ('Write about a country that you would like to visit. First, make notes. Paragraph 1: Write what you know about the country: '
+         'where it is, how big it is, how many people live there, what they grow there and what they make. '
+         'Paragraph 2: Write why you would like to visit this country and the places you would like to see.',
+         'Japan is an island country in Asia. It is not very big, and about 126 million people live there. It has many mountains, rivers and lakes. '
+         'Farmers grow rice and vegetables, and Japan makes cars and computers.\n\nI would like to visit Japan because I want to see its beautiful gardens and old temples. '
+         'I would also like to visit Disneyland and watch a traditional Japanese play.'),
         ('Write about the places you have visited and things you have done.',
          'I have been to Basra and Erbil. I have visited the Iraq Museum and I have seen very old things there. '
          'I have eaten masgouf, but I have never been to the Hawizeh Marshes. I hope to visit them one day.'),
@@ -282,18 +294,5 @@ BANK = bank(
         ('yuki comes from japan', 'Yuki comes from Japan.'),
         ('granny has been to canada and singapore', 'Granny has been to Canada and Singapore.'),
         ('where does raji come from', 'Where does Raji come from?'),
-    ],
-    passages=[
-        ('A visit to Babylon',
-         ['Last spring, Hassan and his family visited Babylon. It is an ancient city near Hilla, about 100 kilometres south of Baghdad.',
-          'They saw the famous Ishtar Gate and the old walls of the city. Hassan took a lot of photographs. His sister, Zahra,',
-          'bought a small model of the lion of Babylon. Hassan has been to many places in Iraq, but he thinks Babylon is the most',
-          'interesting. He has never been to another country, but he wants to visit Egypt one day.'],
-         [('Babylon is near ' + B + '.', 'Hilla'),
-          ('Hassan visited Babylon last spring. (True / False)', 'True'),
-          ('Zahra bought a model of the (lion - gate).', 'lion'),
-          ('What did they see in Babylon?', 'The Ishtar Gate and the old walls of the city.'),
-          ('Hassan has been to Egypt. (True / False)', 'False – he has never been to another country.'),
-          ('Hassan thinks Babylon is the most ' + B + '.', 'interesting')]),
     ],
 )

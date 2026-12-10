@@ -248,12 +248,21 @@ BANK = bank(
         ('How long did they follow the wolf?', 'About two hours.'),
         ('Where did the wolf take them?', 'To a road and a village.'),
         ('John Harper is (Canadian – Japanese).', 'Canadian'),
+        ('John Harper was sailing his boat. (True / False)', 'False – he was flying his small plane.'),
+        ('Suddenly, the plane caught fire. (True / False)', 'False – the engine stopped.'),
+        ('The family knew how to get home. (True / False)', "False – they didn't know where they were."),
+        ('The family ran away from the wolf. (True / False)', 'False – they followed the wolf.'),
+        ('The wolf waited in the village. (True / False)', 'False – the wolf disappeared.'),
+        ('What happened to them?', 'The wolf led the family to a village where they could phone for help.'),
+        ('What is the story about?', 'A family lost after a plane crash who were helped by a wolf.'),
     ],
     writing=[
-        ('Write a letter to Yuki.',
-         'Dear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old and I live in Baghdad. '
-         'Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. Would you like to visit Iraq one day? '
-         'You can see Babylon and eat masgouf. Please write soon. Yours, Fuad'),
+        ('Imagine Yuki is your penfriend. Write a reply to his letter. Follow the plan of Yuki’s letter; make notes about what you '
+         'will tell him in each paragraph; write a draft; check and correct spelling, punctuation and grammar; read it to a partner '
+         'and improve it; then write the final copy in your best handwriting. Remember to add your address and the date.',
+         'Baghdad, Iraq — 20th May\n\nDear Yuki, Thank you for your letter. I would like to be your pen friend. I am thirteen years old '
+         'and I live in Baghdad. Iraq is a big country. It is very hot in summer. My favourite pastimes are football and reading. '
+         'Would you like to visit Iraq one day? You can see Babylon and eat masgouf. Please write soon.\n\nYours, Fuad'),
         ('Write a postcard to your friend from a holiday.',
          'Hi Ali, Erbil is wonderful. I\'ve visited the Citadel. That was fantastic. I\'ve also been to the mountains and I\'ve eaten delicious food. '
          'I\'ve bought a present for you. See you soon. Ahmed'),
@@ -264,18 +273,5 @@ BANK = bank(
         ('fuad sent a postcard to salih in basra', 'Fuad sent a postcard to Salih in Basra.'),
         ('how do you do mr ono', 'How do you do, Mr Ono?'),
         ('yuki lives in soma japan', 'Yuki lives in Soma, Japan.'),
-    ],
-    passages=[
-        ('A pen friend from Egypt',
-         ['My name is Layla. I\'m thirteen years old and I live in Mosul. Last year I advertised in a magazine for a pen friend.',
-          'A girl from Cairo wrote to me. Her name is Mona and she is twelve. She likes drawing and collecting stamps. Mona',
-          'sent me some photographs of the Pyramids and the River Nile. Next summer, I will be visiting her with my parents.',
-          'We will be staying in Cairo for two weeks. I can\'t wait to meet her!'],
-         [('Layla lives in ' + B + '.', 'Mosul'),
-          ('Mona is (twelve - thirteen) years old.', 'twelve'),
-          ('Mona comes from Cairo. (True / False)', 'True'),
-          ('How did Layla find a pen friend?', 'She advertised in a magazine.'),
-          ('What did Mona send to Layla?', 'Photographs of the Pyramids and the River Nile.'),
-          ('Layla will be staying in Cairo for one month. (True / False)', 'False – for two weeks.')]),
     ],
 )

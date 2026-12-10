@@ -16,7 +16,7 @@ def _items(pairs):
 
 OFFICIAL_QUESTIONS = [
     {
-        'heading': 'Unseen passage',
+        'heading': 'Required textbook passage',
         'title': 'Read the following passage and answer (5) of the questions below:',
         'degree': 10,
         'parts': [{

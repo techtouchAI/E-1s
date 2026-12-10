@@ -7,7 +7,9 @@ enum QuizKind {
   meaning('معنى الكلمة'),
   english('الكلمة الإنكليزية'),
   vocabulary('أكمل الفراغ'),
-  grammar('القواعد');
+  grammar('القواعد'),
+  reading('قطع الكتاب'),
+  story('القصص المطلوبة');
 
   const QuizKind(this.label);
 
@@ -48,6 +50,8 @@ abstract final class QuizBuilder {
       QuizKind.english,
       QuizKind.vocabulary,
       QuizKind.grammar,
+      QuizKind.reading,
+      QuizKind.story,
     },
     Random? random,
   }) {
@@ -140,6 +144,30 @@ abstract final class QuizBuilder {
           explanation: item.tag,
         ));
         if (pools[QuizKind.grammar]!.length >= count) break;
+      }
+    }
+
+    if (kinds.contains(QuizKind.reading)) {
+      final passages = bank.passagesFor(units: units);
+      final questions = passages.expand((passage) => passage.questions).toList()
+        ..shuffle(rnd);
+      final answers = questions.map((question) => question.answer);
+      for (final question in questions.take(count * 2)) {
+        final q = make(QuizKind.reading, question.text, question.answer, answers,
+            question.unit, question.answer);
+        if (q != null) pools[QuizKind.reading]!.add(q);
+      }
+    }
+    if (kinds.contains(QuizKind.story)) {
+      final stories = bank.itemsFor(ExamSource.story, units: units).toList()
+        ..shuffle(rnd);
+      for (final item in stories.take(count * 2)) {
+        final sameStory = stories
+            .where((candidate) => candidate.unit == item.unit)
+            .map((candidate) => candidate.answer);
+        final q = make(QuizKind.story, item.text, item.answer, sameStory,
+            item.unit, item.answer);
+        if (q != null) pools[QuizKind.story]!.add(q);
       }
     }
 

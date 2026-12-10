@@ -38,7 +38,7 @@ abstract final class PrintPlans {
         if (source == ExamSource.passage) {
           for (final passage in bank.passages.where((p) => p.units.contains(unit.number))) {
             entries
-              ..add(PrintEntry.subtitle(passage.title.isEmpty ? 'Unseen passage' : passage.title,
+              ..add(PrintEntry.subtitle(passage.title.isEmpty ? 'Textbook passage' : passage.title,
                   note: source.label))
               ..addAll(passage.paragraphs.map(PrintEntry.paragraph))
               ..addAll(passage.questions.map((q) => PrintEntry.item(q.text, answer: q.answer)));
@@ -138,15 +138,18 @@ abstract final class PrintPlans {
   }
 
   /// Review questions shown on the unit screen («أسئلة المراجعة والاختبار
-  /// الذاتي»): textbook, grammar, vocabulary and story items of the unit.
-  static List<BankItem> reviewQuestions(ExamBank bank, int unit) => bank.items
-      .where((i) =>
-          i.unit == unit &&
-          (i.source == ExamSource.textbook ||
-              i.source == ExamSource.grammar ||
-              i.source == ExamSource.vocabulary ||
-              i.source == ExamSource.story))
-      .toList(growable: false);
+  /// الذاتي»): textbook, grammar, vocabulary, required reading and story items.
+  static List<BankItem> reviewQuestions(ExamBank bank, int unit) => <BankItem>[
+        ...bank.items.where((i) =>
+            i.unit == unit &&
+            (i.source == ExamSource.textbook ||
+                i.source == ExamSource.grammar ||
+                i.source == ExamSource.vocabulary ||
+                i.source == ExamSource.story)),
+        ...bank.passages
+            .where((passage) => passage.units.contains(unit))
+            .expand((passage) => passage.questions),
+      ];
 
   static String _unitsLine(List<int> units) {
     final sorted = List<int>.of(units)..sort();
@@ -170,7 +173,7 @@ abstract final class PrintPlans {
       case ExamSource.writing:
         return 'Writing: write a paragraph.';
       case ExamSource.passage:
-        return 'Unseen passage';
+        return 'Required textbook passage';
       case ExamSource.custom:
         return '';
     }

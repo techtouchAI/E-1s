@@ -5,7 +5,7 @@
 /// * a borderless three-column header (School / title + year / class, then
 ///   Date / — / role);
 /// * numbered questions `Q1/ … (10M)`, optionally preceded by an underlined
-///   section heading such as `Unseen passage`;
+///   section heading such as `Required textbook passage`;
 /// * each question holds one or more parts (`A`, `B`) and every part may carry
 ///   an instruction, a reading passage, a word box and numbered items;
 /// * a closing line (`Good Luck`) and the teachers' signature block.
@@ -13,7 +13,7 @@ library;
 
 /// Bank sources a part can be generated from.
 enum ExamSource {
-  passage('passage', 'قطعة خارجية (Unseen passage)'),
+  passage('passage', 'قطعة الكتاب المطلوبة'),
   textbook('textbook', 'أسئلة من الكتاب'),
   grammar('grammar', 'القواعد (Grammar)'),
   vocabulary('vocabulary', 'المفردات (Vocabulary)'),
@@ -320,7 +320,7 @@ class ExamQuestion {
             .toList(growable: false),
       );
 
-  /// Underlined line printed above the question (e.g. `Unseen passage`).
+  /// Underlined line printed above the question (e.g. `Required textbook passage`).
   final String heading;
 
   /// Text after `Qn/`, e.g. `Grammar:`.
@@ -566,7 +566,7 @@ class BankItem {
   ExamItem toExamItem() => ExamItem(text: text, answer: answer, bankId: id);
 }
 
-/// An unseen passage with its ready questions.
+/// A prescribed textbook passage with its ready questions.
 class BankPassage {
   const BankPassage({
     required this.id,

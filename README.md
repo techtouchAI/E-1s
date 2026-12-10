@@ -67,6 +67,7 @@ docs/                    التوثيق
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | الطبقات، والحالة، والحفظ التلقائي، والطباعة العامة، والنسخ الاحتياطي |
 | [`docs/CONTENT.md`](docs/CONTENT.md) | مصدر المحتوى، وبنك الأسئلة، وخطوات التعديل |
+| [`docs/EXAM_SCOPE.md`](docs/EXAM_SCOPE.md) | القطع والقصص وموضوعات الإنشاء المحددة للامتحان |
 | [`docs/EXAM_LAYOUT.md`](docs/EXAM_LAYOUT.md) | ترويسة الورقة الرسمية وأسئلتها ودرجاتها وإعدادات التباعد |
 | [`docs/SOURCE_MAP.md`](docs/SOURCE_MAP.md) | ربط الوحدات بصفحات الكتاب والدليل |
 | [`docs/PORTING_ANALYSIS.md`](docs/PORTING_ANALYSIS.md) | تحليل النقل الأول |

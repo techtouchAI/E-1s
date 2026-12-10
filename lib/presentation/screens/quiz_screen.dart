@@ -223,6 +223,10 @@ class _QuizScreenState extends State<QuizScreen> {
           return 'اختر الكلمة المناسبة للفراغ:';
         case QuizKind.grammar:
           return 'اختر الإجابة الصحيحة:';
+        case QuizKind.reading:
+          return 'أجب عن سؤال القطعة:';
+        case QuizKind.story:
+          return 'أجب عن سؤال القصة:';
       }
     }
 

@@ -313,6 +313,12 @@ BANK = bank(
         ('Where was all their food?', 'Inside the tent with them.'),
         ('What did Rachel see in the morning?', 'She didn\'t see any sign of a bear, a fox or a mouse.'),
         ('The girls held hands ' + B + '. (tightly – slowly)', 'tightly'),
+        ('What is the story about?', 'Three girls are camping at night when they hear a noise outside their tent.'),
+        ('Why were the girls nervous?', 'They heard strange noises outside the tent.'),
+        ('Which animals did the girls think were making the scratching noise?', 'A mouse, a fox and a bear.'),
+        ("Why didn't any of the girls want to look outside?", 'They were all too scared.'),
+        ('Do you think the girls should look outside the tent? Why?', 'Yes. If they look outside, they will see what is making the noise.'),
+        ('What made the scratching noise?', 'It is not clear; it was probably a branch of a tree touching the tent.'),
     ],
     writing=[
         ('Write about the chores you do at home.',
@@ -322,6 +328,12 @@ BANK = bank(
          'Today I have got up early and I have had breakfast with my family. I have gone to school and I have studied English. '
          'I have done my homework, but I haven\'t watched TV yet.'),
         ('Write a story using these words: desert – thirsty – water – snake – helicopter.', ''),
+        ('Write your own story. With a partner, write a short story about a boy or girl who tells lies. Begin: “Once upon a time …” '
+         'What has he or she done, seen or heard? Is it true? Do people believe the boy or girl? '
+         'What happens at the end? How does the boy or girl feel?',
+         'Once upon a time, a boy was looking after some sheep. He was bored, so he shouted, “A wolf!” '
+         'The villagers ran to help, but there was no wolf. One day a wolf really came. The boy shouted again, '
+         'but nobody believed him. The wolf killed the sheep, and the boy felt very sorry.'),
         ('Write a paragraph about your moods and feelings.', ''),
     ],
     punctuation=[
@@ -330,18 +342,5 @@ BANK = bank(
         ('what\'s the matter yassir', 'What\'s the matter, Yassir?'),
         ('noor helped her gran', 'Noor helped her Gran.'),
         ('children in japan clean their classrooms', 'Children in Japan clean their classrooms.'),
-    ],
-    passages=[
-        ('Zaid helps his mother',
-         ['Zaid is fourteen years old. He lives in Najaf with his parents and his little sister, Rana. Every Friday Zaid helps',
-          'his mother in the house. Today he has already swept the floor and cleaned the windows. He has also watered the',
-          'plants in the garden. Rana has tidied her room, but she hasn\'t washed the dishes yet. Their mother is very happy,',
-          'so she has given them some pocket money. They want to buy a new football.'],
-         [('Zaid lives in ' + B + '.', 'Najaf'),
-          ('Zaid helps his mother every Friday. (True / False)', 'True'),
-          ('Rana is Zaid\'s (sister - cousin).', 'sister'),
-          ('What has Zaid done today?', 'He has swept the floor, cleaned the windows and watered the plants.'),
-          ('Rana has washed the dishes. (True / False)', 'False – she hasn\'t washed them yet.'),
-          ('What do they want to buy?', 'A new football.')]),
     ],
 )

@@ -12,6 +12,7 @@ import 'package:first_int/domain/models/plan.dart';
 import 'package:first_int/domain/models/progress.dart';
 import 'package:first_int/domain/services/exam_generator.dart';
 import 'package:first_int/domain/services/exam_layout.dart';
+import 'package:first_int/domain/services/print_plans.dart';
 import 'package:first_int/domain/services/quiz_builder.dart';
 import 'package:first_int/domain/services/search_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,10 +85,32 @@ void main() {
       final questions = QuizBuilder.build(curriculum: curriculum, bank: bank, units: const <int>[1], count: 10, random: Random(1));
       expect(questions, isNotEmpty);
     });
+
+    test('required reading and story questions are available in quizzes', () {
+      final questions = QuizBuilder.build(
+        curriculum: curriculum,
+        bank: bank,
+        units: const <int>[1],
+        count: 10,
+        kinds: const <QuizKind>{QuizKind.reading, QuizKind.story},
+        random: Random(4),
+      );
+      expect(questions, hasLength(10));
+      expect(questions.map((question) => question.kind).toSet(),
+          containsAll(<QuizKind>{QuizKind.reading, QuizKind.story}));
+      expect(questions.every((question) => question.unit == 1), isTrue);
+      expect(questions.every((question) => question.options.length >= 3), isTrue);
+    });
+
+    test('required reading questions appear in unit review questions', () {
+      final questions = PrintPlans.reviewQuestions(bank, 1);
+      expect(questions.any((question) => question.source == ExamSource.passage), isTrue);
+      expect(questions.where((question) => question.source == ExamSource.passage), hasLength(6));
+    });
   });
 
   group('exam', () {
-    test('official template reproduces the 2023–2024 paper', () {
+    test('official template preserves the 2023–2024 layout and marks', () {
       final template = bank.template('final')!;
       final paper = template.paper;
       expect(paper.questions, hasLength(7));
@@ -121,6 +144,79 @@ void main() {
             .where((id) => id.isNotEmpty)
             .toList();
         expect(ids.toSet().length, ids.length, reason: 'no duplicates');
+      }
+    });
+
+    test('generated exams use only prescribed passages and writing topics', () {
+      final layout = bank.template('final')!.paper;
+      for (final units in <List<int>>[
+        <int>[1, 2, 3, 4],
+        <int>[5, 6, 7, 8],
+        <int>[1],
+        <int>[4],
+        <int>[8],
+      ]) {
+        final paper = ExamGenerator.generate(
+          layout: layout,
+          bank: bank,
+          units: units,
+          random: Random(9),
+        );
+        final passagePart = paper.questions.first.parts.first;
+        final selectedPassage = bank.passages.firstWhere(
+          (passage) => passage.id == passagePart.passageId,
+        );
+        final scopedPassages = bank.passages
+            .where((passage) => passage.units.every(units.contains))
+            .toList();
+        final allowedPassages = scopedPassages.isEmpty ? bank.passages : scopedPassages;
+        expect(
+          allowedPassages.any((passage) => passage.id == selectedPassage.id),
+          isTrue,
+          reason: 'Q1 must use the curated syllabus pool for $units',
+        );
+        expect(passagePart.passageTitle, isNot('Adam\'s lunch'));
+
+        final writing = paper.questions.last.parts.first.items;
+        final selectedWriting = bank.items
+            .where((item) => item.source == ExamSource.writing &&
+                item.tag == 'examRequired' && units.contains(item.unit))
+            .toList();
+        final allowedWriting = selectedWriting.length >= writing.length
+            ? selectedWriting
+            : bank.items.where((item) => item.source == ExamSource.writing &&
+                item.tag == 'examRequired').toList();
+        for (final item in writing) {
+          final bankItem = bank.items.firstWhere((candidate) => candidate.id == item.bankId);
+          expect(bankItem.tag, 'examRequired');
+          expect(allowedWriting.any((candidate) => candidate.id == item.bankId), isTrue);
+        }
+        for (final item in paper.questions[5].parts.first.items) {
+          final bankItem = bank.items.firstWhere((candidate) => candidate.id == item.bankId);
+          expect(bankItem.source, ExamSource.story);
+          expect(const <int>{1, 2, 3, 5, 6, 7}, contains(bankItem.unit));
+        }
+      }
+    });
+
+    test('all eligible passage questions can be selected across generated exams', () {
+      final layout = bank.template('final')!.paper;
+      final passageOnly = layout.copyWith(questions: <ExamQuestion>[layout.questions.first]);
+      for (final unit in <int>[2, 5, 6]) {
+        final source = bank.passages.singleWhere((passage) => passage.units.contains(unit));
+        final seen = <String>{};
+        for (var seed = 0; seed < 128; seed++) {
+          final generated = ExamGenerator.generate(
+            layout: passageOnly,
+            bank: bank,
+            units: <int>[unit],
+            random: Random(seed),
+          );
+          final items = generated.questions.single.parts.single.items;
+          expect(items, hasLength(6));
+          seen.addAll(items.map((item) => item.bankId));
+        }
+        expect(seen, containsAll(source.questions.map((question) => question.id)), reason: 'unit $unit');
       }
     });
 
