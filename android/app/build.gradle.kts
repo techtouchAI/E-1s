@@ -43,9 +43,15 @@ android {
     signingConfigs {
         if (hasReleaseKeystore) {
             create("release") {
+                // Pin the keystore format so the build behaves identically on
+                // every JDK (JKS is what android/release.jks uses).
+                storeType = keystoreProperties.getProperty("storeType", "JKS")
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
+                // key.properties lives in android/, and the CI workflow decodes
+                // the keystore next to it, so resolve from the root project
+                // instead of android/app/.
+                storeFile = rootProject.file(keystoreProperties["storeFile"] as String)
                 storePassword = keystoreProperties["storePassword"] as String
             }
         }

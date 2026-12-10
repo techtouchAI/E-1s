@@ -59,22 +59,22 @@ jobs:
         run: flutter pub get
       - name: Configure release signing (optional)
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 || vars.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD || vars.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS || vars.KEYSTORE_KEY_ALIAS }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD || vars.KEYSTORE_KEY_PASSWORD }}
         run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/release.jks
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > android/release.jks
             {
-              echo "storePassword=${ANDROID_STORE_PASSWORD}"
-              echo "keyPassword=${ANDROID_KEY_PASSWORD}"
-              echo "keyAlias=${ANDROID_KEY_ALIAS}"
+              echo "storePassword=${KEYSTORE_STORE_PASSWORD}"
+              echo "keyPassword=${KEYSTORE_KEY_PASSWORD}"
+              echo "keyAlias=${KEYSTORE_KEY_ALIAS}"
               echo "storeFile=release.jks"
             } > android/key.properties
-            echo "::notice::release signing configured from secrets"
+            echo "::notice::release signing configured from the KEYSTORE_* secrets"
           else
-            echo "::warning::no ANDROID_KEYSTORE_BASE64 secret; the APK will use the debug key"
+            echo "::warning::no KEYSTORE_BASE64 secret; the APK will use the debug key"
           fi
       - name: Build the release APK
         run: flutter build apk --release
