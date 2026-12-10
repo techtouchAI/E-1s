@@ -248,7 +248,7 @@ class _PlansAppBar extends StatelessWidget implements PreferredSizeWidget {
         IconButton(
           tooltip: 'معاينة A4 وطباعة',
           icon: const Icon(Icons.print_outlined),
-          onPressed: () => PlanPreviewScreen.openAnnual(context, plan: app.plans.annual),
+          onPressed: () => PlanPreviewScreen.openAnnual(context, plan: app.studyPlans.annual),
         ),
         IconButton(
           tooltip: 'إعدادات الورقة',
@@ -366,12 +366,16 @@ class _DailyTabState extends State<_DailyTab> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final theme = Theme.of(context);
-    final Unit? unit = app.curriculum.unit(_unit);
+    final studyUnits = app.studyUnits;
+    final selectedUnit = studyUnits.any((unit) => unit.number == _unit)
+        ? _unit
+        : (studyUnits.isEmpty ? -1 : studyUnits.first.number);
+    final Unit? unit = app.curriculum.unit(selectedUnit);
     final List<Lesson> lessons = unit == null
         ? const <Lesson>[]
         : <Lesson>[
             for (final Lesson lesson in unit.lessons)
-              if (app.lessonPlan(lesson.id) != null) lesson,
+              if (app.includesStudyLesson(lesson.id) && app.lessonPlan(lesson.id) != null) lesson,
           ];
     final plans = <LessonPlan>[for (final Lesson lesson in lessons) app.lessonPlan(lesson.id)!];
     return ListView(
@@ -386,10 +390,10 @@ class _DailyTabState extends State<_DailyTab> {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: <Widget>[
-                    for (final Unit u in app.curriculum.units) ...<Widget>[
+                    for (final Unit u in studyUnits) ...<Widget>[
                       ChoiceChip(
                         label: Text('الوحدة ${u.number}'),
-                        selected: _unit == u.number,
+                        selected: selectedUnit == u.number,
                         onSelected: (_) => setState(() => _unit = u.number),
                       ),
                       const SizedBox(width: AppSpacing.xs),
@@ -409,7 +413,7 @@ class _DailyTabState extends State<_DailyTab> {
                   children: <Widget>[
                     Expanded(
                       child: Text(
-                        '${plans.length} خطة يومية للوحدة $_unit',
+                        '${plans.length} خطة يومية للوحدة $selectedUnit',
                         style: theme.textTheme.titleSmall,
                       ),
                     ),
@@ -418,8 +422,8 @@ class _DailyTabState extends State<_DailyTab> {
                       icon: const Icon(Icons.print_outlined),
                       onPressed: () => PlanPreviewScreen.openDaily(
                         context,
-                        title: 'خطة الوحدة $_unit — معاينة A4',
-                        fileName: 'daily_plans_unit_$_unit',
+                        title: 'خطة الوحدة $selectedUnit — معاينة A4',
+                        fileName: 'daily_plans_unit_$selectedUnit',
                         plans: (AppState app) => plans,
                       ),
                     ),
@@ -427,7 +431,7 @@ class _DailyTabState extends State<_DailyTab> {
                       tooltip: 'تصدير خطط الوحدة',
                       icon: const Icon(Icons.ios_share),
                       onSelected: (ExportFormat format) =>
-                          _exportDaily(context, plans, 'daily_plans_unit_$_unit', format),
+                          _exportDaily(context, plans, 'daily_plans_unit_$selectedUnit', format),
                       itemBuilder: (BuildContext context) => const <PopupMenuEntry<ExportFormat>>[
                         PopupMenuItem<ExportFormat>(
                           value: ExportFormat.docx,
@@ -766,7 +770,7 @@ class _AnnualTabState extends State<_AnnualTab> {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final annual = app.plans.annual;
+    final annual = app.studyPlans.annual;
     if (annual.isEmpty) {
       return const EmptyState(
         icon: Icons.calendar_month,

@@ -60,7 +60,7 @@ class ExamComposer extends ChangeNotifier {
   bool get canUndo => _undo.isNotEmpty;
   bool get canRedo => _redo.isNotEmpty;
   bool get hasPendingSave => _dirty;
-  ExamBank get bank => _app.examBank;
+  ExamBank get bank => _app.studyExamBank;
 
   void _commit(ExamPaper next, {bool recordUndo = true}) {
     if (recordUndo) {
@@ -145,16 +145,25 @@ class ExamComposer extends ChangeNotifier {
       bank: bank,
       units: _paper.units,
       random: _random,
+      fullContent: _app.fullContent,
     ));
   }
 
-  /// Applies a template layout (keeps header and units).
+  /// Applies a template layout (keeps header and units) and fills its bank
+  /// slots immediately from the currently selected content mode.
   void applyTemplate(ExamTemplate template) {
-    _commit(template.paper.copyWith(
+    final layout = template.paper.copyWith(
       templateId: template.id,
       header: _paper.header,
       units: _paper.units,
       style: _paper.style,
+    );
+    _commit(ExamGenerator.generate(
+      layout: layout,
+      bank: bank,
+      units: _paper.units,
+      random: _random,
+      fullContent: _app.fullContent,
     ));
   }
 
@@ -180,6 +189,7 @@ class ExamComposer extends ChangeNotifier {
       bank: bank,
       units: _paper.units,
       random: _random,
+      fullContent: _app.fullContent,
     );
     updatePart(qi, pi, filled.questions.first.parts.first);
   }

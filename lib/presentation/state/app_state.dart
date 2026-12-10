@@ -16,6 +16,7 @@ import '../../domain/models/progress.dart';
 import '../../domain/models/saved_exam.dart';
 import '../../domain/models/sheet_insert.dart';
 import '../../domain/services/search_engine.dart';
+import '../../domain/services/study_content_scope.dart';
 
 class AppState extends ChangeNotifier {
   AppState({
@@ -166,11 +167,15 @@ class AppState extends ChangeNotifier {
     _update(_progress.copyWith(bookmarkedUnits: set));
   }
 
-  /// Lessons completed in [unit] / all lessons of the term.
+  /// Completed lessons in [units], restricted to the selected content mode.
   int completedIn(Iterable<Unit> units) => units.fold<int>(
-      0, (s, u) => s + u.lessons.where((l) => isCompleted(l.id)).length);
+      0,
+      (sum, unit) => sum +
+          unit.lessons.where((lesson) => includesStudyLesson(lesson.id) && isCompleted(lesson.id)).length);
 
-  int lessonsIn(Iterable<Unit> units) => units.fold<int>(0, (s, u) => s + u.lessons.length);
+  int lessonsIn(Iterable<Unit> units) => units.fold<int>(
+      0,
+      (sum, unit) => sum + unit.lessons.where((lesson) => includesStudyLesson(lesson.id)).length);
 
   void toggleCompleted(String lessonId) {
     final set = Set<String>.of(_progress.completedLessons);
@@ -236,6 +241,29 @@ class AppState extends ChangeNotifier {
 
   bool get autoBackupEnabled => _progress.autoBackup;
 
+  bool get fullContent => _progress.fullContent;
+
+  List<Unit> get studyUnits => StudyContentScope.units(curriculum, fullContent: fullContent);
+
+  Curriculum get studyCurriculum =>
+      StudyContentScope.curriculum(curriculum, fullContent: fullContent);
+
+  ExamBank get studyExamBank => StudyContentScope.examBank(examBank, fullContent: fullContent);
+
+  PlanBook get studyPlans => StudyContentScope.plans(plans, curriculum, fullContent: fullContent);
+
+  List<int> studyUnitsOfTerm(int term) =>
+      studyUnits.where((unit) => unit.term == term).map((unit) => unit.number).toList(growable: false);
+
+  bool includesStudyLesson(String lessonId) {
+    if (fullContent) return true;
+    final found = findLesson(lessonId);
+    return found != null &&
+        StudyContentScope.includesLesson(found.unit, found.lesson, fullContent: false);
+  }
+
+  void setFullContent(bool value) => _update(_progress.copyWith(fullContent: value));
+
   /// Turns the automatic snapshots on/off; a first snapshot of each kind is
   /// taken right away when switching on.
   void setAutoBackup(bool enabled) {
@@ -276,6 +304,7 @@ class AppState extends ChangeNotifier {
       academicYear: _progress.academicYear,
       activeTerm: _progress.activeTerm,
       autoBackup: _progress.autoBackup,
+      fullContent: _progress.fullContent,
     ));
   }
 
@@ -348,6 +377,7 @@ class AppState extends ChangeNotifier {
 
   // ----------------------------------------------------------------- plans
   LessonPlan? lessonPlan(String lessonId) {
+    if (!includesStudyLesson(lessonId)) return null;
     final original = plans.dailyFor(lessonId);
     final edited = _planState.edited[lessonId];
     if (edited == null || original == null) return edited ?? original;

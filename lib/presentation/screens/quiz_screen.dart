@@ -32,8 +32,9 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   void initState() {
     super.initState();
-    // Default to the units of the current term.
-    _units.addAll(AppScope.read(context).termUnitNumbers);
+    // Default to the selected content's units in the current term.
+    final app = AppScope.read(context);
+    _units.addAll(app.studyUnitsOfTerm(app.activeTerm));
   }
 
   String get _key {
@@ -44,8 +45,8 @@ class _QuizScreenState extends State<QuizScreen> {
   void _start() {
     final state = AppScope.read(context);
     final questions = QuizBuilder.build(
-      curriculum: state.curriculum,
-      bank: state.examBank,
+      curriculum: state.studyCurriculum,
+      bank: state.studyExamBank,
       units: _units.toList(),
       count: _count,
       kinds: _kinds,
@@ -137,13 +138,13 @@ class _QuizScreenState extends State<QuizScreen> {
                   for (final term in const <int>[1, 2])
                     ChoiceChip(
                       label: Text(AppState.termName(term)),
-                      selected: _units.length == state.unitsOfTerm(term).length &&
-                          state.unitsOfTerm(term).every((u) => _units.contains(u.number)),
+                      selected: _units.length == state.studyUnitsOfTerm(term).length &&
+                          state.studyUnitsOfTerm(term).every((u) => _units.contains(u)),
                       onSelected: (_) => setState(() => _units
                         ..clear()
-                        ..addAll(state.unitsOfTerm(term).map((u) => u.number))),
+                        ..addAll(state.studyUnitsOfTerm(term))),
                     ),
-                  for (final u in state.curriculum.units)
+                  for (final u in state.studyUnits)
                     FilterChip(
                       label: Text('Unit ${u.number}'),
                       selected: _units.contains(u.number),

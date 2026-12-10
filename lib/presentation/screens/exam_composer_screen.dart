@@ -7,7 +7,6 @@ import '../../domain/models/saved_exam.dart';
 import '../state/app_state.dart';
 import '../state/exam_composer.dart';
 import '../widgets/exam_export.dart';
-import '../widgets/exam_paper_preview.dart';
 import '../widgets/snack.dart';
 import '../widgets/synced_text_field.dart';
 
@@ -80,7 +79,6 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
     super.dispose();
   }
 
-  double _zoom = 1;
 
   Future<void> _rename() async {
     final controller = TextEditingController(text: c.title);
@@ -132,22 +130,6 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
                 Text('معاينة ورقة A4 • المجموع الكلي: ${c.paper.totalDegree} درجة',
                     style: Theme.of(context).textTheme.titleSmall),
                 IconButton(
-                  tooltip: 'تصغير',
-                  icon: const Icon(Icons.zoom_out),
-                  onPressed: _zoom <= 0.61 ? null : () => setState(() => _zoom = (_zoom - 0.2).clamp(0.6, 2.4)),
-                ),
-                Text('${(_zoom * 100).round()}٪'),
-                IconButton(
-                  tooltip: 'تكبير',
-                  icon: const Icon(Icons.zoom_in),
-                  onPressed: _zoom >= 2.39 ? null : () => setState(() => _zoom = (_zoom + 0.2).clamp(0.6, 2.4)),
-                ),
-                IconButton(
-                  tooltip: 'ملء العرض',
-                  icon: const Icon(Icons.fit_screen_outlined),
-                  onPressed: _zoom == 1 ? null : () => setState(() => _zoom = 1),
-                ),
-                IconButton(
                   tooltip: 'عرض بكامل الشاشة',
                   icon: const Icon(Icons.fullscreen),
                   onPressed: _openFullScreen,
@@ -161,7 +143,10 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
                 ),
               ],
             ),
-            ExamPaperPreview(paper: c.paper, withAnswers: _previewAnswers, zoom: _zoom),
+            SizedBox(
+              height: 760,
+              child: ExamPdfPreview(paper: c.paper, withAnswers: _previewAnswers),
+            ),
           ],
         );
         final actions = <Widget>[
@@ -272,12 +257,12 @@ class _Editor extends StatelessWidget {
                   runSpacing: 6,
                   children: <Widget>[
                     ActionChip(
-                      label: const Text('الفصل الأول (1–4)'),
-                      onPressed: () => c.setUnits(const <int>[1, 2, 3, 4]),
+                      label: const Text('الفصل الأول'),
+                      onPressed: () => c.setUnits(app.studyUnitsOfTerm(1)),
                     ),
                     ActionChip(
-                      label: const Text('الفصل الثاني (5–8)'),
-                      onPressed: () => c.setUnits(const <int>[5, 6, 7, 8]),
+                      label: const Text('الفصل الثاني'),
+                      onPressed: () => c.setUnits(app.studyUnitsOfTerm(2)),
                     ),
                     ActionChip(
                       label: const Text('المنهج كاملاً'),
@@ -290,7 +275,7 @@ class _Editor extends StatelessWidget {
                   spacing: 6,
                   runSpacing: 6,
                   children: <Widget>[
-                    for (final u in app.curriculum.units)
+                    for (final u in app.studyUnits)
                       FilterChip(
                         label: Text('Unit ${u.number}'),
                         selected: paper.units.contains(u.number),
@@ -570,7 +555,7 @@ class _AutosaveBanner extends StatelessWidget {
   }
 }
 
-/// Pinch-to-zoom A4 preview on its own page.
+/// Full-screen PDF preview from the same renderer as the exported file.
 class _FullScreenPreview extends StatelessWidget {
   const _FullScreenPreview({required this.paper, required this.withAnswers});
 
@@ -578,26 +563,11 @@ class _FullScreenPreview extends StatelessWidget {
   final bool withAnswers;
 
   @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    return Scaffold(
-      appBar: AppBar(title: Text('معاينة ورقة A4 • ${paper.totalDegree} درجة')),
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-      body: InteractiveViewer(
-        constrained: false,
-        minScale: 0.5,
-        maxScale: 5,
-        boundaryMargin: const EdgeInsets.all(240),
-        child: SizedBox(
-          width: width,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: ExamPaperPreview(paper: paper, withAnswers: withAnswers),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text('معاينة ورقة A4 • ${paper.totalDegree} درجة')),
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+        body: ExamPdfPreview(paper: paper, withAnswers: withAnswers),
+      );
 }
 
 class _QuestionEditor extends StatelessWidget {

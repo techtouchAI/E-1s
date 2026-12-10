@@ -190,7 +190,7 @@ class _WordChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final key = word.toLowerCase();
-    final match = state.curriculum.glossary.where((t) => t.word.toLowerCase() == key);
+    final match = state.studyCurriculum.glossary.where((t) => t.word.toLowerCase() == key);
     final arabic = match.isEmpty ? '' : match.first.arabic;
     return Tooltip(
       message: arabic,

@@ -19,6 +19,7 @@ class GrammarScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
+    final curriculum = state.studyCurriculum;
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('القواعد')),
@@ -30,10 +31,10 @@ class GrammarScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                for (final unit in state.curriculum.units)
-                  if (state.curriculum.grammarFor(unit.number).isNotEmpty) ...<Widget>[
+                for (final unit in curriculum.units)
+                  if (curriculum.grammarFor(unit.number).isNotEmpty) ...<Widget>[
                     SectionHeader(title: 'الوحدة ${unit.number}', subtitle: unit.title),
-                    for (final topic in state.curriculum.grammarFor(unit.number))
+                    for (final topic in curriculum.grammarFor(unit.number))
                       Card(
                         margin: const EdgeInsets.only(bottom: 6),
                         child: ListTile(

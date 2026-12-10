@@ -61,12 +61,16 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
   }
 
   PrintDocument _document(AppState app, PrintOptions o) {
-    final units = (_units ?? app.termUnitNumbers.toSet()).toList()..sort();
+    final available = app.studyUnits.map((unit) => unit.number).toSet();
+    final units = (_units ?? app.studyUnitsOfTerm(app.activeTerm).toSet())
+        .intersection(available)
+        .toList()
+      ..sort();
     return _mode == QuestionPrintMode.summaryOnly
-        ? PrintPlans.grammarSummary(curriculum: app.curriculum, units: units)
+        ? PrintPlans.grammarSummary(curriculum: app.studyCurriculum, units: units)
         : PrintPlans.studentQuestions(
-            curriculum: app.curriculum,
-            bank: app.examBank,
+            curriculum: app.studyCurriculum,
+            bank: app.studyExamBank,
             units: units,
             sources: _sources,
           );
@@ -85,7 +89,10 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
     final app = AppScope.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final units = _units ??= app.termUnitNumbers.toSet();
+    final availableUnits = app.studyUnits;
+    final availableNumbers = availableUnits.map((unit) => unit.number).toSet();
+    final selectedUnits = (_units ??= app.studyUnitsOfTerm(app.activeTerm).toSet())
+        .intersection(availableNumbers);
     final options = _validOptions ?? const PrintOptions();
     final doc = _document(app, options);
     final isQuestions = _mode == QuestionPrintMode.questionsAnswers;
@@ -144,7 +151,7 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                 const SizedBox(height: AppSpacing.xl),
                 SectionHeader(
                   title: 'الوحدات',
-                  subtitle: 'تم تحديد ${units.length} من ${app.curriculum.units.length}',
+                  subtitle: 'تم تحديد ${selectedUnits.length} من ${availableUnits.length}',
                   trailing: Wrap(
                     spacing: 4,
                     children: <Widget>[
@@ -152,12 +159,12 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                         ActionChip(
                           label: Text(AppState.termName(term)),
                           onPressed: () =>
-                              setState(() => _units = app.unitsOfTerm(term).map((u) => u.number).toSet()),
+                              setState(() => _units = app.studyUnitsOfTerm(term).toSet()),
                         ),
                       ActionChip(
                         label: const Text('الكل'),
                         onPressed: () =>
-                            setState(() => _units = app.curriculum.units.map((u) => u.number).toSet()),
+                            setState(() => _units = availableNumbers),
                       ),
                     ],
                   ),
@@ -166,12 +173,13 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.sm,
                   children: <Widget>[
-                    for (final unit in app.curriculum.units)
+                    for (final unit in availableUnits)
                       FilterChip(
                         label: Text('Unit ${unit.number}: ${unit.title}'),
-                        selected: units.contains(unit.number),
+                        selected: selectedUnits.contains(unit.number),
                         onSelected: (v) => setState(() {
-                          v ? units.add(unit.number) : units.remove(unit.number);
+                          v ? selectedUnits.add(unit.number) : selectedUnits.remove(unit.number);
+                          _units = selectedUnits;
                         }),
                       ),
                   ],

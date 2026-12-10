@@ -54,12 +54,19 @@ void main() {
 
   group('term and bookmarks', () {
     test('progress keeps term, unit bookmarks and auto-backup flag', () {
-      const progress = StudyProgress(activeTerm: 2, bookmarkedUnits: <int>{3, 6}, autoBackup: true);
+      const progress = StudyProgress(
+        activeTerm: 2,
+        bookmarkedUnits: <int>{3, 6},
+        autoBackup: true,
+        fullContent: false,
+      );
       final back = StudyProgress.fromJson(jsonDecode(jsonEncode(progress.toJson())) as Map<String, dynamic>);
       expect(back.activeTerm, 2);
       expect(back.bookmarkedUnits, <int>{3, 6});
       expect(back.autoBackup, isTrue);
+      expect(back.fullContent, isFalse);
       expect(StudyProgress.fromJson(const <String, dynamic>{}).activeTerm, 1);
+      expect(StudyProgress.fromJson(const <String, dynamic>{}).fullContent, isTrue);
     });
 
     test('active term selects units 1–4 or 5–8', () {
@@ -72,6 +79,24 @@ void main() {
       expect(app.isUnitBookmarked(6), isTrue);
       app.toggleUnitBookmark(6);
       expect(app.isUnitBookmarked(6), isFalse);
+    });
+
+    test('content mode updates study tools while preserving the full curriculum', () {
+      final app = newApp();
+      app.setFullContent(false);
+      expect(app.fullContent, isFalse);
+      expect(app.studyUnits.map((unit) => unit.number), <int>[1, 2, 3, 5, 6, 7]);
+      expect(app.studyPlans.daily, hasLength(18));
+      expect(app.studyPlans.annual.lessonCount, 18);
+      expect(app.lessonPlan('u1l1'), isNull);
+      expect(app.lessonPlan('u1l8'), isNotNull);
+      expect(app.curriculum.units, hasLength(8));
+
+      app.setFullContent(true);
+      expect(app.studyUnits, hasLength(8));
+      expect(app.studyPlans.daily, hasLength(74));
+      expect(app.studyPlans.annual.lessonCount, 74);
+      expect(app.lessonPlan('u1l1'), isNotNull);
     });
 
     test('text scale steps are clamped', () {

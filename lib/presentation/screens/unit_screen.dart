@@ -125,9 +125,9 @@ class _UnitScreenState extends State<UnitScreen> {
     if (unit == null) {
       return Scaffold(appBar: AppBar(), body: const Center(child: Text('الوحدة غير موجودة')));
     }
-    final grammar = state.curriculum.grammarFor(unit.number);
-    final words = state.curriculum.glossaryFor(unit.number);
-    final review = PrintPlans.reviewQuestions(state.examBank, unit.number);
+    final grammar = state.studyCurriculum.grammarFor(unit.number);
+    final words = state.studyCurriculum.glossaryFor(unit.number);
+    final review = PrintPlans.reviewQuestions(state.studyExamBank, unit.number);
     final solutions = PrintPlans.unitSolutions(unit);
     final bookmarked = state.isUnitBookmarked(unit.number);
 

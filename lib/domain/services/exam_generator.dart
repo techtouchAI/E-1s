@@ -18,6 +18,7 @@ abstract final class ExamGenerator {
     required ExamBank bank,
     required List<int> units,
     Random? random,
+    bool fullContent = false,
   }) {
     final rnd = random ?? Random();
     final used = <String>{};
@@ -25,7 +26,7 @@ abstract final class ExamGenerator {
     for (final question in layout.questions) {
       final parts = <ExamPart>[];
       for (final part in question.parts) {
-        parts.add(_fillPart(part, bank, units, rnd, used));
+        parts.add(_fillPart(part, bank, units, rnd, used, fullContent: fullContent));
       }
       questions.add(question.copyWith(parts: parts));
     }
@@ -37,8 +38,9 @@ abstract final class ExamGenerator {
     ExamBank bank,
     List<int> units,
     Random rnd,
-    Set<String> used,
-  ) {
+    Set<String> used, {
+    required bool fullContent,
+  }) {
     final count = part.items.isEmpty ? _defaultCount(part.source) : part.items.length;
     switch (part.source) {
       case ExamSource.custom:
@@ -93,23 +95,20 @@ abstract final class ExamGenerator {
           items: picks.map((p) => p.toExamItem()).toList(growable: false),
         );
       case ExamSource.writing:
-        // The teacher's image marks only six paragraph topics as exam scope.
-        // Keep all other writing activities available for study, but do not
-        // pull them into generated exam papers.
-        final allRequired = bank
-            .itemsFor(part.source)
-            .where((item) => item.tag == 'examRequired')
-            .toList(growable: false);
-        final selectedRequired = allRequired
+        final sourceItems = bank.itemsFor(part.source);
+        final eligible = fullContent
+            ? sourceItems
+            : sourceItems.where((item) => item.tag == 'examRequired').toList(growable: false);
+        final selected = eligible
             .where((item) => units.isEmpty || units.contains(item.unit))
             .toList(growable: false);
-        var picks = pickBalanced(selectedRequired, count, rnd, used);
-        if (picks.length < count) {
-          // One unit may have only one selected paragraph topic; fill the
-          // remaining choice(s) from the same approved six-topic syllabus.
+        var picks = pickBalanced(selected, count, rnd, used);
+        if (picks.length < count && !fullContent) {
+          // In focused mode, fill any shortfall only from the verified
+          // syllabus topics, never from other writing activities.
           picks = <BankItem>[
             ...picks,
-            ...pickBalanced(allRequired, count - picks.length, rnd, used),
+            ...pickBalanced(eligible, count - picks.length, rnd, used),
           ];
         }
         if (picks.isEmpty) return part;

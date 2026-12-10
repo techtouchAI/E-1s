@@ -15,6 +15,7 @@ import 'package:first_int/domain/services/exam_layout.dart';
 import 'package:first_int/domain/services/print_plans.dart';
 import 'package:first_int/domain/services/quiz_builder.dart';
 import 'package:first_int/domain/services/search_engine.dart';
+import 'package:first_int/domain/services/study_content_scope.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> _json(String name) =>
@@ -68,6 +69,55 @@ void main() {
         expect(unit.lessons.every((lesson) => lesson.language.trim().isNotEmpty), isTrue,
             reason: unit.displayTitle);
       }
+    });
+
+    test('full and focused content modes filter study tools without mutating source assets', () {
+      final focusedCurriculum = StudyContentScope.curriculum(curriculum, fullContent: false);
+      final focusedBank = StudyContentScope.examBank(bank, fullContent: false);
+      final focusedPlans = StudyContentScope.plans(plans, curriculum, fullContent: false);
+
+      expect(StudyContentScope.curriculum(curriculum, fullContent: true), same(curriculum));
+      expect(StudyContentScope.examBank(bank, fullContent: true), same(bank));
+      expect(StudyContentScope.plans(plans, curriculum, fullContent: true), same(plans));
+      expect(focusedCurriculum.units.map((unit) => unit.number), <int>[1, 2, 3, 5, 6, 7]);
+      expect(focusedCurriculum.grammar.every((topic) => StudyContentScope.unitNumbers.contains(topic.unit)), isTrue);
+      expect(focusedCurriculum.glossary.every((term) => StudyContentScope.unitNumbers.contains(term.unit)), isTrue);
+      expect(focusedBank.passages, hasLength(6));
+      expect(focusedBank.passages.every((passage) => passage.units.every(StudyContentScope.unitNumbers.contains)), isTrue);
+      expect(focusedBank.items.where((item) => item.source == ExamSource.writing), hasLength(6));
+      expect(focusedBank.items.where((item) => item.source == ExamSource.writing).every((item) => item.tag == 'examRequired'), isTrue);
+      expect(focusedBank.items.where((item) => item.unit != 0).every((item) => StudyContentScope.unitNumbers.contains(item.unit)), isTrue);
+      expect(focusedPlans.daily, hasLength(18));
+      expect(focusedPlans.annual.lessonCount, 18);
+      expect(focusedPlans.daily.every((plan) =>
+          StudyContentScope.unitNumbers.contains(plan.unit) &&
+          (plan.lessonId.endsWith('st') ||
+              (StudyContentScope.lessonNumbers[plan.unit] ?? <int>{})
+                  .any((number) => plan.lessonId.endsWith('l$number')))), isTrue);
+
+      final focusedSummary = PrintPlans.studentQuestions(
+        curriculum: focusedCurriculum,
+        bank: focusedBank,
+        units: const <int>[1, 4, 5],
+      );
+      expect(focusedSummary.sections.map((section) => section.heading), contains(contains('الوحدة 1')));
+      expect(focusedSummary.sections.map((section) => section.heading), contains(contains('الوحدة 5')));
+      expect(focusedSummary.sections.every((section) => !section.heading.contains('الوحدة 4')), isTrue);
+      final focusedQuiz = QuizBuilder.build(
+        curriculum: focusedCurriculum,
+        bank: focusedBank,
+        units: const <int>[],
+        count: 30,
+        random: Random(18),
+      );
+      expect(focusedQuiz, isNotEmpty);
+      expect(focusedQuiz.every((question) =>
+          question.unit == 0 || StudyContentScope.unitNumbers.contains(question.unit)), isTrue);
+
+      // Filtering is a view only: toggling back restores access to the full
+      // curriculum and all eight units remain in the original source object.
+      expect(curriculum.units, hasLength(8));
+      expect(StudyContentScope.curriculum(curriculum, fullContent: true).units, hasLength(8));
     });
 
     test('glossary has Arabic meanings', () {
@@ -145,6 +195,38 @@ void main() {
             .toList();
         expect(ids.toSet().length, ids.length, reason: 'no duplicates');
       }
+    });
+
+    test('full-content mode admits unscoped writing topics while focused mode stays in scope', () {
+      final writingLayout = bank.template('final')!.paper.copyWith(
+        questions: <ExamQuestion>[bank.template('final')!.paper.questions.last],
+      );
+      final focusedBank = StudyContentScope.examBank(bank, fullContent: false);
+      final focused = ExamGenerator.generate(
+        layout: writingLayout,
+        bank: focusedBank,
+        units: const <int>[],
+        random: Random(2),
+      );
+      expect(focused.questions.single.parts.single.items, isNotEmpty);
+      for (final item in focused.questions.single.parts.single.items) {
+        expect(focusedBank.items.firstWhere((candidate) => candidate.id == item.bankId).tag, 'examRequired');
+      }
+
+      final fullWritingIds = <String>{};
+      for (var seed = 0; seed < 64; seed++) {
+        final full = ExamGenerator.generate(
+          layout: writingLayout,
+          bank: bank,
+          units: const <int>[],
+          random: Random(seed),
+          fullContent: true,
+        );
+        fullWritingIds.addAll(full.questions.single.parts.single.items.map((item) => item.bankId));
+      }
+      expect(fullWritingIds, isNotEmpty);
+      expect(fullWritingIds.any((id) => bank.items
+          .any((item) => item.id == id && item.tag != 'examRequired')), isTrue);
     });
 
     test('generated exams use only prescribed passages and writing topics', () {
