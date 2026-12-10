@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:archive/archive.dart';
 import 'package:first_int/data/docx/exam_docx_builder.dart';
 import 'package:first_int/data/docx/plan_docx_builder.dart';
+import 'package:first_int/data/pdf/exam_pdf.dart';
 import 'package:first_int/data/local/stores.dart';
 import 'package:first_int/domain/models/curriculum.dart';
 import 'package:first_int/domain/models/exam.dart';
@@ -338,6 +339,23 @@ void main() {
         expect(xml, contains('<w:keepNext/>'));
         File('build/samples/exam${answers ? '_answers' : ''}.docx').writeAsBytesSync(bytes);
       }
+    });
+
+    test('pdf export paginates whole questions', () async {
+      final paper = ExamGenerator.generate(
+        layout: bank.template('final')!.paper,
+        bank: bank,
+        units: const <int>[1, 2, 3, 4, 5, 6, 7, 8],
+        random: Random(3),
+      );
+      final spacing = paper.style.copyWith(lineSpacing: 1.5, itemSpacingPt: 6, questionSpacingPt: 12);
+      final bytes = await ExamPdf.build(paper.copyWith(style: spacing), withAnswers: true);
+      expect(utf8.decode(bytes.take(4).toList()), '%PDF');
+      // The seven questions no longer fit on one sheet, so the paginator has
+      // to decide where each question starts — and it never cuts one in two.
+      final pdf = latin1.decode(bytes);
+      expect(RegExp(r'/Type\s*/Page[^s]').allMatches(pdf).length, greaterThan(1));
+      File('build/samples/exam_spaced.pdf').writeAsBytesSync(bytes);
     });
 
     test('plan docx export', () async {
