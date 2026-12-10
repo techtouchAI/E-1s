@@ -48,8 +48,13 @@ abstract final class ExamDocxBuilder {
           'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">')
       ..write('<w:body>');
     b.write(w.headerTable(paper.header, withAnswers: withAnswers));
-    for (final block in ExamLayout.blocks(paper, withAnswers: withAnswers)) {
-      b.write(w.block(block));
+    // Each question is written with `keepNext` on all its paragraphs but the
+    // last: Word then refuses to break a question between two pages and moves
+    // the whole question down instead.
+    for (final group in ExamLayout.groupedBlocks(paper, withAnswers: withAnswers)) {
+      for (var i = 0; i < group.length; i++) {
+        b.write(w.block(group[i], keepNext: i < group.length - 1));
+      }
     }
     b.write(w.signatureTable(paper.header));
     b
@@ -198,8 +203,11 @@ class _Writer {
     bool bottomBorder = false,
     bool bidi = false,
     int indentLeft = 0,
+    bool keepNext = false,
   }) {
     final p = StringBuffer('<w:p><w:pPr>');
+    // `keepNext`/`keepLines` come first, in the schema order of CT_PPrBase.
+    if (keepNext) p.write('<w:keepNext/><w:keepLines/>');
     if (bottomBorder) {
       p.write('<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="000000"/></w:pBdr>');
     }
@@ -257,7 +265,9 @@ class _Writer {
     );
   }
 
-  String block(LayoutBlock block) {
+  /// [keepNext] glues this paragraph to the following one, so Word keeps a
+  /// whole question on the same page.
+  String block(LayoutBlock block, {bool keepNext = false}) {
     switch (block.kind) {
       case LayoutBlockKind.heading:
         return paragraph(
@@ -265,28 +275,33 @@ class _Writer {
               '<w:u w:val="none"/>', '<w:u w:val="single"/>'),
           before: 80,
           after: 100,
+          keepNext: keepNext,
         );
       case LayoutBlockKind.titleRow:
         final title = block.underline
             ? markedRuns(block.text, bold: true).replaceAll('<w:u w:val="none"/>', '<w:u w:val="single"/>')
             : markedRuns(block.text, bold: true);
-        return paragraph(title, jc: 'left', after: 20) +
-            (block.right.isEmpty ? '' : paragraph(run(block.right, bold: true), jc: 'right', after: 60));
+        return paragraph(title, jc: 'left', after: 20, keepNext: keepNext || block.right.isNotEmpty) +
+            (block.right.isEmpty
+                ? ''
+                : paragraph(run(block.right, bold: true), jc: 'right', after: 60, keepNext: keepNext));
       case LayoutBlockKind.passage:
-        return paragraph(markedRuns(block.text), jc: 'both', after: 40);
+        return paragraph(markedRuns(block.text), jc: 'both', after: 40, keepNext: keepNext);
       case LayoutBlockKind.instruction:
-        return paragraph(markedRuns(block.text, bold: true), before: 40, after: 40);
+        return paragraph(markedRuns(block.text, bold: true), before: 40, after: 40, keepNext: keepNext);
       case LayoutBlockKind.wordBox:
-        return paragraph(run(block.text, bold: true), jc: 'center', after: 60);
+        return paragraph(run(block.text, bold: true), jc: 'center', after: 60, keepNext: keepNext);
       case LayoutBlockKind.item:
-        return paragraph(markedRuns(block.text), after: 30 + style.itemExtraTwips);
+        return paragraph(markedRuns(block.text), after: 30 + style.itemExtraTwips, keepNext: keepNext);
       case LayoutBlockKind.plainBold:
-        return paragraph(markedRuns(block.text, bold: true), before: 20, after: 60 + style.itemExtraTwips);
+        return paragraph(markedRuns(block.text, bold: true),
+            before: 20, after: 60 + style.itemExtraTwips, keepNext: keepNext);
       case LayoutBlockKind.answer:
         return paragraph(
           markedRuns('Answer: ${block.text}', italic: true, color: '1F4E79'),
           after: 40,
           indentLeft: 360,
+          keepNext: keepNext,
         );
       case LayoutBlockKind.separator:
         return paragraph(
@@ -294,9 +309,11 @@ class _Writer {
           before: 60 + style.questionExtraTwips ~/ 2,
           after: 80 + style.questionExtraTwips ~/ 2,
           bottomBorder: true,
+          keepNext: keepNext,
         );
       case LayoutBlockKind.closing:
-        return paragraph(run(block.text, bold: true, size: closing), jc: 'center', before: 60, after: 160);
+        return paragraph(run(block.text, bold: true, size: closing),
+            jc: 'center', before: 60, after: 160, keepNext: keepNext);
     }
   }
 

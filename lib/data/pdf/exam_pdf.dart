@@ -46,13 +46,17 @@ abstract final class ExamPdf {
   static const double marginTopBottom = 765 / 20;
   static const double marginLeftRight = 822 / 20;
 
+  static const PdfPageFormat pageFormat = PdfPageFormat.a4;
+
+  /// Height of the printable area of one A4 page.
+  static double get contentHeight => pageFormat.height - 2 * marginTopBottom;
+
   static Future<Uint8List> build(
     ExamPaper paper, {
     bool withAnswers = false,
     ExamPdfFonts? fonts,
   }) async {
     final f = fonts ?? await ExamPdfFonts.load(paper.style.font);
-    final doc = pw.Document(title: paper.header.examTitle, author: '1st Int');
     final body = paper.style.bodySizePt;
     final lineGap = 1.5 + (paper.style.lineSpacing - 1) * body;
     final itemGap = paper.style.itemSpacingPt;
@@ -88,19 +92,17 @@ abstract final class ExamPdf {
     }
 
     final headerSize = body + 0.5;
-    final widgets = <pw.Widget>[
-      _headerTable(paper.header, withAnswers, style(bold: true, size: headerSize)),
-      pw.SizedBox(height: 6),
-    ];
-    for (final block in ExamLayout.blocks(paper, withAnswers: withAnswers)) {
+    final header = _headerTable(paper.header, withAnswers, style(bold: true, size: headerSize));
+
+    pw.Widget blockWidget(LayoutBlock block) {
       switch (block.kind) {
         case LayoutBlockKind.heading:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: const pw.EdgeInsets.only(top: 4, bottom: 5),
             child: marked(block.text, style(bold: true, size: headerSize), forceUnderline: true),
-          ));
+          );
         case LayoutBlockKind.titleRow:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: const pw.EdgeInsets.only(top: 2, bottom: 3),
             child: pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.stretch,
@@ -110,62 +112,122 @@ abstract final class ExamPdf {
                   pw.Align(alignment: pw.Alignment.centerRight, child: pw.Text(block.right, style: style(bold: true))),
               ],
             ),
-          ));
+          );
         case LayoutBlockKind.passage:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: const pw.EdgeInsets.only(bottom: 2),
             child: marked(block.text, style(), align: pw.TextAlign.justify),
-          ));
+          );
         case LayoutBlockKind.instruction:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: const pw.EdgeInsets.symmetric(vertical: 2),
             child: marked(block.text, style(bold: true)),
-          ));
+          );
         case LayoutBlockKind.wordBox:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: const pw.EdgeInsets.only(bottom: 3),
             child: pw.Center(child: pw.Text(block.text, style: style(bold: true))),
-          ));
+          );
         case LayoutBlockKind.item:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: pw.EdgeInsets.only(bottom: 1.5 + itemGap),
             child: marked(block.text, style()),
-          ));
+          );
         case LayoutBlockKind.plainBold:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: pw.EdgeInsets.only(top: 1, bottom: 3 + itemGap),
             child: marked(block.text, style(bold: true)),
-          ));
+          );
         case LayoutBlockKind.answer:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: const pw.EdgeInsets.only(left: 18, bottom: 2),
             child: marked('Answer: ${block.text}',
                 style(italic: true, color: const PdfColor.fromInt(0xFF1F4E79))),
-          ));
+          );
         case LayoutBlockKind.separator:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: pw.EdgeInsets.only(top: 3 + questionGap, bottom: 4 + questionGap),
             child: pw.Divider(thickness: 1, height: 1, color: PdfColors.black),
-          ));
+          );
         case LayoutBlockKind.closing:
-          widgets.add(pw.Padding(
+          return pw.Padding(
             padding: const pw.EdgeInsets.only(top: 4, bottom: 8),
             child: pw.Center(child: pw.Text(block.text, style: style(bold: true, size: body + 1.5))),
-          ));
+          );
       }
     }
-    final signature = _signatureTable(paper.header, f, headerSize);
-    if (signature != null) widgets.add(signature);
 
+    pw.Widget column(List<LayoutBlock> blocks) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+          mainAxisSize: pw.MainAxisSize.min,
+          children: <pw.Widget>[for (final block in blocks) blockWidget(block)],
+        );
+
+    final groups = ExamLayout.groupedBlocks(paper, withAnswers: withAnswers)
+        .where((group) => group.isNotEmpty)
+        .toList(growable: false);
+    final signature = _signatureTable(paper.header, f, headerSize);
+
+    // Every question is handed to the paginator as one unbreakable block
+    // (`Inseparable`, the default): when it does not fit in the space left at
+    // the bottom of a page, the whole question moves to the next page instead
+    // of being cut in two. `spannable` keeps a question longer than a full
+    // page printable at all — such a question can only go on spanning pages.
+    final bodyWidgets = <pw.Widget>[
+      for (final group in groups) column(group),
+    ];
+    try {
+      return await _layout(
+        title: paper.header.examTitle,
+        theme: theme,
+        header: header,
+        body: bodyWidgets,
+        signature: signature,
+        spannable: false,
+      );
+    } catch (_) {
+      // A single question is taller than a whole page: the paginator refuses
+      // to place an unbreakable block that big. Lay the paper out again,
+      // letting such an oversized question span pages instead of failing.
+      return _layout(
+        title: paper.header.examTitle,
+        theme: theme,
+        header: header,
+        body: bodyWidgets,
+        signature: signature,
+        spannable: true,
+      );
+    }
+  }
+
+  static Future<Uint8List> _layout({
+    required String title,
+    required pw.ThemeData theme,
+    required pw.Widget header,
+    required List<pw.Widget> body,
+    required pw.Widget? signature,
+    required bool spannable,
+  }) async {
+    final doc = pw.Document(title: title, author: '1st Int');
     doc.addPage(pw.MultiPage(
       theme: theme,
-      pageFormat: PdfPageFormat.a4.copyWith(
+      pageFormat: pageFormat.copyWith(
         marginTop: marginTopBottom,
         marginBottom: marginTopBottom,
         marginLeft: marginLeftRight,
         marginRight: marginLeftRight,
       ),
-      build: (_) => widgets,
+      maxPages: 200,
+      build: (_) => <pw.Widget>[
+        header,
+        pw.SizedBox(height: 6),
+        for (final widget in body)
+          if (spannable)
+            pw.Inseparable(canSpan: true, child: widget)
+          else
+            pw.Inseparable(child: widget),
+        if (signature != null) signature,
+      ],
     ));
     return doc.save();
   }

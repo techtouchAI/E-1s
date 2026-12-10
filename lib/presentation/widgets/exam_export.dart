@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:pdf/pdf.dart';
-import 'package:printing/printing.dart';
 
-import '../../core/theme/dimens.dart';
 import '../../data/docx/exam_docx_builder.dart';
 import '../../data/local/file_exporter.dart';
 import '../../data/pdf/exam_image_export.dart';
 import '../../data/pdf/exam_pdf.dart';
 import '../../domain/models/exam.dart';
+import 'exam_pages_viewer.dart';
 import 'snack.dart';
 
 enum ExamExportAction {
@@ -92,150 +90,72 @@ Future<void> downloadExamImages(
 /// Keeping preview and export on one renderer avoids typography, spacing and
 /// pagination drift between an on-screen approximation and the saved paper.
 ///
-/// Pages are laid out by a custom pages builder instead of the stock
-/// `PdfPreview` list: every page keeps its full A4 height inside one scroll
-/// view, so the second page is never cut off when the preview area is short.
+/// The paper sits in an [ExamPagesViewer]: pinch to zoom, drag to pan. All the
+/// controls live on one toolbar line: «الأجوبة», the download button, the extra
+/// [actions], then the zoom buttons — the line never wraps.
 class ExamPdfPreview extends StatelessWidget {
-  const ExamPdfPreview({super.key, required this.paper, this.withAnswers = false});
+  const ExamPdfPreview({
+    super.key,
+    required this.paper,
+    this.withAnswers = false,
+    this.showAnswersToggle = false,
+    this.onAnswersChanged,
+    this.actions = const <Widget>[],
+  });
 
   final ExamPaper paper;
   final bool withAnswers;
 
+  /// Shows the «الأجوبة» switch inside the preview toolbar. The composer owns
+  /// the flag, so it passes [onAnswersChanged] to flip it.
+  final bool showAnswersToggle;
+  final ValueChanged<bool>? onAnswersChanged;
+
+  /// Extra controls (full screen, export…) appended to the same toolbar line.
+  final List<Widget> actions;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Column(
-        children: <Widget>[
-          Material(
-            color: theme.colorScheme.surface,
-            elevation: 1,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 2),
-              child: Row(
-                children: <Widget>[
-                  IconButton(
-                    tooltip: 'تنزيل الورقة كصورة عالية الدقة (300 DPI)',
-                    icon: const Icon(Icons.download_outlined),
-                    onPressed: () =>
-                        downloadExamImages(context, paper, withAnswers: withAnswers),
-                  ),
-                  Expanded(
-                    child: Text(
-                      'تنزيل كصورة PNG بدقة 300 DPI',
-                      textDirection: TextDirection.rtl,
-                      style: theme.textTheme.labelMedium,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Expanded(
-            child: PdfPreview.builder(
-              key: ValueKey<(ExamPaper, bool)>((paper, withAnswers)),
-              build: (_) => ExamPdf.build(paper, withAnswers: withAnswers),
-              useActions: false,
-              allowPrinting: false,
-              allowSharing: false,
-              canChangeOrientation: false,
-              canChangePageFormat: false,
-              canDebug: false,
-              initialPageFormat: PdfPageFormat.a4,
-              scrollViewDecoration: const BoxDecoration(color: Color(0xFFE4E7EC)),
-              pdfFileName: '${examBaseName(paper, answers: withAnswers)}.pdf',
-              // One scrollable column with every page at its natural A4
-              // height, so no page is clipped by the preview's own height.
-              pagesBuilder: (context, pages) => LayoutBuilder(
-                builder: (context, constraints) {
-                  final available =
-                      constraints.maxWidth.isFinite ? constraints.maxWidth : 600.0;
-                  final pageWidth =
-                      (available - AppSpacing.xl * 2).clamp(240.0, 820.0).toDouble();
-                  // The bar fades in while scrolling; no controller is used so
-                  // a rebuilt preview can never attach two scroll positions.
-                  return Scrollbar(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.xl,
-                        vertical: AppSpacing.lg,
-                      ),
-                      child: Column(
-                        children: <Widget>[
-                          for (var i = 0; i < pages.length; i++)
-                            _PreviewPage(
-                              image: pages[i].image,
-                              aspectRatio: pages[i].aspectRatio,
-                              index: i,
-                              total: pages.length,
-                              width: pageWidth,
-                            ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
+    return ExamPagesViewer(
+      key: ValueKey<(ExamPaper, bool)>((paper, withAnswers)),
+      build: (_) => ExamPdf.build(paper, withAnswers: withAnswers),
+      toolbar: <Widget>[
+        if (showAnswersToggle) ...<Widget>[
+          Text('الأجوبة', style: theme.textTheme.labelMedium),
+          SizedBox(
+            height: 32,
+            child: FittedBox(
+              child: Switch(
+                value: withAnswers,
+                onChanged: (value) => onAnswersChanged?.call(value),
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _PreviewPage extends StatelessWidget {
-  const _PreviewPage({
-    required this.image,
-    required this.aspectRatio,
-    required this.index,
-    required this.total,
-    required this.width,
-  });
-
-  final ImageProvider image;
-  final double aspectRatio;
-  final int index;
-  final int total;
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-      child: SizedBox(
-        width: width,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            DecoratedBox(
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                boxShadow: <BoxShadow>[
-                  BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 2)),
-                ],
-              ),
-              child: AspectRatio(
-                aspectRatio: aspectRatio,
-                child: Image(
-                  image: image,
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.high,
-                  gaplessPlayback: true,
-                ),
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'صفحة ${index + 1} من $total',
-              textDirection: TextDirection.rtl,
-              style: theme.textTheme.labelSmall,
-            ),
-          ],
+        IconButton(
+          tooltip: 'تنزيل الورقة كصورة عالية الدقة (300 DPI)',
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.download_outlined, size: 20),
+          onPressed: () => downloadExamImages(context, paper, withAnswers: withAnswers),
         ),
+        // The caption follows the icon on roomy screens and steps aside on a
+        // phone, so the whole toolbar stays on one line.
+        if (MediaQuery.sizeOf(context).width >= 460)
+          Text(
+            'تنزيل PNG 300 DPI',
+            textDirection: TextDirection.rtl,
+            style: theme.textTheme.labelMedium,
+          ),
+        ...actions,
+      ],
+      // The viewer paints the pages itself and scales them with the pinch
+      // gesture, so each page is handed over as its rendered image.
+      pagesBuilder: (context, page) => Image(
+        image: page.image,
+        fit: BoxFit.fill,
+        filterQuality: FilterQuality.medium,
+        gaplessPlayback: true,
       ),
     );
   }
@@ -256,18 +176,13 @@ class _ExamPrintPreviewScreenState extends State<ExamPrintPreviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('معاينة الطباعة'),
-        actions: <Widget>[
-          Row(
-            children: <Widget>[
-              const Text('الأجوبة'),
-              Switch(value: _answers, onChanged: (v) => setState(() => _answers = v)),
-            ],
-          ),
-        ],
+      appBar: AppBar(title: const Text('معاينة الطباعة')),
+      body: ExamPdfPreview(
+        paper: widget.paper,
+        withAnswers: _answers,
+        showAnswersToggle: true,
+        onAnswersChanged: (v) => setState(() => _answers = v),
       ),
-      body: ExamPdfPreview(paper: widget.paper, withAnswers: _answers),
     );
   }
 }

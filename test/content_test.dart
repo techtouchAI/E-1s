@@ -310,6 +310,22 @@ void main() {
         random: Random(3),
       );
       expect(ExamLayout.blocks(paper, withAnswers: true), isNotEmpty);
+      // Questions are paginated as whole groups: every question keeps its
+      // title, parts and closing rule together so none is split by a page.
+      final groups = ExamLayout.groupedBlocks(paper, withAnswers: true);
+      final closing = paper.header.closingLine.trim().isEmpty ? 0 : 1;
+      expect(groups, hasLength(paper.questions.length + closing));
+      for (final group in groups) {
+        expect(group, isNotEmpty);
+      }
+      // A question group ends with its own rule (except the last question,
+      // which ends with the closing line).
+      expect(groups.first.last.kind, LayoutBlockKind.separator);
+      final last = groups.last;
+      expect(
+        last.map((block) => block.kind),
+        closing == 1 ? <LayoutBlockKind>[LayoutBlockKind.closing] : contains(LayoutBlockKind.item),
+      );
       for (final answers in <bool>[false, true]) {
         final bytes = ExamDocxBuilder.build(paper, withAnswers: answers);
         final archive = ZipDecoder().decodeBytes(bytes);
@@ -317,6 +333,9 @@ void main() {
         expect(names, containsAll(<String>['[Content_Types].xml', 'word/document.xml', 'word/styles.xml']));
         final xml = utf8.decode(archive.findFile('word/document.xml')!.content as List<int>);
         expect(xml, contains('Good Luck'));
+        // Word keeps each question on one page: every paragraph but the last
+        // of a question carries `keepNext`.
+        expect(xml, contains('<w:keepNext/>'));
         File('build/samples/exam${answers ? '_answers' : ''}.docx').writeAsBytesSync(bytes);
       }
     });
