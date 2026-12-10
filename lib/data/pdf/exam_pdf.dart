@@ -46,10 +46,8 @@ abstract final class ExamPdf {
   static const double marginTopBottom = 765 / 20;
   static const double marginLeftRight = 822 / 20;
 
+  /// The paper the exports and the preview share.
   static const PdfPageFormat pageFormat = PdfPageFormat.a4;
-
-  /// Height of the printable area of one A4 page.
-  static double get contentHeight => pageFormat.height - 2 * marginTopBottom;
 
   static Future<Uint8List> build(
     ExamPaper paper, {
