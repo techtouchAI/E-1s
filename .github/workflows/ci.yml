@@ -134,6 +134,25 @@ jobs:
           echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
           git config --global --add safe.directory "$HOME/flutter"
       - run: flutter pub get
+      - name: Configure release signing (optional)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 || vars.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD || vars.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS || vars.KEYSTORE_KEY_ALIAS }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD || vars.KEYSTORE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > android/release.jks
+            {
+              echo "storePassword=${KEYSTORE_STORE_PASSWORD}"
+              echo "keyPassword=${KEYSTORE_KEY_PASSWORD}"
+              echo "keyAlias=${KEYSTORE_KEY_ALIAS}"
+              echo "storeFile=release.jks"
+            } > android/key.properties
+            echo "::notice::release signing configured from the KEYSTORE_* secrets"
+          else
+            echo "::warning::no KEYSTORE_BASE64 secret; the APK will use the debug key"
+          fi
       - name: Build the APK
         run: flutter build apk --release
       - uses: actions/upload-artifact@v4
