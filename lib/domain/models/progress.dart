@@ -41,6 +41,7 @@ class StudyProgress {
     this.activeTerm = 1,
     this.bookmarkedUnits = const <int>{},
     this.autoBackup = false,
+    this.fullContent = true,
   });
 
   factory StudyProgress.fromJson(Map<String, dynamic> json) {
@@ -76,6 +77,7 @@ class StudyProgress {
           ? (json['bookmarkedUnits'] as List).whereType<num>().map((n) => n.toInt()).toSet()
           : const <int>{},
       autoBackup: json['autoBackup'] == true,
+      fullContent: json['fullContent'] != false,
     );
   }
 
@@ -119,6 +121,10 @@ class StudyProgress {
   /// and the plans (off by default).
   final bool autoBackup;
 
+  /// Whether study tools expose the whole curriculum or the verified syllabus
+  /// subset. Full content is the backwards-compatible default.
+  final bool fullContent;
+
   /// First signature name, shown as «الأستاذ» on the home banner.
   String get teacherName => teacherNames.isEmpty ? '' : teacherNames.first.trim();
 
@@ -140,6 +146,7 @@ class StudyProgress {
     int? activeTerm,
     Set<int>? bookmarkedUnits,
     bool? autoBackup,
+    bool? fullContent,
   }) =>
       StudyProgress(
         completedLessons: completedLessons ?? this.completedLessons,
@@ -159,6 +166,7 @@ class StudyProgress {
         activeTerm: activeTerm ?? this.activeTerm,
         bookmarkedUnits: bookmarkedUnits ?? this.bookmarkedUnits,
         autoBackup: autoBackup ?? this.autoBackup,
+        fullContent: fullContent ?? this.fullContent,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -179,6 +187,7 @@ class StudyProgress {
         'activeTerm': activeTerm,
         'bookmarkedUnits': bookmarkedUnits.toList()..sort(),
         'autoBackup': autoBackup,
+        'fullContent': fullContent,
       };
 
   String encode() => jsonEncode(toJson());

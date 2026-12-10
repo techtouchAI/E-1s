@@ -41,8 +41,36 @@ class SettingsScreen extends StatelessWidget {
                   onSelectionChanged: (s) => app.setActiveTerm(s.first),
                 ),
                 const SizedBox(height: 4),
-                Text('يحدّد وحدات الصفحة الرئيسية والاختبارات والبحث والملخصات افتراضياً.',
+                Text('يحدّد الفصل الوحدات الافتراضية للاختبارات والبحث والملخصات.',
                     style: theme.textTheme.bodySmall),
+                const SizedBox(height: AppSpacing.lg),
+                const SectionHeader(
+                  title: 'المحتوى الدراسي',
+                  subtitle: 'يُطبّق الاختيار على بنك الأسئلة والاختبارات والملخص والخطط اليومية والسنوية.',
+                ),
+                SegmentedButton<bool>(
+                  segments: const <ButtonSegment<bool>>[
+                    ButtonSegment<bool>(
+                      value: true,
+                      icon: Icon(Icons.menu_book_outlined),
+                      label: Text('كل المنهج'),
+                    ),
+                    ButtonSegment<bool>(
+                      value: false,
+                      icon: Icon(Icons.fact_check_outlined),
+                      label: Text('المحتوى المخصص'),
+                    ),
+                  ],
+                  selected: <bool>{p.fullContent},
+                  onSelectionChanged: (selection) => app.setFullContent(selection.first),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  p.fullContent
+                      ? 'يعرض جميع الوحدات والموضوعات المتاحة في المنهج.'
+                      : 'يعرض وحدات 1 و2 و3 و5 و6 و7، والقطع والقصص وموضوعات الكتابة المحددة في نطاق الامتحان. تبقى بقية مواد المنهج محفوظة عند الرجوع إلى «كل المنهج».',
+                  style: theme.textTheme.bodySmall,
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 const SectionHeader(title: 'المظهر'),
                 SegmentedButton<ThemeMode>(

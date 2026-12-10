@@ -37,6 +37,7 @@ class _IndexScreenState extends State<IndexScreen> {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
+    final studyCurriculum = state.studyCurriculum;
     final theme = Theme.of(context);
     final terms = <int>[
       if (_filter == _IndexFilter.all || _filter == _IndexFilter.term1) 1,
@@ -79,10 +80,11 @@ class _IndexScreenState extends State<IndexScreen> {
                 for (final term in terms) ...<Widget>[
                   SectionHeader(
                     title: term == 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني',
-                    subtitle: '${state.termRange(term)} • ${state.completedIn(state.unitsOfTerm(term))} من '
-                        '${state.lessonsIn(state.unitsOfTerm(term))} محطة منجزة',
+                    subtitle: 'الوحدات ${state.studyUnitsOfTerm(term).join('، ')} • '
+                        '${state.completedIn(state.studyUnits.where((unit) => unit.term == term))} من '
+                        '${state.lessonsIn(state.studyUnits.where((unit) => unit.term == term))} محطة منجزة',
                   ),
-                  for (final unit in state.unitsOfTerm(term))
+                  for (final unit in state.studyUnits.where((unit) => unit.term == term))
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                     child: Card(
@@ -108,7 +110,7 @@ class _IndexScreenState extends State<IndexScreen> {
                             title: const Text('نظرة عامة على الوحدة'),
                             onTap: () => UnitScreen.open(context, unit.number),
                           ),
-                          for (final lesson in unit.lessons)
+                          for (final lesson in unit.lessons.where((lesson) => state.includesStudyLesson(lesson.id)))
                             ListTile(
                               dense: true,
                               leading: Icon(
@@ -130,9 +132,9 @@ class _IndexScreenState extends State<IndexScreen> {
                 if (showGrammar) ...<Widget>[
                   SectionHeader(
                     title: 'القواعد',
-                    subtitle: '${state.curriculum.grammar.length} موضوعاً بشرح عربي وأمثلة',
+                    subtitle: '${studyCurriculum.grammar.length} موضوعاً بشرح عربي وأمثلة',
                   ),
-                  for (final topic in state.curriculum.grammar)
+                  for (final topic in studyCurriculum.grammar)
                     Card(
                       child: ListTile(
                         dense: true,

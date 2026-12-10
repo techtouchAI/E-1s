@@ -43,7 +43,8 @@ class _GlossaryScreenState extends State<GlossaryScreen> {
     final state = AppScope.of(context);
     final theme = Theme.of(context);
     final q = normalizeForSearch(_query.text);
-    final terms = state.curriculum.glossary.where((t) {
+    final curriculum = state.studyCurriculum;
+    final terms = curriculum.glossary.where((t) {
       if (_unit != null && t.unit != _unit) return false;
       if (_onlySaved && !state.isWordBookmarked(t.word)) return false;
       if (q.isEmpty) return true;
@@ -83,7 +84,7 @@ class _GlossaryScreenState extends State<GlossaryScreen> {
                         selected: _unit == null,
                         onSelected: (_) => setState(() => _unit = null),
                       ),
-                      for (final u in state.curriculum.units) ...<Widget>[
+                      for (final u in state.studyUnits) ...<Widget>[
                         const SizedBox(width: 6),
                         ChoiceChip(
                           label: Text('Unit ${u.number}'),
