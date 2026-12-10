@@ -120,32 +120,44 @@ class _ExamComposerScreenState extends State<ExamComposerScreen> {
       builder: (context, _) {
         final wide = MediaQuery.sizeOf(context).width >= AppLayout.wideBreakpoint;
         final editor = _Editor(composer: c);
-        final preview = ListView(
-          padding: const EdgeInsets.all(AppSpacing.md),
+        final preview = Column(
           children: <Widget>[
-            Wrap(
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 4,
-              children: <Widget>[
-                Text('معاينة ورقة A4 • المجموع الكلي: ${c.paper.totalDegree} درجة',
-                    style: Theme.of(context).textTheme.titleSmall),
-                IconButton(
-                  tooltip: 'عرض بكامل الشاشة',
-                  icon: const Icon(Icons.fullscreen),
-                  onPressed: _openFullScreen,
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    const Text('الأجوبة'),
-                    Switch(value: _previewAnswers, onChanged: (v) => setState(() => _previewAnswers = v)),
-                  ],
-                ),
-              ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.md,
+                0,
+              ),
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 4,
+                children: <Widget>[
+                  Text('معاينة ورقة A4 • المجموع الكلي: ${c.paper.totalDegree} درجة',
+                      style: Theme.of(context).textTheme.titleSmall),
+                  IconButton(
+                    tooltip: 'عرض بكامل الشاشة',
+                    icon: const Icon(Icons.fullscreen),
+                    onPressed: _openFullScreen,
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      const Text('الأجوبة'),
+                      Switch(value: _previewAnswers, onChanged: (v) => setState(() => _previewAnswers = v)),
+                    ],
+                  ),
+                ],
+              ),
             ),
-            SizedBox(
-              height: 760,
-              child: ExamPdfPreview(paper: c.paper, withAnswers: _previewAnswers),
+            // The preview takes all the remaining height: its own scroll view
+            // then shows every A4 page in full (page 2 used to be clipped by a
+            // fixed 760 px box inside an outer list).
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: ExamPdfPreview(paper: c.paper, withAnswers: _previewAnswers),
+              ),
             ),
           ],
         );

@@ -9,13 +9,19 @@ import 'package:share_plus/share_plus.dart';
 enum ExportOutcomeKind { savedToFile, shared, cancelled }
 
 class ExportOutcome {
-  const ExportOutcome({required this.kind, this.filePath});
+  const ExportOutcome({required this.kind, this.filePath, this.note});
 
   final ExportOutcomeKind kind;
   final String? filePath;
 
+  /// Overrides the default Arabic message (used when several files are saved
+  /// at once, where a single path would be misleading).
+  final String? note;
+
   /// Arabic message for a snack bar.
   String get message {
+    final custom = note;
+    if (custom != null && custom.isNotEmpty) return custom;
     switch (kind) {
       case ExportOutcomeKind.savedToFile:
         return 'تم الحفظ: ${filePath ?? ''}';
@@ -107,6 +113,82 @@ abstract final class FileExporter {
       }
     }
     return share(bytes, fileName: fileName, format: format, subject: subject);
+  }
+
+  /// Saves several related files (for example one PNG per exam page).
+  ///
+  /// Desktop asks for a folder once, Android writes every image to the
+  /// gallery, other platforms share all files in one go.
+  static Future<ExportOutcome> saveAll(
+    List<Uint8List> files, {
+    required List<String> baseNames,
+    required ExportFormat format,
+    String subject = '1st Int',
+  }) async {
+    assert(files.length == baseNames.length, 'each file needs a name');
+    if (files.isEmpty) return const ExportOutcome(kind: ExportOutcomeKind.cancelled);
+    if (files.length == 1) {
+      return save(files.single, baseName: baseNames.single, format: format, subject: subject);
+    }
+    final names = <String>[
+      for (final base in baseNames) '${safeBaseName(base)}.${format.extension}',
+    ];
+    if (_isDesktop) {
+      final directory = await getDirectoryPath(confirmButtonText: 'حفظ هنا');
+      if (directory == null) return const ExportOutcome(kind: ExportOutcomeKind.cancelled);
+      for (var i = 0; i < files.length; i++) {
+        final file = File('$directory${Platform.pathSeparator}${names[i]}');
+        await file.parent.create(recursive: true);
+        await file.writeAsBytes(files[i], flush: true);
+      }
+      return ExportOutcome(
+        kind: ExportOutcomeKind.savedToFile,
+        filePath: directory,
+        note: 'تم حفظ ${files.length} صور في: $directory',
+      );
+    }
+    if (!kIsWeb &&
+        defaultTargetPlatform == TargetPlatform.android &&
+        format.androidMethod.isNotEmpty) {
+      var saved = 0;
+      String? lastPath;
+      for (var i = 0; i < files.length; i++) {
+        try {
+          final path = await mediaStoreChannel.invokeMethod<String>(
+            format.androidMethod,
+            <String, Object>{'bytes': files[i], 'fileName': names[i]},
+          );
+          if (path == null || path.isEmpty) {
+            return const ExportOutcome(kind: ExportOutcomeKind.cancelled);
+          }
+          saved++;
+          lastPath = path;
+        } on MissingPluginException {
+          break;
+        } on PlatformException {
+          break;
+        }
+      }
+      if (saved == files.length) {
+        return ExportOutcome(
+          kind: ExportOutcomeKind.savedToFile,
+          filePath: lastPath,
+          note: 'تم حفظ ${files.length} صور في المعرض',
+        );
+      }
+    }
+    final tempDir = await getTemporaryDirectory();
+    final xfiles = <XFile>[];
+    for (var i = 0; i < files.length; i++) {
+      final file = File('${tempDir.path}/${names[i]}');
+      await file.writeAsBytes(files[i], flush: true);
+      xfiles.add(XFile(file.path, mimeType: format.mime, name: names[i]));
+    }
+    await Share.shareXFiles(xfiles, subject: subject);
+    return ExportOutcome(
+      kind: ExportOutcomeKind.shared,
+      note: 'تم تجهيز ${files.length} صور للمشاركة',
+    );
   }
 
   static Future<ExportOutcome> share(
