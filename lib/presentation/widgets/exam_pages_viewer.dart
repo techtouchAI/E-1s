@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
 import '../../core/theme/dimens.dart';
@@ -160,7 +162,7 @@ class ExamPagesViewerState extends State<ExamPagesViewer> {
     if (viewport.isEmpty) return zoom;
     if (_needsFit) {
       _needsFit = false;
-      final fitted = _clamp(_ExamView(1, Offset.zero).copyWithScale(_fitWidthOf(viewport)));
+      final fitted = _clamp(_ExamView(_fitWidthOf(viewport), Offset.zero));
       _publishAfterLayout(fitted);
       return fitted;
     }
@@ -335,8 +337,12 @@ class ExamPagesViewerState extends State<ExamPagesViewer> {
                               color: const Color(0xFFE4E7EC),
                               child: AnimatedBuilder(
                                 animation: _view,
-                                builder: (context, zoom) {
-                                  final view = _resolveView(viewport, pages.length, zoom);
+                                // `zoom` arrives as `Object?`, so it is read
+                                // back from the notifier instead of cast.
+                                child: const SizedBox.shrink(),
+                                builder: (context, _) {
+                                  final view = _resolveView(
+                                      viewport, pages.length, _view.value);
                                   return Stack(
                                     children: <Widget>[
                                       for (var i = 0; i < pages.length; i++)
@@ -396,8 +402,6 @@ class _ExamView {
 
   final double scale;
   final Offset offset;
-
-  _ExamView copyWithScale(double value) => _ExamView(value, offset);
 
   Offset toScene(Offset local) => (local - offset) / scale;
 
