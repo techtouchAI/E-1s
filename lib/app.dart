@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/theme/app_theme.dart';
+import 'data/updates/app_update_service.dart';
 import 'presentation/screens/landing_shell.dart';
 import 'presentation/screens/onboarding_screen.dart';
 import 'presentation/state/app_state.dart';
+import 'presentation/widgets/app_update_prompt.dart';
 import 'presentation/widgets/developer_info.dart';
 
 class FirstIntApp extends StatelessWidget {
-  const FirstIntApp({super.key, required this.state});
+  FirstIntApp({super.key, required this.state, AppUpdateService? updateService})
+      : updateService = updateService ?? AppUpdateService.instance;
 
   final AppState state;
+  final AppUpdateService updateService;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +48,7 @@ class FirstIntApp extends StatelessWidget {
             },
             home: state.needsOnboarding
                 ? const OnboardingScreen()
-                : const _DeveloperInfoGate(child: LandingShell()),
+                : _DeveloperInfoGate(updateService: updateService, child: const LandingShell()),
           );
         },
       ),
@@ -52,11 +56,12 @@ class FirstIntApp extends StatelessWidget {
   }
 }
 
-/// Shows the developer-info dialog once, after onboarding.
+/// Runs first-launch information and release-update checks after onboarding.
 class _DeveloperInfoGate extends StatefulWidget {
-  const _DeveloperInfoGate({required this.child});
+  const _DeveloperInfoGate({required this.child, required this.updateService});
 
   final Widget child;
+  final AppUpdateService updateService;
 
   @override
   State<_DeveloperInfoGate> createState() => _DeveloperInfoGateState();
@@ -75,12 +80,24 @@ class _DeveloperInfoGateState extends State<_DeveloperInfoGate> {
     if (_checked || !mounted) return;
     _checked = true;
     final state = AppScope.read(context);
-    if (state.progress.developerInfoSeen) return;
-    await showDialog<void>(
-      context: context,
-      builder: (BuildContext context) => const DeveloperInfoDialog(),
+    if (!state.progress.developerInfoSeen) {
+      await showDialog<void>(
+        context: context,
+        builder: (BuildContext context) => const DeveloperInfoDialog(),
+      );
+      state.markDeveloperInfoSeen();
+    }
+    if (!mounted) return;
+
+    // Run once on app startup, after the existing first-launch information
+    // dialog. Update checks are best-effort and never block normal use.
+    final result = await widget.updateService.checkForUpdate();
+    if (!mounted || result.status != UpdateCheckStatus.updateAvailable) return;
+    await showAppUpdatePrompt(
+      context,
+      update: result.update!,
+      service: widget.updateService,
     );
-    state.markDeveloperInfoSeen();
   }
 
   @override
