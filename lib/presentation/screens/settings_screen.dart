@@ -3,17 +3,58 @@ import 'package:flutter/material.dart';
 import '../../core/theme/dimens.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
+import '../../data/updates/app_update_service.dart';
 import '../../domain/models/progress.dart';
 import '../state/app_state.dart';
+import '../widgets/app_update_prompt.dart';
 import '../widgets/developer_info.dart';
 import '../widgets/synced_text_field.dart';
 import 'saved_screen.dart';
 
-class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key, this.updateService});
+
+  final AppUpdateService? updateService;
 
   static Future<void> open(BuildContext context) => Navigator.of(context)
       .push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  bool _checkingForUpdates = false;
+
+  AppUpdateService get _updateService => widget.updateService ?? AppUpdateService.instance;
+
+  Future<void> _checkForUpdates() async {
+    if (_checkingForUpdates) return;
+    setState(() => _checkingForUpdates = true);
+    final result = await _updateService.checkForUpdate();
+    if (!mounted) return;
+    setState(() => _checkingForUpdates = false);
+
+    switch (result.status) {
+      case UpdateCheckStatus.updateAvailable:
+        await showAppUpdatePrompt(
+          context,
+          update: result.update!,
+          service: _updateService,
+        );
+        break;
+      case UpdateCheckStatus.upToDate:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('التطبيق محدّث إلى أحدث إصدار.')),
+        );
+        break;
+      case UpdateCheckStatus.failed:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('تعذر التحقق من التحديث. تحقق من اتصال الإنترنت وحاول مجدداً.')),
+        );
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -180,6 +221,19 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 const SectionHeader(title: 'حول التطبيق'),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.system_update_alt),
+                  title: const Text('التحقق من التحديثات'),
+                  subtitle: const Text('البحث عن إصدار أحدث منشور على GitHub Releases'),
+                  trailing: _checkingForUpdates
+                      ? const SizedBox.square(
+                          dimension: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.chevron_left),
+                  onTap: _checkingForUpdates ? null : _checkForUpdates,
+                ),
                 Text(
                   '1st Int — رفيق المدرّس والطالب لمنهج English for Iraq للصف الأول المتوسط. '
                   'المحتوى مأخوذ من كتاب الطالب وكتاب النشاط ودليل المدرس، وأوراق الأسئلة '
