@@ -88,7 +88,11 @@ jobs:
               end = min(len(lines), indexes[0] + 30)
               message = '\n'.join(lines[start:end])
           else:
-              message = '\n'.join(lines[-35:])
+              # Keep test-runner exceptions visible in the annotation when
+              # they do not use the usual Expected/Actual assertion format.
+              message = '\n'.join(lines)
+          if len(message) > 50000:
+              message = message[:25000] + '\n... output truncated ...\n' + message[-25000:]
           message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print(f'::error title=Flutter test failure::{message}')
           PY
