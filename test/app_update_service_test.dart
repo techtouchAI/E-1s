@@ -46,7 +46,11 @@ void main() {
 
       final result = await checker.checkForUpdate();
 
-      expect(result.status, UpdateCheckStatus.updateAvailable, reason: '$checkError');
+      expect(
+        result.status,
+        UpdateCheckStatus.updateAvailable,
+        reason: '$checkError; ${result.failureReason}',
+      );
       expect(result.update!.version, '1.1.0');
       expect(result.update!.releaseNotes, 'تحسينات وإصلاحات');
       expect(result.update!.downloadUri.path, endsWith('first-int-android.apk'));
