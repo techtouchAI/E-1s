@@ -59,10 +59,12 @@ class AppUpdateService {
     Future<String> Function()? installedVersion,
     Uri? releaseEndpoint,
     UpdatePlatform? platform,
+    void Function(Object error, StackTrace stackTrace)? onError,
   })  : _client = client ?? http.Client(),
         _installedVersion = installedVersion ?? _readInstalledVersion,
         _releaseEndpoint = releaseEndpoint ?? Uri.parse(latestReleaseApi),
-        _platform = platform ?? UpdatePlatform.current;
+        _platform = platform ?? UpdatePlatform.current,
+        _onError = onError;
 
   static final AppUpdateService instance = AppUpdateService();
 
@@ -70,6 +72,7 @@ class AppUpdateService {
   final Future<String> Function() _installedVersion;
   final Uri _releaseEndpoint;
   final UpdatePlatform _platform;
+  final void Function(Object error, StackTrace stackTrace)? _onError;
 
   Future<UpdateCheckResult> checkForUpdate() async {
     try {
@@ -88,8 +91,8 @@ class AppUpdateService {
       }
 
       final decoded = jsonDecode(response.body);
-      if (decoded is! Map<String, dynamic>) return const UpdateCheckResult.failed();
-      final release = _parseRelease(decoded);
+      if (decoded is! Map) return const UpdateCheckResult.failed();
+      final release = _parseRelease(Map<String, dynamic>.from(decoded));
       if (release == null) return const UpdateCheckResult.failed();
 
       final currentVersion = await _installedVersion();
@@ -98,9 +101,10 @@ class AppUpdateService {
       if (current == null || latest == null) return const UpdateCheckResult.failed();
       if (latest.compareTo(current) <= 0) return const UpdateCheckResult.upToDate();
       return UpdateCheckResult.updateAvailable(release);
-    } on Object {
+    } on Object catch (error, stackTrace) {
       // Updates are optional: an offline device, API rate limit, malformed
       // response, or unsupported platform must never interrupt app startup.
+      _onError?.call(error, stackTrace);
       return const UpdateCheckResult.failed();
     }
   }
@@ -129,7 +133,7 @@ class AppUpdateService {
     Uri? assetUri;
     if (expectedAsset != null && assets is List) {
       for (final asset in assets) {
-        if (asset is! Map<String, dynamic> || asset['name'] != expectedAsset) continue;
+        if (asset is! Map || asset['name'] != expectedAsset) continue;
         assetUri = _trustedGitHubUri(asset['browser_download_url']);
         if (assetUri != null) break;
       }

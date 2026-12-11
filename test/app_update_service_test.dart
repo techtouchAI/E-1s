@@ -25,24 +25,28 @@ void main() {
     required String installed,
     required http.Response response,
     UpdatePlatform platform = UpdatePlatform.android,
+    void Function(Object error, StackTrace stackTrace)? onError,
   }) =>
       AppUpdateService(
         client: MockClient((http.Request _) async => response),
         installedVersion: () async => installed,
         releaseEndpoint: Uri.parse('https://api.github.com/test/releases/latest'),
         platform: platform,
+        onError: onError,
       );
 
   group('GitHub release update checks', () {
     test('finds a newer release and selects the Android APK asset', () async {
+      Object? checkError;
       final checker = service(
         installed: '1.0.0',
         response: http.Response(jsonEncode(release()), 200),
+        onError: (Object error, StackTrace _) => checkError = error,
       );
 
       final result = await checker.checkForUpdate();
 
-      expect(result.status, UpdateCheckStatus.updateAvailable);
+      expect(result.status, UpdateCheckStatus.updateAvailable, reason: '$checkError');
       expect(result.update!.version, '1.1.0');
       expect(result.update!.releaseNotes, 'تحسينات وإصلاحات');
       expect(result.update!.downloadUri.path, endsWith('first-int-android.apk'));

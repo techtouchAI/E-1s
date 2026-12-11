@@ -48,7 +48,7 @@ class FirstIntApp extends StatelessWidget {
             },
             home: state.needsOnboarding
                 ? const OnboardingScreen()
-                : _DeveloperInfoGate(child: const LandingShell(), updateService: updateService),
+                : _DeveloperInfoGate(updateService: updateService, child: const LandingShell()),
           );
         },
       ),
