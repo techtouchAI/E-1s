@@ -38,21 +38,17 @@ class AppUpdateInfo {
 }
 
 class UpdateCheckResult {
-  const UpdateCheckResult._(this.status, {this.update, this.failureReason});
+  const UpdateCheckResult._(this.status, {this.update});
 
   const UpdateCheckResult.updateAvailable(AppUpdateInfo update)
       : this._(UpdateCheckStatus.updateAvailable, update: update);
 
   const UpdateCheckResult.upToDate() : this._(UpdateCheckStatus.upToDate);
 
-  const UpdateCheckResult.failed({String? reason})
-      : this._(UpdateCheckStatus.failed, failureReason: reason);
+  const UpdateCheckResult.failed() : this._(UpdateCheckStatus.failed);
 
   final UpdateCheckStatus status;
   final AppUpdateInfo? update;
-
-  /// Safe diagnostic context for tests/logging; never shown in the UI.
-  final String? failureReason;
 }
 
 /// Reads the installed app version and compares it with the latest published
@@ -63,12 +59,10 @@ class AppUpdateService {
     Future<String> Function()? installedVersion,
     Uri? releaseEndpoint,
     UpdatePlatform? platform,
-    void Function(Object error, StackTrace stackTrace)? onError,
   })  : _client = client ?? http.Client(),
         _installedVersion = installedVersion ?? _readInstalledVersion,
         _releaseEndpoint = releaseEndpoint ?? Uri.parse(latestReleaseApi),
-        _platform = platform ?? UpdatePlatform.current,
-        _onError = onError;
+        _platform = platform ?? UpdatePlatform.current;
 
   static final AppUpdateService instance = AppUpdateService();
 
@@ -76,7 +70,6 @@ class AppUpdateService {
   final Future<String> Function() _installedVersion;
   final Uri _releaseEndpoint;
   final UpdatePlatform _platform;
-  final void Function(Object error, StackTrace stackTrace)? _onError;
 
   Future<UpdateCheckResult> checkForUpdate() async {
     try {
@@ -91,27 +84,24 @@ class AppUpdateService {
           )
           .timeout(const Duration(seconds: 10));
       if (response.statusCode != HttpStatus.ok) {
-        return UpdateCheckResult.failed(reason: 'HTTP ${response.statusCode}');
+        return const UpdateCheckResult.failed();
       }
 
       final decoded = jsonDecode(response.body);
-      if (decoded is! Map) return const UpdateCheckResult.failed(reason: 'Invalid release JSON');
+      if (decoded is! Map) return const UpdateCheckResult.failed();
       final release = _parseRelease(Map<String, dynamic>.from(decoded));
-      if (release == null) return const UpdateCheckResult.failed(reason: 'Invalid release metadata');
+      if (release == null) return const UpdateCheckResult.failed();
 
       final currentVersion = await _installedVersion();
       final current = _SemanticVersion.parse(currentVersion);
       final latest = _SemanticVersion.parse(release.version);
-      if (current == null || latest == null) {
-        return const UpdateCheckResult.failed(reason: 'Unsupported semantic version');
-      }
+      if (current == null || latest == null) return const UpdateCheckResult.failed();
       if (latest.compareTo(current) <= 0) return const UpdateCheckResult.upToDate();
       return UpdateCheckResult.updateAvailable(release);
-    } on Object catch (error, stackTrace) {
+    } on Object {
       // Updates are optional: an offline device, API rate limit, malformed
       // response, or unsupported platform must never interrupt app startup.
-      _onError?.call(error, stackTrace);
-      return UpdateCheckResult.failed(reason: error.runtimeType.toString());
+      return const UpdateCheckResult.failed();
     }
   }
 

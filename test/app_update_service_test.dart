@@ -5,6 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+http.Response jsonResponse(Object value, {int statusCode = 200}) => http.Response(
+      jsonEncode(value),
+      statusCode,
+      headers: const <String, String>{'content-type': 'application/json; charset=utf-8'},
+    );
+
 void main() {
   Map<String, Object?> release({
     String tag = 'first-int-v1.1.0',
@@ -25,32 +31,24 @@ void main() {
     required String installed,
     required http.Response response,
     UpdatePlatform platform = UpdatePlatform.android,
-    void Function(Object error, StackTrace stackTrace)? onError,
   }) =>
       AppUpdateService(
         client: MockClient((http.Request _) async => response),
         installedVersion: () async => installed,
         releaseEndpoint: Uri.parse('https://api.github.com/test/releases/latest'),
         platform: platform,
-        onError: onError,
       );
 
   group('GitHub release update checks', () {
     test('finds a newer release and selects the Android APK asset', () async {
-      Object? checkError;
       final checker = service(
         installed: '1.0.0',
-        response: http.Response(jsonEncode(release()), 200),
-        onError: (Object error, StackTrace _) => checkError = error,
+        response: jsonResponse(release()),
       );
 
       final result = await checker.checkForUpdate();
 
-      expect(
-        result.status,
-        UpdateCheckStatus.updateAvailable,
-        reason: '$checkError; ${result.failureReason}',
-      );
+      expect(result.status, UpdateCheckStatus.updateAvailable);
       expect(result.update!.version, '1.1.0');
       expect(result.update!.releaseNotes, 'تحسينات وإصلاحات');
       expect(result.update!.downloadUri.path, endsWith('first-int-android.apk'));
@@ -60,13 +58,10 @@ void main() {
       final checker = service(
         installed: '1.0.0',
         platform: UpdatePlatform.windows,
-        response: http.Response(
-          jsonEncode(release(
-            assetName: 'first-int-windows-x64.zip',
-            assetUrl: 'https://github.com/techtouchAI/E-1s/releases/download/v1.1.0/first-int-windows-x64.zip',
-          )),
-          200,
-        ),
+        response: jsonResponse(release(
+          assetName: 'first-int-windows-x64.zip',
+          assetUrl: 'https://github.com/techtouchAI/E-1s/releases/download/v1.1.0/first-int-windows-x64.zip',
+        )),
       );
 
       final result = await checker.checkForUpdate();
@@ -78,7 +73,7 @@ void main() {
     test('treats the installed release as up to date', () async {
       final checker = service(
         installed: '1.1.0',
-        response: http.Response(jsonEncode(release()), 200),
+        response: jsonResponse(release()),
       );
 
       expect((await checker.checkForUpdate()).status, UpdateCheckStatus.upToDate);
@@ -87,7 +82,7 @@ void main() {
     test('stable release sorts newer than an installed prerelease', () async {
       final checker = service(
         installed: '1.1.0-rc.2',
-        response: http.Response(jsonEncode(release(tag: 'v1.1.0')), 200),
+        response: jsonResponse(release(tag: 'v1.1.0')),
       );
 
       expect((await checker.checkForUpdate()).status, UpdateCheckStatus.updateAvailable);
@@ -96,7 +91,7 @@ void main() {
     test('does not treat a prerelease as newer than the same stable version', () async {
       final checker = service(
         installed: '1.1.0',
-        response: http.Response(jsonEncode(release(tag: 'v1.1.0-rc.1')), 200),
+        response: jsonResponse(release(tag: 'v1.1.0-rc.1')),
       );
 
       expect((await checker.checkForUpdate()).status, UpdateCheckStatus.upToDate);
@@ -105,10 +100,7 @@ void main() {
     test('uses the release page if the expected asset is missing or untrusted', () async {
       final checker = service(
         installed: '1.0.0',
-        response: http.Response(
-          jsonEncode(release(assetUrl: 'https://attacker.example/update.apk')),
-          200,
-        ),
+        response: jsonResponse(release(assetUrl: 'https://attacker.example/update.apk')),
       );
 
       final result = await checker.checkForUpdate();
@@ -131,10 +123,7 @@ void main() {
     test('rejects release links outside GitHub', () async {
       final checker = service(
         installed: '1.0.0',
-        response: http.Response(
-          jsonEncode(release(htmlUrl: 'https://attacker.example/release')),
-          200,
-        ),
+        response: jsonResponse(release(htmlUrl: 'https://attacker.example/release')),
       );
 
       expect((await checker.checkForUpdate()).status, UpdateCheckStatus.failed);
