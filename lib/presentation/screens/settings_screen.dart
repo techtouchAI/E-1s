@@ -50,7 +50,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         break;
       case UpdateCheckStatus.noReleasePublished:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('لا توجد إصدارات منشورة حالياً على GitHub Releases.')),
+          const SnackBar(content: Text('لا يوجد إصدار أحدث منشور حالياً.')),
         );
         break;
       case UpdateCheckStatus.failed:
@@ -230,7 +230,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.system_update_alt),
                   title: const Text('التحقق من التحديثات'),
-                  subtitle: const Text('البحث عن إصدار أحدث منشور على GitHub Releases'),
+                  subtitle: const Text('التحقق من وجود تحديث وتنزيله وتثبيته من داخل التطبيق'),
                   trailing: _checkingForUpdates
                       ? const SizedBox.square(
                           dimension: 22,

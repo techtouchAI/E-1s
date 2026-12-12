@@ -3,17 +3,22 @@ package com.techtouchai.firstint
 import android.app.Activity
 import android.content.Intent
 import android.content.ContentValues
+import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.provider.Settings
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 import java.io.IOException
 
 class MainActivity : FlutterActivity() {
     companion object {
         private const val MEDIA_CHANNEL = "com.techtouchai.firstint/media_store"
+        private const val UPDATE_CHANNEL = "com.techtouchai.firstint/app_updates"
         private const val DOCUMENT_SAVE_REQUEST = 8216
         private const val DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     }
@@ -85,6 +90,52 @@ class MainActivity : FlutterActivity() {
                 }.start()
             } else {
                 result.notImplemented()
+            }
+        }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            UPDATE_CHANNEL,
+        ).setMethodCallHandler { call, result ->
+            if (call.method != "installApk") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            val sourcePath = call.arguments as? String
+            if (sourcePath.isNullOrBlank()) {
+                result.error("INVALID_ARGS", "APK path is missing", null)
+                return@setMethodCallHandler
+            }
+            try {
+                val apkFile = File(sourcePath).canonicalFile
+                val updateDirectory = File(cacheDir, "updates").canonicalFile
+                if (!apkFile.path.startsWith(updateDirectory.path + File.separator) ||
+                    !apkFile.isFile || !apkFile.extension.equals("apk", ignoreCase = true)) {
+                    result.error("INVALID_APK", "APK is not a downloaded update file", null)
+                    return@setMethodCallHandler
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                    !packageManager.canRequestPackageInstalls()) {
+                    val settingsIntent = Intent(
+                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:$packageName"),
+                    )
+                    startActivity(settingsIntent)
+                    result.success("permission_required")
+                    return@setMethodCallHandler
+                }
+                val contentUri = FileProvider.getUriForFile(
+                    this,
+                    "$packageName.updateprovider",
+                    apkFile,
+                )
+                val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(contentUri, "application/vnd.android.package-archive")
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(installIntent)
+                result.success("installer_opened")
+            } catch (error: Exception) {
+                result.error("INSTALL_FAILED", error.message ?: "Unable to start Android installer", null)
             }
         }
     }
