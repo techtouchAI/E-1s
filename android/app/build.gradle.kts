@@ -8,6 +8,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+dependencies {
+    implementation("androidx.core:core:1.13.1")
+}
+
 // Release signing is configured through android/key.properties, which is never
 // committed. Without it the build falls back to the debug keystore so that the
 // APK stays installable for evaluation builds.
