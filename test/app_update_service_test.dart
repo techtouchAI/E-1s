@@ -109,10 +109,19 @@ void main() {
       expect(result.update!.downloadUri, result.update!.releasePage);
     });
 
-    test('fails safely for missing releases, invalid JSON, and HTTP errors', () async {
+    test('reports that no release has been published for a GitHub 404', () async {
+      final checker = service(
+        installed: '1.0.0',
+        response: http.Response('{}', 404),
+      );
+
+      expect((await checker.checkForUpdate()).status, UpdateCheckStatus.noReleasePublished);
+    });
+
+    test('fails safely for malformed JSON and other HTTP errors', () async {
       final responses = <http.Response>[
         http.Response('not json', 200),
-        http.Response('{}', 404),
+        http.Response('{}', 503),
       ];
       for (final response in responses) {
         final checker = service(installed: '1.0.0', response: response);
