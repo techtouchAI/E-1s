@@ -5,10 +5,15 @@ on:
     tags: ['first-int-v*', 'v*']
   workflow_dispatch:
     inputs:
+      release_version:
+        description: 'Official MAJOR.MINOR.PATCH version to build (Android build number is derived automatically)'
+        required: true
+        type: string
       publish:
-        description: 'Publish a GitHub Release from this run'
+        description: 'Publish the official GitHub Release after both packages build (disable only for test artifacts)'
+        required: true
         type: boolean
-        default: false
+        default: true
 
 concurrency:
   group: release-${{ github.ref }}
@@ -22,11 +27,86 @@ permissions:
   contents: write
 
 jobs:
+  prepare-version:
+    name: Resolve requested version
+    runs-on: ubuntu-latest
+    outputs:
+      current_version: ${{ steps.version.outputs.current_version }}
+      app_version: ${{ steps.version.outputs.app_version }}
+      release_version: ${{ steps.version.outputs.release_version }}
+      release_tag: ${{ steps.version.outputs.release_tag }}
+    steps:
+      - name: Require main for manual releases
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DISPATCH_REF: ${{ github.ref }}
+        run: |
+          if [[ "$DISPATCH_REF" != 'refs/heads/main' ]]; then
+            echo '::error::Run the official build from the main branch.'
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Read current version and prepare requested release version
+        id: version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REQUESTED_RELEASE: ${{ inputs.release_version }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if [[ "$EVENT_NAME" == 'workflow_dispatch' ]]; then
+            python3 tools/set_app_version.py \
+              --pubspec pubspec.yaml \
+              --release-version "$REQUESTED_RELEASE" \
+              --github-output "$GITHUB_OUTPUT"
+          else
+            python3 tools/set_app_version.py \
+              --pubspec pubspec.yaml \
+              --tag "$RELEASE_TAG" \
+              --github-output "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run version regression tests
+        run: python3 -m unittest discover -s tools -p 'test_*.py' -v
+
+      - name: Persist the selected version in main
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        run: |
+          if ! git diff --quiet -- pubspec.yaml; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add pubspec.yaml
+            git commit -m "chore: set app version ${{ steps.version.outputs.app_version }}"
+            git push origin HEAD:main
+          else
+            echo 'The requested version is already saved; keeping its build number.'
+          fi
+
+      - name: Preserve the prepared manifest for both platform builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-version-manifest
+          path: pubspec.yaml
+          if-no-files-found: error
+
   android:
     name: Android APK
+    needs: prepare-version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Apply the prepared release version
+        uses: actions/download-artifact@v4
+        with:
+          name: release-version-manifest
+          path: prepared-version
+      - name: Install the prepared release manifest
+        run: cp prepared-version/pubspec.yaml pubspec.yaml
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -93,9 +173,18 @@ jobs:
 
   windows:
     name: Windows package
+    needs: prepare-version
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
+      - name: Apply the prepared release version
+        uses: actions/download-artifact@v4
+        with:
+          name: release-version-manifest
+          path: prepared-version
+      - name: Install the prepared release manifest
+        shell: pwsh
+        run: Copy-Item prepared-version/pubspec.yaml pubspec.yaml -Force
       - name: Restore the Flutter SDK
         id: sdk
         uses: actions/cache@v4
@@ -167,11 +256,17 @@ jobs:
 
   release:
     name: Publish release
-    needs: [android, windows]
+    needs: [prepare-version, android, windows]
     if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.publish)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-version-manifest
+          path: prepared-version
+      - name: Install the prepared release manifest
+        run: cp prepared-version/pubspec.yaml pubspec.yaml
       - uses: actions/download-artifact@v4
         with:
           path: dist
