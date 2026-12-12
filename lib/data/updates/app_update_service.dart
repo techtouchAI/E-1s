@@ -11,7 +11,7 @@ const String latestReleaseApi = 'https://api.github.com/repos/techtouchAI/E-1s/r
 const int _maxUpdateBytes = 300 * 1024 * 1024;
 const String _updateChannelName = 'com.techtouchai.firstint/app_updates';
 
-final MethodChannel _updateChannel = MethodChannel(_updateChannelName);
+const MethodChannel _updateChannel = MethodChannel(_updateChannelName);
 
 enum UpdateCheckStatus { updateAvailable, upToDate, noReleasePublished, failed }
 
