@@ -48,6 +48,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SnackBar(content: Text('التطبيق محدّث إلى أحدث إصدار.')),
         );
         break;
+      case UpdateCheckStatus.noReleasePublished:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('لا توجد إصدارات منشورة حالياً على GitHub Releases.')),
+        );
+        break;
       case UpdateCheckStatus.failed:
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('تعذر التحقق من التحديث. تحقق من اتصال الإنترنت وحاول مجدداً.')),

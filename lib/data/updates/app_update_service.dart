@@ -7,7 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 const String latestReleaseApi = 'https://api.github.com/repos/techtouchAI/E-1s/releases/latest';
 
-enum UpdateCheckStatus { updateAvailable, upToDate, failed }
+enum UpdateCheckStatus { updateAvailable, upToDate, noReleasePublished, failed }
 
 enum UpdatePlatform {
   android,
@@ -44,6 +44,9 @@ class UpdateCheckResult {
       : this._(UpdateCheckStatus.updateAvailable, update: update);
 
   const UpdateCheckResult.upToDate() : this._(UpdateCheckStatus.upToDate);
+
+  const UpdateCheckResult.noReleasePublished()
+      : this._(UpdateCheckStatus.noReleasePublished);
 
   const UpdateCheckResult.failed() : this._(UpdateCheckStatus.failed);
 
@@ -83,6 +86,11 @@ class AppUpdateService {
             },
           )
           .timeout(const Duration(seconds: 10));
+      if (response.statusCode == HttpStatus.notFound) {
+        // GitHub's /releases/latest endpoint returns 404 until the repository
+        // has at least one published, non-draft release.
+        return const UpdateCheckResult.noReleasePublished();
+      }
       if (response.statusCode != HttpStatus.ok) {
         return const UpdateCheckResult.failed();
       }
