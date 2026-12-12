@@ -93,7 +93,7 @@ flutter run
 2. التحليل واختبارات Flutter، مع رفع عينات Word في artifact اسمه `sample-exports`.
 3. بناء APK لنظام Android.
 
-الإصدارات تُبنى عند دفع وسم `first-int-v*` (APK لنظام Android وملف zip لنظام Windows).
+الإصدارات تُبنى عند دفع وسم `first-int-v*` (APK لنظام Android وملف zip لنظام Windows). لتغيير رقم الإصدار يدوياً، شغّل إجراء `Set app version` من تبويب **Actions** على فرع `main`، وأدخل الإصدار الحالي كاملاً كما يظهر في `pubspec.yaml` ثم الإصدار الجديد بصيغة `MAJOR.MINOR.PATCH+BUILD` (مثال: `1.0.0+1` ثم `1.0.1+2`). يتحقق الإجراء من تطابق الإصدار القديم، ومن زيادة رقم البناء، ثم يحدّث `pubspec.yaml` ويدفع commit إلى `main`. بعد ذلك شغّل إجراء `Release` مع خيار النشر لإنشاء الإصدار وملفات Android وWindows.
 
 معرّف الحزمة: `com.techtouchai.firstint`.
 
