@@ -137,25 +137,29 @@ jobs:
           git config --global --add safe.directory "$HOME/flutter"
       - name: Resolve the dependencies
         run: flutter pub get
-      - name: Configure release signing (optional)
+      - name: Require and verify the official Android signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 || vars.KEYSTORE_BASE64 }}
           KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD || vars.KEYSTORE_STORE_PASSWORD }}
           KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS || vars.KEYSTORE_KEY_ALIAS }}
           KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD || vars.KEYSTORE_KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > android/release.jks
-            {
-              echo "storePassword=${KEYSTORE_STORE_PASSWORD}"
-              echo "keyPassword=${KEYSTORE_KEY_PASSWORD}"
-              echo "keyAlias=${KEYSTORE_KEY_ALIAS}"
-              echo "storeFile=release.jks"
-            } > android/key.properties
-            echo "::notice::release signing configured from the KEYSTORE_* secrets"
-          else
-            echo "::warning::no KEYSTORE_BASE64 secret; the APK will use the debug key"
+          if [[ -z "$KEYSTORE_BASE64" || -z "$KEYSTORE_STORE_PASSWORD" || -z "$KEYSTORE_KEY_ALIAS" || -z "$KEYSTORE_KEY_PASSWORD" ]]; then
+            echo '::error::Official Android signing is required. Configure all KEYSTORE_* secrets or repository variables before building.'
+            exit 1
           fi
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > android/release.jks
+          test -s android/release.jks
+          keytool -list -keystore android/release.jks \
+            -storepass "$KEYSTORE_STORE_PASSWORD" \
+            -alias "$KEYSTORE_KEY_ALIAS" >/dev/null
+          {
+            echo "storePassword=${KEYSTORE_STORE_PASSWORD}"
+            echo "keyPassword=${KEYSTORE_KEY_PASSWORD}"
+            echo "keyAlias=${KEYSTORE_KEY_ALIAS}"
+            echo "storeFile=release.jks"
+          } > android/key.properties
+          echo '::notice::official Android signing key and alias verified'
       - name: Build the release APK
         run: flutter build apk --release
       - name: Stage the release files
