@@ -1,7 +1,7 @@
 name: first_int
 description: 1st Int — رفيق المدرّس والطالب لمنهج اللغة الإنكليزية للصف الأول المتوسط (English for Iraq)
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
