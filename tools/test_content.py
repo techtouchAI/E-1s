@@ -231,11 +231,11 @@ class Grade2ContentTest(unittest.TestCase):
             ('A school magazine', '4–16', '4–21', 8),
             ('Healthy lifestyle', '17–27', '22–39', 8),
             ('Sports', '28–42', '40–57', 8),
-            ('Review', '43–46', '58–65', 4),
+            ('Review', '43–46', '58–61', 4),
             ('Getting and sending information', '47–59', '66–83', 8),
             ('Jobs', '60–70', '84–101', 8),
             ('The world around us', '71–85', '102–119', 8),
-            ('Review', '86–89', '120–127', 4),
+            ('Review', '86–89', '120–123', 4),
         ]
         self.assertEqual(len(self.units), 8)
         for number, (title, sb, ab, lesson_count) in enumerate(expected, start=1):
@@ -246,6 +246,19 @@ class Grade2ContentTest(unittest.TestCase):
             self.assertEqual([entry['number'] for entry in lessons], list(range(1, lesson_count + 1)))
             self.assertTrue(all(entry['sections'] for entry in unit['lessons']), f'unit {number}')
         self.assertEqual(sum(len(unit['lessons']) for unit in self.units.values()), 80)
+        extra_sb_pages = {
+            1: '99', 3: '99', 5: '108', 6: '108', 7: '109',
+        }
+        extra_ab_pages = {
+            1: '62', 2: '63', 3: '64', 4: '65',
+            5: '124', 6: '125', 7: '126', 8: '127',
+        }
+        for number, unit in self.units.items():
+            extra = next(lesson for lesson in unit['lessons'] if lesson['kind'] == 'extra')
+            self.assertEqual(extra['sb'], extra_sb_pages.get(number, ''), f'unit {number} SB extras')
+            self.assertEqual(extra['ab'], extra_ab_pages[number], f'unit {number} AB extras')
+            self.assertEqual('كتاب الطالب' in extra['summary'], bool(extra_sb_pages.get(number)),
+                             f'unit {number} extra source summary')
         self.assertIn('Teacher\'s Guide not supplied', self.curriculum['edition'])
 
     def test_glossary_and_grammar_are_grade_specific_and_translated(self):
@@ -259,10 +272,22 @@ class Grade2ContentTest(unittest.TestCase):
             self.assertIn(term['unit'], self.units, term['word'])
             if term['lesson']:
                 self.assertIn(term['lesson'], lesson_numbers[term['unit']], term['word'])
-        self.assertEqual(len(self.grammar), 28)
+        self.assertEqual(len(self.grammar), 31)
         self.assertTrue(all(topic['id'].startswith('g2-') for topic in self.grammar))
         self.assertTrue(all(topic['unit'] in self.units for topic in self.grammar))
         self.assertTrue(all(topic['arabicTitle'] and (topic['rules'] or topic['examples']) for topic in self.grammar))
+        topics = {topic['id']: topic for topic in self.grammar}
+        self.assertTrue({
+            'g2-u3-descriptions',
+            'g2-u5-active-past',
+            'g2-u6-good-at',
+        } <= topics.keys())
+        self.assertIn('We played well.', topics['g2-u3-descriptions']['examples'])
+        self.assertIn('a lot of water', topics['g2-u2-quantifiers']['examples'])
+        self.assertIn('I want some help.', topics['g2-u2-want-infinitive']['examples'])
+        self.assertIn('I want to ask for help.', topics['g2-u2-want-infinitive']['examples'])
+        self.assertEqual(topics['g2-u5-active-past']['table'][0],
+                         ['Infinitive', 'Past simple', 'Past participle'])
 
     def test_daily_and_annual_plans_cover_every_grade_two_entry(self):
         ids = {lesson['id'] for unit in self.units.values() for lesson in unit['lessons']}
@@ -322,6 +347,20 @@ class Grade2ContentTest(unittest.TestCase):
             {prompt for prompt, _ in (('Write a paragraph about your most embarrassing moment.', ''),
                                       ('Write a paragraph about your own career plan.', ''))},
         )
+
+    def test_custom_focus_matches_sample_paper_teaching_units(self):
+        focused_units = [1, 2, 3, 5, 6, 7]
+        paper = self.bank['templates'][0]['paper']
+        teaching_units = [number for number, unit in self.units.items() if not unit['isReview']]
+        self.assertEqual(paper['units'], focused_units)
+        self.assertEqual(teaching_units, focused_units)
+        for source, entries in self.bank['items'].items():
+            for item in entries:
+                self.assertTrue(item['unit'] == 0 or item['unit'] in focused_units,
+                                f"{source}/{item['id']} falls outside the sampled focus")
+        self.assertEqual(len(self.bank['passages']), 4)
+        self.assertTrue(all(set(passage['units']) <= set(focused_units)
+                            for passage in self.bank['passages']))
 
     def test_all_grade_two_bank_entries_are_answered_and_scoped(self):
         allowed_units = set(self.units)

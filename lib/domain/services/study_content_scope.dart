@@ -21,10 +21,10 @@ abstract final class StudyContentScope {
   };
 
   /// The focused («المحتوى المخصص») unit set of a grade. The 2nd-grade set
-  /// follows the teaching units sampled in its supplied official exam reference
-  /// and excludes review units 4 and 8; unlike grade 1, all lessons within the
-  /// selected units remain available because the 2nd-grade outline does not
-  /// provide a lesson-by-lesson focused-scope schedule.
+  /// matches the teaching-unit metadata inferred from the one supplied
+  /// second-attempt sample paper and excludes review units 4 and 8. It is a
+  /// study focus, not a complete official syllabus: the sample does not provide
+  /// a lesson-by-lesson scope, so every entry in a selected unit stays visible.
   static Set<int> unitNumbersFor(int grade) => grade == 2 ? _grade2UnitNumbers : unitNumbers;
 
   static const Set<int> _grade2UnitNumbers = <int>{1, 2, 3, 5, 6, 7};

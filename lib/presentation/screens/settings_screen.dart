@@ -99,6 +99,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final p = app.progress;
+    final isSecondGrade = app.activeGrade == 2;
     final theme = Theme.of(context);
     final names = p.teacherNames.length >= 2 ? p.teacherNames : <String>[...p.teacherNames, '', ''].take(2).toList();
     return Scaffold(
@@ -149,9 +150,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Text('يحدّد الفصل الوحدات الافتراضية للاختبارات والبحث والملخصات.',
                     style: theme.textTheme.bodySmall),
                 const SizedBox(height: AppSpacing.lg),
-                const SectionHeader(
+                SectionHeader(
                   title: 'المحتوى الدراسي',
-                  subtitle: 'يُطبّق الاختيار على بنك الأسئلة والاختبارات والملخص والخطط اليومية والسنوية.',
+                  subtitle: isSecondGrade
+                      ? 'يُطبّق الاختيار على الوحدات والبحث والمعجم والقواعد والاختبارات والملخص والخطط.'
+                      : 'يُطبّق الاختيار على بنك الأسئلة والاختبارات والملخص والخطط اليومية والسنوية.',
                 ),
                 SegmentedButton<bool>(
                   segments: const <ButtonSegment<bool>>[
@@ -171,9 +174,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  p.fullContent
-                      ? 'يعرض جميع الوحدات والموضوعات المتاحة في المنهج.'
-                      : 'يعرض وحدات 1 و2 و3 و5 و6 و7، والقطع والقصص وموضوعات الكتابة المحددة في نطاق الامتحان. تبقى بقية مواد المنهج محفوظة عند الرجوع إلى «كل المنهج».',
+                  isSecondGrade
+                      ? p.fullContent
+                          ? 'يعرض كل السجلات المهيكلة المتاحة في التطبيق للوحدات 1–8؛ لا يعني عرض النص الكامل لصفحات الكتابين، ولا يتضمن دليلاً مدرسياً للثاني المتوسط.'
+                          : 'يركز على كل السجلات المهيكلة للوحدات 1 و2 و3 و5 و6 و7 الممثلة في نموذج المحاولة الثانية؛ النموذج لا يحدد دروساً بعينها، وتُستبعد وحدتا المراجعة 4 و8. بنك الأسئلة الحالي كله ضمن هذه الوحدات، لذا تبقى عناصره نفسها.'
+                      : p.fullContent
+                          ? 'يعرض جميع الوحدات والموضوعات المتاحة في المنهج.'
+                          : 'يعرض وحدات 1 و2 و3 و5 و6 و7، والقطع والقصص وموضوعات الكتابة المحددة في نطاق الامتحان. تبقى بقية مواد المنهج محفوظة عند الرجوع إلى «كل المنهج».',
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: AppSpacing.lg),
