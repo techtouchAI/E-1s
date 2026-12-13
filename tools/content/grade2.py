@@ -1,14 +1,16 @@
-"""Hand-authored structured summaries for the 2nd Intermediate English books.
+"""Structured content for the 2nd Intermediate English books.
 
-Sources: the 2021 revised Student's Book and Activity Book supplied under
-``2s/``. The lesson/page map was checked against OCR of the scanned books;
-the records are summaries and page references, not a full transcription. The
-repository's ``sources/teacher_guide.pdf`` is for 1st Intermediate, and no
-2nd-grade Teacher's Guide was supplied, so official exercise answers and
-annual pacing are not invented here.
+Sources: the 2021 revised Student's Book and Activity Book under ``2s/``.
+Page-addressable OCR transcriptions are build-time source text in
+``grade2_pages.py``. The repository's ``sources/teacher_guide.pdf`` is for
+1st Intermediate; no 2nd-grade Teacher's Guide was supplied, so answers are
+not attributed to a missing official guide.
 """
 
+import re
+
 from dsl import BLANK, L, S, unit
+from grade2_pages import ACTIVITY_BOOK_PAGES, STUDENT_BOOK_PAGES
 
 
 # Book-map information, Student's Book pp. 2–3.
@@ -150,7 +152,7 @@ LESSONS = {
     ],
     7: [
         ('World problems', '71', '102–103', 'يقرأ الطالب عناوين صحفية عن مشكلات العالم ويستنتج الكلمات المحذوفة وأسباب المشكلة.', 'Newspaper headlines often omit verbs and articles.', [('rainforest', 'غابة مطيرة'), ('pollution', 'تلوث'), ('litter', 'نفايات مرمية'), ('population', 'سكان'), ('factory', 'مصنع'), ('destroy', 'يدمر')], 'Headlines report deforestation, air pollution, litter, waste and other problems around the world.', 'Match headlines to pictures, identify omitted words and discuss causes and possible actions.'),
-        ('How can we help?', '72', '103–105', 'يناقش الطالب مبادرة لجمع المال لمساعدة الأطفال على الذهاب إلى المدرسة ويقترح عملاً جماعياً.', 'Should gives advice; must expresses a stronger obligation; will can offer help.', [('education', 'تعليم'), ('collect', 'يجمع'), ('advertise', 'يعلن'), ('sale', 'بيع'), ('donate', 'يتبرع'), ('playground', 'ساحة المدرسة')], 'Sara and her friends organise a bring-and-buy sale to help children receive an education.', 'Read the article and dialogue, identify the group’s plan and suggest another way to help.'),
+        ('How can we help?', '72', '104–105', 'يناقش الطالب مبادرة لجمع المال لمساعدة الأطفال على الذهاب إلى المدرسة ويقترح عملاً جماعياً.', 'Should gives advice; must expresses a stronger obligation; will can offer help.', [('education', 'تعليم'), ('collect', 'يجمع'), ('advertise', 'يعلن'), ('sale', 'بيع'), ('donate', 'يتبرع'), ('playground', 'ساحة المدرسة')], 'Sara and her friends organise a bring-and-buy sale to help children receive an education.', 'Read the article and dialogue, identify the group’s plan and suggest another way to help.'),
         ('Animals in danger (Part A)', '73', '106–107', 'يقرأ الطالب معلومات عن حيوانات مهددة ويحدد أسباب تعرضها للخطر وطرق حمايتها.', 'Present passive describes facts: The animals are hunted for their fur.', [('ibex', 'وعل'), ('snow leopard', 'نمر الثلوج'), ('blue whale', 'حوت أزرق'), ('golden toad', 'علجوم ذهبي'), ('polar bear', 'دب قطبي'), ('habitat', 'موطن طبيعي')], 'The text describes the ibex, snow leopard, blue whale, golden toad and polar bear and explains threats to them.', 'Read each animal profile and find reasons why the animals are in danger.'),
         ('Animals in danger (Part B)', '74', '108–109', 'يربط الطالب الحيوانات بموائلها الطبيعية ويتدرب على إبداء الرأي والموافقة والاختلاف.', 'Agree and disagree politely: I agree. / I disagree. / I think you are wrong.', [('wetland', 'أرض رطبة'), ('desert', 'صحراء'), ('Arctic', 'القطب الشمالي'), ('mountain', 'جبل'), ('protect', 'يحمي'), ('agree', 'يوافق')], 'Students match animals to habitats such as wetlands, deserts, mountains and the Arctic.', 'Discuss where each animal lives and support your opinion with a reason.'),
         ('Please keep the rivers clean', '75', '110–111', 'يقرأ الطالب عن تلوث الأنهار في العراق ويقترح خطوات للتقليل من النفايات والمياه الملوثة.', 'Must and should state duties; passive forms describe pollution and its effects.', [('sewage', 'مياه الصرف الصحي'), ('industrial waste', 'نفايات صناعية'), ('wildlife', 'حياة برية'), ('volunteer', 'متطوع'), ('pollute', 'يلوث'), ('riverbank', 'ضفة النهر')], 'The text explains river pollution and proposes volunteer clean-ups and action to stop waste entering rivers.', 'Match paragraphs to topics, find words from definitions and list actions that keep rivers clean.'),
@@ -170,6 +172,349 @@ EXTRA_PAGES = {1: '62', 2: '63', 3: '64', 4: '65', 5: '124', 6: '125', 7: '126',
 # Student's Book appendix pages that contain extra-activity sections.
 # Units share the printed pages: Units 1/3 on p.99, 5/6 on p.108, and 7 on p.109.
 EXTRA_SB_PAGES = {1: '99', 3: '99', 5: '108', 6: '108', 7: '109'}
+
+# The Student's Book back matter alternates between listening scripts and
+# extra-practice pages. A few scanned pages contain two units in facing
+# columns; the column assignment keeps each transcript with its unit.
+TRANSCRIPT_UNITS = {
+    90: (1,), 91: (1,), 92: (2,), 93: (2,), 94: (2, 3), 95: (3,),
+    96: (3,), 97: (4,), 98: (4,), 99: (1, 3), 100: (5,), 101: (5, 6),
+    102: (6,), 103: (6,), 104: (6, 7), 105: (7,), 106: (8,), 107: (8,),
+    108: (5, 6), 109: (7,),
+}
+TRANSCRIPT_COLUMNS = {
+    94: {2: 'left', 3: 'right'},
+    99: {1: 'left', 3: 'right'},
+    101: {5: 'left', 6: 'right'},
+    104: {6: 'left', 7: 'right'},
+    108: {5: 'left', 6: 'right'},
+}
+TRANSCRIPT_EXTRA_PAGES = {99, 108, 109}
+GRAMMAR_PAGE_UNITS = {110: 1, 112: 2, 113: 3, 114: 3, 115: 5, 116: 5, 118: 6, 119: 7}
+GRAMMAR_PAGE_SPLITS = {111: (1, 2), 117: (5, 6)}
+ANSWER_NOTE_G2 = 'حلول نموذجية مقترحة وليست مفتاحاً رسمياً؛ لم يُقدَّم دليل مدرس للصف الثاني.'
+
+# Answers are deliberately labelled as models: no second-grade answer key was
+# supplied. `items` and `answers` stay in matching order in the lesson screen.
+MODEL_ANSWERS = {
+    'u1l1': {
+        'pages': [4, 5],
+        'items': [
+            'How many sections are there in the Student’s Book notice?',
+            'Choose the magazine section for each situation (a–h).',
+            'Complete the five sentences with words from the box.',
+            'Complete the possessive forms in the sentences on Activity Book page 5.',
+        ],
+        'answers': [
+            'There are 11 sections.',
+            'a problem page; b sports report; c town event; d school news; e puzzle; '
+            'f joke; g poetry; h letter.',
+            'a joke; b article; c team; d well-known; e poetry.',
+            "a friend’s; b school’s; c girls’; d mum’s; e women’s; f boys’; g children’s; h child’s.",
+        ],
+    },
+    'u1l2': {
+        'pages': [6, 7],
+        'items': [
+            'Who is not interested in starting a magazine at first?',
+            'Who does Layth suggest as the editor, and why?',
+            'What jobs do Layth and Usama want?',
+            'What job will Tariq have?',
+            'Mark the strong syllable: photograph, interview, photographer, reporter, magazine.',
+            'Define editor, reporter and photographer; give examples of other jobs ending in -er.',
+            'Write a short model conversation suggesting a visit to the cinema.',
+        ],
+        'answers': [
+            'Usama is not interested at first.',
+            'Layth suggests Mazin because Mazin is good at English.',
+            'They both want to be reporters.',
+            'Tariq will be the photographer.',
+            'PHO-to-graph; IN-ter-view; pho-TOG-ra-pher; re-POR-ter; maga-ZINE.',
+            'An editor checks and selects writing; a reporter writes about events; a photographer takes photographs. '
+            'Examples: teacher, driver, singer.',
+            'A: Why don’t we go to the cinema? B: That’s a great idea. A: What shall we see? '
+            'B: Let’s see a comedy.',
+        ],
+    },
+    'u1l3': {
+        'pages': [8, 9],
+        'items': [
+            'Answer the comprehension questions about Jack James.',
+            'Answer the comprehension questions about Yahya Zeki.',
+            'Choose the meaning of litter bin and identify the kind of programme Health for All.',
+            'Give a model answer about favourite food and television.',
+        ],
+        'answers': [
+            'a For ten years. b Since he was born. c Washing-up and gardening. '
+            'd Because he always learns something. e He thinks a ring road will reduce traffic in the town centre.',
+            'a He works at a high school in the city. b He dislikes paperwork and students who drop rubbish. '
+            'c French. d His favourite food is Iraqi food. e He likes health programmes; Health for All is his favourite. '
+            'f He likes the Corniche. g He suggests more parks and improved roads and bridges.',
+            'A litter bin is a container for rubbish (option 3). Health for All is a programme about health.',
+            'Example: My favourite food is Italian food. My favourite television programme is a nature programme.',
+        ],
+    },
+    'u1l4': {
+        'pages': [10, 11],
+        'items': [
+            'Give a model answer to the personal “How long have you …?” questions.',
+            'Write three questions using watch, study and play.',
+            'Complete the sentences with for or since.',
+            'Rewrite the descriptions using a relative clause with who.',
+        ],
+        'answers': [
+            'Example: I live in Basra. I have lived there for five years. I have been at this school since 2023. '
+            'I like reading and dislike getting up early.',
+            'a How long have you watched television? b How long have you studied English? '
+            'c How long have you played football?',
+            'a for half an hour; b since eight o’clock this morning; c since last night; d for two weeks.',
+            'I like people who are kind. I don’t like people who are unfriendly. '
+            'I like people who are happy. I don’t like people who are lazy.',
+        ],
+    },
+    'u1l5': {
+        'pages': [12, 13],
+        'items': [
+            'Find the words in Jill’s letter: speak with difficulty, the opposite of shy, frightened, and a friendly greeting.',
+            'Decide whether the three pieces of advice are good or bad, then improve them.',
+            'Give four model examples using very, very.',
+            'Rewrite the beach conversation with correct speech marks and punctuation.',
+            'Write a short model conversation giving Jill advice.',
+        ],
+        'answers': [
+            'a stammer; b confident; c afraid; d Say “Hello” and smile.',
+            'All three are bad. Better advice: make eye contact, smile and say hello, and start by speaking to one friendly person.',
+            'I am very, very tired. The classroom is very, very bright. My friend is very, very kind. '
+            'The book is very, very interesting.',
+            'a “Are you coming to the beach?” my brother asked. b I answered, “I have to write an article.” '
+            'c “What is the article about?” he asked. d “It’s about yesterday’s football match,” I said. '
+            '“It’s for the magazine.” e He asked, “Can I read it?” f “Maybe when you get back from the beach,” I said.',
+            'Jill: “I am very, very shy. Can you give me some advice?” Friend: “Be friendly, smile and say hello. '
+            'Try speaking to one person at a time, and ask your teacher for a little time to answer.”',
+        ],
+    },
+    'u1l6': {
+        'pages': [14, 15],
+        'items': [
+            'Expand etc., h.w., v. and e.g.',
+            'Match the time and measurement abbreviations on Activity Book page 14.',
+            'Write Aunt Sally’s advice for the student worried about exams.',
+            'Write Aunt Sally’s advice for the student whose friend copies homework.',
+            'Give model advice for stammering, learning French words and eating junk food.',
+        ],
+        'answers': [
+            'etc. = et cetera (and so on); h.w. = homework; v. = very; e.g. = for example.',
+            'a kph; b cm (10 millimetres); c a.m.; d p.m.; e sec.; f min.; g m; h km; i hr.',
+            'Work steadily during the semester, but do not work too hard just before the exam. Try not to worry. '
+            'Read a story or listen to music before bed, and go to bed early.',
+            'Do not give your friend your homework to copy. Explain that copying is not right and will not help her learn. '
+            'Offer to help her do her own work.',
+            'Example: Speak slowly and practise answers with your teacher. Review French words every day and use them '
+            'in sentences. Choose more fruit and vegetables and eat fewer crisps and sweets.',
+        ],
+    },
+    'u1l7': {
+        'pages': [16, 17],
+        'items': [
+            'Put the sentences in the two embarrassing-moment stories in order.',
+            'What does “I nearly died” mean in Liz’s story? What is a black eye?',
+            'Choose the meanings of embarrassed, spilt and mug.',
+            'Write a short model paragraph about an embarrassing moment.',
+        ],
+        'answers': [
+            'Story 1: 1a, 2f, 3e, 4b, 5d, 6c, 7g. Story 2: 1a, 2g, 3b, 4e, 5c, 6d, 7f, 8h.',
+            '“I nearly died” means Liz felt extremely embarrassed. A black eye is a dark bruise around the eye, '
+            'which Wendy got when she ran into a mirror.',
+            'Embarrassed = feel shy and silly; spilt = made a liquid flow out; mug = a big cup.',
+            'Example: One day I waved at someone I thought I knew, but it was a stranger. My friend laughed, and I felt '
+            'very embarrassed. We laughed about it later.',
+        ],
+    },
+    'u1l8': {
+        'pages': [18, 19],
+        'items': [
+            'Compare Jad, Johnny and Paolo: give things they have in common and things that differ.',
+            'Would Johnny, Jad and Paolo become friends? Give a model reason.',
+            'Complete a model GYM application form.',
+        ],
+        'answers': [
+            'In common: all are boys interested in writing for magazines, meeting young people and understanding other '
+            'countries; all know English. Differences: Jad is 15 and Iraqi, Johnny is 14 and English, and Paolo is 16 '
+            'and Italian. They have different magazine experience, languages and hobbies.',
+            'Yes. They are interested in writing, travel and learning about other people, so they have shared interests.',
+            'Example: Name: Samir Ali. Age: 14. Address: Basra, Iraq. Experience: I write short reports for my school '
+            'magazine. I want to join the GYM team to learn about young people in other countries. Countries: Jordan. '
+            'Languages: Arabic and English. Spare time: reading and playing football.',
+        ],
+    },
+    'u1ru': {
+        'pages': [20],
+        'items': [
+            'Rewrite the statements using I like or I don’t like and a relative clause.',
+            'Add capitals and punctuation to the paragraph about Noora and Dana.',
+            'Expand the two abbreviated messages into full sentences.',
+        ],
+        'answers': [
+            'a I like people who tell jokes. b I don’t like people who laugh at me. '
+            'c I don’t like people who copy my homework. d I don’t like people who tell lies.',
+            'Noora and Dana wrote stories for the class magazine. Both stories are very good, but the editor says she can '
+            'only print one. Which of the girls’ stories will the team choose? “I think Noora’s is the best,” Sara said. '
+            'Everyone agreed, so Noora’s story will be in the magazine.',
+            'a Please go to the shop. I’m very hungry. b Do your homework. I’m very tired.',
+        ],
+    },
+    'u1st': {
+        'pages': [21],
+        'items': [
+            'Complete the story review for “Jad and Johnny — A tour of London”.',
+            'Answer the Activity Book questions about the tour.',
+        ],
+        'answers': [
+            'Title: A tour of London. Characters: Jad, Johnny and the tour driver. It is about two boys exploring London '
+            'on a Duck Tour. Example opinion: I liked it because the bus turns into a boat and Johnny’s mistake is funny. '
+            'New words may include hostel, minibus, Thames and tourist attraction.',
+            'a London. b They are in London because they won a competition and are on a road trip. '
+            'c They become friends and explore the city together. d The Duck Tour travels on roads as a bus and on the '
+            'Thames as a boat. e The bus unexpectedly drove into the river, and Johnny later stepped out of the wrong '
+            'door into the water. f He laughed at himself and had a funny story to write about.',
+        ],
+    },
+}
+
+
+def _pages_in_reference(reference):
+    numbers = [int(value) for value in re.findall(r'\d+', str(reference))]
+    if not numbers:
+        return []
+    if len(numbers) == 1:
+        return numbers
+    return list(range(numbers[0], numbers[1] + 1))
+
+
+def _entry_id(unit_number, lesson):
+    code = {'lesson': 'l', 'roundUp': 'ru', 'story': 'st', 'project': 'p', 'extra': 'x'}[lesson['kind']]
+    suffix = lesson['number'] if lesson['kind'] in ('lesson', 'project') else ''
+    return f'u{unit_number}{code}{suffix}'
+
+
+def _page_text(book, page, column=None):
+    source = STUDENT_BOOK_PAGES if book == 'SB' else ACTIVITY_BOOK_PAGES
+    entry = source.get(page)
+    if entry is None:
+        raise ValueError(f'Missing OCR source text for {book} page {page}')
+    if column and entry.get('columns') and entry['columns'].get(column):
+        return entry['columns'][column].strip()
+    return entry['text'].strip()
+
+
+def _grammar_page_fragments(page):
+    if page not in GRAMMAR_PAGE_SPLITS:
+        return [(GRAMMAR_PAGE_UNITS[page], _page_text('SB', page))]
+    first_unit, second_unit = GRAMMAR_PAGE_SPLITS[page]
+    lines = _page_text('SB', page).splitlines()
+    marker = re.compile(rf'^Unit\s*{second_unit}\s*$', re.IGNORECASE)
+    boundary = next((i for i, line in enumerate(lines) if marker.fullmatch(line.strip())), None)
+    if boundary is None:
+        raise ValueError(f'Cannot split grammar appendix page {page} at Unit {second_unit}')
+    return [
+        (first_unit, '\n'.join(lines[:boundary]).strip()),
+        (second_unit, '\n'.join(lines[boundary:]).strip()),
+    ]
+
+
+def _page_ref(book, pages):
+    pages = sorted(set(pages))
+    ranges = []
+    start = previous = pages[0]
+    for page in pages[1:]:
+        if page == previous + 1:
+            previous = page
+            continue
+        ranges.append((start, previous))
+        start = previous = page
+    ranges.append((start, previous))
+    labels = [str(start) if start == end else f'{start}–{end}' for start, end in ranges]
+    prefix = 'ص' if book == 'SB' else 'ص'
+    return f'{book} {prefix} ' + '، '.join(labels)
+
+
+def _append_transcriptions(unit_number, lessons):
+    """Attach the full recognized page text to stable unit/lesson records."""
+    extra = next((lesson for lesson in lessons if lesson['kind'] == 'extra'), None)
+    if extra is None:
+        raise ValueError(f'Unit {unit_number} has no extra-activities entry for appendices')
+    groups = {}
+
+    def add(lesson, book, kind, page, text):
+        if not text.strip():
+            raise ValueError(f'Empty OCR transcription for {book} page {page}')
+        key = (_entry_id(unit_number, lesson), book, kind)
+        groups.setdefault(key, []).append((page, text.strip()))
+
+    for page in _pages_in_reference(UNIT_META[unit_number]['sb']):
+        owners = [lesson for lesson in lessons
+                  if lesson['kind'] != 'extra' and page in _pages_in_reference(lesson['sb'])]
+        if not owners:
+            raise ValueError(f'Student Book page {page} has no lesson mapping in Unit {unit_number}')
+        for owner in owners:
+            add(owner, 'SB', 'reading', page, _page_text('SB', page))
+
+    activity_pages = set(_pages_in_reference(UNIT_META[unit_number]['ab']))
+    activity_pages.update(_pages_in_reference(extra['ab']))
+    for page in sorted(activity_pages):
+        owners = [lesson for lesson in lessons if page in _pages_in_reference(lesson['ab'])]
+        if not owners:
+            raise ValueError(f'Activity Book page {page} has no lesson mapping in Unit {unit_number}')
+        for owner in owners:
+            add(owner, 'AB', 'exercise', page, _page_text('AB', page))
+
+    for page, units in TRANSCRIPT_UNITS.items():
+        if unit_number not in units:
+            continue
+        column = TRANSCRIPT_COLUMNS.get(page, {}).get(unit_number)
+        kind = 'exercise' if page in TRANSCRIPT_EXTRA_PAGES else 'listening'
+        add(extra, 'SB', kind, page, _page_text('SB', page, column))
+
+    for page in GRAMMAR_PAGE_UNITS.keys() | GRAMMAR_PAGE_SPLITS.keys():
+        for owner_unit, text in _grammar_page_fragments(page):
+            if unit_number == owner_unit:
+                add(extra, 'SB', 'grammar', page, text)
+
+    titles = {
+        ('SB', 'reading'): "Student's Book — full lesson text",
+        ('AB', 'exercise'): 'Activity Book — exercises and activities',
+        ('SB', 'exercise'): "Student's Book — extra activities",
+        ('SB', 'listening'): "Student's Book — listening transcripts",
+        ('SB', 'grammar'): 'Grammar and functions reference — full text',
+    }
+    for (lesson_id, book, kind), entries in groups.items():
+        pages = [page for page, _ in entries]
+        body = '\n\n'.join(f'[{book} ص {page}]\n{text}' for page, text in entries)
+        lesson = next(item for item in lessons if _entry_id(unit_number, item) == lesson_id)
+        lesson['sections'].append(S(
+            kind,
+            titles[(book, kind)],
+            _page_ref(book, pages),
+            body,
+            source_book=book,
+            source_pages=pages,
+        ))
+
+    for lesson in lessons:
+        answer_data = MODEL_ANSWERS.get(_entry_id(unit_number, lesson))
+        if not answer_data:
+            continue
+        lesson['sections'].append(S(
+            'exercise',
+            'Suggested model solutions (not an official key)',
+            _page_ref('AB', answer_data['pages']),
+            items=answer_data['items'],
+            answers=answer_data['answers'],
+            source_book='AB',
+            source_pages=answer_data['pages'],
+            answer_note=ANSWER_NOTE_G2,
+        ))
+
 
 SPECIALS = {
     1: {
@@ -279,6 +624,7 @@ def build_units():
             obj=['أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي.'],
             sections=extra_sections,
         ))
+        _append_transcriptions(number, lessons)
         built.append(unit(
             number,
             meta['title'],

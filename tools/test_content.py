@@ -261,6 +261,58 @@ class Grade2ContentTest(unittest.TestCase):
                              f'unit {number} extra source summary')
         self.assertIn('Teacher\'s Guide not supplied', self.curriculum['edition'])
 
+    def test_visual_page_audit_maps_printed_pages_and_transcript_columns(self):
+        unit1_lesson1 = next(lesson for lesson in self.units[1]['lessons']
+                             if lesson['kind'] == 'lesson' and lesson['number'] == 1)
+        sb_notice = next(section for section in unit1_lesson1['sections']
+                         if section.get('sourceBook') == 'SB' and section.get('sourcePages') == [4])
+        ab_exercises = next(section for section in unit1_lesson1['sections']
+                           if section.get('sourceBook') == 'AB' and section.get('sourcePages') == [4, 5])
+        self.assertIn('Choose any of these sections:', sb_notice['body'])
+        self.assertIn('f descriptions of events, for example, football matches', sb_notice['body'])
+        self.assertIn("Rafel scored just before half-time.", ab_exercises['body'])
+        self.assertIn('g The (children) ______ toys are all over the floor.', ab_exercises['body'])
+        self.assertLess(ab_exercises['body'].index('a My (friend)'),
+                        ab_exercises['body'].index('family is visiting us.'))
+
+        unit5_extra = next(lesson for lesson in self.units[5]['lessons'] if lesson['kind'] == 'extra')
+        grammar117 = next(section for section in unit5_extra['sections']
+                          if section.get('sourceBook') == 'SB'
+                          and 117 in section.get('sourcePages', []))
+        self.assertIn('[SB ص 117]\nGrammar and functions reference\nThe present passive with can',
+                      grammar117['body'])
+        self.assertNotIn('077', grammar117['body'])
+
+        unit7 = self.units[7]
+        lesson1 = next(lesson for lesson in unit7['lessons']
+                       if lesson['kind'] == 'lesson' and lesson['number'] == 1)
+        lesson2 = next(lesson for lesson in unit7['lessons']
+                       if lesson['kind'] == 'lesson' and lesson['number'] == 2)
+        ab1 = next(section for section in lesson1['sections']
+                   if section.get('sourceBook') == 'AB' and section.get('sourcePages') == [102, 103])
+        ab2 = next(section for section in lesson2['sections']
+                   if section.get('sourceBook') == 'AB')
+        self.assertEqual(lesson1['ab'], '102–103')
+        self.assertEqual(lesson2['ab'], '104–105')
+        self.assertIn('[AB ص 103]\nRead the newspaper report', ab1['body'])
+        self.assertEqual(ab2['sourcePages'], [104, 105])
+        self.assertIn('[AB ص 104]\nUnit\nLesson 2: How can we help?', ab2['body'])
+
+        def transcript(unit_number, phrase):
+            extra = next(lesson for lesson in self.units[unit_number]['lessons']
+                         if lesson['kind'] == 'extra')
+            section = next(section for section in extra['sections']
+                           if section.get('sourceBook') == 'SB'
+                           and 94 in section.get('sourcePages', [])
+                           and section['kind'] == 'listening')
+            self.assertIn(phrase, section['body'])
+            return section['body']
+
+        unit2 = transcript(2, 'Camping')
+        unit3 = transcript(3, 'Ashby Sports Centre')
+        self.assertNotIn('Ashby Sports Centre', unit2)
+        self.assertNotIn('Camping', unit3)
+
     def test_glossary_and_grammar_are_grade_specific_and_translated(self):
         self.assertGreaterEqual(len(self.glossary), 300)
         lesson_numbers = {

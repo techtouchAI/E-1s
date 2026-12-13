@@ -5,9 +5,14 @@ these helpers; ``tools/build_content.py`` turns them into the JSON assets.
 """
 
 
-def S(kind, title='', ref='', body='', items=(), answers=()):
-    """A lesson section (dialogue, reading, grammar, exercise, …)."""
-    return {
+def S(kind, title='', ref='', body='', items=(), answers=(), *, source_book='',
+      source_pages=(), answer_note=''):
+    """A lesson section (dialogue, reading, grammar, exercise, …).
+
+    Optional source and answer-provenance fields are omitted from legacy
+    sections so rebuilding the first-grade assets remains byte-for-byte stable.
+    """
+    section = {
         'kind': kind,
         'title': title,
         'ref': ref,
@@ -15,6 +20,13 @@ def S(kind, title='', ref='', body='', items=(), answers=()):
         'items': list(items),
         'answers': list(answers),
     }
+    if source_book:
+        section['sourceBook'] = source_book
+    if source_pages:
+        section['sourcePages'] = list(source_pages)
+    if answer_note:
+        section['answerNote'] = answer_note
+    return section
 
 
 def L(number, title, sb, ab, kind='lesson', summary='', obj=(), lang='',

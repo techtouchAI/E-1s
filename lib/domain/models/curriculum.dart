@@ -46,6 +46,9 @@ class LessonSection {
     this.body = '',
     this.items = const <String>[],
     this.answers = const <String>[],
+    this.sourceBook = '',
+    this.sourcePages = const <int>[],
+    this.answerNote = '',
   });
 
   factory LessonSection.fromJson(Map<String, dynamic> json) => LessonSection(
@@ -55,6 +58,11 @@ class LessonSection {
         body: _s(json['body']),
         items: _ls(json['items']),
         answers: _ls(json['answers']),
+        sourceBook: _s(json['sourceBook']),
+        sourcePages: json['sourcePages'] is List
+            ? (json['sourcePages'] as List).whereType<num>().map((page) => page.toInt()).toList(growable: false)
+            : const <int>[],
+        answerNote: _s(json['answerNote']),
       );
 
   /// `dialogue`, `reading`, `grammar`, `vocabulary`, `exercise`, `tip`, `text`.
@@ -66,8 +74,17 @@ class LessonSection {
   final String body;
   final List<String> items;
 
-  /// Model answers (from the teacher's guide or the book itself).
+  /// Model answers (from an official key, the book itself, or clearly labelled models).
   final List<String> answers;
+
+  /// Source book identifier for OCR-transcribed source pages (`SB` or `AB`).
+  final String sourceBook;
+
+  /// Printed page numbers represented by this section.
+  final List<int> sourcePages;
+
+  /// Provenance/caveat shown beside answers when they are not official.
+  final String answerNote;
 }
 
 class Lesson {
