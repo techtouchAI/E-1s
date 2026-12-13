@@ -24,7 +24,7 @@ class FirstIntApp extends StatelessWidget {
         animation: state,
         builder: (BuildContext context, _) {
           return MaterialApp(
-            title: '1st Int — الإنكليزي للأول المتوسط',
+            title: '${state.gradeShortName} — الإنكليزي للمتوسط',
             debugShowCheckedModeBanner: false,
             locale: const Locale('ar'),
             supportedLocales: const <Locale>[Locale('ar'), Locale('en')],

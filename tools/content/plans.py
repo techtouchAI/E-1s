@@ -13,9 +13,14 @@ KIND_CODE = {'lesson': 'l', 'roundUp': 'ru', 'story': 'st', 'project': 'p', 'ext
 
 def _intro(lesson, previous):
     previous_prompt = f"Briefly review {previous!r}, then " if previous else ""
+    if lesson['sb']:
+        source = f"Use the illustrations and prompts on Student's Book page {lesson['sb']}"
+    elif lesson['ab']:
+        source = f"Use the activities on Activity Book page {lesson['ab']}"
+    else:
+        source = "Use the lesson topic and students' prior knowledge"
     return (f"Greet the class and prepare learners for the lesson. {previous_prompt}"
-            f"Use the illustrations and prompts on Student's Book page {lesson['sb']} "
-            "to elicit what students already know and introduce the topic.")
+            f"{source} to elicit what students already know and introduce the topic.")
 
 
 def _presentation(lesson):

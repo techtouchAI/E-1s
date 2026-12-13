@@ -33,7 +33,7 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('1st Int'),
+        title: Text(state.gradeShortName),
         actions: <Widget>[
           const TextScaleControls(),
           IconButton(

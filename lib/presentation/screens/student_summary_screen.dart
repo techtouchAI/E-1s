@@ -66,22 +66,29 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
         .intersection(available)
         .toList()
       ..sort();
+    final gradeLabel = app.activeGrade == 2 ? 'الثاني المتوسط' : 'الأول المتوسط';
     return _mode == QuestionPrintMode.summaryOnly
-        ? PrintPlans.grammarSummary(curriculum: app.studyCurriculum, units: units)
+        ? PrintPlans.grammarSummary(
+            curriculum: app.studyCurriculum,
+            units: units,
+            gradeLabel: gradeLabel,
+          )
         : PrintPlans.studentQuestions(
             curriculum: app.studyCurriculum,
             bank: app.studyExamBank,
             units: units,
             sources: _sources,
+            gradeLabel: gradeLabel,
           );
   }
 
-  String _baseName() {
+  String _baseName(AppState app) {
     final units = (_units ?? const <int>{}).toList()..sort();
     final part = units.isEmpty ? 'term' : 'units_${units.join('-')}';
+    final grade = app.activeGrade == 2 ? '2nd_Int' : '1st_Int';
     return _mode == QuestionPrintMode.summaryOnly
-        ? 'English_1st_Int_grammar_$part'
-        : 'English_1st_Int_review_$part';
+        ? 'English_${grade}_grammar_$part'
+        : 'English_${grade}_review_$part';
   }
 
   @override
@@ -101,8 +108,9 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
           context,
           document: doc,
           options: options,
-          baseName: _baseName(),
+          baseName: _baseName(app),
           action: action,
+          subject: app.gradeShortName,
         );
 
     return Scaffold(

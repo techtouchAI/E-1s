@@ -8,11 +8,16 @@
 | `grammar.json` | `tools/content/grammar.py` | موضوعات القواعد: العنوان الإنكليزي والعربي، والشرح بالعربي، والقواعد، والأمثلة، والجداول، والتنبيهات |
 | `glossary.json` | `tools/content/glossary.py` + `tg_wordlist.json` | أكثر من 680 كلمة بمعناها العربي ووحدتها ودرسها |
 | `exam_bank.json` | `tools/content/templates.py`، `tools/build_content.py`، `spelling.py`، وأقسام البنك في ملفات الوحدات | قوالب الامتحان الثلاثة، والقطع الست المحددة، وبنود الأسئلة حسب النمط |
-| `plans.json` | `tools/content/plans.py` | English 45-minute daily plans for every lesson and the annual schedule |
+| `plans.json` | `tools/content/plans.py` | English 45-minute daily plans for every first-grade lesson and the annual schedule from the Teacher’s Guide |
+| `curriculum_g2.json` | `tools/content/grade2.py` | Second-grade SB/AB map, 80 lesson entries with OCR-checked page ranges, objectives and sourced book content; no teacher-guide answers |
+| `grammar_g2.json` | `tools/content/grade2.py` | 28 second-grade grammar topics with Arabic titles, explanations, rules and examples |
+| `glossary_g2.json` | `tools/content/grade2.py` | 319 second-grade terms with Arabic meanings and lesson references |
+| `exam_bank_g2.json` | `tools/content/grade2.py` | The supplied second-attempt exam template, passages and grade-specific question bank |
+| `plans_g2.json` | `tools/content/grade2.py` | 80 daily plans and an annual plan; periods are marked as estimates because no second-grade Teacher’s Guide was supplied |
 
 ## بنك الأسئلة
 
-نطاق القطع والقصص والموضوعات المحددة للامتحان موثق في [`docs/EXAM_SCOPE.md`](EXAM_SCOPE.md). تبقى باقي الدروس والأنشطة متاحة للتعلّم، لكن القطع المستخدمة لتوليد الامتحان وموضوعات الإنشاء المؤهلة فيه تتبع القائمة المحددة هناك. أسئلة القطع والقصص تظهر كذلك في الاختبار التفاعلي ومراجعة الوحدة.
+نطاق الأول المتوسط موثق في [`docs/EXAM_SCOPE.md`](EXAM_SCOPE.md). أما بنك الثاني المتوسط فيتبع نموذج المحاولة الثانية المرفق ويغطي الوحدات 1 و2 و3 و5 و6 و7؛ لا يضم جدولا موثقا للدرس المطلوب في كل وحدة، لذلك يعرض النطاق المركز جميع دروس هذه الوحدات. عند نقص أسئلة الوحدة المختارة، يكمل مولّد الامتحان من البنك المتاح للصف (مع احترام نطاق المحتوى الحالي).
 
 البنود مجمّعة حسب النمط: `textbook`، `grammar`، `vocabulary`، `spelling`، `punctuation`، `story`، `writing`. لكل بند:
 - `id`؛
@@ -34,7 +39,7 @@
 - إذا تساوى عددهما تُطبع الحلول سؤالاً سؤالاً.
 - وإلا تُطبع البنود سطراً واحداً ثم الأجوبة.
 
-هذا ما يبنيه `PrintPlans.unitSolutions` في «حلول الكتاب (دليل المدرس)».
+هذا ما يبنيه `PrintPlans.unitSolutions` في «حلول الكتاب (دليل المدرس)» للأول المتوسط. لم يُقدَّم دليل مدرّس للثاني المتوسط؛ لذلك لا تُضاف إجابات غير موثقة إلى محتواه.
 
 ## خطوات التعديل
 
@@ -50,14 +55,12 @@ flutter test
 
 ## ما يفحصه `tools/test_content.py`
 
-- **الفصلان:** الوحدات 1–4 للأول و5–8 للثاني.
-- **كل وحدة:** فيها أسئلة مراجعة وحلول من الكتاب.
-- **كل فصل:**
-  - فيه ملخصات قواعد لها عنوان عربي؛
-  - يغطي «ملخص للطالب» فيه كل الأنماط، وبنك القطع المعتمدة له مواد ضمن كل فصل.
-- **البنود:** لكل بند جواب، ما عدا الإنشاء.
-- **القوالب:** 7 أسئلة مجموعها 70 درجة.
-- **المعجم:** كل كلمة لها معنى عربي ووحدة صحيحة.
+- **الصفان:** 74 مدخلاً دراسياً للأول و80 للثاني، مع تحقق صفحات الكتب والروابط بين الدروس والخطط.
+- **كل وحدة:** تُراجع المحطات والمفردات والقواعد؛ تُضاف حلول دليل المدرس للأول فقط.
+- **البنود:** لكل سؤال بنك إجابة موثقة، ما عدا موضوعات الكتابة المفتوحة.
+- **القوالب:** قالب الأول 7 أسئلة و70 درجة، وقالب الثاني من نموذج المحاولة الثانية المرفق (7 أسئلة و70 درجة).
+- **المعجم:** كل كلمة لها معنى عربي ووحدة صحيحة، ومعجم الثاني يضم 319 مصطلحاً.
+- **الخطط:** تغطي كل محطات المنهج؛ فترات الخطة السنوية للثاني معلّمة كتقديرات.
 - **مادة العربي:** لا يوجد في `lib/` ولا في `assets/content/` أي شيء خاص بها، مثل الإعراب أو تقويم اللسان.
 
 ## المصادر

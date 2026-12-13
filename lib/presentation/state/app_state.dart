@@ -20,17 +20,29 @@ import '../../domain/services/study_content_scope.dart';
 
 class AppState extends ChangeNotifier {
   AppState({
-    required this.curriculum,
-    required this.examBank,
-    required this.plans,
+    required Curriculum curriculum,
+    required ExamBank examBank,
+    required PlanBook plans,
+    GradeContent? grade2,
     required KeyValueStore storage,
     AutoBackupService? backups,
-  })  : _progressStore = ProgressStore(storage),
-        examStore = SavedExamStore(storage),
-        _planStore = StudyPlanStore(storage),
-        backups = backups ?? AutoBackupService.disabled(),
-        searchEngine = CurriculumSearchEngine(curriculum) {
+  })  : _contents = <int, GradeContent>{
+          1: GradeContent(curriculum: curriculum, examBank: examBank, plans: plans),
+          if (grade2 != null) 2: grade2,
+        },
+        _progressStore = ProgressStore(storage),
+        _storage = storage,
+        backups = backups ?? AutoBackupService.disabled() {
     _progress = _progressStore.read();
+    if (!_contents.containsKey(_progress.activeGrade)) {
+      _progress = _progress.selectGrade(1);
+      _progressStore.write(_progress);
+    }
+    examStore = SavedExamStore(_storage, grade: _progress.activeGrade);
+    _planStore = StudyPlanStore(_storage, grade: _progress.activeGrade);
+    _searchEngines = <int, CurriculumSearchEngine>{
+      for (final entry in _contents.entries) entry.key: CurriculumSearchEngine(entry.value.curriculum),
+    };
     _savedExams = examStore.read();
     _planState = _planStore.read();
     this.backups.enabled = _progress.autoBackup;
@@ -44,6 +56,7 @@ class AppState extends ChangeNotifier {
       curriculum: content.curriculum,
       examBank: content.examBank,
       plans: content.plans,
+      grade2: content.grade2,
       storage: await storageFuture,
       backups: AutoBackupService(directory: await _backupDirectory()),
     );
@@ -59,13 +72,12 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  final Curriculum curriculum;
-  final ExamBank examBank;
-  final PlanBook plans;
-  final CurriculumSearchEngine searchEngine;
+  final Map<int, GradeContent> _contents;
+  late final Map<int, CurriculumSearchEngine> _searchEngines;
   final ProgressStore _progressStore;
-  final SavedExamStore examStore;
-  final StudyPlanStore _planStore;
+  final KeyValueStore _storage;
+  late SavedExamStore examStore;
+  late StudyPlanStore _planStore;
   final AutoBackupService backups;
 
   late StudyProgress _progress;
@@ -76,12 +88,30 @@ class AppState extends ChangeNotifier {
   StudyProgress get progress => _progress;
   List<SavedExam> get savedExams => List<SavedExam>.unmodifiable(_savedExams);
   StudyPlanState get planState => _planState;
+
+  PlanHeader get planHeader => _headerForGrade(_planState.header, activeGrade);
+
   int get navIndex => _navIndex;
+
+  int get activeGrade => _progress.activeGrade;
+
+  String get gradeName => activeGrade == 2 ? 'الصف الثاني المتوسط' : 'الصف الأول المتوسط';
+
+  String get gradeEnglishName => activeGrade == 2 ? 'Second Intermediate' : 'First Intermediate';
+
+  String get gradeShortName => activeGrade == 2 ? '2nd Int' : '1st Int';
+
+  GradeContent get activeContent => _contents[activeGrade]!;
+
+  Curriculum get curriculum => activeContent.curriculum;
+  ExamBank get examBank => activeContent.examBank;
+  PlanBook get plans => activeContent.plans;
+  CurriculumSearchEngine get searchEngine => _searchEngines[activeGrade]!;
 
   ThemeMode get themeMode => _progress.themeMode;
   double get textScale => _progress.textScale;
   AppFont get appFont => _progress.appFont;
-  bool get needsOnboarding => !_progress.onboardingDone;
+  bool get needsOnboarding => !_progress.onboardingDone || !_progress.gradeSelectionDone;
 
   // ------------------------------------------------------------------ term
   /// «الفصل الدراسي الحالي» (1 or 2).
@@ -133,6 +163,21 @@ class AppState extends ChangeNotifier {
     final next = term == 2 ? 2 : 1;
     if (next == activeTerm) return;
     _update(_progress.copyWith(activeTerm: next));
+  }
+
+  /// Saves a grade selected during onboarding. Grade 3 is intentionally not
+  /// accepted until its curriculum has been added.
+  bool setActiveGrade(int grade) {
+    if (grade == 3 || !_contents.containsKey(grade)) return false;
+    if (grade == activeGrade) return true;
+    _progress = _progress.selectGrade(grade);
+    examStore = SavedExamStore(_storage, grade: grade);
+    _planStore = StudyPlanStore(_storage, grade: grade);
+    _savedExams = examStore.read();
+    _planState = _planStore.read();
+    _progressStore.write(_progress);
+    notifyListeners();
+    return true;
   }
 
   void selectNav(int index) {
@@ -243,14 +288,17 @@ class AppState extends ChangeNotifier {
 
   bool get fullContent => _progress.fullContent;
 
-  List<Unit> get studyUnits => StudyContentScope.units(curriculum, fullContent: fullContent);
+  List<Unit> get studyUnits =>
+      StudyContentScope.units(curriculum, fullContent: fullContent, grade: activeGrade);
 
   Curriculum get studyCurriculum =>
-      StudyContentScope.curriculum(curriculum, fullContent: fullContent);
+      StudyContentScope.curriculum(curriculum, fullContent: fullContent, grade: activeGrade);
 
-  ExamBank get studyExamBank => StudyContentScope.examBank(examBank, fullContent: fullContent);
+  ExamBank get studyExamBank =>
+      StudyContentScope.examBank(examBank, fullContent: fullContent, grade: activeGrade);
 
-  PlanBook get studyPlans => StudyContentScope.plans(plans, curriculum, fullContent: fullContent);
+  PlanBook get studyPlans =>
+      StudyContentScope.plans(plans, curriculum, fullContent: fullContent, grade: activeGrade);
 
   List<int> studyUnitsOfTerm(int term) =>
       studyUnits.where((unit) => unit.term == term).map((unit) => unit.number).toList(growable: false);
@@ -258,8 +306,12 @@ class AppState extends ChangeNotifier {
   bool includesStudyLesson(String lessonId) {
     if (fullContent) return true;
     final found = findLesson(lessonId);
-    return found != null &&
-        StudyContentScope.includesLesson(found.unit, found.lesson, fullContent: false);
+    return found != null && StudyContentScope.includesLesson(
+      found.unit,
+      found.lesson,
+      fullContent: false,
+      grade: activeGrade,
+    );
   }
 
   void setFullContent(bool value) => _update(_progress.copyWith(fullContent: value));
@@ -270,13 +322,16 @@ class AppState extends ChangeNotifier {
     backups.enabled = enabled;
     _update(_progress.copyWith(autoBackup: enabled));
     if (enabled) {
-      unawaited(backups.snapshot(AutoBackupService.examsKind, exportBackup()));
-      unawaited(backups.snapshot(AutoBackupService.plansKind, exportBackup()));
+      final suffix = '_g$activeGrade';
+      final snapshot = exportBackup();
+      unawaited(backups.snapshot('${AutoBackupService.examsKind}$suffix', snapshot));
+      unawaited(backups.snapshot('${AutoBackupService.plansKind}$suffix', snapshot));
     }
   }
 
   void setAppFont(AppFont font) => _update(_progress.copyWith(appFont: font));
-  void completeOnboarding() => _update(_progress.copyWith(onboardingDone: true));
+  void completeOnboarding() =>
+      _update(_progress.copyWith(onboardingDone: true, gradeSelectionDone: true));
   void markDeveloperInfoSeen() => _update(_progress.copyWith(developerInfoSeen: true));
 
   void setExamDefaults({
@@ -292,21 +347,16 @@ class AppState extends ChangeNotifier {
         showAnswersByDefault: showAnswersByDefault,
       ));
 
-  void resetProgress() {
-    _update(StudyProgress(
-      onboardingDone: true,
-      developerInfoSeen: _progress.developerInfoSeen,
-      themeMode: _progress.themeMode,
-      textScale: _progress.textScale,
-      appFont: _progress.appFont,
-      schoolName: _progress.schoolName,
-      teacherNames: _progress.teacherNames,
-      academicYear: _progress.academicYear,
-      activeTerm: _progress.activeTerm,
-      autoBackup: _progress.autoBackup,
-      fullContent: _progress.fullContent,
-    ));
-  }
+  void resetProgress() => _update(_progress.copyWith(
+        completedLessons: const <String>{},
+        bookmarkedLessons: const <String>{},
+        bookmarkedWords: const <String>{},
+        lastLessonId: '',
+        quizBest: const <String, int>{},
+        bookmarkedUnits: const <int>{},
+        onboardingDone: true,
+        gradeSelectionDone: true,
+      ));
 
   /// Header pre-filled from the teacher's saved defaults.
   ExamHeader defaultHeader(ExamHeader base) => base.copyWith(
@@ -357,9 +407,16 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> _writeExams() async {
-    await examStore.write(_savedExams);
-    // Snapshots use the manual-backup envelope so they restore with the same flow.
-    if (backups.isActive) await backups.snapshot(AutoBackupService.examsKind, exportBackup());
+    final store = examStore;
+    final exams = List<SavedExam>.of(_savedExams);
+    final plans = _planState;
+    final grade = activeGrade;
+    final snapshot = _encodeBackup(grade, exams, plans);
+    await store.write(exams);
+    // Snapshots use the manual-backup envelope and remain grade-scoped.
+    if (backups.isActive) {
+      await backups.snapshot('${AutoBackupService.examsKind}_g$grade', snapshot);
+    }
   }
 
   SavedExam duplicateExam(SavedExam source) {
@@ -468,18 +525,36 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> _writePlans() async {
-    await _planStore.write(_planState);
-    if (backups.isActive) await backups.snapshot(AutoBackupService.plansKind, exportBackup());
+    final store = _planStore;
+    final plans = _planState;
+    final exams = List<SavedExam>.of(_savedExams);
+    final grade = activeGrade;
+    final snapshot = _encodeBackup(grade, exams, plans);
+    await store.write(plans);
+    if (backups.isActive) {
+      await backups.snapshot('${AutoBackupService.plansKind}_g$grade', snapshot);
+    }
   }
 
   // ---------------------------------------------------------------- backup
-  String exportBackup() => const JsonEncoder.withIndent(' ').convert(<String, dynamic>{
+  String exportBackup() => _encodeBackup(activeGrade, _savedExams, _planState);
+
+  String _encodeBackup(int grade, List<SavedExam> exams, StudyPlanState plans) =>
+      const JsonEncoder.withIndent(' ').convert(<String, dynamic>{
         'app': '1st Int',
         'version': 1,
+        'grade': grade,
         'exportedAt': DateTime.now().toIso8601String(),
-        'exams': _savedExams.map((e) => e.toJson()).toList(growable: false),
-        'plans': _planState.toJson(),
+        'exams': exams.map((exam) => exam.toJson()).toList(growable: false),
+        'plans': plans.copyWith(header: _headerForGrade(plans.header, grade)).toJson(),
       });
+
+  PlanHeader _headerForGrade(PlanHeader header, int grade) {
+    if (header.className == 'First Intermediate' || header.className == 'Second Intermediate') {
+      return header.copyWith(className: grade == 2 ? 'Second Intermediate' : 'First Intermediate');
+    }
+    return header;
+  }
 
   /// Reads a backup produced by [exportBackup]; null when the file is not a
   /// 1st Int backup.
@@ -497,6 +572,7 @@ class AppState extends ChangeNotifier {
         exams: exams,
         plans: plansJson is Map<String, dynamic> ? StudyPlanState.fromJson(plansJson) : null,
         exportedAt: DateTime.tryParse(json['exportedAt'] as String? ?? ''),
+        grade: json['grade'] == 2 ? 2 : 1,
       );
     } catch (_) {
       return null;
@@ -507,6 +583,9 @@ class AppState extends ChangeNotifier {
   /// when the backup copy is newer; `replace` swaps everything for the
   /// backup contents.
   ImportResult applyBackup(BackupContents backup, {required bool replace}) {
+    if (backup.grade != activeGrade) {
+      return ImportResult(added: 0, updated: 0, skipped: backup.exams.length);
+    }
     var added = 0;
     var updated = 0;
     var skipped = 0;
@@ -555,11 +634,12 @@ class AppState extends ChangeNotifier {
 
 /// Parsed «نسخة احتياطية».
 class BackupContents {
-  const BackupContents({required this.exams, this.plans, this.exportedAt});
+  const BackupContents({required this.exams, this.plans, this.exportedAt, this.grade = 1});
 
   final List<SavedExam> exams;
   final StudyPlanState? plans;
   final DateTime? exportedAt;
+  final int grade;
 }
 
 class ImportResult {

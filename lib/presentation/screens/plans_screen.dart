@@ -24,21 +24,29 @@ import '../widgets/synced_text_field.dart';
 /// The plans area is Arabic like the rest of the application; the *sheet* it
 /// shows and exports is English, which is why only the sheet is left-to-right.
 
+String _gradeFilePart(int grade) => grade == 2 ? '2nd_int' : '1st_int';
+
 Future<void> _exportDaily(
   BuildContext context,
   List<LessonPlan> plans,
   String baseName,
   ExportFormat format,
 ) {
-  final state = AppScope.read(context).planState;
-  final header = state.header;
+  final app = AppScope.read(context);
+  final state = app.planState;
+  final header = app.planHeader;
   return runWithProgress(
     context,
     () async {
       final bytes = format == ExportFormat.docx
           ? await PlanDocxBuilder.daily(plans, header, sheet: state.sheet)
           : await PlanPdf.daily(plans, header, sheet: state.sheet);
-      final outcome = await FileExporter.save(bytes, baseName: baseName, format: format);
+      final outcome = await FileExporter.save(
+        bytes,
+        baseName: '${_gradeFilePart(app.activeGrade)}_$baseName',
+        format: format,
+        subject: app.gradeShortName,
+      );
       return outcome.message;
     },
     preparingMessage: 'جارٍ تجهيز الخطة اليومية…',
@@ -47,8 +55,9 @@ Future<void> _exportDaily(
 }
 
 Future<void> _exportAnnual(BuildContext context, AnnualPlan plan, ExportFormat format) {
-  final state = AppScope.read(context).planState;
-  final header = state.header;
+  final app = AppScope.read(context);
+  final state = app.planState;
+  final header = app.planHeader;
   return runWithProgress(
     context,
     () async {
@@ -57,8 +66,9 @@ Future<void> _exportAnnual(BuildContext context, AnnualPlan plan, ExportFormat f
           : await PlanPdf.annual(plan, header, sheet: state.sheet);
       final outcome = await FileExporter.save(
         bytes,
-        baseName: 'annual_plan_english_1st_int',
+        baseName: 'annual_plan_english_${_gradeFilePart(app.activeGrade)}',
         format: format,
+        subject: app.gradeShortName,
       );
       return outcome.message;
     },
@@ -69,19 +79,19 @@ Future<void> _exportAnnual(BuildContext context, AnnualPlan plan, ExportFormat f
 
 /// Builds the pages of the daily sheet for [plans] with the state of [app].
 PlanSheetDocument _dailyDocument(AppState app, List<LessonPlan> plans) =>
-    PlanSheetComposer.daily(plans, app.planState.header, app.planState.sheet);
+    PlanSheetComposer.daily(plans, app.planHeader, app.planState.sheet);
 
 /// Inputs key of the daily composition: every value the layout depends on.
 Object _dailyInputs(AppState app, List<LessonPlan> plans) => sheetInputs(<Object?>[
       plans,
-      app.planState.header,
+      app.planHeader,
       app.planState.sheet,
     ]);
 
 /// Inputs key of the annual composition.
 Object _annualInputs(AppState app, AnnualPlan plan) => sheetInputs(<Object?>[
       plan,
-      app.planState.header,
+      app.planHeader,
       app.planState.sheet,
     ]);
 
@@ -133,12 +143,12 @@ class PlanPreviewScreen extends StatelessWidget {
             return PlanPreviewScreen(
               title: title,
               annual: false,
-              fileName: fileName,
+              fileName: '${_gradeFilePart(state.activeGrade)}_$fileName',
               compose: () => _dailyDocument(state, lessons),
               inputs: _dailyInputs(state, lessons),
               builder: () => PlanPdf.daily(
                 lessons,
-                state.planState.header,
+                state.planHeader,
                 sheet: state.planState.sheet,
               ),
             );
@@ -160,16 +170,16 @@ class PlanPreviewScreen extends StatelessWidget {
             return PlanPreviewScreen(
               title: 'الخطة السنوية — معاينة A4',
               annual: true,
-              fileName: 'annual_plan_english_1st_int',
+              fileName: 'annual_plan_english_${_gradeFilePart(state.activeGrade)}',
               compose: () => PlanSheetComposer.annual(
                 plan,
-                state.planState.header,
+                state.planHeader,
                 state.planState.sheet,
               ),
               inputs: _annualInputs(state, plan),
               builder: () => PlanPdf.annual(
                 plan,
-                state.planState.header,
+                state.planHeader,
                 sheet: state.planState.sheet,
               ),
             );
@@ -316,7 +326,7 @@ class _HeaderSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final header = app.planState.header;
+    final header = app.planHeader;
     Widget field(String label, String value, PlanHeader Function(String) next) => Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: SyncedTextField(
@@ -621,7 +631,7 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
                     sheetTitle: 'ورقة ${plan.title}',
                     buildPdf: () => PlanPdf.daily(
                       <LessonPlan>[plan],
-                      app.planState.header,
+                      app.planHeader,
                       sheet: app.planState.sheet,
                     ),
                     semanticLabel: 'ورقة الخطة اليومية',
@@ -790,7 +800,7 @@ class _AnnualTabState extends State<_AnnualTab> {
         final Widget surface = PlanSheetCanvas(
           compose: () => PlanSheetComposer.annual(
             annual,
-            app.planState.header,
+            app.planHeader,
             app.planState.sheet,
           ),
           inputs: _annualInputs(app, annual),
@@ -798,7 +808,7 @@ class _AnnualTabState extends State<_AnnualTab> {
           sheetTitle: 'الخطة السنوية',
           buildPdf: () => PlanPdf.annual(
             annual,
-            app.planState.header,
+            app.planHeader,
             sheet: app.planState.sheet,
           ),
           semanticLabel: 'ورقة الخطة السنوية',

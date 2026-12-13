@@ -471,6 +471,9 @@ class PlanHeader {
     if (raw.isEmpty || raw == 'الأول المتوسط' || raw == 'الاول المتوسط' || raw == 'الصف الأول المتوسط') {
       return 'First Intermediate';
     }
+    if (raw == 'الثاني المتوسط' || raw == 'الصف الثاني المتوسط') {
+      return 'Second Intermediate';
+    }
     return raw;
   }
 

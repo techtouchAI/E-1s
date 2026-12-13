@@ -25,6 +25,7 @@ from grammar import TOPICS  # noqa: E402
 from spelling import PUNCTUATION as GENERAL_PUNCTUATION  # noqa: E402
 from spelling import SPELLING  # noqa: E402
 from templates import TEMPLATES  # noqa: E402
+import grade2 as grade2_source  # noqa: E402
 
 UNITS = [importlib.import_module(f'unit{n}') for n in range(1, 9)]
 
@@ -361,6 +362,7 @@ def main():
         'glossary.json': build_glossary(),
         'grammar.json': build_grammar(),
         'plans.json': build_plans(curriculum),
+        **grade2_source.build_all(),
     }
     os.makedirs(OUT, exist_ok=True)
     stale = []

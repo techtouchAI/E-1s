@@ -29,6 +29,7 @@ abstract final class PrintPlans {
     required ExamBank bank,
     required List<int> units,
     Set<ExamSource> sources = const <ExamSource>{},
+    String gradeLabel = 'الأول المتوسط',
   }) {
     final wanted = sources.isEmpty ? printableSources.toSet() : sources;
     final sections = <PrintSection>[];
@@ -68,9 +69,10 @@ abstract final class PrintPlans {
       sections.add(PrintSection(heading: 'أسئلة عامة لكل الوحدات', entries: general));
     }
     return PrintDocument(
-      title: 'أسئلة المراجعة — English for Iraq • الأول المتوسط',
+      title: 'أسئلة المراجعة — English for Iraq • $gradeLabel',
       subtitle: _unitsLine(units),
       sections: sections,
+      footer: 'English for Iraq • $gradeLabel',
     );
   }
 
@@ -78,6 +80,7 @@ abstract final class PrintPlans {
   static PrintDocument grammarSummary({
     required Curriculum curriculum,
     required List<int> units,
+    String gradeLabel = 'الأول المتوسط',
   }) {
     final sections = <PrintSection>[];
     for (final unit in curriculum.units.where((u) => units.contains(u.number))) {
@@ -97,15 +100,16 @@ abstract final class PrintPlans {
       sections.add(PrintSection(heading: unitHeading(unit), entries: entries));
     }
     return PrintDocument(
-      title: 'ملخص القواعد — English for Iraq • الأول المتوسط',
+      title: 'ملخص القواعد — English for Iraq • $gradeLabel',
       subtitle: _unitsLine(units),
       sections: sections,
+      footer: 'English for Iraq • $gradeLabel',
     );
   }
 
   /// «حلول الكتاب (دليل المدرس)»: every exercise of the unit that has
   /// answers, lesson by lesson with its book reference.
-  static PrintDocument unitSolutions(Unit unit) {
+  static PrintDocument unitSolutions(Unit unit, {String gradeLabel = 'الأول المتوسط'}) {
     final sections = <PrintSection>[];
     for (final lesson in unit.lessons) {
       final entries = <PrintEntry>[];
@@ -131,9 +135,14 @@ abstract final class PrintPlans {
       }
     }
     return PrintDocument(
-      title: 'حلول الكتاب (دليل المدرس) — ${unitHeading(unit)}',
-      subtitle: 'الأجوبة من دليل المدرس وكتاب الطالب وكتاب النشاط',
+      title: gradeLabel == 'الثاني المتوسط'
+          ? 'محتوى الكتاب — ${unitHeading(unit)}'
+          : 'حلول الكتاب (دليل المدرس) — ${unitHeading(unit)}',
+      subtitle: gradeLabel == 'الثاني المتوسط'
+          ? 'محتوى من كتاب الطالب وكتاب النشاط'
+          : 'الأجوبة من دليل المدرس وكتاب الطالب وكتاب النشاط',
       sections: sections,
+      footer: 'English for Iraq • $gradeLabel',
     );
   }
 
