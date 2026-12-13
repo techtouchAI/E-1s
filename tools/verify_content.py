@@ -382,6 +382,26 @@ def check_annual(annual, lesson_ids):
             err(f'plan/annual/term{term_number}: fewer periods than one teaching week')
 
 
+def check_grade2_scope(curriculum, bank):
+    """Keep the 2nd-grade focused view tied to the sample-paper teaching units."""
+    expected = [1, 2, 3, 5, 6, 7]
+    teaching_units = [u.get('number') for u in curriculum.get('units', []) if not u.get('isReview')]
+    if teaching_units != expected:
+        err(f'grade2 scope: teaching units {teaching_units} != {expected}')
+    templates = bank.get('templates', [])
+    paper_units = templates[0].get('paper', {}).get('units', []) if templates else []
+    if paper_units != expected:
+        err(f'grade2 scope: sample paper units {paper_units} != {expected}')
+    for source, entries in bank.get('items', {}).items():
+        for item in entries:
+            unit = item.get('unit')
+            if unit != 0 and unit not in expected:
+                err(f'grade2 scope: {source}/{item.get("id")} references unit {unit}')
+    for passage in bank.get('passages', []):
+        if not set(passage.get('units', [])) <= set(expected):
+            err(f'grade2 scope: passage/{passage.get("id")} is outside the sample-paper focus')
+
+
 def main():
     cur = load('curriculum.json')
     lesson_ids = check_curriculum(cur)
@@ -394,7 +414,9 @@ def main():
     lesson_ids_g2 = check_curriculum(cur_g2)
     check_glossary(load('glossary_g2.json'))
     check_grammar(load('grammar_g2.json'))
-    check_bank(load('exam_bank_g2.json'), lesson_ids_g2, grade=2)
+    bank_g2 = load('exam_bank_g2.json')
+    check_bank(bank_g2, lesson_ids_g2, grade=2)
+    check_grade2_scope(cur_g2, bank_g2)
     check_plans(load('plans_g2.json'), lesson_ids_g2)
     if errors:
         print(f'{len(errors)} problem(s):')

@@ -33,16 +33,17 @@
   {
    "id": "g2-u1-gerunds",
    "unit": 1,
-   "title": "Gerunds after like, love and dislike",
-   "arabicTitle": "المصدر المنتهي بـ ing بعد أفعال التفضيل",
-   "explanation": "تأتي صيغة الفعل المنتهية بـ ing بعد like و love و enjoy و dislike عند الحديث عن النشاط.",
+   "title": "Like with nouns, -ing forms and adjective+noun",
+   "arabicTitle": "like مع الاسم وصيغة الفعل والصفة مع الاسم",
+   "explanation": "تأتي بعد like أسماء مثل football، أو أفعال بصيغة ing مثل cooking، أو صفة يتبعها اسم مثل exciting sports. وتتبع أفعال مثل love و enjoy و dislike أنماطاً مشابهة بحسب المعنى.",
    "rules": [
-    "تأتي صيغة الفعل المنتهية بـ ing بعد like و love و enjoy و dislike عند الحديث عن النشاط."
+    "تأتي بعد like أسماء مثل football، أو أفعال بصيغة ing مثل cooking، أو صفة يتبعها اسم مثل exciting sports. وتتبع أفعال مثل love و enjoy و dislike أنماطاً مشابهة بحسب المعنى."
    ],
    "examples": [
+    "I like football.",
     "I like cooking.",
-    "He enjoys painting.",
-    "She dislikes gardening."
+    "He likes exciting sports.",
+    "She dislikes fast games."
    ],
    "table": [],
    "tips": []
@@ -112,26 +113,40 @@
   {
    "id": "g2-u2-quantifiers",
    "unit": 2,
-   "title": "Quantifiers: too much, too many, a little and a few",
+   "title": "Quantifiers: too much, too many, a little, a few and a lot of",
    "arabicTitle": "أدوات الكمية",
-   "explanation": "تستخدم too much مع غير المعدود و too many مع الجمع المعدود، بينما a little و a few تدلان على كمية قليلة.",
+   "explanation": "تستخدم too much و a little مع الأسماء غير المعدودة، و too many و a few مع جمع الأسماء المعدودة. وتستخدم a lot of مع المعدود وغير المعدود للدلالة على كمية كبيرة.",
    "rules": [
-    "تستخدم too much مع غير المعدود و too many مع الجمع المعدود، بينما a little و a few تدلان على كمية قليلة."
+    "تستخدم too much و a little مع الأسماء غير المعدودة، و too many و a few مع جمع الأسماء المعدودة. وتستخدم a lot of مع المعدود وغير المعدود للدلالة على كمية كبيرة."
    ],
    "examples": [
     "too much sugar",
     "too many biscuits",
     "a little salt",
-    "a few apples"
+    "a few apples",
+    "a lot of friends",
+    "a lot of water"
    ],
    "table": [
     [
+     "Use",
      "Countable plural",
      "Uncountable"
     ],
     [
-     "too many / a few",
-     "too much / a little"
+     "Excessive amount",
+     "too many",
+     "too much"
+    ],
+    [
+     "Small amount",
+     "a few",
+     "a little"
+    ],
+    [
+     "Large amount",
+     "a lot of",
+     "a lot of"
     ]
    ],
    "tips": []
@@ -156,15 +171,16 @@
   {
    "id": "g2-u2-want-infinitive",
    "unit": 2,
-   "title": "Want plus object and infinitive",
-   "arabicTitle": "want مع المفعول والمصدر",
-   "explanation": "يأتي الاسم أو الضمير بعد want ثم to مع الفعل الأساسي عند ذكر ما يريد شخص آخر فعله.",
+   "title": "Want with a noun, infinitive and object + infinitive",
+   "arabicTitle": "تركيب want مع الاسم والمصدر والمفعول",
+   "explanation": "يتبع want مفعول مباشر مثل اسم، أو مصدر to مع الفعل للتعبير عما يريده الفاعل. وعندما يريد الفاعل من شخص آخر فعل شيء يأتي المفعول ثم to والمصدر: want + person + to + verb.",
    "rules": [
-    "يأتي الاسم أو الضمير بعد want ثم to مع الفعل الأساسي عند ذكر ما يريد شخص آخر فعله."
+    "يتبع want مفعول مباشر مثل اسم، أو مصدر to مع الفعل للتعبير عما يريده الفاعل. وعندما يريد الفاعل من شخص آخر فعل شيء يأتي المفعول ثم to والمصدر: want + person + to + verb."
    ],
    "examples": [
-    "I want you to drink some water.",
-    "She wants him to rest."
+    "I want some help.",
+    "I want to ask for help.",
+    "I want you to help me win this competition."
    ],
    "table": [],
    "tips": []
@@ -283,6 +299,24 @@
    "tips": []
   },
   {
+   "id": "g2-u3-descriptions",
+   "unit": 3,
+   "title": "Adjectives and adverbs",
+   "arabicTitle": "الصفات والظروف",
+   "explanation": "تصف الصفة اسماً أو شيئاً وتأتي غالباً قبله، أما الظرف فيصف فعلاً أو طريقة حدوثه ويأتي غالباً بعد الفعل. تتكون أكثر الظروف بإضافة -ly، لكن بعض الصيغ غير منتظمة مثل good و well.",
+   "rules": [
+    "تصف الصفة اسماً أو شيئاً وتأتي غالباً قبله، أما الظرف فيصف فعلاً أو طريقة حدوثه ويأتي غالباً بعد الفعل. تتكون أكثر الظروف بإضافة -ly، لكن بعض الصيغ غير منتظمة مثل good و well."
+   ],
+   "examples": [
+    "a great film",
+    "a big, scary monster",
+    "We walked quickly.",
+    "We played well."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
    "id": "g2-u3-used-to",
    "unit": 3,
    "title": "Used to",
@@ -303,9 +337,9 @@
    "unit": 5,
    "title": "Present and past passive",
    "arabicTitle": "المبني للمجهول في الحاضر والماضي",
-   "explanation": "يتكون المبني للمجهول من الفعل be والتصريف الثالث، ويتغير be بحسب الزمن والفاعل الجديد.",
+   "explanation": "يتكون المبني للمجهول من الفعل be والتصريف الثالث، ويتغير be بحسب الزمن والفاعل الجديد. نستخدمه عندما يكون الحدث أو ما وقع عليه الفعل أهم من فاعله.",
    "rules": [
-    "يتكون المبني للمجهول من الفعل be والتصريف الثالث، ويتغير be بحسب الزمن والفاعل الجديد."
+    "يتكون المبني للمجهول من الفعل be والتصريف الثالث، ويتغير be بحسب الزمن والفاعل الجديد. نستخدمه عندما يكون الحدث أو ما وقع عليه الفعل أهم من فاعله."
    ],
    "examples": [
     "The radio was invented by Marconi.",
@@ -323,6 +357,81 @@
     [
      "past",
      "was / were + past participle"
+    ]
+   ],
+   "tips": []
+  },
+  {
+   "id": "g2-u5-active-past",
+   "unit": 5,
+   "title": "Active forms and the past simple",
+   "arabicTitle": "صيغة المعلوم والماضي البسيط",
+   "explanation": "في صيغة المعلوم يسبق الفاعل الفعل والمفعول. في الماضي البسيط نستخدم التصريف الماضي في الإثبات، وdid not أو did مع المصدر في النفي والسؤال. يوضح الجدول أفعالاً منتظمة وغير منتظمة وتصريفاتها.",
+   "rules": [
+    "في صيغة المعلوم يسبق الفاعل الفعل والمفعول. في الماضي البسيط نستخدم التصريف الماضي في الإثبات، وdid not أو did مع المصدر في النفي والسؤال. يوضح الجدول أفعالاً منتظمة وغير منتظمة وتصريفاتها."
+   ],
+   "examples": [
+    "We tidy the classroom after school.",
+    "He does his homework before dinner.",
+    "The teacher cleaned the classroom.",
+    "The teacher did not clean the classroom.",
+    "Did the teacher clean the classroom?"
+   ],
+   "table": [
+    [
+     "Infinitive",
+     "Past simple",
+     "Past participle"
+    ],
+    [
+     "build",
+     "built",
+     "built"
+    ],
+    [
+     "clean",
+     "cleaned",
+     "cleaned"
+    ],
+    [
+     "eat",
+     "ate",
+     "eaten"
+    ],
+    [
+     "fix",
+     "fixed",
+     "fixed"
+    ],
+    [
+     "invent",
+     "invented",
+     "invented"
+    ],
+    [
+     "speak",
+     "spoke",
+     "spoken"
+    ],
+    [
+     "steal",
+     "stole",
+     "stolen"
+    ],
+    [
+     "think",
+     "thought",
+     "thought"
+    ],
+    [
+     "use",
+     "used",
+     "used"
+    ],
+    [
+     "write",
+     "wrote",
+     "written"
     ]
    ],
    "tips": []
@@ -423,6 +532,24 @@
     "What does he do?",
     "Where does she work?",
     "Did they travel by train?"
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u6-good-at",
+   "unit": 6,
+   "title": "Be good at and not good at",
+   "arabicTitle": "التعبير عن المهارة باستخدام good at",
+   "explanation": "نستخدم be good at أو not good at مع اسم أو فعل منتهٍ بـ ing لوصف مهارة الشخص. يتغير فعل be بحسب الفاعل، ويمكن تقديمه لتكوين السؤال.",
+   "rules": [
+    "نستخدم be good at أو not good at مع اسم أو فعل منتهٍ بـ ing لوصف مهارة الشخص. يتغير فعل be بحسب الفاعل، ويمكن تقديمه لتكوين السؤال."
+   ],
+   "examples": [
+    "I am good at English.",
+    "I am good at running.",
+    "My brother is not good at playing computer games.",
+    "Are you good at drawing?"
    ],
    "table": [],
    "tips": []

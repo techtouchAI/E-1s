@@ -1,9 +1,11 @@
-"""Hand-authored content for the 2nd Intermediate English books.
+"""Hand-authored structured summaries for the 2nd Intermediate English books.
 
-Source: the 2021 revised Student's Book and Activity Book supplied under
+Sources: the 2021 revised Student's Book and Activity Book supplied under
 ``2s/``. The lesson/page map was checked against OCR of the scanned books;
-there is no second-grade Teacher's Guide in the supplied source, so exercise
-answers and official annual pacing are not invented here.
+the records are summaries and page references, not a full transcription. The
+repository's ``sources/teacher_guide.pdf`` is for 1st Intermediate, and no
+2nd-grade Teacher's Guide was supplied, so official exercise answers and
+annual pacing are not invented here.
 """
 
 from dsl import BLANK, L, S, unit
@@ -39,7 +41,7 @@ UNIT_META = {
         'overview': 'تعرّف الوحدة أنواع الرياضة ومواعيد التدريب والألعاب الأولمبية، وتدرّب الطالب على حجز الدروس والتعبير عن قدرته وميوله، ثم تنفيذ استبيان رياضي.',
     },
     4: {
-        'title': 'Review', 'sb': '43–46', 'ab': '58–65',
+        'title': 'Review', 'sb': '43–46', 'ab': '58–61',
         'lexical': ['Review of Units 1–3'],
         'communicative': ['Reviewing listening, reading, speaking and writing strategies'],
         'skills': ['Integrated skills practice', 'Reading and writing for different purposes'],
@@ -75,7 +77,7 @@ UNIT_META = {
         'overview': 'تبحث الوحدة في التلوث والحيوانات المهددة وتغير المناخ والنفايات والتصحر، وتناقش حلولاً عملية مثل تنظيف الأنهار وإعادة التدوير والتشجير.',
     },
     8: {
-        'title': 'Review', 'sb': '86–89', 'ab': '120–127',
+        'title': 'Review', 'sb': '86–89', 'ab': '120–123',
         'lexical': ['Review of Units 5–7'],
         'communicative': ['Reviewing listening, speaking, reading and writing strategies'],
         'skills': ['Integrated skills practice', 'Planning and checking written work'],
@@ -165,6 +167,9 @@ LESSONS = {
 }
 
 EXTRA_PAGES = {1: '62', 2: '63', 3: '64', 4: '65', 5: '124', 6: '125', 7: '126', 8: '127'}
+# Student's Book appendix pages that contain extra-activity sections.
+# Units share the printed pages: Units 1/3 on p.99, 5/6 on p.108, and 7 on p.109.
+EXTRA_SB_PAGES = {1: '99', 3: '99', 5: '108', 6: '108', 7: '109'}
 
 SPECIALS = {
     1: {
@@ -256,12 +261,23 @@ def build_units():
                 project_number = {1: 1, 3: 2, 5: 3, 7: 4}[number]
                 lessons.append(_make_special(number, 'project', project_number, project[0], project[1], project[2], project[3], project[4], project[5]))
         extra_page = EXTRA_PAGES[number]
+        extra_sb_page = EXTRA_SB_PAGES.get(number, '')
+        extra_books = 'كتاب الطالب وكتاب النشاط' if extra_sb_page else 'كتاب النشاط'
+        extra_sections = []
+        if extra_sb_page:
+            extra_sections.append(S(
+                'exercise', 'Student Book extra practice', f'SB {extra_sb_page}',
+                'Use the extra practice for this unit in the Student’s Book appendix.',
+            ))
+        extra_sections.append(S(
+            'exercise', 'Activity Book extra practice', f'AB {extra_page}',
+            'Complete the extra activities for this unit and check your work against the lesson instructions.',
+        ))
         lessons.append(L(
-            0, 'Extra activities', '', extra_page, kind='extra',
-            summary=f'تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة {number} في كتاب النشاط.',
+            0, 'Extra activities', extra_sb_page, extra_page, kind='extra',
+            summary=f'تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة {number} في {extra_books}.',
             obj=['أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي.'],
-            sections=[S('exercise', 'Activity Book extra practice', f'AB {extra_page}',
-                        'Complete the extra activities for this unit and check your work against the lesson instructions.')],
+            sections=extra_sections,
         ))
         built.append(unit(
             number,
@@ -336,27 +352,30 @@ def build_glossary():
 
 GRAMMAR = [
     ('u1-possessive', 1, "Possessive apostrophe s", 'علامة الملكية', 'تضاف apostrophe-s إلى الاسم المفرد للدلالة على الملكية، وتضاف apostrophe بعد s إلى جمع الأسماء المنتهي بـ s.', ["the boy's bag", "the boys' bags", "the women's glasses"], [['Form', 'Example'], ['singular noun + ’s', "the girl's book"], ["plural noun ending in s + ’", "the girls' books"]]),
-    ('u1-gerunds', 1, 'Gerunds after like, love and dislike', 'المصدر المنتهي بـ ing بعد أفعال التفضيل', 'تأتي صيغة الفعل المنتهية بـ ing بعد like و love و enjoy و dislike عند الحديث عن النشاط.', ['I like cooking.', 'He enjoys painting.', 'She dislikes gardening.'], []),
+    ('u1-gerunds', 1, 'Like with nouns, -ing forms and adjective+noun', 'like مع الاسم وصيغة الفعل والصفة مع الاسم', 'تأتي بعد like أسماء مثل football، أو أفعال بصيغة ing مثل cooking، أو صفة يتبعها اسم مثل exciting sports. وتتبع أفعال مثل love و enjoy و dislike أنماطاً مشابهة بحسب المعنى.', ['I like football.', 'I like cooking.', 'He likes exciting sports.', 'She dislikes fast games.'], []),
     ('u1-relative-who', 1, 'Defining relative clauses with who', 'جملة الصلة مع who', 'تستخدم who لربط اسم الشخص بمعلومة تحدده أو تصفه.', ['I like people who are polite.', 'She is a teacher who helps students.'], []),
     ('u1-for-since', 1, 'For and since', 'for و since مع مدة الزمن', 'تستخدم for مع مدة زمنية، وتستخدم since مع نقطة بداية.', ['for ten years', 'since 2015', 'I have lived here since I was born.'], [['Use', 'Example'], ['for + length of time', 'for two weeks'], ['since + starting point', 'since Monday']]),
     ('u1-should', 1, 'Should and should not', 'النصيحة باستخدام should', 'تستخدم should للنصيحة و should not للنصيحة بعدم فعل شيء، ويتبعها الفعل بصيغته الأساسية.', ['You should get some exercise.', 'You should not go to bed late.'], []),
-    ('u2-quantifiers', 2, 'Quantifiers: too much, too many, a little and a few', 'أدوات الكمية', 'تستخدم too much مع غير المعدود و too many مع الجمع المعدود، بينما a little و a few تدلان على كمية قليلة.', ['too much sugar', 'too many biscuits', 'a little salt', 'a few apples'], [['Countable plural', 'Uncountable'], ['too many / a few', 'too much / a little']]),
+    ('u2-quantifiers', 2, 'Quantifiers: too much, too many, a little, a few and a lot of', 'أدوات الكمية', 'تستخدم too much و a little مع الأسماء غير المعدودة، و too many و a few مع جمع الأسماء المعدودة. وتستخدم a lot of مع المعدود وغير المعدود للدلالة على كمية كبيرة.', ['too much sugar', 'too many biscuits', 'a little salt', 'a few apples', 'a lot of friends', 'a lot of water'], [['Use', 'Countable plural', 'Uncountable'], ['Excessive amount', 'too many', 'too much'], ['Small amount', 'a few', 'a little'], ['Large amount', 'a lot of', 'a lot of']]),
     ('u2-have-got', 2, 'Have got with ailments', 'التعبير عن الألم', 'يمكن استخدام have got مع اسم المرض أو الألم، كما يمكن التعبير عنه بالفعل ache.', ['I have got a headache.', 'My head aches.', 'She has got a toothache.'], []),
-    ('u2-want-infinitive', 2, 'Want plus object and infinitive', 'want مع المفعول والمصدر', 'يأتي الاسم أو الضمير بعد want ثم to مع الفعل الأساسي عند ذكر ما يريد شخص آخر فعله.', ['I want you to drink some water.', 'She wants him to rest.'], []),
+    ('u2-want-infinitive', 2, 'Want with a noun, infinitive and object + infinitive', 'تركيب want مع الاسم والمصدر والمفعول', 'يتبع want مفعول مباشر مثل اسم، أو مصدر to مع الفعل للتعبير عما يريده الفاعل. وعندما يريد الفاعل من شخص آخر فعل شيء يأتي المفعول ثم to والمصدر: want + person + to + verb.', ['I want some help.', 'I want to ask for help.', 'I want you to help me win this competition.'], []),
     ('u2-imperatives', 2, 'Imperatives', 'صيغة الأمر', 'يستخدم الفعل بصيغته الأساسية للأوامر والتعليمات، ويمكن استخدام do not للنهي.', ['Drink some water.', 'Do not eat too many crisps.'], []),
     ('u3-sports-verbs', 3, 'Do, go and play with sports', 'الأفعال مع الرياضات', 'تستخدم play مع الألعاب، و go غالباً مع الأنشطة المنتهية بـ ing، و do مع بعض الرياضات والتمارين.', ['play football', 'go swimming', 'do gymnastics'], [['Verb', 'Examples'], ['play', 'football, tennis'], ['go', 'swimming, horse riding'], ['do', 'judo, karate']]),
     ('u3-would-like', 3, 'Would like', 'التعبير عن الرغبة', 'تستخدم would like للتعبير بأدب عن الرغبة، ويتبعها اسم أو to مع الفعل.', ['I would like to play volleyball.', 'Would you like to book a class?'], []),
     ('u3-ability', 3, 'How good are you at …?', 'السؤال عن القدرة', 'تأتي at قبل الاسم أو صيغة الفعل المنتهية بـ ing عند السؤال عن مستوى القدرة.', ['How good are you at volleyball?', 'I am good at swimming.'], []),
     ('u3-learn-how', 3, 'Learn how to', 'learn how to', 'يأتي how to مع الفعل الأساسي لذكر مهارة يريد الشخص تعلمها.', ['I would like to learn how to play tennis.'], []),
     ('u3-comparatives', 3, 'Comparative adjectives and adverbs', 'المقارنة بالصفات والظروف', 'تستخدم صيغة المقارنة للمفاضلة بين شخصين أو شيئين، وتأتي than بعدها عند ذكر الطرف الثاني.', ['She runs faster than me.', 'This game is more exciting than that one.'], []),
+    ('u3-descriptions', 3, 'Adjectives and adverbs', 'الصفات والظروف', 'تصف الصفة اسماً أو شيئاً وتأتي غالباً قبله، أما الظرف فيصف فعلاً أو طريقة حدوثه ويأتي غالباً بعد الفعل. تتكون أكثر الظروف بإضافة -ly، لكن بعض الصيغ غير منتظمة مثل good و well.', ['a great film', 'a big, scary monster', 'We walked quickly.', 'We played well.'], []),
     ('u3-used-to', 3, 'Used to', 'العادات في الماضي', 'تستخدم used to مع الفعل الأساسي لوصف عادة أو حالة كانت في الماضي ولم تعد كما كانت.', ['We used to play in the park.', 'He used to train every day.'], []),
-    ('u5-passive-present-past', 5, 'Present and past passive', 'المبني للمجهول في الحاضر والماضي', 'يتكون المبني للمجهول من الفعل be والتصريف الثالث، ويتغير be بحسب الزمن والفاعل الجديد.', ['The radio was invented by Marconi.', 'Messages are sent by telephone.'], [['Tense', 'Form'], ['present', 'am / is / are + past participle'], ['past', 'was / were + past participle']]),
+    ('u5-passive-present-past', 5, 'Present and past passive', 'المبني للمجهول في الحاضر والماضي', 'يتكون المبني للمجهول من الفعل be والتصريف الثالث، ويتغير be بحسب الزمن والفاعل الجديد. نستخدمه عندما يكون الحدث أو ما وقع عليه الفعل أهم من فاعله.', ['The radio was invented by Marconi.', 'Messages are sent by telephone.'], [['Tense', 'Form'], ['present', 'am / is / are + past participle'], ['past', 'was / were + past participle']]),
+    ('u5-active-past', 5, 'Active forms and the past simple', 'صيغة المعلوم والماضي البسيط', 'في صيغة المعلوم يسبق الفاعل الفعل والمفعول. في الماضي البسيط نستخدم التصريف الماضي في الإثبات، وdid not أو did مع المصدر في النفي والسؤال. يوضح الجدول أفعالاً منتظمة وغير منتظمة وتصريفاتها.', ['We tidy the classroom after school.', 'He does his homework before dinner.', 'The teacher cleaned the classroom.', 'The teacher did not clean the classroom.', 'Did the teacher clean the classroom?'], [['Infinitive', 'Past simple', 'Past participle'], ['build', 'built', 'built'], ['clean', 'cleaned', 'cleaned'], ['eat', 'ate', 'eaten'], ['fix', 'fixed', 'fixed'], ['invent', 'invented', 'invented'], ['speak', 'spoke', 'spoken'], ['steal', 'stole', 'stolen'], ['think', 'thought', 'thought'], ['use', 'used', 'used'], ['write', 'wrote', 'written']]),
     ('u5-can-passive', 5, 'Can in the passive', 'المبني للمجهول مع can', 'يتبع can الفعل be ثم التصريف الثالث في المبني للمجهول.', ['Information can be sent quickly.', 'The message can be delivered today.'], []),
     ('u5-past-continuous', 5, 'Past simple and past continuous', 'الماضي البسيط والمستمر', 'يصف الماضي المستمر حدثاً كان جارياً، ويصف الماضي البسيط حدثاً مكتملاً أو حدثاً قاطعه.', ['I was reading when the telephone rang.', 'They were travelling at six o’clock.'], []),
     ('u5-imperatives-do', 5, 'Imperatives with do', 'التوكيد في الأمر', 'يستخدم do قبل الفعل الأساسي لتوكيد الطلب الإيجابي أو جعله أكثر إلحاحاً.', ['Do sit down.', 'Do listen carefully.'], []),
     ('u5-parts-of-speech', 5, 'Parts of speech', 'أقسام الكلام', 'توضح الاختصارات نوع الكلمة في القاموس، مثل n. للاسم و v. للفعل و adj. للصفة.', ['n. = noun', 'v. = verb', 'adj. = adjective', 'adv. = adverb'], []),
     ('u6-articles-jobs', 6, 'The indefinite article before jobs', 'a و an قبل المهن', 'يستخدم a أو an قبل اسم المهنة المفرد، بحسب الصوت الأول للكلمة.', ['She is a teacher.', 'He is an engineer.', 'Firas wants to be a zoologist.'], []),
     ('u6-questions', 6, 'Question formation', 'تكوين الأسئلة', 'تبدأ أسئلة المضارع البسيط غالباً بـ do أو does، وتبدأ أسئلة الماضي البسيط بـ did، مع إعادة الفعل إلى صيغته الأساسية.', ['What does he do?', 'Where does she work?', 'Did they travel by train?'], []),
+    ('u6-good-at', 6, 'Be good at and not good at', 'التعبير عن المهارة باستخدام good at', 'نستخدم be good at أو not good at مع اسم أو فعل منتهٍ بـ ing لوصف مهارة الشخص. يتغير فعل be بحسب الفاعل، ويمكن تقديمه لتكوين السؤال.', ['I am good at English.', 'I am good at running.', 'My brother is not good at playing computer games.', 'Are you good at drawing?'], []),
     ('u6-going-to', 6, 'Future with be going to', 'المستقبل باستخدام be going to', 'تستخدم be going to مع الفعل الأساسي للتعبير عن خطة أو نية مستقبلية.', ['Firas is going to study animals.', 'They are going to travel.'], []),
     ('u6-when-future', 6, 'When with present tense for future time', 'الحاضر بعد when للمستقبل', 'يستخدم المضارع البسيط في جملة when حتى عندما تتحدث الجملة كلها عن المستقبل.', ['When I finish school, I am going to study science.'], []),
     ('u7-modals', 7, 'Must, should and will', 'must و should و will', 'تأتي الأفعال الناقصة قبل الفعل الأساسي. تدل must على الإلزام، و should على النصيحة، و will على المستقبل أو العرض.', ['We must stop littering.', 'You should help.', 'I will bring some plants.'], []),

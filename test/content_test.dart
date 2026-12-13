@@ -174,10 +174,40 @@ void main() {
     test('curriculum and plans parse all eight units and 80 content entries', () {
       expect(curriculumG2.units.map((unit) => unit.number), <int>[1, 2, 3, 4, 5, 6, 7, 8]);
       expect(curriculumG2.units.where((unit) => unit.isReview).map((unit) => unit.number), <int>[4, 8]);
+      expect(curriculumG2.unit(4)!.abPages, '58–61');
+      expect(curriculumG2.unit(8)!.abPages, '120–123');
       expect(curriculumG2.units.fold<int>(0, (total, unit) => total + unit.lessons.length), 80);
       expect(plansG2.daily, hasLength(80));
       expect(plansG2.annual.lessonCount, 80);
       expect(plansG2.annual.source, contains('periods are estimates'));
+      const extraSbPages = <int, String>{
+        1: '99',
+        3: '99',
+        5: '108',
+        6: '108',
+        7: '109',
+      };
+      const extraAbPages = <int, String>{
+        1: '62',
+        2: '63',
+        3: '64',
+        4: '65',
+        5: '124',
+        6: '125',
+        7: '126',
+        8: '127',
+      };
+      for (final unit in curriculumG2.units) {
+        final extra = unit.lessons.singleWhere((lesson) => lesson.kind == LessonKind.extra);
+        expect(extra.sb, extraSbPages[unit.number] ?? '', reason: unit.displayTitle);
+        expect(extra.ab, extraAbPages[unit.number], reason: unit.displayTitle);
+      }
+      expect(curriculumG2.grammar, hasLength(31));
+      expect(curriculumG2.grammar.map((topic) => topic.id), containsAll(<String>[
+        'g2-u3-descriptions',
+        'g2-u5-active-past',
+        'g2-u6-good-at',
+      ]));
       for (final unit in curriculumG2.units) {
         expect(unit.lessons.where((lesson) => lesson.kind == LessonKind.lesson),
             hasLength(unit.isReview ? 4 : 8), reason: unit.displayTitle);
@@ -190,7 +220,7 @@ void main() {
       expect(CurriculumSearchEngine(curriculumG2).search('zoologist'), isNotEmpty);
     });
 
-    test('focused study tools use the second-grade exam scope', () {
+    test('focused study tools follow the second-grade sample-paper units', () {
       const scope = <int>[1, 2, 3, 5, 6, 7];
       final focusedCurriculum = StudyContentScope.curriculum(
         curriculumG2,
@@ -198,6 +228,7 @@ void main() {
         grade: 2,
       );
       final focusedBank = StudyContentScope.examBank(bankG2, fullContent: false, grade: 2);
+      final fullBank = StudyContentScope.examBank(bankG2, fullContent: true, grade: 2);
       final focusedPlans = StudyContentScope.plans(
         plansG2,
         curriculumG2,
@@ -207,9 +238,18 @@ void main() {
       expect(focusedCurriculum.units.map((unit) => unit.number), scope);
       expect(focusedCurriculum.units.every((unit) => unit.lessons.every((lesson) =>
           StudyContentScope.includesLesson(unit, lesson, fullContent: false, grade: 2))), isTrue);
+      expect(curriculumG2.glossary, hasLength(319));
+      expect(focusedCurriculum.glossary, hasLength(287));
       expect(focusedCurriculum.glossary.every((term) => scope.contains(term.unit)), isTrue);
+      expect(curriculumG2.grammar, hasLength(31));
+      expect(focusedCurriculum.grammar, hasLength(31));
       expect(focusedCurriculum.grammar.every((topic) => scope.contains(topic.unit)), isTrue);
       expect(focusedBank.passages, hasLength(4));
+      expect(focusedBank.items, hasLength(103));
+      expect(focusedBank.items.map((item) => item.id).toSet(),
+          fullBank.items.map((item) => item.id).toSet());
+      expect(focusedBank.passages.map((passage) => passage.id).toSet(),
+          fullBank.passages.map((passage) => passage.id).toSet());
       expect(focusedBank.items.where((item) => item.unit != 0).every((item) => scope.contains(item.unit)), isTrue);
       expect(focusedBank.items.where((item) => item.source == ExamSource.writing), hasLength(2));
       expect(focusedPlans.daily, hasLength(70));
