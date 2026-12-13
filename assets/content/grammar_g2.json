@@ -1,0 +1,527 @@
+{
+ "topics": [
+  {
+   "id": "g2-u1-possessive",
+   "unit": 1,
+   "title": "Possessive apostrophe s",
+   "arabicTitle": "علامة الملكية",
+   "explanation": "تضاف apostrophe-s إلى الاسم المفرد للدلالة على الملكية، وتضاف apostrophe بعد s إلى جمع الأسماء المنتهي بـ s.",
+   "rules": [
+    "تضاف apostrophe-s إلى الاسم المفرد للدلالة على الملكية، وتضاف apostrophe بعد s إلى جمع الأسماء المنتهي بـ s."
+   ],
+   "examples": [
+    "the boy's bag",
+    "the boys' bags",
+    "the women's glasses"
+   ],
+   "table": [
+    [
+     "Form",
+     "Example"
+    ],
+    [
+     "singular noun + ’s",
+     "the girl's book"
+    ],
+    [
+     "plural noun ending in s + ’",
+     "the girls' books"
+    ]
+   ],
+   "tips": []
+  },
+  {
+   "id": "g2-u1-gerunds",
+   "unit": 1,
+   "title": "Gerunds after like, love and dislike",
+   "arabicTitle": "المصدر المنتهي بـ ing بعد أفعال التفضيل",
+   "explanation": "تأتي صيغة الفعل المنتهية بـ ing بعد like و love و enjoy و dislike عند الحديث عن النشاط.",
+   "rules": [
+    "تأتي صيغة الفعل المنتهية بـ ing بعد like و love و enjoy و dislike عند الحديث عن النشاط."
+   ],
+   "examples": [
+    "I like cooking.",
+    "He enjoys painting.",
+    "She dislikes gardening."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u1-relative-who",
+   "unit": 1,
+   "title": "Defining relative clauses with who",
+   "arabicTitle": "جملة الصلة مع who",
+   "explanation": "تستخدم who لربط اسم الشخص بمعلومة تحدده أو تصفه.",
+   "rules": [
+    "تستخدم who لربط اسم الشخص بمعلومة تحدده أو تصفه."
+   ],
+   "examples": [
+    "I like people who are polite.",
+    "She is a teacher who helps students."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u1-for-since",
+   "unit": 1,
+   "title": "For and since",
+   "arabicTitle": "for و since مع مدة الزمن",
+   "explanation": "تستخدم for مع مدة زمنية، وتستخدم since مع نقطة بداية.",
+   "rules": [
+    "تستخدم for مع مدة زمنية، وتستخدم since مع نقطة بداية."
+   ],
+   "examples": [
+    "for ten years",
+    "since 2015",
+    "I have lived here since I was born."
+   ],
+   "table": [
+    [
+     "Use",
+     "Example"
+    ],
+    [
+     "for + length of time",
+     "for two weeks"
+    ],
+    [
+     "since + starting point",
+     "since Monday"
+    ]
+   ],
+   "tips": []
+  },
+  {
+   "id": "g2-u1-should",
+   "unit": 1,
+   "title": "Should and should not",
+   "arabicTitle": "النصيحة باستخدام should",
+   "explanation": "تستخدم should للنصيحة و should not للنصيحة بعدم فعل شيء، ويتبعها الفعل بصيغته الأساسية.",
+   "rules": [
+    "تستخدم should للنصيحة و should not للنصيحة بعدم فعل شيء، ويتبعها الفعل بصيغته الأساسية."
+   ],
+   "examples": [
+    "You should get some exercise.",
+    "You should not go to bed late."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u2-quantifiers",
+   "unit": 2,
+   "title": "Quantifiers: too much, too many, a little and a few",
+   "arabicTitle": "أدوات الكمية",
+   "explanation": "تستخدم too much مع غير المعدود و too many مع الجمع المعدود، بينما a little و a few تدلان على كمية قليلة.",
+   "rules": [
+    "تستخدم too much مع غير المعدود و too many مع الجمع المعدود، بينما a little و a few تدلان على كمية قليلة."
+   ],
+   "examples": [
+    "too much sugar",
+    "too many biscuits",
+    "a little salt",
+    "a few apples"
+   ],
+   "table": [
+    [
+     "Countable plural",
+     "Uncountable"
+    ],
+    [
+     "too many / a few",
+     "too much / a little"
+    ]
+   ],
+   "tips": []
+  },
+  {
+   "id": "g2-u2-have-got",
+   "unit": 2,
+   "title": "Have got with ailments",
+   "arabicTitle": "التعبير عن الألم",
+   "explanation": "يمكن استخدام have got مع اسم المرض أو الألم، كما يمكن التعبير عنه بالفعل ache.",
+   "rules": [
+    "يمكن استخدام have got مع اسم المرض أو الألم، كما يمكن التعبير عنه بالفعل ache."
+   ],
+   "examples": [
+    "I have got a headache.",
+    "My head aches.",
+    "She has got a toothache."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u2-want-infinitive",
+   "unit": 2,
+   "title": "Want plus object and infinitive",
+   "arabicTitle": "want مع المفعول والمصدر",
+   "explanation": "يأتي الاسم أو الضمير بعد want ثم to مع الفعل الأساسي عند ذكر ما يريد شخص آخر فعله.",
+   "rules": [
+    "يأتي الاسم أو الضمير بعد want ثم to مع الفعل الأساسي عند ذكر ما يريد شخص آخر فعله."
+   ],
+   "examples": [
+    "I want you to drink some water.",
+    "She wants him to rest."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u2-imperatives",
+   "unit": 2,
+   "title": "Imperatives",
+   "arabicTitle": "صيغة الأمر",
+   "explanation": "يستخدم الفعل بصيغته الأساسية للأوامر والتعليمات، ويمكن استخدام do not للنهي.",
+   "rules": [
+    "يستخدم الفعل بصيغته الأساسية للأوامر والتعليمات، ويمكن استخدام do not للنهي."
+   ],
+   "examples": [
+    "Drink some water.",
+    "Do not eat too many crisps."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u3-sports-verbs",
+   "unit": 3,
+   "title": "Do, go and play with sports",
+   "arabicTitle": "الأفعال مع الرياضات",
+   "explanation": "تستخدم play مع الألعاب، و go غالباً مع الأنشطة المنتهية بـ ing، و do مع بعض الرياضات والتمارين.",
+   "rules": [
+    "تستخدم play مع الألعاب، و go غالباً مع الأنشطة المنتهية بـ ing، و do مع بعض الرياضات والتمارين."
+   ],
+   "examples": [
+    "play football",
+    "go swimming",
+    "do gymnastics"
+   ],
+   "table": [
+    [
+     "Verb",
+     "Examples"
+    ],
+    [
+     "play",
+     "football, tennis"
+    ],
+    [
+     "go",
+     "swimming, horse riding"
+    ],
+    [
+     "do",
+     "judo, karate"
+    ]
+   ],
+   "tips": []
+  },
+  {
+   "id": "g2-u3-would-like",
+   "unit": 3,
+   "title": "Would like",
+   "arabicTitle": "التعبير عن الرغبة",
+   "explanation": "تستخدم would like للتعبير بأدب عن الرغبة، ويتبعها اسم أو to مع الفعل.",
+   "rules": [
+    "تستخدم would like للتعبير بأدب عن الرغبة، ويتبعها اسم أو to مع الفعل."
+   ],
+   "examples": [
+    "I would like to play volleyball.",
+    "Would you like to book a class?"
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u3-ability",
+   "unit": 3,
+   "title": "How good are you at …?",
+   "arabicTitle": "السؤال عن القدرة",
+   "explanation": "تأتي at قبل الاسم أو صيغة الفعل المنتهية بـ ing عند السؤال عن مستوى القدرة.",
+   "rules": [
+    "تأتي at قبل الاسم أو صيغة الفعل المنتهية بـ ing عند السؤال عن مستوى القدرة."
+   ],
+   "examples": [
+    "How good are you at volleyball?",
+    "I am good at swimming."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u3-learn-how",
+   "unit": 3,
+   "title": "Learn how to",
+   "arabicTitle": "learn how to",
+   "explanation": "يأتي how to مع الفعل الأساسي لذكر مهارة يريد الشخص تعلمها.",
+   "rules": [
+    "يأتي how to مع الفعل الأساسي لذكر مهارة يريد الشخص تعلمها."
+   ],
+   "examples": [
+    "I would like to learn how to play tennis."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u3-comparatives",
+   "unit": 3,
+   "title": "Comparative adjectives and adverbs",
+   "arabicTitle": "المقارنة بالصفات والظروف",
+   "explanation": "تستخدم صيغة المقارنة للمفاضلة بين شخصين أو شيئين، وتأتي than بعدها عند ذكر الطرف الثاني.",
+   "rules": [
+    "تستخدم صيغة المقارنة للمفاضلة بين شخصين أو شيئين، وتأتي than بعدها عند ذكر الطرف الثاني."
+   ],
+   "examples": [
+    "She runs faster than me.",
+    "This game is more exciting than that one."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u3-used-to",
+   "unit": 3,
+   "title": "Used to",
+   "arabicTitle": "العادات في الماضي",
+   "explanation": "تستخدم used to مع الفعل الأساسي لوصف عادة أو حالة كانت في الماضي ولم تعد كما كانت.",
+   "rules": [
+    "تستخدم used to مع الفعل الأساسي لوصف عادة أو حالة كانت في الماضي ولم تعد كما كانت."
+   ],
+   "examples": [
+    "We used to play in the park.",
+    "He used to train every day."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u5-passive-present-past",
+   "unit": 5,
+   "title": "Present and past passive",
+   "arabicTitle": "المبني للمجهول في الحاضر والماضي",
+   "explanation": "يتكون المبني للمجهول من الفعل be والتصريف الثالث، ويتغير be بحسب الزمن والفاعل الجديد.",
+   "rules": [
+    "يتكون المبني للمجهول من الفعل be والتصريف الثالث، ويتغير be بحسب الزمن والفاعل الجديد."
+   ],
+   "examples": [
+    "The radio was invented by Marconi.",
+    "Messages are sent by telephone."
+   ],
+   "table": [
+    [
+     "Tense",
+     "Form"
+    ],
+    [
+     "present",
+     "am / is / are + past participle"
+    ],
+    [
+     "past",
+     "was / were + past participle"
+    ]
+   ],
+   "tips": []
+  },
+  {
+   "id": "g2-u5-can-passive",
+   "unit": 5,
+   "title": "Can in the passive",
+   "arabicTitle": "المبني للمجهول مع can",
+   "explanation": "يتبع can الفعل be ثم التصريف الثالث في المبني للمجهول.",
+   "rules": [
+    "يتبع can الفعل be ثم التصريف الثالث في المبني للمجهول."
+   ],
+   "examples": [
+    "Information can be sent quickly.",
+    "The message can be delivered today."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u5-past-continuous",
+   "unit": 5,
+   "title": "Past simple and past continuous",
+   "arabicTitle": "الماضي البسيط والمستمر",
+   "explanation": "يصف الماضي المستمر حدثاً كان جارياً، ويصف الماضي البسيط حدثاً مكتملاً أو حدثاً قاطعه.",
+   "rules": [
+    "يصف الماضي المستمر حدثاً كان جارياً، ويصف الماضي البسيط حدثاً مكتملاً أو حدثاً قاطعه."
+   ],
+   "examples": [
+    "I was reading when the telephone rang.",
+    "They were travelling at six o’clock."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u5-imperatives-do",
+   "unit": 5,
+   "title": "Imperatives with do",
+   "arabicTitle": "التوكيد في الأمر",
+   "explanation": "يستخدم do قبل الفعل الأساسي لتوكيد الطلب الإيجابي أو جعله أكثر إلحاحاً.",
+   "rules": [
+    "يستخدم do قبل الفعل الأساسي لتوكيد الطلب الإيجابي أو جعله أكثر إلحاحاً."
+   ],
+   "examples": [
+    "Do sit down.",
+    "Do listen carefully."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u5-parts-of-speech",
+   "unit": 5,
+   "title": "Parts of speech",
+   "arabicTitle": "أقسام الكلام",
+   "explanation": "توضح الاختصارات نوع الكلمة في القاموس، مثل n. للاسم و v. للفعل و adj. للصفة.",
+   "rules": [
+    "توضح الاختصارات نوع الكلمة في القاموس، مثل n. للاسم و v. للفعل و adj. للصفة."
+   ],
+   "examples": [
+    "n. = noun",
+    "v. = verb",
+    "adj. = adjective",
+    "adv. = adverb"
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u6-articles-jobs",
+   "unit": 6,
+   "title": "The indefinite article before jobs",
+   "arabicTitle": "a و an قبل المهن",
+   "explanation": "يستخدم a أو an قبل اسم المهنة المفرد، بحسب الصوت الأول للكلمة.",
+   "rules": [
+    "يستخدم a أو an قبل اسم المهنة المفرد، بحسب الصوت الأول للكلمة."
+   ],
+   "examples": [
+    "She is a teacher.",
+    "He is an engineer.",
+    "Firas wants to be a zoologist."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u6-questions",
+   "unit": 6,
+   "title": "Question formation",
+   "arabicTitle": "تكوين الأسئلة",
+   "explanation": "تبدأ أسئلة المضارع البسيط غالباً بـ do أو does، وتبدأ أسئلة الماضي البسيط بـ did، مع إعادة الفعل إلى صيغته الأساسية.",
+   "rules": [
+    "تبدأ أسئلة المضارع البسيط غالباً بـ do أو does، وتبدأ أسئلة الماضي البسيط بـ did، مع إعادة الفعل إلى صيغته الأساسية."
+   ],
+   "examples": [
+    "What does he do?",
+    "Where does she work?",
+    "Did they travel by train?"
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u6-going-to",
+   "unit": 6,
+   "title": "Future with be going to",
+   "arabicTitle": "المستقبل باستخدام be going to",
+   "explanation": "تستخدم be going to مع الفعل الأساسي للتعبير عن خطة أو نية مستقبلية.",
+   "rules": [
+    "تستخدم be going to مع الفعل الأساسي للتعبير عن خطة أو نية مستقبلية."
+   ],
+   "examples": [
+    "Firas is going to study animals.",
+    "They are going to travel."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u6-when-future",
+   "unit": 6,
+   "title": "When with present tense for future time",
+   "arabicTitle": "الحاضر بعد when للمستقبل",
+   "explanation": "يستخدم المضارع البسيط في جملة when حتى عندما تتحدث الجملة كلها عن المستقبل.",
+   "rules": [
+    "يستخدم المضارع البسيط في جملة when حتى عندما تتحدث الجملة كلها عن المستقبل."
+   ],
+   "examples": [
+    "When I finish school, I am going to study science."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u7-modals",
+   "unit": 7,
+   "title": "Must, should and will",
+   "arabicTitle": "must و should و will",
+   "explanation": "تأتي الأفعال الناقصة قبل الفعل الأساسي. تدل must على الإلزام، و should على النصيحة، و will على المستقبل أو العرض.",
+   "rules": [
+    "تأتي الأفعال الناقصة قبل الفعل الأساسي. تدل must على الإلزام، و should على النصيحة، و will على المستقبل أو العرض."
+   ],
+   "examples": [
+    "We must stop littering.",
+    "You should help.",
+    "I will bring some plants."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u7-offers",
+   "unit": 7,
+   "title": "Will in offers",
+   "arabicTitle": "العرض باستخدام will",
+   "explanation": "تستخدم will لتقديم المساعدة أو عرض القيام بشيء.",
+   "rules": [
+    "تستخدم will لتقديم المساعدة أو عرض القيام بشيء."
+   ],
+   "examples": [
+    "I will carry those books.",
+    "I will help clean the river."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u7-may-might",
+   "unit": 7,
+   "title": "May and might for possibility",
+   "arabicTitle": "احتمال باستخدام may و might",
+   "explanation": "تستخدم may و might للتعبير عن احتمال في الحاضر أو المستقبل، وتدل might عادة على احتمال أقل.",
+   "rules": [
+    "تستخدم may و might للتعبير عن احتمال في الحاضر أو المستقبل، وتدل might عادة على احتمال أقل."
+   ],
+   "examples": [
+    "The ice caps may melt.",
+    "It might rain tomorrow."
+   ],
+   "table": [],
+   "tips": []
+  },
+  {
+   "id": "g2-u7-headlines",
+   "unit": 7,
+   "title": "Headlines with omitted verbs and articles",
+   "arabicTitle": "حذف الأفعال وأدوات التعريف في العناوين",
+   "explanation": "تختصر العناوين الصحفية الجملة أحياناً بحذف فعل أو أداة، ويستنتج القارئ المعنى من السياق.",
+   "rules": [
+    "تختصر العناوين الصحفية الجملة أحياناً بحذف فعل أو أداة، ويستنتج القارئ المعنى من السياق."
+   ],
+   "examples": [
+    "Air pollution a danger to young and old.",
+    "Litter drowns town!"
+   ],
+   "table": [],
+   "tips": []
+  }
+ ]
+}

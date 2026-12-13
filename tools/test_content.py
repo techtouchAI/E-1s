@@ -216,5 +216,136 @@ class ContentTest(unittest.TestCase):
             self.assertIn(term['unit'], self.units, term['word'])
 
 
+class Grade2ContentTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.curriculum = load('curriculum_g2.json')
+        cls.bank = load('exam_bank_g2.json')
+        cls.grammar = load('grammar_g2.json')['topics']
+        cls.glossary = load('glossary_g2.json')['terms']
+        cls.plans = load('plans_g2.json')
+        cls.units = {unit['number']: unit for unit in cls.curriculum['units']}
+
+    def test_curriculum_matches_the_second_grade_book_map(self):
+        expected = [
+            ('A school magazine', '4–16', '4–21', 8),
+            ('Healthy lifestyle', '17–27', '22–39', 8),
+            ('Sports', '28–42', '40–57', 8),
+            ('Review', '43–46', '58–65', 4),
+            ('Getting and sending information', '47–59', '66–83', 8),
+            ('Jobs', '60–70', '84–101', 8),
+            ('The world around us', '71–85', '102–119', 8),
+            ('Review', '86–89', '120–127', 4),
+        ]
+        self.assertEqual(len(self.units), 8)
+        for number, (title, sb, ab, lesson_count) in enumerate(expected, start=1):
+            unit = self.units[number]
+            self.assertEqual((unit['title'], unit['sbPages'], unit['abPages']), (title, sb, ab))
+            lessons = [entry for entry in unit['lessons'] if entry['kind'] == 'lesson']
+            self.assertEqual(len(lessons), lesson_count, f'unit {number}')
+            self.assertEqual([entry['number'] for entry in lessons], list(range(1, lesson_count + 1)))
+            self.assertTrue(all(entry['sections'] for entry in unit['lessons']), f'unit {number}')
+        self.assertEqual(sum(len(unit['lessons']) for unit in self.units.values()), 80)
+        self.assertIn('Teacher\'s Guide not supplied', self.curriculum['edition'])
+
+    def test_glossary_and_grammar_are_grade_specific_and_translated(self):
+        self.assertGreaterEqual(len(self.glossary), 300)
+        lesson_numbers = {
+            number: {lesson['number'] for lesson in unit['lessons'] if lesson['kind'] == 'lesson'}
+            for number, unit in self.units.items()
+        }
+        for term in self.glossary:
+            self.assertRegex(term['arabic'], '[\\u0600-\\u06FF]', term['word'])
+            self.assertIn(term['unit'], self.units, term['word'])
+            if term['lesson']:
+                self.assertIn(term['lesson'], lesson_numbers[term['unit']], term['word'])
+        self.assertEqual(len(self.grammar), 28)
+        self.assertTrue(all(topic['id'].startswith('g2-') for topic in self.grammar))
+        self.assertTrue(all(topic['unit'] in self.units for topic in self.grammar))
+        self.assertTrue(all(topic['arabicTitle'] and (topic['rules'] or topic['examples']) for topic in self.grammar))
+
+    def test_daily_and_annual_plans_cover_every_grade_two_entry(self):
+        ids = {lesson['id'] for unit in self.units.values() for lesson in unit['lessons']}
+        daily = self.plans['daily']
+        self.assertEqual({plan['lessonId'] for plan in daily}, ids)
+        self.assertEqual(len(daily), 80)
+        for plan in daily:
+            self.assertEqual(sum(step['minutes'] for step in plan['steps']), 45, plan['lessonId'])
+            self.assertTrue(plan['objectives'], plan['lessonId'])
+        annual = self.plans['annual']
+        self.assertIn('Proposed pacing', annual['source'])
+        self.assertIn('periods are estimates', annual['source'])
+        self.assertTrue(any('proposed estimates' in note for note in annual['notes']))
+        annual_ids = {
+            row['lessonId']
+            for term in annual['terms']
+            for unit in term['units']
+            for row in unit['lessons']
+        }
+        self.assertEqual(annual_ids, ids)
+        self.assertEqual(sum(len(unit['lessons']) for term in annual['terms'] for unit in term['units']), 80)
+
+    def test_second_attempt_paper_follows_the_supplied_reference(self):
+        self.assertEqual(len(self.bank['templates']), 1)
+        template = self.bank['templates'][0]
+        self.assertEqual(template['id'], 'g2-final-2024-second-attempt')
+        self.assertNotIn(template['id'], {'final', 'midyear', 'second_role'})
+        paper = template['paper']
+        self.assertEqual(paper['templateId'], template['id'])
+        self.assertEqual(paper['units'], [1, 2, 3, 5, 6, 7])
+        self.assertEqual(paper['header']['gradeLine'], 'Second class')
+        self.assertEqual(paper['header']['roleLine'], '2nd attempt')
+        self.assertEqual(paper['header']['timeLine'], '1 : 30 H')
+        self.assertEqual(paper['header']['examTitle'], 'Final Examination in English')
+        questions = paper['questions']
+        self.assertEqual(len(questions), 7)
+        self.assertEqual([question['degree'] for question in questions], [10] * 7)
+        self.assertEqual(sum(question['degree'] for question in questions), 70)
+        self.assertEqual(
+            [len(question['parts'][0]['items']) for question in questions],
+            [6, 6, 7, 6, 6, 6, 2],
+        )
+        self.assertEqual(
+            [question['parts'][0]['source'] for question in questions],
+            ['passage', 'textbook', 'grammar', 'vocabulary', 'spelling', 'story', 'writing'],
+        )
+        self.assertEqual([questions[i]['parts'][0]['chooseCount'] for i in (0, 1, 2, 3, 5, 6)], [5, 5, 5, 5, 5, 1])
+        self.assertEqual([part['degree'] for part in questions[4]['parts']], [5, 5])
+        self.assertEqual(questions[4]['parts'][1]['source'], 'punctuation')
+        self.assertEqual(questions[4]['parts'][1]['items'][0]['text'], 'did tariq go to england last december')
+        self.assertEqual(
+            questions[3]['parts'][0]['wordBox'],
+            ['article', 'firefighter', 'grilled', 'lighthouses', 'library', 'upset'],
+        )
+        self.assertEqual(
+            {item['text'] for item in questions[6]['parts'][0]['items']},
+            {prompt for prompt, _ in (('Write a paragraph about your most embarrassing moment.', ''),
+                                      ('Write a paragraph about your own career plan.', ''))},
+        )
+
+    def test_all_grade_two_bank_entries_are_answered_and_scoped(self):
+        allowed_units = set(self.units)
+        ids = set()
+        for source, entries in self.bank['items'].items():
+            for item in entries:
+                self.assertTrue(item['text'].strip(), item['id'])
+                self.assertIn(item['unit'], allowed_units | {0}, item['id'])
+                self.assertNotIn(item['id'], ids)
+                ids.add(item['id'])
+                if source != 'writing':
+                    self.assertTrue(item.get('answer', '').strip(), item['id'])
+        for passage in self.bank['passages']:
+            self.assertTrue(passage['paragraphs'], passage['id'])
+            self.assertTrue(set(passage['units']) <= allowed_units, passage['id'])
+            self.assertGreaterEqual(len(passage['questions']), 6, passage['id'])
+            for question in passage['questions']:
+                self.assertTrue(question['answer'].strip(), question['id'])
+                self.assertIn(question['unit'], passage['units'], question['id'])
+        self.assertEqual({item['text'] for item in self.bank['items']['writing']}, {
+            'Write a paragraph about your most embarrassing moment.',
+            'Write a paragraph about your own career plan.',
+        })
+
+
 if __name__ == '__main__':
     unittest.main()

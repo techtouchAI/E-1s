@@ -6,8 +6,7 @@ import '../models/exam.dart';
 import '../models/plan.dart';
 
 abstract final class StudyContentScope {
-  /// The scope image specifies relevant passage, writing and story lessons in
-  /// these six units; Units 4 and 8 are review-only and are not listed.
+  /// The 1st-grade exam scope excludes its review units 4 and 8.
   static const Set<int> unitNumbers = <int>{1, 2, 3, 5, 6, 7};
 
   /// Lessons with explicitly required passage or writing assignments, keyed
@@ -21,47 +20,59 @@ abstract final class StudyContentScope {
     7: <int>{4, 8},
   };
 
-  static bool includesUnit(int unit, {required bool fullContent}) =>
-      fullContent || unitNumbers.contains(unit);
+  /// The focused («المحتوى المخصص») unit set of a grade. The 2nd-grade set
+  /// follows the teaching units sampled in its supplied official exam reference
+  /// and excludes review units 4 and 8; unlike grade 1, all lessons within the
+  /// selected units remain available because the 2nd-grade outline does not
+  /// provide a lesson-by-lesson focused-scope schedule.
+  static Set<int> unitNumbersFor(int grade) => grade == 2 ? _grade2UnitNumbers : unitNumbers;
 
-  static bool includesLesson(Unit unit, Lesson lesson, {required bool fullContent}) {
+  static const Set<int> _grade2UnitNumbers = <int>{1, 2, 3, 5, 6, 7};
+
+  static bool includesUnit(int unit, {required bool fullContent, int grade = 1}) =>
+      fullContent || unitNumbersFor(grade).contains(unit);
+
+  static bool includesLesson(Unit unit, Lesson lesson, {required bool fullContent, int grade = 1}) {
     if (fullContent) return true;
-    if (!unitNumbers.contains(unit.number)) return false;
+    if (!unitNumbersFor(grade).contains(unit.number)) return false;
+    if (grade == 2) return true;
     return lesson.kind == LessonKind.story ||
         (lesson.kind == LessonKind.lesson &&
             (lessonNumbers[unit.number]?.contains(lesson.number) ?? false));
   }
 
-  static List<Unit> units(Curriculum curriculum, {required bool fullContent}) =>
+  static List<Unit> units(Curriculum curriculum, {required bool fullContent, int grade = 1}) =>
       curriculum.units
-          .where((unit) => includesUnit(unit.number, fullContent: fullContent))
+          .where((unit) => includesUnit(unit.number, fullContent: fullContent, grade: grade))
           .toList(growable: false);
 
   /// Builds a study-tool view without mutating or discarding the full source
   /// content. In focused mode, vocabulary and grammar are limited to the
   /// selected syllabus units, and the explicitly curated story/writing banks
   /// remain limited to the verified items.
-  static Curriculum curriculum(Curriculum source, {required bool fullContent}) {
+  static Curriculum curriculum(Curriculum source, {required bool fullContent, int grade = 1}) {
     if (fullContent) return source;
+    final scoped = unitNumbersFor(grade);
     return Curriculum(
       title: source.title,
       subtitle: source.subtitle,
       edition: source.edition,
-      units: units(source, fullContent: false),
-      glossary: source.glossary.where((term) => unitNumbers.contains(term.unit)).toList(growable: false),
-      grammar: source.grammar.where((topic) => unitNumbers.contains(topic.unit)).toList(growable: false),
+      units: units(source, fullContent: false, grade: grade),
+      glossary: source.glossary.where((term) => scoped.contains(term.unit)).toList(growable: false),
+      grammar: source.grammar.where((topic) => scoped.contains(topic.unit)).toList(growable: false),
     );
   }
 
-  static ExamBank examBank(ExamBank source, {required bool fullContent}) {
+  static ExamBank examBank(ExamBank source, {required bool fullContent, int grade = 1}) {
     if (fullContent) return source;
+    final scoped = unitNumbersFor(grade);
     return ExamBank(
       templates: source.templates,
       passages: source.passages
-          .where((passage) => passage.units.isNotEmpty && passage.units.every(unitNumbers.contains))
+          .where((passage) => passage.units.isNotEmpty && passage.units.every(scoped.contains))
           .toList(growable: false),
       items: source.items.where((item) {
-        if (item.unit != 0 && !unitNumbers.contains(item.unit)) return false;
+        if (item.unit != 0 && !scoped.contains(item.unit)) return false;
         if (item.source == ExamSource.writing) return item.tag == 'examRequired';
         return true;
       }).toList(growable: false),
@@ -72,12 +83,14 @@ abstract final class StudyContentScope {
     PlanBook source,
     Curriculum curriculum, {
     required bool fullContent,
+    int grade = 1,
   }) {
     if (fullContent) return source;
+    final scoped = unitNumbersFor(grade);
     final allowedLessonIds = <String>{
       for (final unit in curriculum.units)
         for (final lesson in unit.lessons)
-          if (includesLesson(unit, lesson, fullContent: false)) lesson.id,
+          if (includesLesson(unit, lesson, fullContent: false, grade: grade)) lesson.id,
     };
     final daily = source.daily
         .where((plan) => allowedLessonIds.contains(plan.lessonId))
@@ -86,7 +99,7 @@ abstract final class StudyContentScope {
     for (final term in const <int>[1, 2]) {
       final units = <AnnualUnit>[];
       for (final unit in source.annual.unitsInTerm(term)) {
-        if (!unitNumbers.contains(unit.number)) continue;
+        if (!scoped.contains(unit.number)) continue;
         final lessons = unit.lessons
             .where((lesson) => allowedLessonIds.contains(lesson.lessonId))
             .toList(growable: false);

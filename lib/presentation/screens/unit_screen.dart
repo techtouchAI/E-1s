@@ -128,7 +128,8 @@ class _UnitScreenState extends State<UnitScreen> {
     final grammar = state.studyCurriculum.grammarFor(unit.number);
     final words = state.studyCurriculum.glossaryFor(unit.number);
     final review = PrintPlans.reviewQuestions(state.studyExamBank, unit.number);
-    final solutions = PrintPlans.unitSolutions(unit);
+    final gradeLabel = state.activeGrade == 2 ? 'الثاني المتوسط' : 'الأول المتوسط';
+    final solutions = PrintPlans.unitSolutions(unit, gradeLabel: gradeLabel);
     final bookmarked = state.isUnitBookmarked(unit.number);
 
     final sections = <(String, String)>[
@@ -176,10 +177,11 @@ class _UnitScreenState extends State<UnitScreen> {
           ),
           if (solutions.isNotEmpty)
             PrintDocumentMenu(
-              tooltip: 'حلول الكتاب (دليل المدرس): طباعة وتصدير',
+              tooltip: state.activeGrade == 2 ? 'محتوى الكتاب: طباعة وتصدير' : 'حلول الكتاب (دليل المدرس): طباعة وتصدير',
               icon: Icons.task_alt,
               documentBuilder: () => solutions,
-              baseName: 'English_1st_Int_unit_${unit.number}_solutions',
+              baseName: 'English_${state.activeGrade == 2 ? '2nd' : '1st'}_Int_unit_${unit.number}_solutions',
+              subject: state.gradeShortName,
             ),
         ],
       ),
@@ -253,11 +255,13 @@ class _UnitScreenState extends State<UnitScreen> {
                     color: theme.colorScheme.secondaryContainer.withValues(alpha: 0.4),
                     child: ListTile(
                       leading: const Icon(Icons.task_alt),
-                      title: const Text('حلول الكتاب (دليل المدرس)'),
+                      title: Text(state.activeGrade == 2 ? 'محتوى الكتاب' : 'حلول الكتاب (دليل المدرس)'),
                       subtitle: Text('${solutions.itemCount} إجابة من ${solutions.sections.length} محطة — طباعة أو تصدير PDF و Word'),
                       trailing: PrintDocumentMenu(
                         documentBuilder: () => solutions,
-                        baseName: 'English_1st_Int_unit_${unit.number}_solutions',
+                        baseName:
+                            'English_${state.activeGrade == 2 ? '2nd' : '1st'}_Int_unit_${unit.number}_solutions',
+                        subject: state.gradeShortName,
                       ),
                     ),
                   ),
@@ -271,7 +275,10 @@ class _UnitScreenState extends State<UnitScreen> {
                 chips('اللفظ', unit.pronunciation),
                 if (unit.objectives.isNotEmpty) ...<Widget>[
                   const SizedBox(height: AppSpacing.sm),
-                  SectionHeader(key: _anchor('objectives'), title: 'أهداف الوحدة (دليل المدرس)'),
+                  SectionHeader(
+                    key: _anchor('objectives'),
+                    title: state.activeGrade == 2 ? 'أهداف الوحدة' : 'أهداف الوحدة (دليل المدرس)',
+                  ),
                   for (final entry in unit.objectives.entries)
                     Padding(
                       padding: const EdgeInsets.only(bottom: AppSpacing.sm),

@@ -58,7 +58,7 @@ class LandingShell extends StatelessWidget {
                   children: <Widget>[
                     const AppEmblem(size: 42),
                     const SizedBox(height: 4),
-                    Text('1st Int', style: Theme.of(context).textTheme.titleSmall),
+                    Text(state.gradeShortName, style: Theme.of(context).textTheme.titleSmall),
                   ],
                 ),
               ),

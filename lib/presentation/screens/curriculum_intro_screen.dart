@@ -25,6 +25,16 @@ class CurriculumIntroScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final curriculum = state.curriculum;
     final lessons = state.totalLessons;
+    final reviewUnits = curriculum.units.where((unit) => unit.isReview).map((unit) => unit.number).toList();
+    final booksDescription = state.activeGrade == 2
+        ? 'يتكوّن المنهج من كتاب الطالب (Student\'s Book) وكتاب النشاط (Activity Book). '
+            'يضم ${curriculum.units.length} وحدات و$lessons محطة، '
+            'وتُعرض الدروس بترتيب الكتاب مع أرقام الصفحات ومادة المراجعة المرتبطة بالمنهج. '
+            'لا يتوفر دليل مدرّس لهذا الصف؛ لذلك فترات الخطة السنوية تقديرية.'
+        : 'يتكوّن المنهج من كتاب الطالب (Student\'s Book) وكتاب النشاط (Activity Book) '
+            'ودليل المدرس (Teacher\'s Guide). يضم ${curriculum.units.length} وحدات و$lessons محطة، '
+            'والوحدات ${reviewUnits.join(' و')} للمراجعة. يعرض التطبيق الدروس بترتيب الكتاب مع أرقام الصفحات، '
+            'وحلول التمارين من دليل المدرس، والقواعد بشرح عربي، ومعجماً بـ ${curriculum.glossary.length} كلمة.';
 
     return Scaffold(
       appBar: AppBar(
@@ -52,13 +62,7 @@ class CurriculumIntroScreen extends StatelessWidget {
                         if (curriculum.edition.isNotEmpty)
                           Text(curriculum.edition, style: theme.textTheme.bodySmall),
                         const SizedBox(height: AppSpacing.sm),
-                        Text(
-                          'يتكوّن المنهج من كتاب الطالب (Student\'s Book) وكتاب النشاط (Activity Book) '
-                          'ودليل المدرس (Teacher\'s Guide). يضم ${curriculum.units.length} وحدات و$lessons محطة، '
-                          'والوحدتان 4 و8 للمراجعة. يعرض التطبيق الدروس بترتيب الكتاب مع أرقام الصفحات، '
-                          'وحلول التمارين من دليل المدرس، والقواعد بشرح عربي، ومعجماً بـ ${curriculum.glossary.length} كلمة.',
-                          style: theme.textTheme.bodyMedium,
-                        ),
+                        Text(booksDescription, style: theme.textTheme.bodyMedium),
                       ],
                     ),
                   ),
@@ -91,8 +95,9 @@ class CurriculumIntroScreen extends StatelessWidget {
                 ],
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  'توزيع الدرجات مأخوذ من نموذج الامتحان الرسمي للأول المتوسط 2023–2024، '
-                  'ومولّد الأسئلة يلتزم بالترتيب والدرجات نفسها.',
+                  state.activeGrade == 2
+                      ? 'توزيع الدرجات مستند إلى نموذج الامتحان الرسمي للثاني المتوسط، ومولّد الأسئلة يتبع ترتيب الأسئلة والدرجات الظاهرة في النموذج.'
+                      : 'توزيع الدرجات مأخوذ من نموذج الامتحان الرسمي للأول المتوسط 2023–2024، ومولّد الأسئلة يلتزم بالترتيب والدرجات نفسها.',
                   style: theme.textTheme.bodySmall,
                 ),
               ],

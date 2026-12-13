@@ -24,6 +24,7 @@ Future<void> runPrintDocumentAction(
   required PrintOptions options,
   required String baseName,
   required PrintDocumentAction action,
+  String subject = '1st Int',
 }) async {
   if (document.isEmpty) {
     showSnack(context, 'لا يوجد محتوى للطباعة بهذه الاختيارات');
@@ -33,13 +34,23 @@ Future<void> runPrintDocumentAction(
     case PrintDocumentAction.docx:
       await runWithProgress(context, () async {
         final bytes = await PrintDocumentDocx.build(document, options);
-        final outcome = await FileExporter.save(bytes, baseName: baseName, format: ExportFormat.docx);
+        final outcome = await FileExporter.save(
+          bytes,
+          baseName: baseName,
+          format: ExportFormat.docx,
+          subject: subject,
+        );
         return outcome.message;
       });
     case PrintDocumentAction.pdf:
       await runWithProgress(context, () async {
         final bytes = await PrintDocumentPdf.build(document, options);
-        final outcome = await FileExporter.save(bytes, baseName: baseName, format: ExportFormat.pdf);
+        final outcome = await FileExporter.save(
+          bytes,
+          baseName: baseName,
+          format: ExportFormat.pdf,
+          subject: subject,
+        );
         return outcome.message;
       });
     case PrintDocumentAction.print:
@@ -58,6 +69,7 @@ class PrintDocumentMenu extends StatelessWidget {
     this.options = const PrintOptions(),
     this.tooltip = 'طباعة وتصدير',
     this.icon = Icons.ios_share,
+    this.subject = '1st Int',
   });
 
   final PrintDocument Function() documentBuilder;
@@ -65,6 +77,7 @@ class PrintDocumentMenu extends StatelessWidget {
   final PrintOptions options;
   final String tooltip;
   final IconData icon;
+  final String subject;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +90,7 @@ class PrintDocumentMenu extends StatelessWidget {
         options: options,
         baseName: baseName,
         action: action,
+        subject: subject,
       ),
       itemBuilder: (_) => <PopupMenuEntry<PrintDocumentAction>>[
         for (final a in PrintDocumentAction.values)

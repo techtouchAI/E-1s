@@ -27,8 +27,12 @@ class SavedScreen extends StatelessWidget {
     await runWithProgress(context, () async {
       final bytes = Uint8List.fromList(utf8.encode(app.exportBackup()));
       final stamp = DateTime.now().toIso8601String().substring(0, 10);
-      final outcome = await FileExporter.save(bytes,
-          baseName: 'first_int_backup_$stamp', format: ExportFormat.json);
+      final outcome = await FileExporter.save(
+        bytes,
+        baseName: 'English_${app.activeGrade == 2 ? '2nd_Int' : '1st_Int'}_backup_$stamp',
+        format: ExportFormat.json,
+        subject: app.gradeShortName,
+      );
       return outcome.message;
     });
   }
@@ -40,6 +44,13 @@ class SavedScreen extends StatelessWidget {
     final backup = AppState.parseBackup(text);
     if (backup == null) {
       showSnack(context, 'الملف ليس نسخة احتياطية من 1st Int');
+      return;
+    }
+    if (backup.grade != app.activeGrade) {
+      showSnack(
+        context,
+        'هذه نسخة للصف ${backup.grade == 2 ? 'الثاني' : 'الأول'} المتوسط. اختر الصف نفسه قبل الاستعادة.',
+      );
       return;
     }
     final exported = backup.exportedAt == null ? '' : '\nتاريخ النسخة: ${formatSavedTimestamp(backup.exportedAt!)}';

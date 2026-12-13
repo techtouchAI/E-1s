@@ -1,4 +1,5 @@
-/// Fills an official exam layout with bank questions from the chosen units.
+/// Fills an official exam layout from the selected units, then completes any
+/// short section from the supplied grade-scoped bank when necessary.
 library;
 
 import 'dart:math';
@@ -74,6 +75,20 @@ abstract final class ExamGenerator {
           used,
           distinctBy: (item) => item.word.toLowerCase(),
         );
+        if (picks.length < count) {
+          final selectedWords = picks.map((item) => item.word.toLowerCase()).toSet();
+          final remaining = bank
+              .itemsFor(ExamSource.vocabulary)
+              .where((item) => !selectedWords.contains(item.word.toLowerCase()))
+              .toList(growable: false);
+          picks.addAll(pickBalanced(
+            remaining,
+            count - picks.length,
+            rnd,
+            used,
+            distinctBy: (item) => item.word.toLowerCase(),
+          ));
+        }
         if (picks.isEmpty) return part;
         final words = picks.map((p) => p.word).toList()..shuffle(rnd);
         return part.copyWith(
@@ -85,11 +100,19 @@ abstract final class ExamGenerator {
       case ExamSource.spelling:
       case ExamSource.punctuation:
       case ExamSource.story:
-        final selectedStories = bank.itemsFor(part.source, units: units);
-        final stories = selectedStories.isEmpty
-            ? bank.itemsFor(part.source)
-            : selectedStories;
-        final picks = pickBalanced(stories, count, rnd, used);
+        final selectedItems = bank.itemsFor(part.source, units: units);
+        final picks = pickBalanced(selectedItems, count, rnd, used);
+        if (picks.length < count) {
+          // A single selected unit may not contain enough questions to fill
+          // the official layout. Complete the paper from the active bank
+          // (already filtered to the grade's focused scope, when applicable).
+          picks.addAll(pickBalanced(
+            bank.itemsFor(part.source),
+            count - picks.length,
+            rnd,
+            used,
+          ));
+        }
         if (picks.isEmpty) return part;
         return part.copyWith(
           items: picks.map((p) => p.toExamItem()).toList(growable: false),
@@ -100,7 +123,7 @@ abstract final class ExamGenerator {
             ? sourceItems
             : sourceItems.where((item) => item.tag == 'examRequired').toList(growable: false);
         final selected = eligible
-            .where((item) => units.isEmpty || units.contains(item.unit))
+            .where((item) => units.isEmpty || item.unit == 0 || units.contains(item.unit))
             .toList(growable: false);
         var picks = pickBalanced(selected, count, rnd, used);
         if (picks.length < count && !fullContent) {

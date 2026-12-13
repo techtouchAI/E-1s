@@ -28,6 +28,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   AppUpdateService get _updateService => widget.updateService ?? AppUpdateService.instance;
 
+  Future<void> _changeGrade(AppState app, int grade) async {
+    if (grade == 3) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('الصف الثالث المتوسط — قريبا')),
+      );
+      return;
+    }
+    if (grade == app.activeGrade) return;
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('تغيير الصف الدراسي'),
+        content: Text(
+          'سيتم فتح محتوى ${grade == 2 ? 'الصف الثاني المتوسط' : 'الصف الأول المتوسط'}. '
+          'سيبقى التقدم والأوراق والخطط محفوظة بشكل مستقل لكل صف.',
+        ),
+        actions: <Widget>[
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('إلغاء')),
+          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('تغيير الصف')),
+        ],
+      ),
+    );
+    if (accepted != true || !mounted) return;
+    if (!app.setActiveGrade(grade)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('محتوى هذا الصف غير متاح حاليا')),
+      );
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('تم اختيار ${app.gradeName}')),
+    );
+  }
+
   Future<void> _checkForUpdates() async {
     if (_checkingForUpdates) return;
     setState(() => _checkingForUpdates = true);
@@ -77,6 +111,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
+                const SectionHeader(title: 'الصف الدراسي'),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: <Widget>[
+                    ChoiceChip(
+                      label: const Text('الأول المتوسط'),
+                      selected: app.activeGrade == 1,
+                      onSelected: (_) => _changeGrade(app, 1),
+                    ),
+                    ChoiceChip(
+                      label: const Text('الثاني المتوسط'),
+                      selected: app.activeGrade == 2,
+                      onSelected: (_) => _changeGrade(app, 2),
+                    ),
+                    ActionChip(
+                      label: const Text('الثالث المتوسط — قريبا'),
+                      onPressed: () => _changeGrade(app, 3),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text('يُحفظ التقدم والأوراق والخطط بشكل مستقل لكل صف.',
+                    style: theme.textTheme.bodySmall),
+                const SizedBox(height: AppSpacing.lg),
                 SectionHeader(title: 'الفصل الدراسي الحالي', subtitle: app.termRange(app.activeTerm)),
                 SegmentedButton<int>(
                   segments: const <ButtonSegment<int>>[
@@ -185,7 +244,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: const Text('النسخ الاحتياطي التلقائي'),
                   subtitle: Text(app.backups.directory == null
                       ? 'غير متاح على هذا الجهاز'
-                      : 'يحفظ نسخة عند كل تعديل على الأوراق أو الخطط، ويبقي آخر ${app.backups.maxPerKind} نسخ من كل نوع '
+                      : 'يحفظ نسخة عند كل تعديل على الأوراق أو الخطط، ويبقي آخر ${app.backups.maxPerKind} نسخ من كل نوع لكل صف '
                           'في مجلد «1st Int backups» داخل المستندات'),
                   value: app.autoBackupEnabled,
                   onChanged: app.backups.directory == null ? null : app.setAutoBackup,
@@ -208,13 +267,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.restart_alt),
                   title: const Text('إعادة ضبط التقدم'),
-                  subtitle: const Text('يمسح الدروس المنجزة والمفضلة ونتائج الاختبارات'),
+                  subtitle: const Text('يمسح الدروس المنجزة والمفضلة ونتائج الاختبارات لهذا الصف فقط'),
                   onTap: () async {
                     final ok = await showDialog<bool>(
                       context: context,
                       builder: (context) => AlertDialog(
                         title: const Text('إعادة ضبط التقدم؟'),
-                        content: const Text('لن تُحذف أوراق الأسئلة المحفوظة.'),
+                        content: const Text('ستُمسح بيانات التقدم لهذا الصف فقط؛ لن تُحذف أوراق الأسئلة المحفوظة أو بيانات الصف الآخر.'),
                         actions: <Widget>[
                           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('إلغاء')),
                           FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('إعادة الضبط')),
@@ -240,9 +299,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: _checkingForUpdates ? null : _checkForUpdates,
                 ),
                 Text(
-                  '1st Int — رفيق المدرّس والطالب لمنهج English for Iraq للصف الأول المتوسط. '
-                  'المحتوى مأخوذ من كتاب الطالب وكتاب النشاط ودليل المدرس، وأوراق الأسئلة '
-                  'مبنية على نمط الامتحان الرسمي للصف الأول المتوسط.',
+                  app.activeGrade == 2
+                      ? '2nd Int — رفيق المدرّس والطالب لمنهج English for Iraq للصف الثاني المتوسط. '
+                          'المحتوى مأخوذ من كتاب الطالب وكتاب النشاط، وأوراق الأسئلة مبنية على نمط الامتحان الرسمي للصف الثاني المتوسط.'
+                      : '1st Int — رفيق المدرّس والطالب لمنهج English for Iraq للصف الأول المتوسط. '
+                          'المحتوى مأخوذ من كتاب الطالب وكتاب النشاط ودليل المدرس، وأوراق الأسئلة '
+                          'مبنية على نمط الامتحان الرسمي للصف الأول المتوسط.',
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: AppSpacing.lg),

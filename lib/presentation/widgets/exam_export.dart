@@ -22,11 +22,18 @@ enum ExamExportAction {
   final IconData icon;
 }
 
+bool _isSecondGrade(ExamPaper paper) =>
+    paper.templateId.startsWith('g2-') ||
+    RegExp(r'(?:2nd|second|الثاني)', caseSensitive: false).hasMatch(paper.header.gradeLine);
+
+String _examSubject(ExamPaper paper) => _isSecondGrade(paper) ? '2nd Int' : '1st Int';
+
 String examBaseName(ExamPaper paper, {bool answers = false}) {
   final units = List<int>.of(paper.units)..sort();
   final unitPart = units.isEmpty ? 'all_units' : 'units_${units.join('-')}';
   final role = paper.header.roleLine.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '_');
-  return 'English_1st_Int_${role}_$unitPart${answers ? '_answers' : ''}';
+  final grade = _isSecondGrade(paper) ? '2nd_Int' : '1st_Int';
+  return 'English_${grade}_${role}_$unitPart${answers ? '_answers' : ''}';
 }
 
 Future<void> runExamExport(BuildContext context, ExamPaper paper, ExamExportAction action) async {
@@ -36,8 +43,12 @@ Future<void> runExamExport(BuildContext context, ExamPaper paper, ExamExportActi
       final answers = action == ExamExportAction.docxAnswers;
       await runWithProgress(context, () async {
         final bytes = ExamDocxBuilder.build(paper, withAnswers: answers);
-        final outcome = await FileExporter.save(bytes,
-            baseName: examBaseName(paper, answers: answers), format: ExportFormat.docx);
+        final outcome = await FileExporter.save(
+          bytes,
+          baseName: examBaseName(paper, answers: answers),
+          format: ExportFormat.docx,
+          subject: _examSubject(paper),
+        );
         return outcome.message;
       });
     case ExamExportAction.pdf:
@@ -45,8 +56,12 @@ Future<void> runExamExport(BuildContext context, ExamPaper paper, ExamExportActi
       final answers = action == ExamExportAction.pdfAnswers;
       await runWithProgress(context, () async {
         final bytes = await ExamPdf.build(paper, withAnswers: answers);
-        final outcome = await FileExporter.save(bytes,
-            baseName: examBaseName(paper, answers: answers), format: ExportFormat.pdf);
+        final outcome = await FileExporter.save(
+          bytes,
+          baseName: examBaseName(paper, answers: answers),
+          format: ExportFormat.pdf,
+          subject: _examSubject(paper),
+        );
         return outcome.message;
       });
     case ExamExportAction.imagePng:
@@ -78,6 +93,7 @@ Future<void> downloadExamImages(
             ExamImageExport.pageBaseName(base, i, pages.length),
         ],
         format: ExportFormat.png,
+        subject: _examSubject(paper),
       );
       return outcome.message;
     },

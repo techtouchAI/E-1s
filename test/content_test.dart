@@ -26,6 +26,9 @@ void main() {
   late Curriculum curriculum;
   late ExamBank bank;
   late PlanBook plans;
+  late Curriculum curriculumG2;
+  late ExamBank bankG2;
+  late PlanBook plansG2;
 
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -36,6 +39,13 @@ void main() {
     );
     bank = ExamBank.fromJson(_json('exam_bank.json'));
     plans = PlanBook.fromJson(_json('plans.json'));
+    curriculumG2 = Curriculum.fromJson(
+      curriculum: _json('curriculum_g2.json'),
+      glossary: _json('glossary_g2.json'),
+      grammar: _json('grammar_g2.json'),
+    );
+    bankG2 = ExamBank.fromJson(_json('exam_bank_g2.json'));
+    plansG2 = PlanBook.fromJson(_json('plans_g2.json'));
     Directory('build/samples').createSync(recursive: true);
   });
 
@@ -157,6 +167,143 @@ void main() {
       final questions = PrintPlans.reviewQuestions(bank, 1);
       expect(questions.any((question) => question.source == ExamSource.passage), isTrue);
       expect(questions.where((question) => question.source == ExamSource.passage), hasLength(6));
+    });
+  });
+
+  group('second-grade content', () {
+    test('curriculum and plans parse all eight units and 80 content entries', () {
+      expect(curriculumG2.units.map((unit) => unit.number), <int>[1, 2, 3, 4, 5, 6, 7, 8]);
+      expect(curriculumG2.units.where((unit) => unit.isReview).map((unit) => unit.number), <int>[4, 8]);
+      expect(curriculumG2.units.fold<int>(0, (total, unit) => total + unit.lessons.length), 80);
+      expect(plansG2.daily, hasLength(80));
+      expect(plansG2.annual.lessonCount, 80);
+      expect(plansG2.annual.source, contains('periods are estimates'));
+      for (final unit in curriculumG2.units) {
+        expect(unit.lessons.where((lesson) => lesson.kind == LessonKind.lesson),
+            hasLength(unit.isReview ? 4 : 8), reason: unit.displayTitle);
+        for (final lesson in unit.lessons) {
+          final plan = plansG2.dailyFor(lesson.id);
+          expect(plan, isNotNull, reason: lesson.id);
+          expect(plan!.totalMinutes, 45, reason: lesson.id);
+        }
+      }
+      expect(CurriculumSearchEngine(curriculumG2).search('zoologist'), isNotEmpty);
+    });
+
+    test('focused study tools use the second-grade exam scope', () {
+      const scope = <int>[1, 2, 3, 5, 6, 7];
+      final focusedCurriculum = StudyContentScope.curriculum(
+        curriculumG2,
+        fullContent: false,
+        grade: 2,
+      );
+      final focusedBank = StudyContentScope.examBank(bankG2, fullContent: false, grade: 2);
+      final focusedPlans = StudyContentScope.plans(
+        plansG2,
+        curriculumG2,
+        fullContent: false,
+        grade: 2,
+      );
+      expect(focusedCurriculum.units.map((unit) => unit.number), scope);
+      expect(focusedCurriculum.units.every((unit) => unit.lessons.every((lesson) =>
+          StudyContentScope.includesLesson(unit, lesson, fullContent: false, grade: 2))), isTrue);
+      expect(focusedCurriculum.glossary.every((term) => scope.contains(term.unit)), isTrue);
+      expect(focusedCurriculum.grammar.every((topic) => scope.contains(topic.unit)), isTrue);
+      expect(focusedBank.passages, hasLength(4));
+      expect(focusedBank.items.where((item) => item.unit != 0).every((item) => scope.contains(item.unit)), isTrue);
+      expect(focusedBank.items.where((item) => item.source == ExamSource.writing), hasLength(2));
+      expect(focusedPlans.daily, hasLength(70));
+      expect(focusedPlans.annual.lessonCount, 70);
+      expect(StudyContentScope.curriculum(curriculumG2, fullContent: true, grade: 2), same(curriculumG2));
+      expect(curriculumG2.units, hasLength(8));
+    });
+
+    test('second-grade exam generator follows the supplied seven-question layout', () {
+      final template = bankG2.templates.single;
+      expect(template.id, 'g2-final-2024-second-attempt');
+      expect(template.paper.totalDegree, 70);
+      expect(template.paper.questions, hasLength(7));
+      expect(template.paper.header.gradeLine, 'Second class');
+      expect(template.paper.header.roleLine, '2nd attempt');
+      expect(template.paper.questions.map((question) => question.parts.first.items.length),
+          <int>[6, 6, 7, 6, 6, 6, 2]);
+      for (final units in <List<int>>[
+        <int>[1],
+        <int>[1, 2, 3, 4],
+        <int>[5, 6, 7, 8],
+        <int>[1, 2, 3, 5, 6, 7],
+      ]) {
+        final paper = ExamGenerator.generate(
+          layout: template.paper,
+          bank: bankG2,
+          units: units,
+          random: Random(22),
+        );
+        expect(paper.totalDegree, 70);
+        expect(paper.questions.map((question) => question.parts.first.items.length),
+            <int>[6, 6, 7, 6, 6, 6, 2]);
+        expect(paper.questions[3].parts.first.wordBox, hasLength(6));
+        expect(paper.questions.first.parts.first.passageTitle, isNot(contains('Adam')));
+        final ids = paper.questions
+            .expand((question) => question.parts)
+            .expand((part) => part.items)
+            .map((item) => item.bankId)
+            .where((id) => id.isNotEmpty)
+            .toList();
+        expect(ids.toSet(), hasLength(ids.length), reason: 'selected units: $units');
+      }
+      final fullContentPaper = ExamGenerator.generate(
+        layout: template.paper,
+        bank: bankG2,
+        units: const <int>[1],
+        random: Random(23),
+        fullContent: true,
+      );
+      final fullContentWriting = fullContentPaper.questions.last.parts.first.items;
+      expect(fullContentWriting, hasLength(2));
+      expect(
+        fullContentWriting.map((item) => item.bankId).toSet(),
+        <String>{'g2w-001', 'g2w-002'},
+      );
+
+      final focusedBank = StudyContentScope.examBank(bankG2, fullContent: false, grade: 2);
+      final focusedPaper = ExamGenerator.generate(
+        layout: template.paper,
+        bank: focusedBank,
+        units: const <int>[1],
+        random: Random(24),
+      );
+      expect(focusedPaper.questions.map((question) => question.parts.first.items.length),
+          <int>[6, 6, 7, 6, 6, 6, 2]);
+      final focusedItems = focusedPaper.questions
+          .expand((question) => question.parts)
+          .expand((part) => part.items)
+          .toList(growable: false);
+      final focusedIds = focusedItems.map((item) => item.bankId).where((id) => id.isNotEmpty).toSet();
+      for (final item in focusedItems) {
+        if (item.bankId.isEmpty || item.bankId.startsWith('g2-pa-')) continue;
+        final sourceItem = focusedBank.items.firstWhere((candidate) => candidate.id == item.bankId);
+        expect(sourceItem.unit == 0 || const <int>{1, 2, 3, 5, 6, 7}.contains(sourceItem.unit), isTrue);
+      }
+      for (final source in <ExamSource>[
+        ExamSource.textbook,
+        ExamSource.grammar,
+        ExamSource.vocabulary,
+        ExamSource.story,
+      ]) {
+        final unitOne = focusedBank.items.where((item) => item.source == source && item.unit == 1);
+        expect(
+          focusedIds,
+          containsAll(unitOne.map((item) => item.id)),
+          reason: '$source keeps unit 1 first',
+        );
+        final otherUnits = focusedBank.items.where((item) => item.source == source && item.unit != 1);
+        expect(
+          focusedIds.intersection(otherUnits.map((item) => item.id).toSet()),
+          isNotEmpty,
+          reason: '$source fills the official section from the remaining focused grade pool',
+        );
+      }
     });
   });
 

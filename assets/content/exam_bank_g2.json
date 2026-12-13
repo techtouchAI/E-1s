@@ -1,0 +1,1223 @@
+{
+ "version": 1,
+ "templates": [
+  {
+   "id": "g2-final-2024-second-attempt",
+   "label": "الامتحان النهائي — المحاولة الثانية — الثاني المتوسط",
+   "description": "نموذج الصف الثاني المتوسط المرفق: سبعة أسئلة، 70 درجة، ووقت ساعة ونصف.",
+   "paper": {
+    "templateId": "g2-final-2024-second-attempt",
+    "units": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ],
+    "header": {
+     "schoolLabel": "School :",
+     "dateLabel": "Date :",
+     "examTitle": "Final Examination in English",
+     "academicYear": "(2025-2024)",
+     "gradeLine": "Second class",
+     "roleLine": "2nd attempt",
+     "timeLine": "1 : 30 H",
+     "closingLine": "Good Luck",
+     "teacherTitle": "Teacher",
+     "teacherNames": [
+      ""
+     ]
+    },
+    "questions": [
+     {
+      "title": "Read the passage carefully",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "passage",
+        "instruction": "Answer the following questions (5 only).",
+        "chooseCount": 5,
+        "passageTitle": "",
+        "passage": [
+         "My name is Hassan. I study at a secondary school. I like it very much, but sometimes I get bored because of routine. My favourite subject is geography because we can learn about other nations in different countries. English, however, is the most useful subject which I need for my future career. My school is nice and modern. My friends and I really like and never forget especially the teaching staff."
+        ],
+        "passageId": "g2-pa-hassan",
+        "items": [
+         {
+          "text": "Hassan is in a primary school. (True / False)",
+          "answer": "False. He studies at a secondary school."
+         },
+         {
+          "text": "He dislikes his school. (True / False)",
+          "answer": "False. He likes it very much."
+         },
+         {
+          "text": "Hassan's favourite subject is …",
+          "answer": "Geography."
+         },
+         {
+          "text": "Is his school modern?",
+          "answer": "Yes, it is nice and modern."
+         },
+         {
+          "text": "Does Hassan sometimes get bored?",
+          "answer": "Yes, he sometimes gets bored because of routine."
+         },
+         {
+          "text": "Which is his most useful subject?",
+          "answer": "English."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Answer the following questions from your textbook (5 only)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "textbook",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "How long has Mr James worked in the cafe?",
+          "answer": "For ten years."
+         },
+         {
+          "text": "Why is it important to be fit?",
+          "answer": "Fit people can enjoy life and do not get tired quickly."
+         },
+         {
+          "text": "The first modern Olympic Games were held in 1896. (True / False)",
+          "answer": "True."
+         },
+         {
+          "text": "John Baird invented television in (1926 / 1930 / 1935).",
+          "answer": "1926."
+         },
+         {
+          "text": "Smartphones can access the internet. (True / False)",
+          "answer": "True."
+         },
+         {
+          "text": "Firas is going to be a .................",
+          "answer": "Zoologist."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Grammar",
+      "title": "Do as required (5 only)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "grammar",
+        "instruction": "",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "We stayed in India ................. two weeks. (for / since)",
+          "answer": "for"
+         },
+         {
+          "text": "I like (cook) with my family. (Correct the verb)",
+          "answer": "I like cooking with my family."
+         },
+         {
+          "text": "Noor has eaten an apple. (Make a question)",
+          "answer": "Has Noor eaten an apple?"
+         },
+         {
+          "text": "I think we should (do / play) more gymnastics at school.",
+          "answer": "do"
+         },
+         {
+          "text": "Marconi invented the radio. (Passive)",
+          "answer": "The radio was invented by Marconi."
+         },
+         {
+          "text": "You shouldn't (watch / watching) TV all the time.",
+          "answer": "watch"
+         },
+         {
+          "text": "My sister eats ................. chocolate bars. (too many / too much)",
+          "answer": "too many"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Vocabulary",
+      "title": "Complete the following sentences with a word from the box (5 only)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "vocabulary",
+        "instruction": "",
+        "chooseCount": 5,
+        "wordBox": [
+         "article",
+         "firefighter",
+         "grilled",
+         "lighthouses",
+         "library",
+         "upset"
+        ],
+        "items": [
+         {
+          "text": "Noora has written an ................. for the school magazine.",
+          "answer": "article"
+         },
+         {
+          "text": "My job is dangerous. I wear a uniform. I am a .................",
+          "answer": "firefighter"
+         },
+         {
+          "text": "................. is cooked under strong heat.",
+          "answer": "grilled"
+         },
+         {
+          "text": "................. warn ships of danger.",
+          "answer": "lighthouses"
+         },
+         {
+          "text": "A building that has many hundreds of books is a .................",
+          "answer": "library"
+         },
+         {
+          "text": "Arguing with my sister makes me feel .................",
+          "answer": "upset"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Spelling and punctuation",
+      "title": "Write the missing word (5 only)",
+      "degree": 10,
+      "parts": [
+       {
+        "label": "A",
+        "source": "spelling",
+        "degree": 5,
+        "instruction": "",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "make, making; go .................",
+          "answer": "going"
+         },
+         {
+          "text": "win X lose; fit X .................",
+          "answer": "unfit"
+         },
+         {
+          "text": "he is, he's; I am .................",
+          "answer": "I'm"
+         },
+         {
+          "text": "small, smaller; fine .................",
+          "answer": "finer"
+         },
+         {
+          "text": "n. = noun; v. = .................",
+          "answer": "verb"
+         },
+         {
+          "text": "do, did; go .................",
+          "answer": "went"
+         }
+        ]
+       },
+       {
+        "label": "B",
+        "source": "punctuation",
+        "degree": 5,
+        "instruction": "Punctuate the following sentence.",
+        "itemStyle": "plainBold",
+        "items": [
+         {
+          "text": "did tariq go to england last december",
+          "answer": "Did Tariq go to England last December?"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Story time",
+      "title": "Answer the following questions (5 only)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "story",
+        "instruction": "",
+        "chooseCount": 5,
+        "items": [
+         {
+          "text": "Who is telling the stories of Jad and Johnny?",
+          "answer": "Johnny."
+         },
+         {
+          "text": "Why are the boys camping at Stonehenge?",
+          "answer": "So they can see the sunrise the next morning."
+         },
+         {
+          "text": "Bayern Munich is a good team. (True / False)",
+          "answer": "True."
+         },
+         {
+          "text": "Marcus does not fall into the water. (True / False)",
+          "answer": "True. He is on the gondola and his phone falls."
+         },
+         {
+          "text": "Jad wants to be a bus driver. (True / False)",
+          "answer": "False. He suggests that Johnny could be a professional skier."
+         },
+         {
+          "text": "Johnny was surprised because he (won / lost) the race.",
+          "answer": "Won."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Writing",
+      "title": "Choose one of the following paragraphs (A or B)",
+      "degree": 10,
+      "parts": [
+       {
+        "source": "writing",
+        "instruction": "",
+        "chooseCount": 1,
+        "items": [
+         {
+          "text": "Write a paragraph about your most embarrassing moment.",
+          "answer": ""
+         },
+         {
+          "text": "Write a paragraph about your own career plan.",
+          "answer": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "style": {
+     "font": "Times New Roman",
+     "bodySizePt": 11.5
+    }
+   }
+  }
+ ],
+ "passages": [
+  {
+   "id": "g2-pa-hassan",
+   "title": "Hassan at school",
+   "units": [
+    1
+   ],
+   "paragraphs": [
+    "My name is Hassan. I study at a secondary school. I like it very much, but sometimes I get bored because of routine. My favourite subject is geography because we can learn about other nations in different countries. English, however, is the most useful subject which I need for my future career. My school is nice and modern. My friends and I really like and never forget especially the teaching staff."
+   ],
+   "questions": [
+    {
+     "id": "g2-pa-hassan-q1",
+     "unit": 1,
+     "text": "Hassan is in a primary school. (True / False)",
+     "answer": "False. He studies at a secondary school."
+    },
+    {
+     "id": "g2-pa-hassan-q2",
+     "unit": 1,
+     "text": "He dislikes his school. (True / False)",
+     "answer": "False. He likes it very much."
+    },
+    {
+     "id": "g2-pa-hassan-q3",
+     "unit": 1,
+     "text": "Hassan's favourite subject is …",
+     "answer": "Geography."
+    },
+    {
+     "id": "g2-pa-hassan-q4",
+     "unit": 1,
+     "text": "Is his school modern?",
+     "answer": "Yes, it is nice and modern."
+    },
+    {
+     "id": "g2-pa-hassan-q5",
+     "unit": 1,
+     "text": "Does Hassan sometimes get bored?",
+     "answer": "Yes, he sometimes gets bored because of routine."
+    },
+    {
+     "id": "g2-pa-hassan-q6",
+     "unit": 1,
+     "text": "Which is his most useful subject?",
+     "answer": "English."
+    }
+   ]
+  },
+  {
+   "id": "g2-pa-health",
+   "title": "Nurse Janette's healthy-eating advice",
+   "units": [
+    2
+   ],
+   "paragraphs": [
+    "We all need food and drink, but what kind and how much do we need? Fish, fruit and vegetables help keep us healthy. We should eat five pieces of fruit and vegetables every day and drink a lot of water. Meat and cheese are good too, but they contain fat, so we should not eat too much. Too much fat, salt or sugar can make us unhealthy."
+   ],
+   "questions": [
+    {
+     "id": "g2-pa-health-q1",
+     "unit": 2,
+     "text": "Which foods help keep us healthy?",
+     "answer": "Fish, fruit and vegetables."
+    },
+    {
+     "id": "g2-pa-health-q2",
+     "unit": 2,
+     "text": "How many pieces of fruit and vegetables should we eat every day?",
+     "answer": "Five pieces."
+    },
+    {
+     "id": "g2-pa-health-q3",
+     "unit": 2,
+     "text": "What should we drink a lot of?",
+     "answer": "Water."
+    },
+    {
+     "id": "g2-pa-health-q4",
+     "unit": 2,
+     "text": "Why should we be careful about meat and cheese?",
+     "answer": "They contain a lot of fat."
+    },
+    {
+     "id": "g2-pa-health-q5",
+     "unit": 2,
+     "text": "What can make us unhealthy?",
+     "answer": "Too much fat, salt or sugar."
+    },
+    {
+     "id": "g2-pa-health-q6",
+     "unit": 2,
+     "text": "Should we never eat biscuits or sweets?",
+     "answer": "No. A few are all right, but too many are unhealthy."
+    }
+   ]
+  },
+  {
+   "id": "g2-pa-careers",
+   "title": "Firas and Halla’s career plans",
+   "units": [
+    6
+   ],
+   "paragraphs": [
+    "Firas is seventeen. He loves animals and takes photographs at the zoo. If he passes his last school exam, he is going to study animals at university and become a zoologist. Halla is interested in helping people. She works hard at school and plans to become a doctor when she finishes school."
+   ],
+   "questions": [
+    {
+     "id": "g2-pa-careers-q1",
+     "unit": 6,
+     "text": "How old is Firas?",
+     "answer": "He is seventeen."
+    },
+    {
+     "id": "g2-pa-careers-q2",
+     "unit": 6,
+     "text": "What does Firas love?",
+     "answer": "He loves animals."
+    },
+    {
+     "id": "g2-pa-careers-q3",
+     "unit": 6,
+     "text": "Where does Firas take photographs?",
+     "answer": "At the zoo."
+    },
+    {
+     "id": "g2-pa-careers-q4",
+     "unit": 6,
+     "text": "What is Firas going to study?",
+     "answer": "Animals."
+    },
+    {
+     "id": "g2-pa-careers-q5",
+     "unit": 6,
+     "text": "What does Halla want to do?",
+     "answer": "She wants to help people."
+    },
+    {
+     "id": "g2-pa-careers-q6",
+     "unit": 6,
+     "text": "What is Halla going to be?",
+     "answer": "A doctor."
+    }
+   ]
+  },
+  {
+   "id": "g2-pa-rivers",
+   "title": "Keeping Iraq’s rivers clean",
+   "units": [
+    7
+   ],
+   "paragraphs": [
+    "Iraq has two great rivers running through the country, but sewage, rubbish and industrial waste pollute them. This harms wildlife and people. Volunteers can pick up rubbish along riverbanks, and people can ask the government to stop waste from factories and hospitals flowing into rivers. Everyone should do something to keep rivers clean."
+   ],
+   "questions": [
+    {
+     "id": "g2-pa-rivers-q1",
+     "unit": 7,
+     "text": "What pollutes the rivers?",
+     "answer": "Sewage, rubbish and industrial waste."
+    },
+    {
+     "id": "g2-pa-rivers-q2",
+     "unit": 7,
+     "text": "How does pollution harm the rivers?",
+     "answer": "It harms wildlife and people."
+    },
+    {
+     "id": "g2-pa-rivers-q3",
+     "unit": 7,
+     "text": "What can volunteers do?",
+     "answer": "They can pick up rubbish along the riverbanks."
+    },
+    {
+     "id": "g2-pa-rivers-q4",
+     "unit": 7,
+     "text": "What should the government stop?",
+     "answer": "Waste from factories and hospitals flowing into rivers."
+    },
+    {
+     "id": "g2-pa-rivers-q5",
+     "unit": 7,
+     "text": "Who should help keep the rivers clean?",
+     "answer": "Everyone should help."
+    },
+    {
+     "id": "g2-pa-rivers-q6",
+     "unit": 7,
+     "text": "Name one thing that can pollute a river.",
+     "answer": "Sewage, rubbish or industrial waste."
+    }
+   ]
+  }
+ ],
+ "items": {
+  "textbook": [
+   {
+    "id": "g2t-001",
+    "unit": 1,
+    "text": "How long has Mr James worked in the cafe?",
+    "answer": "For ten years."
+   },
+   {
+    "id": "g2t-002",
+    "unit": 1,
+    "text": "What does Mr James enjoy doing in his spare time?",
+    "answer": "Painting."
+   },
+   {
+    "id": "g2t-003",
+    "unit": 1,
+    "text": "What kind of people does Mr James dislike?",
+    "answer": "People who are impolite and shout."
+   },
+   {
+    "id": "g2t-004",
+    "unit": 1,
+    "text": "Why does Mr James like the programme A Taste of the Sea?",
+    "answer": "He always learns something."
+   },
+   {
+    "id": "g2t-005",
+    "unit": 2,
+    "text": "Why is it important to be fit?",
+    "answer": "Fit people enjoy life and do not get tired quickly."
+   },
+   {
+    "id": "g2t-006",
+    "unit": 2,
+    "text": "Name two kinds of exercise mentioned in the lesson.",
+    "answer": "Swimming and cycling."
+   },
+   {
+    "id": "g2t-007",
+    "unit": 2,
+    "text": "What should we drink a lot of?",
+    "answer": "Water."
+   },
+   {
+    "id": "g2t-008",
+    "unit": 2,
+    "text": "What should you do if you have a toothache?",
+    "answer": "You should go to the dentist."
+   },
+   {
+    "id": "g2t-009",
+    "unit": 3,
+    "text": "The first modern Olympic Games were held in 1896. (True / False)",
+    "answer": "True."
+   },
+   {
+    "id": "g2t-010",
+    "unit": 3,
+    "text": "Which verbs are used with football, swimming and gymnastics?",
+    "answer": "Play football, go swimming and do gymnastics."
+   },
+   {
+    "id": "g2t-011",
+    "unit": 3,
+    "text": "What does the sports centre offer?",
+    "answer": "Lessons in sports such as tennis, karate and gymnastics."
+   },
+   {
+    "id": "g2t-012",
+    "unit": 3,
+    "text": "What is the final score of the practice basketball match?",
+    "answer": "The girls win 9–0."
+   },
+   {
+    "id": "g2t-013",
+    "unit": 5,
+    "text": "John Baird invented television in (1926 / 1930 / 1935).",
+    "answer": "1926."
+   },
+   {
+    "id": "g2t-014",
+    "unit": 5,
+    "text": "Smartphones can access the internet. (True / False)",
+    "answer": "True."
+   },
+   {
+    "id": "g2t-015",
+    "unit": 5,
+    "text": "Name one invention used to send information.",
+    "answer": "A telephone, radio or television."
+   },
+   {
+    "id": "g2t-016",
+    "unit": 5,
+    "text": "What is one way to find the meaning of an unfamiliar word?",
+    "answer": "Use a dictionary or work it out from context."
+   },
+   {
+    "id": "g2t-017",
+    "unit": 6,
+    "text": "What is Firas going to be?",
+    "answer": "A zoologist."
+   },
+   {
+    "id": "g2t-018",
+    "unit": 6,
+    "text": "What is Halla going to be?",
+    "answer": "A doctor."
+   },
+   {
+    "id": "g2t-019",
+    "unit": 6,
+    "text": "Which subjects does Firas like?",
+    "answer": "History, Geography and Art."
+   },
+   {
+    "id": "g2t-020",
+    "unit": 7,
+    "text": "What can people do to help children go to school?",
+    "answer": "They can collect money and organise a bring-and-buy sale."
+   },
+   {
+    "id": "g2t-021",
+    "unit": 7,
+    "text": "Why are some animals in danger?",
+    "answer": "They are hunted, lose their habitats or are affected by climate change."
+   },
+   {
+    "id": "g2t-022",
+    "unit": 7,
+    "text": "Name one cause of the moving desert in Iraq.",
+    "answer": "Low rainfall, tree cutting or sandstorms."
+   }
+  ],
+  "grammar": [
+   {
+    "id": "g2g-001",
+    "unit": 2,
+    "text": "We stayed in India ................. two weeks. (for / since)",
+    "answer": "for",
+    "tag": "for and since"
+   },
+   {
+    "id": "g2g-002",
+    "unit": 1,
+    "text": "I like (cook) with my family. (Correct the verb)",
+    "answer": "I like cooking with my family.",
+    "tag": "gerunds"
+   },
+   {
+    "id": "g2g-003",
+    "unit": 1,
+    "text": "Noor has eaten an apple. (Make a question)",
+    "answer": "Has Noor eaten an apple?",
+    "tag": "question formation"
+   },
+   {
+    "id": "g2g-004",
+    "unit": 3,
+    "text": "I think we should (do / play) more gymnastics at school.",
+    "answer": "do",
+    "tag": "do, go and play"
+   },
+   {
+    "id": "g2g-005",
+    "unit": 5,
+    "text": "Marconi invented the radio. (Passive)",
+    "answer": "The radio was invented by Marconi.",
+    "tag": "past passive"
+   },
+   {
+    "id": "g2g-006",
+    "unit": 2,
+    "text": "You shouldn't (watch / watching) TV all the time.",
+    "answer": "watch",
+    "tag": "should"
+   },
+   {
+    "id": "g2g-007",
+    "unit": 2,
+    "text": "My sister eats ................. chocolate bars. (too many / too much)",
+    "answer": "too many",
+    "tag": "quantifiers"
+   },
+   {
+    "id": "g2g-008",
+    "unit": 1,
+    "text": "I have lived in Ashby ................. I was born. (for / since)",
+    "answer": "since",
+    "tag": "for and since"
+   },
+   {
+    "id": "g2g-009",
+    "unit": 2,
+    "text": "You ................. eat five pieces of fruit every day. (should / should not)",
+    "answer": "should",
+    "tag": "should"
+   },
+   {
+    "id": "g2g-010",
+    "unit": 5,
+    "text": "The telephone ................. be used to send information. (can / was)",
+    "answer": "can",
+    "tag": "passive"
+   },
+   {
+    "id": "g2g-011",
+    "unit": 6,
+    "text": "When I finish school, I ................. study science. (am going to / was)",
+    "answer": "am going to",
+    "tag": "future plans"
+   },
+   {
+    "id": "g2g-012",
+    "unit": 6,
+    "text": "Firas is ................. zoologist. (a / an)",
+    "answer": "a",
+    "tag": "articles"
+   },
+   {
+    "id": "g2g-013",
+    "unit": 7,
+    "text": "The ice caps ................. melt if the world gets warmer. (may / must)",
+    "answer": "may",
+    "tag": "possibility"
+   },
+   {
+    "id": "g2g-014",
+    "unit": 7,
+    "text": "We ................. stop littering. (must / might)",
+    "answer": "must",
+    "tag": "modals"
+   },
+   {
+    "id": "g2g-015",
+    "unit": 3,
+    "text": "She runs ................. than her brother. (fast / faster)",
+    "answer": "faster",
+    "tag": "comparatives"
+   },
+   {
+    "id": "g2g-016",
+    "unit": 3,
+    "text": "We ................. play outside after school, but now we train indoors. (used to / use)",
+    "answer": "used to",
+    "tag": "used to"
+   },
+   {
+    "id": "g2g-017",
+    "unit": 5,
+    "text": "I ................. reading when the telephone rang. (was / were)",
+    "answer": "was",
+    "tag": "past continuous"
+   },
+   {
+    "id": "g2g-018",
+    "unit": 1,
+    "text": "I like people ................. are polite. (who / which)",
+    "answer": "who",
+    "tag": "relative clauses"
+   },
+   {
+    "id": "g2g-019",
+    "unit": 7,
+    "text": "You ................. throw rubbish into the river. (should not / should)",
+    "answer": "should not",
+    "tag": "should"
+   },
+   {
+    "id": "g2g-020",
+    "unit": 6,
+    "text": "What ................. Halla going to be? (is / are)",
+    "answer": "is",
+    "tag": "future plans"
+   },
+   {
+    "id": "g2g-021",
+    "unit": 2,
+    "text": "There is ................. sugar in this tea. (too many / too much)",
+    "answer": "too much",
+    "tag": "quantifiers"
+   }
+  ],
+  "vocabulary": [
+   {
+    "id": "g2v-001",
+    "unit": 1,
+    "text": "Noora has written an ................. for the school magazine.",
+    "answer": "article",
+    "word": "article"
+   },
+   {
+    "id": "g2v-002",
+    "unit": 6,
+    "text": "My job is dangerous. I am a ..................",
+    "answer": "firefighter",
+    "word": "firefighter"
+   },
+   {
+    "id": "g2v-003",
+    "unit": 2,
+    "text": "Food cooked under strong heat is ..................",
+    "answer": "grilled",
+    "word": "grilled"
+   },
+   {
+    "id": "g2v-004",
+    "unit": 7,
+    "text": "................. warn ships of danger.",
+    "answer": "lighthouses",
+    "word": "lighthouses"
+   },
+   {
+    "id": "g2v-005",
+    "unit": 1,
+    "text": "A building that has many hundreds of books is a ..................",
+    "answer": "library",
+    "word": "library"
+   },
+   {
+    "id": "g2v-006",
+    "unit": 1,
+    "text": "Arguing with my sister makes me feel ..................",
+    "answer": "upset",
+    "word": "upset"
+   },
+   {
+    "id": "g2v-007",
+    "unit": 2,
+    "text": "A person who serves food in a restaurant is a ..................",
+    "answer": "waiter",
+    "word": "waiter"
+   },
+   {
+    "id": "g2v-008",
+    "unit": 2,
+    "text": "A meal cooked in an oven is ..................",
+    "answer": "baked",
+    "word": "baked"
+   },
+   {
+    "id": "g2v-009",
+    "unit": 3,
+    "text": "A person who takes part in a race is a ..................",
+    "answer": "runner",
+    "word": "runner"
+   },
+   {
+    "id": "g2v-010",
+    "unit": 3,
+    "text": "The best result ever achieved is a ..................",
+    "answer": "record",
+    "word": "record"
+   },
+   {
+    "id": "g2v-011",
+    "unit": 5,
+    "text": "A book that explains the meaning of words is a ..................",
+    "answer": "dictionary",
+    "word": "dictionary"
+   },
+   {
+    "id": "g2v-012",
+    "unit": 5,
+    "text": "A device that can access the internet in your hand is a ..................",
+    "answer": "smartphone",
+    "word": "smartphone"
+   },
+   {
+    "id": "g2v-013",
+    "unit": 6,
+    "text": "A person who studies animals is a ..................",
+    "answer": "zoologist",
+    "word": "zoologist"
+   },
+   {
+    "id": "g2v-014",
+    "unit": 6,
+    "text": "The place where trains arrive and leave is a ..................",
+    "answer": "station",
+    "word": "station"
+   },
+   {
+    "id": "g2v-015",
+    "unit": 7,
+    "text": "A place where an animal lives is its ..................",
+    "answer": "habitat",
+    "word": "habitat"
+   },
+   {
+    "id": "g2v-016",
+    "unit": 7,
+    "text": "A person who works without pay to help is a ..................",
+    "answer": "volunteer",
+    "word": "volunteer"
+   },
+   {
+    "id": "g2v-017",
+    "unit": 7,
+    "text": "A long period with little or no rain is a ..................",
+    "answer": "drought",
+    "word": "drought"
+   },
+   {
+    "id": "g2v-018",
+    "unit": 2,
+    "text": "A small amount of something we cannot count is ..................",
+    "answer": "a little",
+    "word": "a little"
+   },
+   {
+    "id": "g2v-019",
+    "unit": 3,
+    "text": "A place where people exercise and take sports lessons is a ..................",
+    "answer": "sports centre",
+    "word": "sports centre"
+   },
+   {
+    "id": "g2v-020",
+    "unit": 1,
+    "text": "A person who checks and corrects writing is an ..................",
+    "answer": "editor",
+    "word": "editor"
+   },
+   {
+    "id": "g2v-021",
+    "unit": 5,
+    "text": "The machine that sends sound over a distance is a ..................",
+    "answer": "telephone",
+    "word": "telephone"
+   },
+   {
+    "id": "g2v-022",
+    "unit": 7,
+    "text": "To use a material again instead of throwing it away is to ..................",
+    "answer": "reuse",
+    "word": "reuse"
+   },
+   {
+    "id": "g2v-023",
+    "unit": 3,
+    "text": "A group of players who compete together is a ..................",
+    "answer": "team",
+    "word": "team"
+   },
+   {
+    "id": "g2v-024",
+    "unit": 6,
+    "text": "A plan for the work someone hopes to do in the future is a ..................",
+    "answer": "career plan",
+    "word": "career plan"
+   }
+  ],
+  "spelling": [
+   {
+    "id": "g2s-001",
+    "unit": 0,
+    "text": "make, making; go .................",
+    "answer": "going",
+    "tag": "verb forms"
+   },
+   {
+    "id": "g2s-002",
+    "unit": 0,
+    "text": "win X lose; fit X .................",
+    "answer": "unfit",
+    "tag": "opposites"
+   },
+   {
+    "id": "g2s-003",
+    "unit": 0,
+    "text": "he is, he's; I am .................",
+    "answer": "I'm",
+    "tag": "contractions"
+   },
+   {
+    "id": "g2s-004",
+    "unit": 0,
+    "text": "small, smaller; fine .................",
+    "answer": "finer",
+    "tag": "comparatives"
+   },
+   {
+    "id": "g2s-005",
+    "unit": 0,
+    "text": "n. = noun; v. = .................",
+    "answer": "verb",
+    "tag": "parts of speech"
+   },
+   {
+    "id": "g2s-006",
+    "unit": 0,
+    "text": "do, did; go .................",
+    "answer": "went",
+    "tag": "past simple"
+   },
+   {
+    "id": "g2s-007",
+    "unit": 0,
+    "text": "swim, swimming; run .................",
+    "answer": "running",
+    "tag": "spelling"
+   },
+   {
+    "id": "g2s-008",
+    "unit": 0,
+    "text": "polite, impolite; happy .................",
+    "answer": "unhappy",
+    "tag": "prefixes"
+   },
+   {
+    "id": "g2s-009",
+    "unit": 0,
+    "text": "teach, teacher; report .................",
+    "answer": "reporter",
+    "tag": "suffixes"
+   },
+   {
+    "id": "g2s-010",
+    "unit": 0,
+    "text": "take, took; write .................",
+    "answer": "wrote",
+    "tag": "past simple"
+   },
+   {
+    "id": "g2s-011",
+    "unit": 0,
+    "text": "child, children; person .................",
+    "answer": "people",
+    "tag": "irregular plurals"
+   },
+   {
+    "id": "g2s-012",
+    "unit": 0,
+    "text": "easy, easier; happy .................",
+    "answer": "happier",
+    "tag": "comparatives"
+   }
+  ],
+  "punctuation": [
+   {
+    "id": "g2p-001",
+    "unit": 0,
+    "text": "did tariq go to england last december",
+    "answer": "Did Tariq go to England last December?"
+   },
+   {
+    "id": "g2p-002",
+    "unit": 0,
+    "text": "where does halla work",
+    "answer": "Where does Halla work?"
+   },
+   {
+    "id": "g2p-003",
+    "unit": 0,
+    "text": "we should keep the rivers clean",
+    "answer": "We should keep the rivers clean."
+   },
+   {
+    "id": "g2p-004",
+    "unit": 0,
+    "text": "can i speak to mr james please",
+    "answer": "Can I speak to Mr James, please?"
+   }
+  ],
+  "story": [
+   {
+    "id": "g2st-001",
+    "unit": 1,
+    "text": "Who is telling the stories of Jad and Johnny?",
+    "answer": "Johnny.",
+    "tag": "A tour of London"
+   },
+   {
+    "id": "g2st-002",
+    "unit": 2,
+    "text": "Why are the boys camping at Stonehenge?",
+    "answer": "So they can see the sunrise the next morning.",
+    "tag": "Camping at Stonehenge"
+   },
+   {
+    "id": "g2st-003",
+    "unit": 3,
+    "text": "Bayern Munich is a good team. (True / False)",
+    "answer": "True.",
+    "tag": "The football match"
+   },
+   {
+    "id": "g2st-004",
+    "unit": 5,
+    "text": "Marcus does not fall into the water. (True / False)",
+    "answer": "True. He is on the gondola and his phone falls.",
+    "tag": "The gondola trip"
+   },
+   {
+    "id": "g2st-005",
+    "unit": 6,
+    "text": "Jad wants to be a bus driver. (True / False)",
+    "answer": "False. He suggests that Johnny could be a professional skier.",
+    "tag": "The Alps"
+   },
+   {
+    "id": "g2st-006",
+    "unit": 6,
+    "text": "Johnny was surprised because he (won / lost) the race.",
+    "answer": "Won.",
+    "tag": "The Alps"
+   },
+   {
+    "id": "g2st-007",
+    "unit": 1,
+    "text": "Where do Jad and Johnny go on the Duck Tour?",
+    "answer": "Along the River Thames in London.",
+    "tag": "A tour of London"
+   },
+   {
+    "id": "g2st-008",
+    "unit": 1,
+    "text": "Why do people laugh at Johnny during the tour?",
+    "answer": "He steps out of the bus-boat into the river.",
+    "tag": "A tour of London"
+   },
+   {
+    "id": "g2st-009",
+    "unit": 2,
+    "text": "What makes the strange noise outside the tent?",
+    "answer": "A sheep eating the boys’ marshmallows.",
+    "tag": "Camping at Stonehenge"
+   },
+   {
+    "id": "g2st-010",
+    "unit": 2,
+    "text": "What time does the sun start to rise at Stonehenge?",
+    "answer": "At exactly five o’clock.",
+    "tag": "Camping at Stonehenge"
+   },
+   {
+    "id": "g2st-011",
+    "unit": 3,
+    "text": "What is the score at the end of the practice match?",
+    "answer": "The girls win 9–0.",
+    "tag": "The football match"
+   },
+   {
+    "id": "g2st-012",
+    "unit": 3,
+    "text": "Why does Johnny laugh after the ball hits his face?",
+    "answer": "The other boys laugh at him and he joins in.",
+    "tag": "The football match"
+   },
+   {
+    "id": "g2st-013",
+    "unit": 5,
+    "text": "Where do the friends find Jad and Marcus?",
+    "answer": "In a pizza restaurant.",
+    "tag": "The gondola trip"
+   },
+   {
+    "id": "g2st-014",
+    "unit": 5,
+    "text": "What city are the friends visiting?",
+    "answer": "Venice, in northern Italy.",
+    "tag": "The gondola trip"
+   },
+   {
+    "id": "g2st-015",
+    "unit": 6,
+    "text": "What route does Johnny take by mistake?",
+    "answer": "The black ski route.",
+    "tag": "The Alps"
+   },
+   {
+    "id": "g2st-016",
+    "unit": 6,
+    "text": "What does Jad say Johnny may become?",
+    "answer": "A professional skier.",
+    "tag": "The Alps"
+   },
+   {
+    "id": "g2st-017",
+    "unit": 7,
+    "text": "Where are the friends at the end of the story?",
+    "answer": "They are back at home, chatting online.",
+    "tag": "The Eiffel Tower"
+   },
+   {
+    "id": "g2st-018",
+    "unit": 7,
+    "text": "What happens to Johnny’s phone?",
+    "answer": "He drops it on the floor.",
+    "tag": "The Eiffel Tower"
+   }
+  ],
+  "writing": [
+   {
+    "id": "g2w-001",
+    "unit": 0,
+    "text": "Write a paragraph about your most embarrassing moment.",
+    "tag": "examRequired"
+   },
+   {
+    "id": "g2w-002",
+    "unit": 0,
+    "text": "Write a paragraph about your own career plan.",
+    "tag": "examRequired"
+   }
+  ]
+ }
+}

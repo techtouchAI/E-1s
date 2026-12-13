@@ -1,0 +1,4821 @@
+{
+ "title": "English for Iraq",
+ "subtitle": "2nd Intermediate — Student's Book & Activity Book",
+ "edition": "Student's Book / Activity Book revised edition 2021 · Teacher's Guide not supplied",
+ "units": [
+  {
+   "id": "u1",
+   "number": 1,
+   "title": "A school magazine",
+   "isReview": false,
+   "term": 1,
+   "sbPages": "4–16",
+   "abPages": "4–21",
+   "lexicalAreas": [
+    "School magazines and their sections",
+    "Writing, editing and publishing",
+    "Personality adjectives"
+   ],
+   "communicative": [
+    "Making suggestions",
+    "Expressing preferences and opinions",
+    "Interviewing a local personality"
+   ],
+   "skills": [
+    "Reading for gist, sequence and detail",
+    "Taking notes and expanding them",
+    "Writing an interview and a short personal story"
+   ],
+   "grammar": [
+    "Possessive apostrophe s",
+    "Gerunds after like, love and dislike",
+    "Defining relative clauses with who",
+    "For and since",
+    "Very for emphasis",
+    "Should and should not"
+   ],
+   "pronunciation": [
+    "Syllable stress",
+    "Reading interviews and stories aloud"
+   ],
+   "objectives": {
+    "listening": "فهم المعلومات الأساسية والتفاصيل في أنشطة الوحدة 1.",
+    "speaking": "استخدام الإنكليزية للتفاعل في موضوعات الوحدة: A school magazine.",
+    "reading": "قراءة نصوص الوحدة لاستخراج الفكرة والتفاصيل المطلوبة.",
+    "writing": "كتابة نص قصير مناسب لمهام الوحدة ومراجعته.",
+    "mixed": "دمج مهارات اللغة الأربع في أنشطة الوحدة 1."
+   },
+   "overview": "تعرّف الوحدة الطالب بصحافة المدرسة وأقسام المجلة، وتدرّبه على إجراء مقابلة وكتابة النصيحة والقصة الشخصية، مع مراجعة الملكية وعبارات الإعجاب والزمن مع for و since.",
+   "lessons": [
+    {
+     "id": "u1l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "A school magazine",
+     "sb": "4",
+     "ab": "4–5",
+     "summary": "يقرأ الطالب إعلان مجلة المدرسة ويتعرف أقسامها، ثم يلاحظ الفرق بين ملكية المفرد والمثنى والجمع.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس A school magazine من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Possessive apostrophe: the boy's bag; the boys' bags.",
+     "vocabulary": [
+      "magazine",
+      "section",
+      "puzzle",
+      "poetry",
+      "school news"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 4",
+       "body": "The school magazine invites students to write stories, school news, sports reports, jokes and interviews.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 4",
+       "body": "Possessive apostrophe: the boy's bag; the boys' bags.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 4",
+       "body": "",
+       "items": [
+        "magazine",
+        "section",
+        "puzzle",
+        "poetry",
+        "school news"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 4–5",
+       "body": "Read the notice, put the sections in alphabetical order and match each section to its definition.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "A new project",
+     "sb": "5",
+     "ab": "6–7",
+     "summary": "تخطط مجموعة من الطلاب لإصدار مجلة إنكليزية، وتتوزع الأدوار بين المحرر والمراسل والمصور.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس A new project من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Making suggestions: Why don't we …? / Let's … / What sections shall we have?",
+     "vocabulary": [
+      "article",
+      "cover",
+      "edit",
+      "editor",
+      "printer",
+      "reporter"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 5",
+       "body": "The students decide to start a magazine, choose an editor and plan its sections.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 5",
+       "body": "Making suggestions: Why don't we …? / Let's … / What sections shall we have?",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 5",
+       "body": "",
+       "items": [
+        "article",
+        "cover",
+        "edit",
+        "editor",
+        "printer",
+        "reporter"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 6–7",
+       "body": "Listen to the discussion, identify who chooses each job, then write a short conversation making a suggestion.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "An interview (Part A)",
+     "sb": "6",
+     "ab": "8–9",
+     "summary": "يقرأ الطالب مقابلة مع جاك جيمس صاحب مقهى، ويستخرج صفات الأشخاص وما يحبونه أو لا يحبونه.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس An interview (Part A) من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Like, love, enjoy and dislike are followed by a verb ending in -ing.",
+     "vocabulary": [
+      "interview",
+      "personality",
+      "polite",
+      "impolite",
+      "well-known",
+      "cafe"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 6",
+       "body": "Jack James talks about his cafe, the people he likes, his food and television preferences, and his spare-time activities.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 6",
+       "body": "Like, love, enjoy and dislike are followed by a verb ending in -ing.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 6",
+       "body": "",
+       "items": [
+        "interview",
+        "personality",
+        "polite",
+        "impolite",
+        "well-known",
+        "cafe"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 8–9",
+       "body": "Read the interview and find words with the requested meanings; answer questions about the interview.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "An interview (Part B)",
+     "sb": "7",
+     "ab": "10–11",
+     "summary": "يكمل الطالب المقابلة ويتدرب على السؤال عن مدة حدوث شيء، والتمييز بين for و since.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس An interview (Part B) من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use for with a length of time and since with a starting point: for ten years; since 2015.",
+     "vocabulary": [
+      "for",
+      "since",
+      "spare time",
+      "painting",
+      "washing-up",
+      "gardening"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 7",
+       "body": "Jack has worked at the cafe for ten years and has lived in Ashby since he was born.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 7",
+       "body": "Use for with a length of time and since with a starting point: for ten years; since 2015.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 7",
+       "body": "",
+       "items": [
+        "for",
+        "since",
+        "spare time",
+        "painting",
+        "washing-up",
+        "gardening"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 10–11",
+       "body": "Ask and answer How long have you …? questions; complete sentences with for or since.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "Problems",
+     "sb": "8",
+     "ab": "12–13",
+     "summary": "يناقش الطالب الخجل والمواقف الاجتماعية، ويقرأ رسائل طلب النصيحة ويتعلم كيف يصف المشاعر.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Problems من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use very, very before an adjective for emphasis; give advice with should and should not.",
+     "vocabulary": [
+      "shy",
+      "embarrassed",
+      "stammer",
+      "advice",
+      "eye contact",
+      "friendly"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 8",
+       "body": "The lesson presents personal problems and advice about speaking confidently and behaving in a friendly way.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 8",
+       "body": "Use very, very before an adjective for emphasis; give advice with should and should not.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 8",
+       "body": "",
+       "items": [
+        "shy",
+        "embarrassed",
+        "stammer",
+        "advice",
+        "eye contact",
+        "friendly"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 12–13",
+       "body": "Read the letters, decide whether the advice is helpful and improve it using should or should not.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "Ask Aunt Sally",
+     "sb": "9",
+     "ab": "14–15",
+     "summary": "يستخدم الطالب ملاحظات مختصرة واختصارات شائعة لكتابة نصائح واضحة لأصحاب المشكلات.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Ask Aunt Sally من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Give advice with should or should not; write advice from brief notes.",
+     "vocabulary": [
+      "abbreviation",
+      "worry",
+      "exam",
+      "copy",
+      "semester",
+      "advice column"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 9",
+       "body": "Aunt Sally turns short notes about school and personal problems into useful advice.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 9",
+       "body": "Give advice with should or should not; write advice from brief notes.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 9",
+       "body": "",
+       "items": [
+        "abbreviation",
+        "worry",
+        "exam",
+        "copy",
+        "semester",
+        "advice column"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 14–15",
+       "body": "Match abbreviations to their meanings, then use Aunt Sally’s notes to write one paragraph of advice.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Embarrassing moments",
+     "sb": "10",
+     "ab": "16–17",
+     "summary": "يقرأ الطالب قصصاً قصيرة عن مواقف محرجة، ويرتب أحداث القصة ويكتب فقرة عن موقف شخصي.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Embarrassing moments من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Past simple and past continuous describe a completed event and its background.",
+     "vocabulary": [
+      "embarrassing",
+      "moment",
+      "spill",
+      "nearly",
+      "black eye",
+      "story"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 10",
+       "body": "The reading tip explains how pronouns and there connect sentences; students examine stories about embarrassing moments.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 10",
+       "body": "Past simple and past continuous describe a completed event and its background.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 10",
+       "body": "",
+       "items": [
+        "embarrassing",
+        "moment",
+        "spill",
+        "nearly",
+        "black eye",
+        "story"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 16–17",
+       "body": "Put story sentences in order, work out meanings from context and write a one-paragraph story.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "The Global Youth Magazine",
+     "sb": "11",
+     "ab": "18–19",
+     "summary": "يقرأ الطالب مادة من مجلة شبابية عالمية، ويقارن الآراء ثم يكتب نصاً مناسباً للنشر.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس The Global Youth Magazine من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Defining relative clauses with who describe people: people who are polite.",
+     "vocabulary": [
+      "global",
+      "youth",
+      "magazine",
+      "opinion",
+      "relative clause",
+      "publish"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 11",
+       "body": "Students read and discuss a youth-magazine contribution and decide what makes a useful school-magazine story.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 11",
+       "body": "Defining relative clauses with who describe people: people who are polite.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 11",
+       "body": "",
+       "items": [
+        "global",
+        "youth",
+        "magazine",
+        "opinion",
+        "relative clause",
+        "publish"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 18–19",
+       "body": "Read for gist and detail, identify people described with who, and prepare a short magazine contribution.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "12",
+     "ab": "20",
+     "summary": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 1.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Round up المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "Round up",
+       "ref": "SB 12",
+       "body": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 1.",
+       "items": [
+        "Review the key words and language from the unit."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 20",
+       "body": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1st",
+     "number": 0,
+     "kind": "story",
+     "title": "A tour of London",
+     "sb": "13–14",
+     "ab": "21",
+     "summary": "يروي جوني رحلة فوزه إلى لندن وتعرفه على جاد، ثم يصفان جولة الحافلة البرمائية التي تنتهي بموقف محرج في نهر التيمز.",
+     "objectives": [
+      "أن ينجز الطالب نشاط A tour of London المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "The story is narrated by Johnny and introduces Jad, London landmarks and the Duck Tour.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "A tour of London",
+       "ref": "SB 13–14",
+       "body": "يروي جوني رحلة فوزه إلى لندن وتعرفه على جاد، ثم يصفان جولة الحافلة البرمائية التي تنتهي بموقف محرج في نهر التيمز.",
+       "items": [
+        "Who is telling the story?",
+        "Where are Jad and Johnny?",
+        "Why do people laugh at Johnny?"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 21",
+       "body": "The story is narrated by Johnny and introduces Jad, London landmarks and the Duck Tour.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1p1",
+     "number": 1,
+     "kind": "project",
+     "title": "My first day at school",
+     "sb": "15–16",
+     "ab": "",
+     "summary": "ينظم الطالب أفكاره لكتابة قصة قصيرة عن يومه الأول في المدرسة ويشاركها مع زملائه.",
+     "objectives": [
+      "أن ينجز الطالب نشاط My first day at school المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Plan, draft, check and present a short personal story.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "My first day at school",
+       "ref": "SB 15–16",
+       "body": "ينظم الطالب أفكاره لكتابة قصة قصيرة عن يومه الأول في المدرسة ويشاركها مع زملائه.",
+       "items": [
+        "Write notes about the day, people, events and feelings."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "SB 15–16",
+       "body": "Plan, draft, check and present a short personal story.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u1x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities",
+     "sb": "",
+     "ab": "62",
+     "summary": "تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة 1 في كتاب النشاط.",
+     "objectives": [
+      "أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Activity Book extra practice",
+       "ref": "AB 62",
+       "body": "Complete the extra activities for this unit and check your work against the lesson instructions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "number": 2,
+   "title": "Healthy lifestyle",
+   "isReview": false,
+   "term": 1,
+   "sbPages": "17–27",
+   "abPages": "22–39",
+   "lexicalAreas": [
+    "Exercise and fitness",
+    "Food and healthy eating",
+    "Ailments, treatment and restaurants"
+   ],
+   "communicative": [
+    "Giving advice about health",
+    "Ordering food politely",
+    "Describing an illness and wishing someone well"
+   ],
+   "skills": [
+    "Reading a health report and an informal letter",
+    "Listening for details",
+    "Writing a short story and a limerick"
+   ],
+   "grammar": [
+    "Should and should not",
+    "Quantifiers: too much, too many, a little and a few",
+    "Have got and ailments",
+    "Want plus object and infinitive",
+    "Imperatives"
+   ],
+   "pronunciation": [
+    "Rhyme and rhythm in limericks",
+    "Stress in food and health words"
+   ],
+   "objectives": {
+    "listening": "فهم المعلومات الأساسية والتفاصيل في أنشطة الوحدة 2.",
+    "speaking": "استخدام الإنكليزية للتفاعل في موضوعات الوحدة: Healthy lifestyle.",
+    "reading": "قراءة نصوص الوحدة لاستخراج الفكرة والتفاصيل المطلوبة.",
+    "writing": "كتابة نص قصير مناسب لمهام الوحدة ومراجعته.",
+    "mixed": "دمج مهارات اللغة الأربع في أنشطة الوحدة 2."
+   },
+   "overview": "تتناول الوحدة اللياقة والغذاء الصحي والأمراض الشائعة والطلب في المطعم. يتعلم الطالب تقديم النصيحة، ووصف الألم، واستخدام أدوات الكمية، ثم يقرأ قصة ويكتب رسالة أو ليمريك.",
+   "lessons": [
+    {
+     "id": "u2l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Keep fit!",
+     "sb": "17",
+     "ab": "22–23",
+     "summary": "يقرأ الطالب مقالاً عن اللياقة والتمارين المنتظمة، ويتعلم تقديم النصح لشخص يريد تحسين صحته.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Keep fit! من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use should and should not to give advice: You should take exercise.",
+     "vocabulary": [
+      "fit",
+      "unfit",
+      "exercise",
+      "regularly",
+      "cycling",
+      "out of breath"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 17",
+       "body": "Exercise such as swimming, cycling and walking helps people become fit and enjoy life.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 17",
+       "body": "Use should and should not to give advice: You should take exercise.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 17",
+       "body": "",
+       "items": [
+        "fit",
+        "unfit",
+        "exercise",
+        "regularly",
+        "cycling",
+        "out of breath"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 22–23",
+       "body": "Read the article, identify each paragraph’s main idea and give advice to people who feel unfit.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Eat the right food",
+     "sb": "18",
+     "ab": "24–25",
+     "summary": "يقرأ الطالب تقريراً عن الغذاء الصحي ويقارن بين الكميات المناسبة والأطعمة التي ينبغي تناولها باعتدال.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Eat the right food من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use too much with uncountable nouns, too many with plural countable nouns, and a little or a few for small amounts.",
+     "vocabulary": [
+      "fruit",
+      "vegetable",
+      "fat",
+      "salt",
+      "sugar",
+      "a few"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 18",
+       "body": "Nurse Janette recommends fruit, vegetables and water, and warns against too much fat, salt and sugar.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 18",
+       "body": "Use too much with uncountable nouns, too many with plural countable nouns, and a little or a few for small amounts.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 18",
+       "body": "",
+       "items": [
+        "fruit",
+        "vegetable",
+        "fat",
+        "salt",
+        "sugar",
+        "a few"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 24–25",
+       "body": "Discuss the foods in the pictures, read Layla’s report and complete sentences using quantifiers.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "In a restaurant",
+     "sb": "19",
+     "ab": "26–27",
+     "summary": "يتعرف الطالب أسماء الأطباق وطرق طهيها، ويمثل حواراً لطلب الطعام بأدب في المطعم.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس In a restaurant من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Polite requests and offers: Are you ready to order? / Can I take your order?",
+     "vocabulary": [
+      "menu",
+      "waiter",
+      "order",
+      "grilled",
+      "baked",
+      "fried"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 19",
+       "body": "Waleed and Meena visit a restaurant; the menu includes grilled fish, lamb curry, fruit salad and drinks.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 19",
+       "body": "Polite requests and offers: Are you ready to order? / Can I take your order?",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 19",
+       "body": "",
+       "items": [
+        "menu",
+        "waiter",
+        "order",
+        "grilled",
+        "baked",
+        "fried"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 26–27",
+       "body": "Use the menu and definitions to identify unfamiliar dishes, then role-play a restaurant order.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "Aches and pains",
+     "sb": "20",
+     "ab": "28–29",
+     "summary": "يسمي الطالب آلاماً شائعة ويقرأ حوارات قصيرة عن العلاج، ثم يقدم نصيحة مناسبة للمريض.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Aches and pains من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Have got with an ailment: I have got a headache. / My head aches.",
+     "vocabulary": [
+      "headache",
+      "earache",
+      "toothache",
+      "stomachache",
+      "dentist",
+      "drops"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 20",
+       "body": "The children describe a toothache, earache, stomachache and headache and discuss what they should do.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 20",
+       "body": "Have got with an ailment: I have got a headache. / My head aches.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 20",
+       "body": "",
+       "items": [
+        "headache",
+        "earache",
+        "toothache",
+        "stomachache",
+        "dentist",
+        "drops"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 28–29",
+       "body": "Match symptoms to pictures, read the conversations aloud and make a new doctor-and-patient dialogue.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "Jalal's story",
+     "sb": "21",
+     "ab": "30–31",
+     "summary": "يقرأ الطالب قصة جلال وأخيه إبراهيم، ويستنتج أثر عدم الإصغاء إلى شكوى شخص مريض.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Jalal's story من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Past simple and past continuous sequence events in a story.",
+     "vocabulary": [
+      "look after",
+      "pain",
+      "ambulance",
+      "appendix",
+      "frightened",
+      "fault"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 21",
+       "body": "Jalal ignores his younger brother Ibrahim’s stomach pain; the family later learns that Ibrahim needs an operation.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 21",
+       "body": "Past simple and past continuous sequence events in a story.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 21",
+       "body": "",
+       "items": [
+        "look after",
+        "pain",
+        "ambulance",
+        "appendix",
+        "frightened",
+        "fault"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 30–31",
+       "body": "Read the true story quickly, answer comprehension questions and discuss the lesson Jalal learned.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "'Get well' cards",
+     "sb": "22",
+     "ab": "32–33",
+     "summary": "يقرأ الطالب بطاقات التمني بالشفاء ويربط العبارات بالرسائل المناسبة لصديق مريض.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس 'Get well' cards من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use short wishes and imperatives in a friendly get-well message.",
+     "vocabulary": [
+      "get well",
+      "cheer up",
+      "miss",
+      "card",
+      "hurry up",
+      "better"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 22",
+       "body": "The cards use friendly messages such as Get well soon, Cheer up and We miss you.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 22",
+       "body": "Use short wishes and imperatives in a friendly get-well message.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 22",
+       "body": "",
+       "items": [
+        "get well",
+        "cheer up",
+        "miss",
+        "card",
+        "hurry up",
+        "better"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 32–33",
+       "body": "Discuss when to send a get-well card, match cards to messages and choose one for a friend.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "A letter",
+     "sb": "23",
+     "ab": "34–35",
+     "summary": "يدرس الطالب رسالة سارة إلى صديقتها في المستشفى، ويتعرف تنظيم الرسالة غير الرسمية.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس A letter من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Informal letter: greeting, news, wishes, closing and signature.",
+     "vocabulary": [
+      "hospital",
+      "accident",
+      "nurse",
+      "netball",
+      "coach",
+      "best wishes"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 23",
+       "body": "Sara writes to Muna in hospital about a nurse’s visit, a netball coach and news from school.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 23",
+       "body": "Informal letter: greeting, news, wishes, closing and signature.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 23",
+       "body": "",
+       "items": [
+        "hospital",
+        "accident",
+        "nurse",
+        "netball",
+        "coach",
+        "best wishes"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 34–35",
+       "body": "Read the letter, answer questions about the visits and plan a short informal reply.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "Limericks",
+     "sb": "24",
+     "ab": "36–37",
+     "summary": "يتعرف الطالب شكل الليمريك وقواعد القافية، ثم يكتب قصيدة قصيرة مرحة لمجلة المدرسة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Limericks من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "A limerick has five lines; lines 1, 2 and 5 rhyme, as do lines 3 and 4.",
+     "vocabulary": [
+      "limerick",
+      "rhyme",
+      "line",
+      "Peru",
+      "Tibet",
+      "faint"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 24",
+       "body": "The lesson presents two humorous limericks and asks students to notice their five-line pattern and rhyme.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 24",
+       "body": "A limerick has five lines; lines 1, 2 and 5 rhyme, as do lines 3 and 4.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 24",
+       "body": "",
+       "items": [
+        "limerick",
+        "rhyme",
+        "line",
+        "Peru",
+        "Tibet",
+        "faint"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 36–37",
+       "body": "Listen and read the limericks, complete the rules and write a limerick for the school magazine.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "25",
+     "ab": "38",
+     "summary": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 2.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Round up المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "Round up",
+       "ref": "SB 25",
+       "body": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 2.",
+       "items": [
+        "Review the key words and language from the unit."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 38",
+       "body": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2st",
+     "number": 0,
+     "kind": "story",
+     "title": "Camping at Stonehenge",
+     "sb": "26–27",
+     "ab": "39",
+     "summary": "تدور القصة حول رحلة مجموعة من الفائزين إلى ستونهنج ومبيتهم هناك لمشاهدة شروق الشمس.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Camping at Stonehenge المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "The story describes a visit to Stonehenge, a night-time noise and the sunrise.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Camping at Stonehenge",
+       "ref": "SB 26–27",
+       "body": "تدور القصة حول رحلة مجموعة من الفائزين إلى ستونهنج ومبيتهم هناك لمشاهدة شروق الشمس.",
+       "items": [
+        "Why are the boys camping at Stonehenge?",
+        "What made the strange noise?",
+        "What happens at sunrise?"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 39",
+       "body": "The story describes a visit to Stonehenge, a night-time noise and the sunrise.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u2x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities",
+     "sb": "",
+     "ab": "63",
+     "summary": "تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة 2 في كتاب النشاط.",
+     "objectives": [
+      "أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Activity Book extra practice",
+       "ref": "AB 63",
+       "body": "Complete the extra activities for this unit and check your work against the lesson instructions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "number": 3,
+   "title": "Sports",
+   "isReview": false,
+   "term": 1,
+   "sbPages": "28–42",
+   "abPages": "40–57",
+   "lexicalAreas": [
+    "Sports and games",
+    "Sports-centre classes and timetables",
+    "The Olympic Games and athletes"
+   ],
+   "communicative": [
+    "Talking about sports preferences and ability",
+    "Booking a sports class",
+    "Conducting and reporting a survey"
+   ],
+   "skills": [
+    "Reading timetables for information",
+    "Listening for details",
+    "Writing a short account of a sports event"
+   ],
+   "grammar": [
+    "Do, go and play with sports",
+    "Would like and How good are you at …?",
+    "Learn how to",
+    "Comparative adjectives and adverbs",
+    "Used to"
+   ],
+   "pronunciation": [
+    "Tongue-twisters",
+    "Saying times, measurements and years"
+   ],
+   "objectives": {
+    "listening": "فهم المعلومات الأساسية والتفاصيل في أنشطة الوحدة 3.",
+    "speaking": "استخدام الإنكليزية للتفاعل في موضوعات الوحدة: Sports.",
+    "reading": "قراءة نصوص الوحدة لاستخراج الفكرة والتفاصيل المطلوبة.",
+    "writing": "كتابة نص قصير مناسب لمهام الوحدة ومراجعته.",
+    "mixed": "دمج مهارات اللغة الأربع في أنشطة الوحدة 3."
+   },
+   "overview": "تعرّف الوحدة أنواع الرياضة ومواعيد التدريب والألعاب الأولمبية، وتدرّب الطالب على حجز الدروس والتعبير عن قدرته وميوله، ثم تنفيذ استبيان رياضي.",
+   "lessons": [
+    {
+     "id": "u3l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "The sports centre",
+     "sb": "28",
+     "ab": "40–41",
+     "summary": "يتعرف الطالب أسماء الرياضات المتاحة في مركز رياضي، ويتدرب على الأفعال do و go و play.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس The sports centre من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Play football; go swimming; do gymnastics.",
+     "vocabulary": [
+      "sports centre",
+      "gymnastics",
+      "athletics",
+      "karate",
+      "tennis",
+      "volleyball"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 28",
+       "body": "Ashby Sports Centre offers lessons in gymnastics, athletics, karate, tennis and other sports.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 28",
+       "body": "Play football; go swimming; do gymnastics.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 28",
+       "body": "",
+       "items": [
+        "sports centre",
+        "gymnastics",
+        "athletics",
+        "karate",
+        "tennis",
+        "volleyball"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 40–41",
+       "body": "Listen and repeat the sports, work out the do/go/play patterns and ask a partner what sport they would like to do.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "The timetable",
+     "sb": "29",
+     "ab": "42–43",
+     "summary": "يقرأ الطالب جدول حصص المركز الرياضي ورسالة هاتفية، ويستخرج أوقات المبتدئين والمتقدمين.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس The timetable من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Ask and answer about class times: When is the beginners’ class? It is on Monday from five to seven.",
+     "vocabulary": [
+      "timetable",
+      "beginner",
+      "advanced",
+      "team practice",
+      "weekday",
+      "information"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 29",
+       "body": "The sports-centre leaflet lists days and times for volleyball, tennis, basketball, karate, swimming and gymnastics.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 29",
+       "body": "Ask and answer about class times: When is the beginners’ class? It is on Monday from five to seven.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 29",
+       "body": "",
+       "items": [
+        "timetable",
+        "beginner",
+        "advanced",
+        "team practice",
+        "weekday",
+        "information"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 42–43",
+       "body": "Listen to the message, find the class time in the timetable and ask about sports you want to practise.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Booking lessons",
+     "sb": "30",
+     "ab": "44–45",
+     "summary": "يمثل الطالب مكالمة لحجز درس رياضي، ويسأل عن القدرة والخبرة والرغبة في تعلم رياضة جديدة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Booking lessons من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "How good are you at …? / I would like to learn how to play …",
+     "vocabulary": [
+      "book",
+      "lesson",
+      "available",
+      "practice",
+      "learn how to",
+      "preference"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 30",
+       "body": "Students phone the sports centre to ask about classes and make a booking.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 30",
+       "body": "How good are you at …? / I would like to learn how to play …",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 30",
+       "body": "",
+       "items": [
+        "book",
+        "lesson",
+        "available",
+        "practice",
+        "learn how to",
+        "preference"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 44–45",
+       "body": "Listen to the call, note the requested class and practise booking a lesson with a partner.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "The basketball game",
+     "sb": "31",
+     "ab": "46–47",
+     "summary": "يتابع الطالب مباراة كرة سلة ويرتب أحداثها، ثم يكتب قصة قصيرة عن منافسة رياضية.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس The basketball game من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Past simple verbs describe the sequence of a completed match.",
+     "vocabulary": [
+      "basketball",
+      "match",
+      "team",
+      "score",
+      "competition",
+      "winner"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 31",
+       "body": "The lesson follows a basketball game and uses pictures to help students tell the story of a competition.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 31",
+       "body": "Past simple verbs describe the sequence of a completed match.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 31",
+       "body": "",
+       "items": [
+        "basketball",
+        "match",
+        "team",
+        "score",
+        "competition",
+        "winner"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 46–47",
+       "body": "Listen and read, put the events in order and write a short account of a sports competition.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "The Olympic Games",
+     "sb": "32",
+     "ab": "48–49",
+     "summary": "يقرأ الطالب معلومات عن الألعاب الأولمبية القديمة والحديثة ويجيب عن أسئلة الفهم.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس The Olympic Games من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Past simple for historical events: The first modern Olympic Games were held in 1896.",
+     "vocabulary": [
+      "Olympic Games",
+      "athlete",
+      "stadium",
+      "medal",
+      "ancient",
+      "host"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 32",
+       "body": "The factual text describes the Olympic Games, their history and the sports included in the event.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 32",
+       "body": "Past simple for historical events: The first modern Olympic Games were held in 1896.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 32",
+       "body": "",
+       "items": [
+        "Olympic Games",
+        "athlete",
+        "stadium",
+        "medal",
+        "ancient",
+        "host"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 48–49",
+       "body": "Read the text for detail, find dates and facts, and answer questions about the Olympic Games.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "Olympic superstars",
+     "sb": "33",
+     "ab": "50–51",
+     "summary": "يتعرف الطالب رياضيين أولمبيين وأرقامهم القياسية، ويقارن بين الإنجازات والأزمنة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Olympic superstars من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Comparative adjectives and adverbs compare athletes, results and performances.",
+     "vocabulary": [
+      "superstar",
+      "runner",
+      "race",
+      "record",
+      "champion",
+      "seconds"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 33",
+       "body": "The lesson profiles Olympic athletes and compares their achievements and race times.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 33",
+       "body": "Comparative adjectives and adverbs compare athletes, results and performances.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 33",
+       "body": "",
+       "items": [
+        "superstar",
+        "runner",
+        "race",
+        "record",
+        "champion",
+        "seconds"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 50–51",
+       "body": "Read the profiles, scan for dates and records, and compare two athletes.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Changes",
+     "sb": "34",
+     "ab": "52–53",
+     "summary": "يستمع الطالب إلى وصف التغير في الرياضة والحياة، ويقارن بين ما كان يحدث في الماضي وما يحدث الآن.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Changes من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Used to describes a past habit or state that is different now.",
+     "vocabulary": [
+      "change",
+      "used to",
+      "nowadays",
+      "past",
+      "training",
+      "compare"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 34",
+       "body": "Students compare past and present sports habits and use examples to explain changes.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 34",
+       "body": "Used to describes a past habit or state that is different now.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 34",
+       "body": "",
+       "items": [
+        "change",
+        "used to",
+        "nowadays",
+        "past",
+        "training",
+        "compare"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 52–53",
+       "body": "Listen for details, compare the past with today and write sentences with used to.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "Have fun with words!",
+     "sb": "35",
+     "ab": "54–55",
+     "summary": "يتدرب الطالب على ألعاب لفظية وألغاز صوتية وقوافي مرتبطة بالرياضة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Have fun with words! من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Read tongue-twisters aloud and notice repeated sounds and syllable stress.",
+     "vocabulary": [
+      "tongue-twister",
+      "sound",
+      "syllable",
+      "stress",
+      "word game",
+      "pronounce"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 35",
+       "body": "The lesson uses tongue-twisters and word games to practise clear pronunciation.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 35",
+       "body": "Read tongue-twisters aloud and notice repeated sounds and syllable stress.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 35",
+       "body": "",
+       "items": [
+        "tongue-twister",
+        "sound",
+        "syllable",
+        "stress",
+        "word game",
+        "pronounce"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 54–55",
+       "body": "Listen, repeat the tongue-twisters and challenge a partner to say them clearly.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "36",
+     "ab": "56",
+     "summary": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 3.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Round up المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "Round up",
+       "ref": "SB 36",
+       "body": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 3.",
+       "items": [
+        "Review the key words and language from the unit."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 56",
+       "body": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3st",
+     "number": 0,
+     "kind": "story",
+     "title": "The football match",
+     "sb": "37–38",
+     "ab": "57",
+     "summary": "يزور جاد وجوني وأصدقاؤهما ملعب بايرن ميونخ، ثم يشاركون في مباراة تدريبية مع فريق الفتيات.",
+     "objectives": [
+      "أن ينجز الطالب نشاط The football match المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Past simple narrates the match and its final score.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "The football match",
+       "ref": "SB 37–38",
+       "body": "يزور جاد وجوني وأصدقاؤهما ملعب بايرن ميونخ، ثم يشاركون في مباراة تدريبية مع فريق الفتيات.",
+       "items": [
+        "Is Bayern Munich a good team?",
+        "Who scores in the practice match?",
+        "Why do the boys laugh at Johnny?"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 57",
+       "body": "Past simple narrates the match and its final score.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3p2",
+     "number": 2,
+     "kind": "project",
+     "title": "Different sports and the sports survey",
+     "sb": "39–42",
+     "ab": "",
+     "summary": "يختار الطلاب رياضات مختلفة، ويعدون استبياناً ثم يعرضون نتائجه على الصف.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Different sports and the sports survey المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Conduct a class survey, record the results and report the most popular sports.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "Different sports and the sports survey",
+       "ref": "SB 39–42",
+       "body": "يختار الطلاب رياضات مختلفة، ويعدون استبياناً ثم يعرضون نتائجه على الصف.",
+       "items": [
+        "Ask classmates about the sports they play, like or want to learn."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "SB 39–42",
+       "body": "Conduct a class survey, record the results and report the most popular sports.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u3x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities",
+     "sb": "",
+     "ab": "64",
+     "summary": "تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة 3 في كتاب النشاط.",
+     "objectives": [
+      "أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Activity Book extra practice",
+       "ref": "AB 64",
+       "body": "Complete the extra activities for this unit and check your work against the lesson instructions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "number": 4,
+   "title": "Review",
+   "isReview": true,
+   "term": 1,
+   "sbPages": "43–46",
+   "abPages": "58–65",
+   "lexicalAreas": [
+    "Review of Units 1–3"
+   ],
+   "communicative": [
+    "Reviewing listening, reading, speaking and writing strategies"
+   ],
+   "skills": [
+    "Integrated skills practice",
+    "Reading and writing for different purposes"
+   ],
+   "grammar": [
+    "Revision of language from Units 1–3"
+   ],
+   "pronunciation": [
+    "Reading aloud and clear sentence stress"
+   ],
+   "objectives": {
+    "listening": "فهم المعلومات الأساسية والتفاصيل في أنشطة الوحدة 4.",
+    "speaking": "استخدام الإنكليزية للتفاعل في موضوعات الوحدة: Review.",
+    "reading": "قراءة نصوص الوحدة لاستخراج الفكرة والتفاصيل المطلوبة.",
+    "writing": "كتابة نص قصير مناسب لمهام الوحدة ومراجعته.",
+    "mixed": "دمج مهارات اللغة الأربع في أنشطة الوحدة 4."
+   },
+   "overview": "وحدة مراجعة تجمع تدريبات الاستماع والقراءة والمحادثة والكتابة لما سبق في الفصل الأول.",
+   "lessons": [
+    {
+     "id": "u4l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Listening",
+     "sb": "43",
+     "ab": "58",
+     "summary": "يراجع الطالب مهارات الاستماع واستخراج المعلومات الأساسية من تسجيل قصير.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Listening من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Listen for gist and detail; note key information.",
+     "vocabulary": [
+      "listen",
+      "gist",
+      "detail",
+      "note"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 43",
+       "body": "The review practises listening for the main idea and selected details.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 43",
+       "body": "Listen for gist and detail; note key information.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 43",
+       "body": "",
+       "items": [
+        "listen",
+        "gist",
+        "detail",
+        "note"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 58",
+       "body": "Listen, compare answers with a partner and explain which detail supports each answer.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u4l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Reading",
+     "sb": "44",
+     "ab": "59",
+     "summary": "يراجع الطالب القراءة السريعة للعثور على معلومات محددة وفهم النص من السياق.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Reading من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Skim for the main idea and scan for names, dates and facts.",
+     "vocabulary": [
+      "read",
+      "scan",
+      "paragraph",
+      "context"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 44",
+       "body": "The reading review combines short texts and questions about meaning and information.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 44",
+       "body": "Skim for the main idea and scan for names, dates and facts.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 44",
+       "body": "",
+       "items": [
+        "read",
+        "scan",
+        "paragraph",
+        "context"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 59",
+       "body": "Read the texts, find requested details and infer the meaning of unfamiliar words.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u4l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Speaking",
+     "sb": "45",
+     "ab": "60",
+     "summary": "يراجع الطالب التحدث في أزواج وطرح الأسئلة وتبادل الرأي بأدب.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Speaking من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Ask follow-up questions and give a relevant response.",
+     "vocabulary": [
+      "speak",
+      "question",
+      "answer",
+      "opinion"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 45",
+       "body": "The speaking tasks revisit interviews, suggestions and short pair conversations.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 45",
+       "body": "Ask follow-up questions and give a relevant response.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 45",
+       "body": "",
+       "items": [
+        "speak",
+        "question",
+        "answer",
+        "opinion"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 60",
+       "body": "Work with a partner, take turns asking questions and give complete answers.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u4l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "Writing",
+     "sb": "46",
+     "ab": "61",
+     "summary": "يراجع الطالب التخطيط للفكرة وترتيب الجمل ومراجعة علامات الترقيم قبل كتابة المسودة النهائية.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Writing من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Plan, draft, check and improve a paragraph or short story.",
+     "vocabulary": [
+      "write",
+      "plan",
+      "draft",
+      "punctuation"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 46",
+       "body": "The writing review reminds students to make a text interesting and check it carefully.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 46",
+       "body": "Plan, draft, check and improve a paragraph or short story.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 46",
+       "body": "",
+       "items": [
+        "write",
+        "plan",
+        "draft",
+        "punctuation"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 61",
+       "body": "Plan a short text, write a draft, check spelling and punctuation, then produce a final copy.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u4x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities",
+     "sb": "",
+     "ab": "65",
+     "summary": "تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة 4 في كتاب النشاط.",
+     "objectives": [
+      "أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Activity Book extra practice",
+       "ref": "AB 65",
+       "body": "Complete the extra activities for this unit and check your work against the lesson instructions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "number": 5,
+   "title": "Getting and sending information",
+   "isReview": false,
+   "term": 2,
+   "sbPages": "47–59",
+   "abPages": "66–83",
+   "lexicalAreas": [
+    "Ways of sending information",
+    "Reference books and dictionaries",
+    "Telephones and inventions"
+   ],
+   "communicative": [
+    "Asking for and giving information",
+    "Making impersonal telephone calls",
+    "Using a dictionary and a timetable"
+   ],
+   "skills": [
+    "Scanning short factual texts",
+    "Reading for gist and detail",
+    "Writing about an illustrated process"
+   ],
+   "grammar": [
+    "Past simple and past continuous",
+    "Present and past passive",
+    "Can in the passive",
+    "Imperatives with do",
+    "Parts of speech"
+   ],
+   "pronunciation": [
+    "Stress and intonation in telephone calls",
+    "Word stress"
+   ],
+   "objectives": {
+    "listening": "فهم المعلومات الأساسية والتفاصيل في أنشطة الوحدة 5.",
+    "speaking": "استخدام الإنكليزية للتفاعل في موضوعات الوحدة: Getting and sending information.",
+    "reading": "قراءة نصوص الوحدة لاستخراج الفكرة والتفاصيل المطلوبة.",
+    "writing": "كتابة نص قصير مناسب لمهام الوحدة ومراجعته.",
+    "mixed": "دمج مهارات اللغة الأربع في أنشطة الوحدة 5."
+   },
+   "overview": "تستعرض الوحدة وسائل نقل المعلومات قديماً وحديثاً والمعاجم والاختراعات والمكالمات الهاتفية، مع تدريب على المبني للمجهول وقراءة النصوص المرجعية.",
+   "lessons": [
+    {
+     "id": "u5l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Old ways of sending information",
+     "sb": "47",
+     "ab": "66–67",
+     "summary": "يتعرف الطالب وسائل إرسال الرسائل قبل الهاتف والإنترنت، ويقارن سرعتها وموثوقيتها.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Old ways of sending information من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Past simple describes completed historical methods and events.",
+     "vocabulary": [
+      "message",
+      "letter",
+      "send",
+      "deliver",
+      "telegraph",
+      "carrier pigeon"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 47",
+       "body": "The lesson surveys old ways of sending information, including letters and early communication systems.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 47",
+       "body": "Past simple describes completed historical methods and events.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 47",
+       "body": "",
+       "items": [
+        "message",
+        "letter",
+        "send",
+        "deliver",
+        "telegraph",
+        "carrier pigeon"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 66–67",
+       "body": "Read the information, match methods with descriptions and compare old and modern communication.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Accessing information",
+     "sb": "48",
+     "ab": "68–69",
+     "summary": "يتدرب الطالب على استخدام الفهرس والمعجم والكتب المرجعية للوصول إلى معلومة بسرعة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Accessing information من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use a dictionary entry, guide words and reference-book features to locate information.",
+     "vocabulary": [
+      "dictionary",
+      "index",
+      "contents",
+      "reference book",
+      "entry",
+      "guide word"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 48",
+       "body": "The text explains how dictionaries and reference books help readers find information.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 48",
+       "body": "Use a dictionary entry, guide words and reference-book features to locate information.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 48",
+       "body": "",
+       "items": [
+        "dictionary",
+        "index",
+        "contents",
+        "reference book",
+        "entry",
+        "guide word"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 68–69",
+       "body": "Use the dictionary and book sections to locate words and answer reference questions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Working out meanings",
+     "sb": "49",
+     "ab": "70–71",
+     "summary": "يستنتج الطالب معنى المفردة من الجملة والفقرة بدلاً من التوقف عند كل كلمة جديدة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Working out meanings من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use surrounding words, examples and context to work out meaning.",
+     "vocabulary": [
+      "meaning",
+      "definition",
+      "guess",
+      "surrounding",
+      "example",
+      "paragraph"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 49",
+       "body": "Students use context and dictionary information to work out the meaning of unfamiliar words.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 49",
+       "body": "Use surrounding words, examples and context to work out meaning.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 49",
+       "body": "",
+       "items": [
+        "meaning",
+        "definition",
+        "guess",
+        "surrounding",
+        "example",
+        "paragraph"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 70–71",
+       "body": "Read the examples, infer the word meanings and compare your evidence with a partner.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "From Cairo to Baghdad (Part A)",
+     "sb": "50",
+     "ab": "72–73",
+     "summary": "يقرأ الطالب بداية قصة رحلة بين القاهرة وبغداد، ويتابع الشخصيات والأحداث من خلال النص.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس From Cairo to Baghdad (Part A) من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Past simple and past continuous show the main event and its background.",
+     "vocabulary": [
+      "journey",
+      "gondola",
+      "canal",
+      "crowded",
+      "traveller",
+      "city"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 50",
+       "body": "The story follows Jad, Johnny and their friends during a trip and introduces the journey’s setting.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 50",
+       "body": "Past simple and past continuous show the main event and its background.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 50",
+       "body": "",
+       "items": [
+        "journey",
+        "gondola",
+        "canal",
+        "crowded",
+        "traveller",
+        "city"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 72–73",
+       "body": "Read for gist, identify the characters and note the order of events.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "From Cairo to Baghdad (Part B)",
+     "sb": "51",
+     "ab": "74–75",
+     "summary": "يكمل الطالب قصة الرحلة، ويرتب الأحداث ويجيب عن أسئلة التفاصيل والاستنتاج.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس From Cairo to Baghdad (Part B) من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Past simple forms narrate the completed events; past continuous gives background.",
+     "vocabulary": [
+      "arrive",
+      "disappear",
+      "notice",
+      "search",
+      "telephone",
+      "event"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 51",
+       "body": "The second part continues the journey story and asks students to follow how the characters respond to events.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 51",
+       "body": "Past simple forms narrate the completed events; past continuous gives background.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 51",
+       "body": "",
+       "items": [
+        "arrive",
+        "disappear",
+        "notice",
+        "search",
+        "telephone",
+        "event"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 74–75",
+       "body": "Reread the story, answer short questions and put the events in the correct order.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "Great inventions",
+     "sb": "52",
+     "ab": "76–77",
+     "summary": "يقرأ الطالب عن اختراعات غيرت التواصل، ومنها الراديو والتلفزيون والهاتف الذكي والإنترنت.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Great inventions من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Present and past passive: The radio was invented by Marconi.",
+     "vocabulary": [
+      "invention",
+      "inventor",
+      "radio",
+      "television",
+      "smartphone",
+      "internet"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 52",
+       "body": "The factual lesson describes communication inventions and how they changed the way people share information.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 52",
+       "body": "Present and past passive: The radio was invented by Marconi.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 52",
+       "body": "",
+       "items": [
+        "invention",
+        "inventor",
+        "radio",
+        "television",
+        "smartphone",
+        "internet"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 76–77",
+       "body": "Scan the text for invention names and dates, then answer questions using passive forms.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Telephones",
+     "sb": "53",
+     "ab": "78–79",
+     "summary": "يتعرف الطالب تطور الهاتف ويقرأ معلومات عن المكالمات ووسائل الاتصال الحديثة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Telephones من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Present passive with can: Information can be sent by telephone.",
+     "vocabulary": [
+      "telephone",
+      "mobile phone",
+      "call",
+      "receiver",
+      "line",
+      "communication"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 53",
+       "body": "The lesson compares telephone technologies and explains how people use them to get and send information.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 53",
+       "body": "Present passive with can: Information can be sent by telephone.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 53",
+       "body": "",
+       "items": [
+        "telephone",
+        "mobile phone",
+        "call",
+        "receiver",
+        "line",
+        "communication"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 78–79",
+       "body": "Read the factual text, find key changes and discuss how people communicate today.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "Making telephone calls",
+     "sb": "54",
+     "ab": "80–81",
+     "summary": "يتدرب الطالب على مكالمة هاتفية رسمية وطلب المعلومات وترك رسالة قصيرة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Making telephone calls من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Impersonal telephone language: Can I speak to …? / Could you take a message?",
+     "vocabulary": [
+      "operator",
+      "extension",
+      "busy",
+      "message",
+      "hold",
+      "telephone call"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 54",
+       "body": "Students practise formal telephone calls and useful expressions for asking for information.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 54",
+       "body": "Impersonal telephone language: Can I speak to …? / Could you take a message?",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 54",
+       "body": "",
+       "items": [
+        "operator",
+        "extension",
+        "busy",
+        "message",
+        "hold",
+        "telephone call"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 80–81",
+       "body": "Listen to the calls, complete a short message and role-play a polite telephone conversation.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "55",
+     "ab": "82",
+     "summary": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 5.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Round up المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "Round up",
+       "ref": "SB 55",
+       "body": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 5.",
+       "items": [
+        "Review the key words and language from the unit."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 82",
+       "body": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5st",
+     "number": 0,
+     "kind": "story",
+     "title": "The gondola trip",
+     "sb": "56–57",
+     "ab": "83",
+     "summary": "تستكشف المجموعة مدينة البندقية بالقارب، ويفقد ماركوس هاتفه ثم يختفي جاد قبل أن يجده الأصدقاء في مطعم بيتزا.",
+     "objectives": [
+      "أن ينجز الطالب نشاط The gondola trip المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "The story follows the group on a gondola trip through Venice.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "The gondola trip",
+       "ref": "SB 56–57",
+       "body": "تستكشف المجموعة مدينة البندقية بالقارب، ويفقد ماركوس هاتفه ثم يختفي جاد قبل أن يجده الأصدقاء في مطعم بيتزا.",
+       "items": [
+        "What happens to Marcus’ phone?",
+        "Where does Jad go?",
+        "Why is Venice a water city?"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 83",
+       "body": "The story follows the group on a gondola trip through Venice.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5p3",
+     "number": 3,
+     "kind": "project",
+     "title": "A chat forum",
+     "sb": "58–59",
+     "ab": "",
+     "summary": "يصمم الطالب منتدى محادثة للتواصل مع الأصدقاء ونشر الرسائل بطريقة مناسبة.",
+     "objectives": [
+      "أن ينجز الطالب نشاط A chat forum المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Plan a simple online forum, choose topics and write clear, friendly posts.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "A chat forum",
+       "ref": "SB 58–59",
+       "body": "يصمم الطالب منتدى محادثة للتواصل مع الأصدقاء ونشر الرسائل بطريقة مناسبة.",
+       "items": [
+        "Choose a forum name, sections and rules for safe, polite discussion."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "SB 58–59",
+       "body": "Plan a simple online forum, choose topics and write clear, friendly posts.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u5x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities",
+     "sb": "",
+     "ab": "124",
+     "summary": "تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة 5 في كتاب النشاط.",
+     "objectives": [
+      "أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Activity Book extra practice",
+       "ref": "AB 124",
+       "body": "Complete the extra activities for this unit and check your work against the lesson instructions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "number": 6,
+   "title": "Jobs",
+   "isReview": false,
+   "term": 2,
+   "sbPages": "60–70",
+   "abPages": "84–101",
+   "lexicalAreas": [
+    "Occupations and workplaces",
+    "School subjects and abilities",
+    "Career plans and timetables"
+   ],
+   "communicative": [
+    "Describing jobs and abilities",
+    "Asking about future plans",
+    "Reading and discussing career plans"
+   ],
+   "skills": [
+    "Finding information in a train timetable",
+    "Reading plans for gist and detail",
+    "Planning and writing a career plan"
+   ],
+   "grammar": [
+    "The indefinite article before jobs",
+    "Question formation",
+    "Future with be going to",
+    "When with the present tense for future time"
+   ],
+   "pronunciation": [
+    "Syllable stress in job names",
+    "Intonation in questions"
+   ],
+   "objectives": {
+    "listening": "فهم المعلومات الأساسية والتفاصيل في أنشطة الوحدة 6.",
+    "speaking": "استخدام الإنكليزية للتفاعل في موضوعات الوحدة: Jobs.",
+    "reading": "قراءة نصوص الوحدة لاستخراج الفكرة والتفاصيل المطلوبة.",
+    "writing": "كتابة نص قصير مناسب لمهام الوحدة ومراجعته.",
+    "mixed": "دمج مهارات اللغة الأربع في أنشطة الوحدة 6."
+   },
+   "overview": "تتناول الوحدة المهن ومهامها والقدرات والمواد الدراسية والخطط المهنية، وتدرّب الطالب على الحديث عن المستقبل باستخدام be going to و when.",
+   "lessons": [
+    {
+     "id": "u6l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "What do they do?",
+     "sb": "60",
+     "ab": "84–85",
+     "summary": "يستنتج الطالب المهن من الأدوات والمهام ومكان العمل، ويتعلم أسماء مهن شائعة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس What do they do? من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use a or an before a singular job: She is a teacher; he is an engineer.",
+     "vocabulary": [
+      "job",
+      "firefighter",
+      "engineer",
+      "nurse",
+      "pilot",
+      "uniform"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 60",
+       "body": "Pictures and clues introduce occupations and the places where people work.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 60",
+       "body": "Use a or an before a singular job: She is a teacher; he is an engineer.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 60",
+       "body": "",
+       "items": [
+        "job",
+        "firefighter",
+        "engineer",
+        "nurse",
+        "pilot",
+        "uniform"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 84–85",
+       "body": "Match each job to its clues, describe a job and let a partner guess it.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Two jobs",
+     "sb": "61",
+     "ab": "86–87",
+     "summary": "يقارن الطالب بين مهنتين من حيث المسؤوليات والمهارات والأدوات المستخدمة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Two jobs من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Ask and answer Wh- questions about a person’s work and responsibilities.",
+     "vocabulary": [
+      "occupation",
+      "responsibility",
+      "workplace",
+      "tool",
+      "skill",
+      "emergency"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 61",
+       "body": "Students read two job descriptions and practise asking questions about the work involved.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 61",
+       "body": "Ask and answer Wh- questions about a person’s work and responsibilities.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 61",
+       "body": "",
+       "items": [
+        "occupation",
+        "responsibility",
+        "workplace",
+        "tool",
+        "skill",
+        "emergency"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 86–87",
+       "body": "Choose a job, pretend to have it and answer a partner’s questions about your duties.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "A day in the life of a firefighter",
+     "sb": "62",
+     "ab": "88–89",
+     "summary": "يتتبع الطالب يوم رجل الإطفاء مازن ويرتب مراحل العمل والاستجابة للإنذار.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس A day in the life of a firefighter من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Sequence a routine with time expressions and the past simple.",
+     "vocabulary": [
+      "fire station",
+      "fire engine",
+      "alarm",
+      "rescue",
+      "hose",
+      "firefighter"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 62",
+       "body": "The lesson describes a firefighter’s day, from the station routine to responding to an emergency.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 62",
+       "body": "Sequence a routine with time expressions and the past simple.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 62",
+       "body": "",
+       "items": [
+        "fire station",
+        "fire engine",
+        "alarm",
+        "rescue",
+        "hose",
+        "firefighter"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 88–89",
+       "body": "Put the sentences in the correct order, then use the pictures to retell the day.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "What's my job?",
+     "sb": "63",
+     "ab": "90–91",
+     "summary": "يلعب الطالب لعبة تخمين المهنة من وصف المهام والملابس ومكان العمل.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس What's my job? من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Form questions with do, does and question words.",
+     "vocabulary": [
+      "guess",
+      "describe",
+      "uniform",
+      "work",
+      "question",
+      "answer"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 63",
+       "body": "Students describe a job without naming it and ask questions to identify the occupation.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 63",
+       "body": "Form questions with do, does and question words.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 63",
+       "body": "",
+       "items": [
+        "guess",
+        "describe",
+        "uniform",
+        "work",
+        "question",
+        "answer"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 90–91",
+       "body": "Play the job-guessing game in pairs and record useful question forms.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "A train timetable",
+     "sb": "64",
+     "ab": "92–93",
+     "summary": "يقرأ الطالب جدول قطارات لندن وكاليه وباريس ليختار الرحلة المناسبة حسب الوقت.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس A train timetable من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Read times and ask for the best train: Which train should I catch?",
+     "vocabulary": [
+      "timetable",
+      "train",
+      "station",
+      "departure",
+      "arrival",
+      "platform"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 64",
+       "body": "The timetable lists train times between London, Ashford, Calais and Paris.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 64",
+       "body": "Read times and ask for the best train: Which train should I catch?",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 64",
+       "body": "",
+       "items": [
+        "timetable",
+        "train",
+        "station",
+        "departure",
+        "arrival",
+        "platform"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 92–93",
+       "body": "Find a train that arrives before a stated time and explain why it is the best choice.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "What are they going to be?",
+     "sb": "65",
+     "ab": "94–95",
+     "summary": "يقرأ الطالب خطتي فراس وهالة المستقبلية ويتعرف طموحاتهما الدراسية والمهنية.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس What are they going to be? من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Be going to plus infinitive expresses a future plan: Firas is going to be a zoologist.",
+     "vocabulary": [
+      "zoologist",
+      "patient",
+      "university",
+      "exam",
+      "animal",
+      "future"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 65",
+       "body": "Firas plans to study animals and become a zoologist; Halla plans to become a doctor.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 65",
+       "body": "Be going to plus infinitive expresses a future plan: Firas is going to be a zoologist.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 65",
+       "body": "",
+       "items": [
+        "zoologist",
+        "patient",
+        "university",
+        "exam",
+        "animal",
+        "future"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 94–95",
+       "body": "Read for details, use the clues and ask what each student is going to do after school.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Career plans (Part A)",
+     "sb": "66",
+     "ab": "96–97",
+     "summary": "يقرأ الطالب خطتي سارة وعادل ويستنتج المهنة التي تناسب قدراتهما واهتماماتهما.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Career plans (Part A) من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Talk about a future plan with be going to and give reasons from the text.",
+     "vocabulary": [
+      "career",
+      "friendly",
+      "hard-working",
+      "patient",
+      "language",
+      "ability"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 66",
+       "body": "Sara and Adel describe their strengths, school subjects and possible careers.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 66",
+       "body": "Talk about a future plan with be going to and give reasons from the text.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 66",
+       "body": "",
+       "items": [
+        "career",
+        "friendly",
+        "hard-working",
+        "patient",
+        "language",
+        "ability"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 96–97",
+       "body": "Read the plans, identify the qualities and subjects, then infer each student’s career choice.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "Career plans (Part B)",
+     "sb": "67",
+     "ab": "98–99",
+     "summary": "يقارن الطالب خطتي خالد ودانية ويكتب أهدافه المهنية بناء على اهتماماته وقدراته.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Career plans (Part B) من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use when plus present tense in a future sentence: When I finish school, I am going to …",
+     "vocabulary": [
+      "woodwork",
+      "shelf",
+      "cupboard",
+      "spacecraft",
+      "university",
+      "career plan"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 67",
+       "body": "Khalid and Dania discuss their strengths, school subjects and ambitions for the future.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 67",
+       "body": "Use when plus present tense in a future sentence: When I finish school, I am going to …",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 67",
+       "body": "",
+       "items": [
+        "woodwork",
+        "shelf",
+        "cupboard",
+        "spacecraft",
+        "university",
+        "career plan"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 98–99",
+       "body": "Read and compare the plans, then tell a partner what you are going to do when you finish school.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "68",
+     "ab": "100",
+     "summary": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 6.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Round up المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "Round up",
+       "ref": "SB 68",
+       "body": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 6.",
+       "items": [
+        "Review the key words and language from the unit."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 100",
+       "body": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6st",
+     "number": 0,
+     "kind": "story",
+     "title": "The Alps",
+     "sb": "69–70",
+     "ab": "101",
+     "summary": "تدور القصة في جبال الألب؛ يضل جوني المسار السهل بالتزلج ويفوز بسباق لم يكن يعرف أنه يشارك فيه.",
+     "objectives": [
+      "أن ينجز الطالب نشاط The Alps المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "The story uses past simple to narrate a ski trip and an unexpected race.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "The Alps",
+       "ref": "SB 69–70",
+       "body": "تدور القصة في جبال الألب؛ يضل جوني المسار السهل بالتزلج ويفوز بسباق لم يكن يعرف أنه يشارك فيه.",
+       "items": [
+        "What happens to Jad on the lift?",
+        "Who wins the race?",
+        "What does Jad think Johnny will be?"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 101",
+       "body": "The story uses past simple to narrate a ski trip and an unexpected race.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u6x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities",
+     "sb": "",
+     "ab": "125",
+     "summary": "تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة 6 في كتاب النشاط.",
+     "objectives": [
+      "أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Activity Book extra practice",
+       "ref": "AB 125",
+       "body": "Complete the extra activities for this unit and check your work against the lesson instructions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "number": 7,
+   "title": "The world around us",
+   "isReview": false,
+   "term": 2,
+   "sbPages": "71–85",
+   "abPages": "102–119",
+   "lexicalAreas": [
+    "World problems and pollution",
+    "Animals in danger and habitats",
+    "Climate change, waste and recycling"
+   ],
+   "communicative": [
+    "Agreeing and disagreeing",
+    "Making offers to help",
+    "Discussing environmental problems and solutions"
+   ],
+   "skills": [
+    "Reading newspaper headlines and factual texts",
+    "Interpreting information",
+    "Writing a short letter and an illustrated method"
+   ],
+   "grammar": [
+    "Headlines with omitted verbs and articles",
+    "Must, should and will",
+    "Will in offers",
+    "May and might for possibility",
+    "Present and past passive"
+   ],
+   "pronunciation": [
+    "Syllable stress",
+    "Intonation when agreeing and disagreeing"
+   ],
+   "objectives": {
+    "listening": "فهم المعلومات الأساسية والتفاصيل في أنشطة الوحدة 7.",
+    "speaking": "استخدام الإنكليزية للتفاعل في موضوعات الوحدة: The world around us.",
+    "reading": "قراءة نصوص الوحدة لاستخراج الفكرة والتفاصيل المطلوبة.",
+    "writing": "كتابة نص قصير مناسب لمهام الوحدة ومراجعته.",
+    "mixed": "دمج مهارات اللغة الأربع في أنشطة الوحدة 7."
+   },
+   "overview": "تبحث الوحدة في التلوث والحيوانات المهددة وتغير المناخ والنفايات والتصحر، وتناقش حلولاً عملية مثل تنظيف الأنهار وإعادة التدوير والتشجير.",
+   "lessons": [
+    {
+     "id": "u7l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "World problems",
+     "sb": "71",
+     "ab": "102–103",
+     "summary": "يقرأ الطالب عناوين صحفية عن مشكلات العالم ويستنتج الكلمات المحذوفة وأسباب المشكلة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس World problems من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Newspaper headlines often omit verbs and articles.",
+     "vocabulary": [
+      "rainforest",
+      "pollution",
+      "litter",
+      "population",
+      "factory",
+      "destroy"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 71",
+       "body": "Headlines report deforestation, air pollution, litter, waste and other problems around the world.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 71",
+       "body": "Newspaper headlines often omit verbs and articles.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 71",
+       "body": "",
+       "items": [
+        "rainforest",
+        "pollution",
+        "litter",
+        "population",
+        "factory",
+        "destroy"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 102–103",
+       "body": "Match headlines to pictures, identify omitted words and discuss causes and possible actions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "How can we help?",
+     "sb": "72",
+     "ab": "103–105",
+     "summary": "يناقش الطالب مبادرة لجمع المال لمساعدة الأطفال على الذهاب إلى المدرسة ويقترح عملاً جماعياً.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس How can we help? من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Should gives advice; must expresses a stronger obligation; will can offer help.",
+     "vocabulary": [
+      "education",
+      "collect",
+      "advertise",
+      "sale",
+      "donate",
+      "playground"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 72",
+       "body": "Sara and her friends organise a bring-and-buy sale to help children receive an education.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 72",
+       "body": "Should gives advice; must expresses a stronger obligation; will can offer help.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 72",
+       "body": "",
+       "items": [
+        "education",
+        "collect",
+        "advertise",
+        "sale",
+        "donate",
+        "playground"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 103–105",
+       "body": "Read the article and dialogue, identify the group’s plan and suggest another way to help.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Animals in danger (Part A)",
+     "sb": "73",
+     "ab": "106–107",
+     "summary": "يقرأ الطالب معلومات عن حيوانات مهددة ويحدد أسباب تعرضها للخطر وطرق حمايتها.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Animals in danger (Part A) من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Present passive describes facts: The animals are hunted for their fur.",
+     "vocabulary": [
+      "ibex",
+      "snow leopard",
+      "blue whale",
+      "golden toad",
+      "polar bear",
+      "habitat"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 73",
+       "body": "The text describes the ibex, snow leopard, blue whale, golden toad and polar bear and explains threats to them.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 73",
+       "body": "Present passive describes facts: The animals are hunted for their fur.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 73",
+       "body": "",
+       "items": [
+        "ibex",
+        "snow leopard",
+        "blue whale",
+        "golden toad",
+        "polar bear",
+        "habitat"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 106–107",
+       "body": "Read each animal profile and find reasons why the animals are in danger.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "Animals in danger (Part B)",
+     "sb": "74",
+     "ab": "108–109",
+     "summary": "يربط الطالب الحيوانات بموائلها الطبيعية ويتدرب على إبداء الرأي والموافقة والاختلاف.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Animals in danger (Part B) من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Agree and disagree politely: I agree. / I disagree. / I think you are wrong.",
+     "vocabulary": [
+      "wetland",
+      "desert",
+      "Arctic",
+      "mountain",
+      "protect",
+      "agree"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 74",
+       "body": "Students match animals to habitats such as wetlands, deserts, mountains and the Arctic.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 74",
+       "body": "Agree and disagree politely: I agree. / I disagree. / I think you are wrong.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 74",
+       "body": "",
+       "items": [
+        "wetland",
+        "desert",
+        "Arctic",
+        "mountain",
+        "protect",
+        "agree"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 108–109",
+       "body": "Discuss where each animal lives and support your opinion with a reason.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7l5",
+     "number": 5,
+     "kind": "lesson",
+     "title": "Please keep the rivers clean",
+     "sb": "75",
+     "ab": "110–111",
+     "summary": "يقرأ الطالب عن تلوث الأنهار في العراق ويقترح خطوات للتقليل من النفايات والمياه الملوثة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Please keep the rivers clean من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Must and should state duties; passive forms describe pollution and its effects.",
+     "vocabulary": [
+      "sewage",
+      "industrial waste",
+      "wildlife",
+      "volunteer",
+      "pollute",
+      "riverbank"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 75",
+       "body": "The text explains river pollution and proposes volunteer clean-ups and action to stop waste entering rivers.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 75",
+       "body": "Must and should state duties; passive forms describe pollution and its effects.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 75",
+       "body": "",
+       "items": [
+        "sewage",
+        "industrial waste",
+        "wildlife",
+        "volunteer",
+        "pollute",
+        "riverbank"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 110–111",
+       "body": "Match paragraphs to topics, find words from definitions and list actions that keep rivers clean.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7l6",
+     "number": 6,
+     "kind": "lesson",
+     "title": "A warmer world",
+     "sb": "76",
+     "ab": "112–113",
+     "summary": "يفهم الطالب أسباب الاحتباس الحراري وبعض آثاره المحتملة على الطقس ومستوى البحر.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس A warmer world من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "May and might express possibility: The ice caps may melt; summers might be hotter.",
+     "vocabulary": [
+      "atmosphere",
+      "fuel",
+      "coal",
+      "ice cap",
+      "sea level",
+      "climate change"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 76",
+       "body": "A scientist explains that burning fuels traps heat and may cause melting ice, higher seas and changed weather.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 76",
+       "body": "May and might express possibility: The ice caps may melt; summers might be hotter.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 76",
+       "body": "",
+       "items": [
+        "atmosphere",
+        "fuel",
+        "coal",
+        "ice cap",
+        "sea level",
+        "climate change"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 112–113",
+       "body": "Read the interview, identify possible results and discuss what people can do.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7l7",
+     "number": 7,
+     "kind": "lesson",
+     "title": "Throwing things away",
+     "sb": "77",
+     "ab": "114–115",
+     "summary": "يناقش الطالب سلوكيات الهدر ويتعلم إعطاء أوامر ونصائح للمحافظة على الأماكن العامة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Throwing things away من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use imperatives for instructions: Do not drop litter in the street.",
+     "vocabulary": [
+      "wasteful",
+      "rubbish",
+      "recycle",
+      "reuse",
+      "reduce",
+      "bin"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 77",
+       "body": "The pictures show wasteful behaviour and ask students to suggest more careful actions.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 77",
+       "body": "Use imperatives for instructions: Do not drop litter in the street.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 77",
+       "body": "",
+       "items": [
+        "wasteful",
+        "rubbish",
+        "recycle",
+        "reuse",
+        "reduce",
+        "bin"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 114–115",
+       "body": "Listen to the examples, describe the problem and tell each person what to do.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7l8",
+     "number": 8,
+     "kind": "lesson",
+     "title": "The moving desert",
+     "sb": "78",
+     "ab": "116–117",
+     "summary": "يقرأ الطالب عن التصحر وأسبابه في العراق ومشروعات الحزام الأخضر واستعادة الأهوار.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس The moving desert من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Use cause and result language; may and might discuss possible future outcomes.",
+     "vocabulary": [
+      "desert",
+      "fertile",
+      "sandstorm",
+      "rainfall",
+      "green belt",
+      "marsh"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 78",
+       "body": "The article describes desert expansion, land loss, green-belt projects and improving conditions in some southern marshes.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 78",
+       "body": "Use cause and result language; may and might discuss possible future outcomes.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 78",
+       "body": "",
+       "items": [
+        "desert",
+        "fertile",
+        "sandstorm",
+        "rainfall",
+        "green belt",
+        "marsh"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 116–117",
+       "body": "Answer questions about causes and good news, then suggest other projects that can help.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7ru",
+     "number": 0,
+     "kind": "roundUp",
+     "title": "Round up",
+     "sb": "79",
+     "ab": "118",
+     "summary": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 7.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Round up المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "Round up",
+       "ref": "SB 79",
+       "body": "مراجعة المفردات والوظائف والتراكيب التي تدرب عليها الطالب في الوحدة 7.",
+       "items": [
+        "Review the key words and language from the unit."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 118",
+       "body": "Review the unit language and skills with short listening, speaking, reading and writing tasks.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7st",
+     "number": 0,
+     "kind": "story",
+     "title": "The Eiffel Tower",
+     "sb": "80–81",
+     "ab": "119",
+     "summary": "تزور المجموعة برج إيفل، ثم تتذكر القصص السابقة وتتفق على إنشاء مجموعة للتواصل بعد العودة إلى بلدانها.",
+     "objectives": [
+      "أن ينجز الطالب نشاط The Eiffel Tower المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "The story revisits the friends and their magazine after their trip to Paris.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "The Eiffel Tower",
+       "ref": "SB 80–81",
+       "body": "تزور المجموعة برج إيفل، ثم تتذكر القصص السابقة وتتفق على إنشاء مجموعة للتواصل بعد العودة إلى بلدانها.",
+       "items": [
+        "What does Jad want to do at the Eiffel Tower?",
+        "What happens to Johnny’s phone?",
+        "How will the friends keep in touch?"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "AB 119",
+       "body": "The story revisits the friends and their magazine after their trip to Paris.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7p4",
+     "number": 4,
+     "kind": "project",
+     "title": "Recycling at home",
+     "sb": "82–85",
+     "ab": "",
+     "summary": "يراقب الطالب النفايات المنزلية ويقترح خطوات عملية لإعادة الاستخدام والتدوير وتقليل الهدر.",
+     "objectives": [
+      "أن ينجز الطالب نشاط Recycling at home المرتبط بالوحدة.",
+      "أن يتعاون مع زملائه ويعرض أفكاره بوضوح."
+     ],
+     "language": "Observe household waste, sort materials and present a practical recycling plan.",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "writing",
+       "title": "Recycling at home",
+       "ref": "SB 82–85",
+       "body": "يراقب الطالب النفايات المنزلية ويقترح خطوات عملية لإعادة الاستخدام والتدوير وتقليل الهدر.",
+       "items": [
+        "Record what can be reduced, reused or recycled at home."
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Tasks and discussion",
+       "ref": "SB 82–85",
+       "body": "Observe household waste, sort materials and present a practical recycling plan.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u7x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities",
+     "sb": "",
+     "ab": "126",
+     "summary": "تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة 7 في كتاب النشاط.",
+     "objectives": [
+      "أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Activity Book extra practice",
+       "ref": "AB 126",
+       "body": "Complete the extra activities for this unit and check your work against the lesson instructions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    }
+   ]
+  },
+  {
+   "id": "u8",
+   "number": 8,
+   "title": "Review",
+   "isReview": true,
+   "term": 2,
+   "sbPages": "86–89",
+   "abPages": "120–127",
+   "lexicalAreas": [
+    "Review of Units 5–7"
+   ],
+   "communicative": [
+    "Reviewing listening, speaking, reading and writing strategies"
+   ],
+   "skills": [
+    "Integrated skills practice",
+    "Planning and checking written work"
+   ],
+   "grammar": [
+    "Revision of language from Units 5–7"
+   ],
+   "pronunciation": [
+    "Clear pronunciation and reading aloud"
+   ],
+   "objectives": {
+    "listening": "فهم المعلومات الأساسية والتفاصيل في أنشطة الوحدة 8.",
+    "speaking": "استخدام الإنكليزية للتفاعل في موضوعات الوحدة: Review.",
+    "reading": "قراءة نصوص الوحدة لاستخراج الفكرة والتفاصيل المطلوبة.",
+    "writing": "كتابة نص قصير مناسب لمهام الوحدة ومراجعته.",
+    "mixed": "دمج مهارات اللغة الأربع في أنشطة الوحدة 8."
+   },
+   "overview": "وحدة مراجعة تجمع مهارات الفصل الثاني وتعيد تطبيق المفردات والتراكيب الواردة في الوحدات 5–7.",
+   "lessons": [
+    {
+     "id": "u8l1",
+     "number": 1,
+     "kind": "lesson",
+     "title": "Listening",
+     "sb": "86",
+     "ab": "120",
+     "summary": "يراجع الطالب الاستماع للفكرة العامة والتفاصيل في موضوعات الفصل الثاني.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Listening من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Listen, identify the key point and check details against the context.",
+     "vocabulary": [
+      "information",
+      "speaker",
+      "detail",
+      "listen"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 86",
+       "body": "The unit reviews listening strategies from Units 5–7.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 86",
+       "body": "Listen, identify the key point and check details against the context.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 86",
+       "body": "",
+       "items": [
+        "information",
+        "speaker",
+        "detail",
+        "listen"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 120",
+       "body": "Listen for the main idea, note key details and compare answers.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u8l2",
+     "number": 2,
+     "kind": "lesson",
+     "title": "Speaking",
+     "sb": "87",
+     "ab": "121",
+     "summary": "يراجع الطالب وصف المهن وطلب المعلومات وإبداء الرأي في قضايا البيئة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Speaking من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Ask clear questions, respond politely and support an opinion with a reason.",
+     "vocabulary": [
+      "speak",
+      "opinion",
+      "reason",
+      "discuss"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 87",
+       "body": "The speaking review revisits asking for information, describing jobs and discussing solutions.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 87",
+       "body": "Ask clear questions, respond politely and support an opinion with a reason.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 87",
+       "body": "",
+       "items": [
+        "speak",
+        "opinion",
+        "reason",
+        "discuss"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 121",
+       "body": "Work in pairs and take turns asking and answering questions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u8l3",
+     "number": 3,
+     "kind": "lesson",
+     "title": "Reading",
+     "sb": "88",
+     "ab": "122",
+     "summary": "يراجع الطالب القراءة السريعة والمسح بحثاً عن الأسماء والتواريخ والمعلومات المحددة.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Reading من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Skim for gist and scan for key information.",
+     "vocabulary": [
+      "headline",
+      "scan",
+      "fact",
+      "text"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 88",
+       "body": "The reading review practises finding the main idea and locating facts in short texts.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 88",
+       "body": "Skim for gist and scan for key information.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 88",
+       "body": "",
+       "items": [
+        "headline",
+        "scan",
+        "fact",
+        "text"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 122",
+       "body": "Read the passages, locate requested information and explain your answers.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u8l4",
+     "number": 4,
+     "kind": "lesson",
+     "title": "Writing",
+     "sb": "89",
+     "ab": "123",
+     "summary": "يراجع الطالب تخطيط الفقرة وترتيب الأفكار والتدقيق قبل كتابة النسخة النهائية.",
+     "objectives": [
+      "أن يفهم الطالب موضوع درس Writing من كتاب الطالب.",
+      "أن يستخدم المفردات والتراكيب المستهدفة في جمل ومواقف مناسبة.",
+      "أن ينجز تدريباً من كتاب النشاط ويتحقق من فهم التعليمات."
+     ],
+     "language": "Plan, draft, revise and check a paragraph before writing the final copy.",
+     "vocabulary": [
+      "paragraph",
+      "draft",
+      "revise",
+      "final copy"
+     ],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "reading",
+       "title": "Book text and comprehension",
+       "ref": "SB 89",
+       "body": "The writing review combines planning, paragraph organisation and checking language.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "grammar",
+       "title": "Language focus",
+       "ref": "SB 89",
+       "body": "Plan, draft, revise and check a paragraph before writing the final copy.",
+       "items": [],
+       "answers": []
+      },
+      {
+       "kind": "vocabulary",
+       "title": "Key vocabulary",
+       "ref": "SB 89",
+       "body": "",
+       "items": [
+        "paragraph",
+        "draft",
+        "revise",
+        "final copy"
+       ],
+       "answers": []
+      },
+      {
+       "kind": "exercise",
+       "title": "Activity Book practice",
+       "ref": "AB 123",
+       "body": "Plan a paragraph, write a draft, check it with a partner and prepare a final copy.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    },
+    {
+     "id": "u8x",
+     "number": 0,
+     "kind": "extra",
+     "title": "Extra activities",
+     "sb": "",
+     "ab": "127",
+     "summary": "تدريبات إضافية مرتبطة بمفردات ومهارات الوحدة 8 في كتاب النشاط.",
+     "objectives": [
+      "أن يراجع الطالب مفردات الوحدة وتراكيبها من خلال نشاط إضافي."
+     ],
+     "language": "",
+     "vocabulary": [],
+     "tracks": [],
+     "sections": [
+      {
+       "kind": "exercise",
+       "title": "Activity Book extra practice",
+       "ref": "AB 127",
+       "body": "Complete the extra activities for this unit and check your work against the lesson instructions.",
+       "items": [],
+       "answers": []
+      }
+     ],
+     "plan": {}
+    }
+   ]
+  }
+ ]
+}

@@ -277,9 +277,18 @@ class _Editor extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  paper.units.isEmpty ? 'تشمل الورقة كل الوحدات' : 'الوحدات المختارة: ${(List<int>.of(paper.units)..sort()).join('، ')}',
+                  paper.units.isEmpty
+                      ? 'تشمل الورقة كل الوحدات'
+                      : 'الوحدات المختارة: ${(List<int>.of(paper.units)..sort()).join('، ')}',
                   style: theme.textTheme.bodySmall,
                 ),
+                if (paper.units.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Text(
+                    'إذا لم تكفِ أسئلة الوحدات المختارة، يُكمل المولّد الورقة من بنك الصف ضمن نطاق المحتوى الحالي.',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.sm),
                 Row(
                   children: <Widget>[

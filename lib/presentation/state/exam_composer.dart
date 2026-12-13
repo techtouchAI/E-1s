@@ -205,10 +205,15 @@ class ExamComposer extends ChangeNotifier {
       return passage.first.questions.where((q) => !used.contains(q.id)).toList();
     }
     final used = usedBankIds;
-    return bank
+    final selected = bank
         .itemsFor(part.source, units: _paper.units)
         .where((item) => !used.contains(item.id))
-        .toList();
+        .toList(growable: false);
+    if (selected.isNotEmpty) return selected;
+    // The generator completes a short section from the rest of the active
+    // grade's bank, so expose those same candidates when a selected-unit pool
+    // has no unused alternative left.
+    return bank.itemsFor(part.source).where((item) => !used.contains(item.id)).toList();
   }
 
   /// Replaces item [ii] with a random unused bank entry; returns false when

@@ -50,6 +50,13 @@ abstract final class StorageKeys {
   static const String savedExams = 'first_int.saved_exams.v1';
   static const String studyPlans = 'first_int.study_plans.v1';
   static const String examDraft = 'first_int.exam_draft.v1';
+
+  static String savedExamsFor(int grade) =>
+      grade == 2 ? 'first_int.grade2.saved_exams.v1' : savedExams;
+  static String studyPlansFor(int grade) =>
+      grade == 2 ? 'first_int.grade2.study_plans.v1' : studyPlans;
+  static String examDraftFor(int grade) =>
+      grade == 2 ? 'first_int.grade2.exam_draft.v1' : examDraft;
 }
 
 class ProgressStore {
@@ -64,12 +71,16 @@ class ProgressStore {
 }
 
 class SavedExamStore {
-  SavedExamStore(this._kv);
+  SavedExamStore(this._kv, {int grade = 1})
+      : _storageKey = StorageKeys.savedExamsFor(grade),
+        _draftKey = StorageKeys.examDraftFor(grade);
 
   final KeyValueStore _kv;
+  final String _storageKey;
+  final String _draftKey;
 
   List<SavedExam> read() {
-    final raw = _kv.getString(StorageKeys.savedExams);
+    final raw = _kv.getString(_storageKey);
     if (raw == null || raw.isEmpty) return <SavedExam>[];
     try {
       final json = jsonDecode(raw);
@@ -87,19 +98,18 @@ class SavedExamStore {
     return <SavedExam>[];
   }
 
-  Future<void> write(List<SavedExam> exams) =>
-      _kv.setString(StorageKeys.savedExams, encode(exams));
+  Future<void> write(List<SavedExam> exams) => _kv.setString(_storageKey, encode(exams));
 
   static String encode(List<SavedExam> exams) => jsonEncode(<String, dynamic>{
         'version': 1,
         'exams': exams.map((e) => e.toJson()).toList(growable: false),
       });
 
-  String? readDraft() => _kv.getString(StorageKeys.examDraft);
+  String? readDraft() => _kv.getString(_draftKey);
 
-  Future<void> writeDraft(String json) => _kv.setString(StorageKeys.examDraft, json);
+  Future<void> writeDraft(String json) => _kv.setString(_draftKey, json);
 
-  Future<void> clearDraft() => _kv.remove(StorageKeys.examDraft);
+  Future<void> clearDraft() => _kv.remove(_draftKey);
 }
 
 /// Teacher edits of the daily plans plus the printed header and sheet
@@ -155,12 +165,13 @@ class StudyPlanState {
 }
 
 class StudyPlanStore {
-  StudyPlanStore(this._kv);
+  StudyPlanStore(this._kv, {int grade = 1}) : _storageKey = StorageKeys.studyPlansFor(grade);
 
   final KeyValueStore _kv;
+  final String _storageKey;
 
   StudyPlanState read() {
-    final raw = _kv.getString(StorageKeys.studyPlans);
+    final raw = _kv.getString(_storageKey);
     if (raw == null || raw.isEmpty) return const StudyPlanState();
     try {
       final json = jsonDecode(raw);
@@ -171,8 +182,7 @@ class StudyPlanStore {
     return const StudyPlanState();
   }
 
-  Future<void> write(StudyPlanState state) =>
-      _kv.setString(StorageKeys.studyPlans, encode(state));
+  Future<void> write(StudyPlanState state) => _kv.setString(_storageKey, encode(state));
 
   static String encode(StudyPlanState state) => jsonEncode(state.toJson());
 }

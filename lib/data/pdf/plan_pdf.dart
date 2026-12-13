@@ -39,7 +39,8 @@ abstract final class PlanPdf {
     if (!sheet.watermark) return '';
     if (header.teacher.trim().isNotEmpty) return header.teacher.trim();
     if (header.school.trim().isNotEmpty) return header.school.trim();
-    return '1st Int';
+    final isSecondGrade = RegExp(r'(?:2nd|second|الثاني)', caseSensitive: false).hasMatch(header.className);
+    return isSecondGrade ? '2nd Int' : '1st Int';
   }
 
   /// A4 portrait format with the margin the settings ask for.

@@ -2,9 +2,8 @@
 """Validates the JSON assets in ``assets/content``.
 
 Checks the shapes the Flutter models expect, cross-file references (plans →
-lessons, glossary → units), the official exam layout (7 questions, 70 marks,
-item counts of the 2023–2024 paper) and that the bank can fill every
-template for every term without running out of items.
+lessons, glossary → units), both grade-specific exam layouts and that each
+bank can fill its templates for the full scope and both terms.
 """
 
 import json
@@ -150,7 +149,7 @@ def check_grammar(gr):
 
 
 OFFICIAL = [
-    # (source per part, items per part, chooseCount per part, degree)
+    # 1st Intermediate reference: (source per part, item count, choose count), degree.
     ([('passage', 6, 5)], 10),
     ([('textbook', 6, 5)], 10),
     ([('grammar', 11, 10)], 10),
@@ -160,8 +159,21 @@ OFFICIAL = [
     ([('writing', 2, 1)], 10),
 ]
 
+OFFICIAL_G2 = [
+    # Supplied 2nd Intermediate paper: (source per part, item count, choose count), degree.
+    ([('passage', 6, 5)], 10),
+    ([('textbook', 6, 5)], 10),
+    ([('grammar', 7, 5)], 10),
+    ([('vocabulary', 6, 5)], 10),
+    ([('spelling', 6, 5), ('punctuation', 1, 0)], 10),
+    ([('story', 6, 5)], 10),
+    ([('writing', 2, 1)], 10),
+]
 
-def check_bank(bank, lesson_ids):
+
+def check_bank(bank, lesson_ids, *, grade=1):
+    official = OFFICIAL_G2 if grade == 2 else OFFICIAL
+    expected_first = 'g2-final-2024-second-attempt' if grade == 2 else 'final'
     items = bank.get('items', {})
     for source in items:
         if source not in SOURCES:
@@ -199,21 +211,21 @@ def check_bank(bank, lesson_ids):
             nonempty_str(q.get('answer'), f'{where}/{q.get("id")}.answer')
 
     templates = bank.get('templates', [])
-    if not templates or templates[0].get('id') != 'final':
-        err('bank: first template must be "final"')
+    if not templates or templates[0].get('id') != expected_first:
+        err(f'bank: first template must be {expected_first!r}')
     for t in templates:
         where = f'template/{t.get("id")}'
         paper = t.get('paper', {})
         if paper.get('templateId') != t.get('id'):
             err(f'{where}: paper.templateId mismatch')
         qs = paper.get('questions', [])
-        if len(qs) != len(OFFICIAL):
-            err(f'{where}: expected {len(OFFICIAL)} questions')
+        if len(qs) != len(official):
+            err(f'{where}: expected {len(official)} questions')
             continue
         total = sum(q.get('degree', 0) for q in qs)
         if total != 70:
             err(f'{where}: total is {total}, expected 70')
-        for qi, (q, (parts, degree)) in enumerate(zip(qs, OFFICIAL), start=1):
+        for qi, (q, (parts, degree)) in enumerate(zip(qs, official), start=1):
             if q.get('degree') != degree:
                 err(f'{where} Q{qi}: degree {q.get("degree")}')
             if len(q.get('parts', [])) != len(parts):
@@ -233,10 +245,10 @@ def check_bank(bank, lesson_ids):
 
         # Can the bank refill this template for its units and for each term?
         scopes = [paper.get('units') or list(range(1, 9))]
-        if not paper.get('units'):
+        if not paper.get('units') or grade == 2:
             scopes += [[1, 2, 3, 4], [5, 6, 7, 8]]
         for units in scopes:
-            for (parts, _), q in zip(OFFICIAL, qs):
+            for (parts, _), q in zip(official, qs):
                 for source, count, _ in parts:
                     if source == 'passage':
                         n = sum(1 for p in bank.get('passages', []) if all(u in units for u in p.get('units', [])))
@@ -246,8 +258,9 @@ def check_bank(bank, lesson_ids):
                     pool = [e for e in items.get(source, []) if e['unit'] == 0 or e['unit'] in units]
                     if source == 'vocabulary':
                         pool = list({e['word'].lower(): e for e in pool}.values())
-                    if len(pool) < count * 2:
-                        err(f'{where}: only {len(pool)} {source} items for units {units} (need {count * 2})')
+                    minimum = count if grade == 2 else count * 2
+                    if len(pool) < minimum:
+                        err(f'{where}: only {len(pool)} {source} items for units {units} (need {minimum})')
 
 
 def check_plans(plans, lesson_ids):
@@ -287,9 +300,8 @@ def text_values(value):
 
 
 def check_annual(annual, lesson_ids):
-    """The annual plan is the Guide's unit-by-unit schedule: every library
-    lesson appears exactly once, units keep the Guide's order, each row
-    states its periods, and the sheet has no month grid with blank weeks."""
+    """Check unit-by-unit annual pacing: each library lesson appears once,
+    each row states its periods, and the teacher can fill the week column."""
     if not isinstance(annual, dict):
         err('plans: annual plan should be an object')
         return
@@ -377,12 +389,19 @@ def main():
     check_grammar(load('grammar.json'))
     check_bank(load('exam_bank.json'), lesson_ids)
     check_plans(load('plans.json'), lesson_ids)
+
+    cur_g2 = load('curriculum_g2.json')
+    lesson_ids_g2 = check_curriculum(cur_g2)
+    check_glossary(load('glossary_g2.json'))
+    check_grammar(load('grammar_g2.json'))
+    check_bank(load('exam_bank_g2.json'), lesson_ids_g2, grade=2)
+    check_plans(load('plans_g2.json'), lesson_ids_g2)
     if errors:
         print(f'{len(errors)} problem(s):')
         for e in errors:
             print('  -', e)
         sys.exit(1)
-    print(f'Content OK — {len(lesson_ids)} lessons.')
+    print(f'Content OK — {len(lesson_ids)} first-grade and {len(lesson_ids_g2)} second-grade lesson entries.')
 
 
 if __name__ == '__main__':
