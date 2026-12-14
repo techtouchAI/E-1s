@@ -2,18 +2,8 @@ name: Release
 
 on:
   push:
-    tags: ['first-int-v*', 'v*']
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      release_version:
-        description: 'Official MAJOR.MINOR.PATCH version to build (Android build number is derived automatically)'
-        required: true
-        type: string
-      publish:
-        description: 'Publish the official GitHub Release after both packages build (disable only for test artifacts)'
-        required: true
-        type: boolean
-        default: true
 
 concurrency:
   group: release-${{ github.ref }}
@@ -28,7 +18,8 @@ permissions:
 
 jobs:
   prepare-version:
-    name: Resolve requested version
+    name: Resolve release version
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore: set app version')
     runs-on: ubuntu-latest
     outputs:
       current_version: ${{ steps.version.outputs.current_version }}
@@ -52,22 +43,22 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Read current version and prepare requested release version
+      - name: Read current version and prepare next release version
         id: version
         env:
           EVENT_NAME: ${{ github.event_name }}
-          REQUESTED_RELEASE: ${{ inputs.release_version }}
+          REF_TYPE: ${{ github.ref_type }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          if [[ "$EVENT_NAME" == 'workflow_dispatch' ]]; then
+          if [[ "$EVENT_NAME" == 'push' && "$REF_TYPE" == 'tag' ]]; then
             python3 tools/set_app_version.py \
               --pubspec pubspec.yaml \
-              --release-version "$REQUESTED_RELEASE" \
+              --tag "$RELEASE_TAG" \
               --github-output "$GITHUB_OUTPUT"
           else
             python3 tools/set_app_version.py \
               --pubspec pubspec.yaml \
-              --tag "$RELEASE_TAG" \
+              --bump-patch \
               --github-output "$GITHUB_OUTPUT"
           fi
 
@@ -75,7 +66,7 @@ jobs:
         run: python3 -m unittest discover -s tools -p 'test_*.py' -v
 
       - name: Persist the selected version in main
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: github.ref_type != 'tag'
         run: |
           if ! git diff --quiet -- pubspec.yaml; then
             git config user.name 'github-actions[bot]'
@@ -261,7 +252,7 @@ jobs:
   release:
     name: Publish release
     needs: [prepare-version, android, windows]
-    if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    if: github.ref_type == 'tag' || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
