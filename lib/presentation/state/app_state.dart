@@ -106,7 +106,8 @@ class AppState extends ChangeNotifier {
   Curriculum get curriculum => activeContent.curriculum;
   ExamBank get examBank => activeContent.examBank;
   PlanBook get plans => activeContent.plans;
-  CurriculumSearchEngine get searchEngine => _searchEngines[activeGrade]!;
+  CurriculumSearchEngine get searchEngine =>
+      usesGrade2References ? CurriculumSearchEngine(Curriculum.empty) : _searchEngines[activeGrade]!;
 
   ThemeMode get themeMode => _progress.themeMode;
   double get textScale => _progress.textScale;
@@ -131,7 +132,8 @@ class AppState extends ChangeNotifier {
   List<Unit> unitsOfTerm(int term) =>
       curriculum.units.where((u) => u.term == term).toList(growable: false);
 
-  List<Unit> get termUnits => unitsOfTerm(activeTerm);
+  List<Unit> get termUnits =>
+      activeGrade == 2 && grade2ContentMode != 0 ? const <Unit>[] : unitsOfTerm(activeTerm);
 
   List<int> get termUnitNumbers => termUnits.map((u) => u.number).toList(growable: false);
 
@@ -288,17 +290,35 @@ class AppState extends ChangeNotifier {
 
   bool get fullContent => _progress.fullContent;
 
-  List<Unit> get studyUnits =>
-      StudyContentScope.units(curriculum, fullContent: fullContent, grade: activeGrade);
+  /// Grade 2's third study choice is the supplied English booklet.
+  int get grade2ContentMode => _progress.grade2ContentMode;
 
-  Curriculum get studyCurriculum =>
-      StudyContentScope.curriculum(curriculum, fullContent: fullContent, grade: activeGrade);
+  void setGrade2ContentMode(int mode) {
+    if (activeGrade != 2) return;
+    final safeMode = mode.clamp(0, 2).toInt();
+    _update(_progress.copyWith(
+      grade2ContentMode: safeMode,
+      fullContent: safeMode == 0,
+    ));
+  }
 
-  ExamBank get studyExamBank =>
-      StudyContentScope.examBank(examBank, fullContent: fullContent, grade: activeGrade);
+  bool get usesGrade2References => activeGrade == 2 && grade2ContentMode != 0;
 
-  PlanBook get studyPlans =>
-      StudyContentScope.plans(plans, curriculum, fullContent: fullContent, grade: activeGrade);
+  List<Unit> get studyUnits => usesGrade2References
+      ? const <Unit>[]
+      : StudyContentScope.units(curriculum, fullContent: fullContent, grade: activeGrade);
+
+  Curriculum get studyCurriculum => usesGrade2References
+      ? Curriculum.empty
+      : StudyContentScope.curriculum(curriculum, fullContent: fullContent, grade: activeGrade);
+
+  ExamBank get studyExamBank => usesGrade2References
+      ? ExamBank.empty
+      : StudyContentScope.examBank(examBank, fullContent: fullContent, grade: activeGrade);
+
+  PlanBook get studyPlans => usesGrade2References
+      ? PlanBook.empty
+      : StudyContentScope.plans(plans, curriculum, fullContent: fullContent, grade: activeGrade);
 
   List<int> studyUnitsOfTerm(int term) =>
       studyUnits.where((unit) => unit.term == term).map((unit) => unit.number).toList(growable: false);
@@ -314,7 +334,10 @@ class AppState extends ChangeNotifier {
     );
   }
 
-  void setFullContent(bool value) => _update(_progress.copyWith(fullContent: value));
+  void setFullContent(bool value) => _update(_progress.copyWith(
+        fullContent: value,
+        grade2ContentMode: activeGrade == 2 ? (value ? 0 : 1) : _progress.grade2ContentMode,
+      ));
 
   /// Turns the automatic snapshots on/off; a first snapshot of each kind is
   /// taken right away when switching on.

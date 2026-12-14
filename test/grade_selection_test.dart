@@ -110,6 +110,19 @@ void main() {
       expect(app.progress.activeTerm, 2);
       expect(app.progress.fullContent, isFalse);
       expect(app.progress.bookmarkedUnits, <int>{6});
+      app.setGrade2ContentMode(2);
+      expect(app.grade2ContentMode, 2);
+      expect(app.fullContent, isFalse);
+      expect(app.studyUnits, isEmpty);
+      expect(app.termUnits, isEmpty);
+      expect(app.studyExamBank.items, isEmpty);
+      expect(app.studyPlans.daily, isEmpty);
+      final savedMode = app.progress.toJson()['gradeStates'] as Map<String, dynamic>;
+      expect((savedMode['2'] as Map<String, dynamic>)['grade2ContentMode'], 2);
+      expect(app.setActiveGrade(1), isTrue);
+      expect(app.grade2ContentMode, 0);
+      expect(app.setActiveGrade(2), isTrue);
+      expect(app.grade2ContentMode, 2);
       app.dispose();
     });
 

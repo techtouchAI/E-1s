@@ -35,6 +35,7 @@ flutter:
 
   assets:
     - assets/content/
+    - 2ssfile/
     - assets/branding/
     - assets/fonts/
 
