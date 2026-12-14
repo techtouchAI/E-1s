@@ -19,7 +19,10 @@ permissions:
 jobs:
   prepare-version:
     name: Resolve release version
-    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore: set app version')
+    if: >-
+      github.ref_type == 'tag' ||
+      github.event_name == 'workflow_dispatch' ||
+      !startsWith(github.event.head_commit.message, 'chore: set app version')
     runs-on: ubuntu-latest
     outputs:
       current_version: ${{ steps.version.outputs.current_version }}
@@ -63,7 +66,9 @@ jobs:
           fi
 
       - name: Run version regression tests
-        run: python3 -m unittest discover -s tools -p 'test_*.py' -v
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 -m unittest discover -s tools -p 'test_*.py' -v
 
       - name: Persist the selected version in main
         if: github.ref_type != 'tag'
