@@ -113,10 +113,16 @@ void main() {
       app.setGrade2ContentMode(2);
       expect(app.grade2ContentMode, 2);
       expect(app.fullContent, isFalse);
-      expect(app.studyUnits, isEmpty);
-      expect(app.termUnits, isEmpty);
-      expect(app.studyExamBank.items, isEmpty);
-      expect(app.studyPlans.daily, isEmpty);
+      // Grade-2 custom/booklet modes keep the curriculum tools available, but
+      // scoped (review units 4 and 8 are excluded) — same as the filtered
+      // content scope.
+      expect(app.studyUnits.map((u) => u.number), containsAll(<int>[1, 2, 3, 5, 6, 7]));
+      expect(app.studyUnits.map((u) => u.number), isNot(contains(4)));
+      expect(app.studyUnits.map((u) => u.number), isNot(contains(8)));
+      expect(app.termUnits, isNotEmpty);
+      expect(app.termUnits.every((u) => u.term == 2), isTrue);
+      expect(app.studyExamBank.items, isNotEmpty);
+      expect(app.studyPlans.daily, isNotEmpty);
       final savedMode = app.progress.toJson()['gradeStates'] as Map<String, dynamic>;
       expect((savedMode['2'] as Map<String, dynamic>)['grade2ContentMode'], 2);
       expect(app.setActiveGrade(1), isTrue);

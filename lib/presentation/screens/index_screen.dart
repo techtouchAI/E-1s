@@ -7,7 +7,6 @@ import '../../core/widgets/section_header.dart';
 import '../state/app_state.dart';
 import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
-import '../widgets/grade2_reference_content.dart';
 import '../widgets/text_scale_controls.dart';
 import 'glossary_screen.dart';
 import 'grammar_screen.dart';
@@ -40,7 +39,6 @@ class _IndexScreenState extends State<IndexScreen> {
     final state = AppScope.of(context);
     final studyCurriculum = state.studyCurriculum;
     final theme = Theme.of(context);
-    final usesRefs = state.usesGrade2References;
     final terms = <int>[
       if (_filter == _IndexFilter.all || _filter == _IndexFilter.term1) 1,
       if (_filter == _IndexFilter.all || _filter == _IndexFilter.term2) 2,
@@ -66,10 +64,7 @@ class _IndexScreenState extends State<IndexScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                if (usesRefs)
-                  Grade2ReferenceContent(mode: state.grade2ContentMode)
-                else ...<Widget>[
-                  Wrap(
+                Wrap(
                     spacing: AppSpacing.sm,
                     runSpacing: AppSpacing.sm,
                     children: <Widget>[
@@ -155,7 +150,6 @@ class _IndexScreenState extends State<IndexScreen> {
                           onTap: () => GrammarScreen.openTopic(context, topic),
                         ),
                       ),
-                  ],
                 ],
               ],
             ),

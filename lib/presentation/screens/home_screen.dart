@@ -7,7 +7,6 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/models/curriculum.dart';
 import '../state/app_state.dart';
-import '../widgets/grade2_reference_content.dart';
 import '../widgets/text_scale_controls.dart';
 import 'curriculum_intro_screen.dart';
 import 'exam_composer_screen.dart';
@@ -56,12 +55,9 @@ class HomeScreen extends StatelessWidget {
                 _HeroBanner(state: state),
                 const SizedBox(height: AppSpacing.lg),
 
-                // Hide bank-driven tools when the selected second-grade source is a PDF reference set.
                 SectionHeader(
-                  title: state.usesGrade2References ? 'محتوى الدراسة' : 'أدوات المدرس والامتحانات',
-                  subtitle: state.usesGrade2References
-                      ? 'المراجع المرفقة فقط، دون عرض موضوعات المنهج الأخرى.'
-                      : 'تصدير أسئلة Word رسمية (.docx) وملخص للطالب (PDF)',
+                  title: 'أدوات المدرس والامتحانات',
+                  subtitle: 'تصدير أسئلة Word رسمية (.docx) وملخص للطالب (PDF)',
                   accent: scheme.secondary,
                 ),
                 LayoutBuilder(
@@ -105,7 +101,7 @@ class HomeScreen extends StatelessWidget {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        if (!state.usesGrade2References && wide)
+                        if (wide)
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
@@ -114,17 +110,15 @@ class HomeScreen extends StatelessWidget {
                               Expanded(child: printCard),
                             ],
                           )
-                        else if (!state.usesGrade2References) ...<Widget>[
+                        else ...<Widget>[
                           composerCard,
                           const SizedBox(height: AppSpacing.sm),
                           printCard,
                         ],
-                        if (!state.usesGrade2References) ...<Widget>[
-                          SizedBox(height: wide ? AppSpacing.md : AppSpacing.sm),
-                          planCard,
-                          SizedBox(height: wide ? AppSpacing.md : AppSpacing.sm),
-                          savedCard,
-                        ],
+                        SizedBox(height: wide ? AppSpacing.md : AppSpacing.sm),
+                        planCard,
+                        SizedBox(height: wide ? AppSpacing.md : AppSpacing.sm),
+                        savedCard,
                       ],
                     );
                   },
@@ -135,11 +129,6 @@ class HomeScreen extends StatelessWidget {
                   _ResumeCard(unit: resumeUnit),
                 ],
 
-                if (state.usesGrade2References) ...<Widget>[
-                  const SizedBox(height: AppSpacing.xl),
-                  Grade2ReferenceContent(mode: state.grade2ContentMode),
-                ],
-                if (!state.usesGrade2References) ...<Widget>[
                 // Units of active term
                 const SizedBox(height: AppSpacing.xl),
                 SectionHeader(
@@ -234,7 +223,6 @@ class HomeScreen extends StatelessWidget {
                   subtitle: 'أسئلة تفاعلية لكل وحدة لقياس التقدم',
                   onTap: () => state.selectNav(4),
                 ),
-                ],
               ],
             ),
           ),
