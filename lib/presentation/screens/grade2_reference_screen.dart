@@ -7,14 +7,29 @@ import 'package:printing/printing.dart';
 /// Reader for the complete page-by-page text transcribed from the supplied
 /// second-intermediate PDFs. Pages are retained in source order.
 class Grade2ReferenceScreen extends StatefulWidget {
-  const Grade2ReferenceScreen({super.key, this.initialDocument, this.bookletOnly = false});
+  const Grade2ReferenceScreen({
+    super.key,
+    this.initialDocument,
+    this.bookletOnly = false,
+    this.initialUnit = 0,
+  });
 
   final String? initialDocument;
   final bool bookletOnly;
+  final int initialUnit;
 
-  static Future<void> open(BuildContext context, {String? document, bool bookletOnly = false}) =>
+  static Future<void> open(
+    BuildContext context, {
+    String? document,
+    bool bookletOnly = false,
+    int initialUnit = 0,
+  }) =>
       Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => Grade2ReferenceScreen(initialDocument: document, bookletOnly: bookletOnly),
+        builder: (_) => Grade2ReferenceScreen(
+          initialDocument: document,
+          bookletOnly: bookletOnly,
+          initialUnit: initialUnit,
+        ),
       ));
 
   @override
@@ -25,6 +40,12 @@ class _Grade2ReferenceScreenState extends State<Grade2ReferenceScreen> {
   late final Future<List<dynamic>> _documents = _load();
   String? _selectedId;
   int _selectedUnit = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedUnit = widget.initialUnit;
+  }
 
   Future<List<dynamic>> _load() async {
     final raw = await rootBundle.loadString('assets/content/grade2_references.json');
@@ -101,19 +122,18 @@ class _Grade2ReferenceScreenState extends State<Grade2ReferenceScreen> {
                     _selectedUnit = 0;
                   }),
                 ),
-                if (widget.bookletOnly) ...<Widget>[
-                  const SizedBox(height: 10),
-                  DropdownButtonFormField<int>(
-                    initialValue: _selectedUnit,
-                    decoration: const InputDecoration(labelText: 'القسم حسب الوحدة'),
-                    items: <DropdownMenuItem<int>>[
-                      const DropdownMenuItem<int>(value: 0, child: Text('كل الوحدات')),
-                      for (var unit = 1; unit <= 8; unit++)
-                        DropdownMenuItem<int>(value: unit, child: Text('الوحدة $unit')),
-                    ],
-                    onChanged: (value) => setState(() => _selectedUnit = value ?? 0),
-                  ),
-                ],
+                const SizedBox(height: 10),
+                DropdownButtonFormField<int>(
+                  key: ValueKey<String>('grade2-unit-filter-${_selectedId ?? ''}'),
+                  initialValue: _selectedUnit,
+                  decoration: const InputDecoration(labelText: 'القسم حسب الوحدة'),
+                  items: <DropdownMenuItem<int>>[
+                    const DropdownMenuItem<int>(value: 0, child: Text('كل الوحدات')),
+                    for (var unit = 1; unit <= 8; unit++)
+                      DropdownMenuItem<int>(value: unit, child: Text('الوحدة $unit')),
+                  ],
+                  onChanged: (value) => setState(() => _selectedUnit = value ?? 0),
+                ),
                 const SizedBox(height: 12),
                 for (final page in pages) _ReferencePage(page: page),
               ],
@@ -121,6 +141,38 @@ class _Grade2ReferenceScreenState extends State<Grade2ReferenceScreen> {
           },
         ),
       );
+}
+
+class Grade2ReferenceDocInfo {
+  const Grade2ReferenceDocInfo({
+    required this.id,
+    required this.title,
+    required this.source,
+    required this.pageCount,
+  });
+
+  final String id;
+  final String title;
+  final String source;
+  final int pageCount;
+
+  bool get isHandout => id == 'handout';
+}
+
+Future<List<Grade2ReferenceDocInfo>> loadGrade2ReferenceDocs() async {
+  final raw = await rootBundle.loadString('assets/content/grade2_references.json');
+  final root = jsonDecode(raw) as Map<String, dynamic>;
+  return (root['documents'] as List<dynamic>)
+      .map((dynamic entry) {
+        final doc = entry as Map<String, dynamic>;
+        return Grade2ReferenceDocInfo(
+          id: doc['id'] as String,
+          title: (doc['title'] as String?) ?? (doc['id'] as String),
+          source: (doc['source'] as String?) ?? '',
+          pageCount: (doc['pageCount'] as num?)?.toInt() ?? 0,
+        );
+      })
+      .toList(growable: false);
 }
 
 int? _unitFromPage(String text) {

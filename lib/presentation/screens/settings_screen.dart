@@ -8,6 +8,7 @@ import '../../domain/models/progress.dart';
 import '../state/app_state.dart';
 import '../widgets/app_update_prompt.dart';
 import '../widgets/developer_info.dart';
+import '../widgets/grade2_reference_content.dart';
 import '../widgets/synced_text_field.dart';
 import 'saved_screen.dart';
 import 'grade2_reference_screen.dart';
@@ -178,15 +179,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 if (isSecondGrade) ...<Widget>[
                   const SizedBox(height: 8),
-                  OutlinedButton.icon(
-                    onPressed: () => Grade2ReferenceScreen.open(context,
-                        document: app.grade2ContentMode == 2 ? 'handout' : null,
-                        bookletOnly: app.grade2ContentMode == 2),
-                    icon: const Icon(Icons.chrome_reader_mode_outlined),
-                    label: Text(app.grade2ContentMode == 2
-                        ? 'فتح الملزمة كاملة حسب الوحدات والصفحات'
-                        : 'فتح الإنشاءات والقصص وقطع الكتاب كاملة'),
-                  ),
+                  if (app.grade2ContentMode == 0)
+                    OutlinedButton.icon(
+                      onPressed: () => Grade2ReferenceScreen.open(context, bookletOnly: false),
+                      icon: const Icon(Icons.chrome_reader_mode_outlined),
+                      label: const Text('فتح الإنشاءات والقصص وقطع الكتاب كاملة'),
+                    )
+                  else
+                    Grade2ReferenceContent(mode: app.grade2ContentMode, showHeader: false),
                 ],
                 const SizedBox(height: 4),
                 Text(

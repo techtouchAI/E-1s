@@ -7,13 +7,13 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/models/curriculum.dart';
 import '../state/app_state.dart';
+import '../widgets/grade2_reference_content.dart';
 import '../widgets/text_scale_controls.dart';
 import 'curriculum_intro_screen.dart';
 import 'exam_composer_screen.dart';
 import 'glossary_screen.dart';
 import 'grammar_screen.dart';
 import 'settings_screen.dart';
-import 'grade2_reference_screen.dart';
 import 'student_summary_screen.dart';
 import 'unit_screen.dart';
 
@@ -137,21 +137,7 @@ class HomeScreen extends StatelessWidget {
 
                 if (state.usesGrade2References) ...<Widget>[
                   const SizedBox(height: AppSpacing.xl),
-                  SectionHeader(
-                    title: state.grade2ContentMode == 2 ? 'ملزمة الثاني المتوسط' : 'المحتوى المخصص للثاني المتوسط',
-                    subtitle: state.grade2ContentMode == 2
-                        ? 'الملزمة كاملة، مرتبة بحسب الوحدات والصفحات.'
-                        : 'الإنشاءات وStory time وقطع الكتاب فقط، بالنص المستخرج كاملاً.',
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => Grade2ReferenceScreen.open(
-                      context,
-                      document: state.grade2ContentMode == 2 ? 'handout' : null,
-                      bookletOnly: state.grade2ContentMode == 2,
-                    ),
-                    icon: const Icon(Icons.chrome_reader_mode_outlined),
-                    label: const Text('فتح المحتوى الدراسي'),
-                  ),
+                  Grade2ReferenceContent(mode: state.grade2ContentMode),
                 ],
                 if (!state.usesGrade2References) ...<Widget>[
                 // Units of active term
