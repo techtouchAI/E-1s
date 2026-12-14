@@ -33,6 +33,7 @@ class GradeStudyData {
     this.activeTerm = 1,
     this.bookmarkedUnits = const <int>{},
     this.fullContent = true,
+    this.grade2ContentMode = 0,
   });
 
   factory GradeStudyData.fromJson(Map<String, dynamic> json) {
@@ -52,6 +53,9 @@ class GradeStudyData {
           ? (json['bookmarkedUnits'] as List).whereType<num>().map((value) => value.toInt()).toSet()
           : const <int>{},
       fullContent: json['fullContent'] != false,
+      grade2ContentMode: json['grade2ContentMode'] is int
+          ? (json['grade2ContentMode'] as int).clamp(0, 2).toInt()
+          : (json['fullContent'] == false ? 1 : 0),
     );
   }
 
@@ -64,7 +68,12 @@ class GradeStudyData {
   final Set<int> bookmarkedUnits;
   final bool fullContent;
 
+  /// Grade 2 study selection: 0 = all curriculum, 1 = custom references,
+  /// 2 = the separate English booklet. Kept per grade for persistent selection.
+  final int grade2ContentMode;
+
   Map<String, dynamic> toJson() => <String, dynamic>{
+        'grade2ContentMode': grade2ContentMode,
         'completedLessons': completedLessons.toList()..sort(),
         'bookmarkedLessons': bookmarkedLessons.toList()..sort(),
         'bookmarkedWords': bookmarkedWords.toList()..sort(),
@@ -101,6 +110,7 @@ class StudyProgress {
     this.bookmarkedUnits = const <int>{},
     this.autoBackup = false,
     this.fullContent = true,
+    this.grade2ContentMode = 0,
     this.gradeStates = const <int, GradeStudyData>{},
   });
 
@@ -150,6 +160,9 @@ class StudyProgress {
           : const <int>{},
       autoBackup: json['autoBackup'] == true,
       fullContent: json['fullContent'] != false,
+      grade2ContentMode: json['grade2ContentMode'] is int
+          ? (json['grade2ContentMode'] as int).clamp(0, 2).toInt()
+          : (json['fullContent'] == false ? 1 : 0),
       gradeStates: gradeStates,
     );
   }
@@ -204,6 +217,9 @@ class StudyProgress {
   /// Whether study tools expose all or focused content, independently by grade.
   final bool fullContent;
 
+  /// Grade 2 mode: 0 curriculum, 1 custom supplied references, 2 supplied booklet.
+  final int grade2ContentMode;
+
   /// Inactive grades' last saved progress. The active grade is also mirrored in
   /// the legacy top-level fields when encoding.
   final Map<int, GradeStudyData> gradeStates;
@@ -226,6 +242,7 @@ class StudyProgress {
         activeTerm: activeTerm,
         bookmarkedUnits: bookmarkedUnits,
         fullContent: fullContent,
+        grade2ContentMode: grade2ContentMode,
       );
     final next = states[grade] ?? const GradeStudyData();
     return copyWith(
@@ -238,6 +255,7 @@ class StudyProgress {
       activeTerm: next.activeTerm,
       bookmarkedUnits: next.bookmarkedUnits,
       fullContent: next.fullContent,
+      grade2ContentMode: next.grade2ContentMode,
       gradeStates: states,
     );
   }
@@ -253,8 +271,10 @@ class StudyProgress {
         activeTerm: activeTerm,
         bookmarkedUnits: bookmarkedUnits,
         fullContent: fullContent,
+        grade2ContentMode: grade2ContentMode,
       );
     return <String, dynamic>{
+      'grade2ContentMode': grade2ContentMode,
       'completedLessons': completedLessons.toList()..sort(),
       'bookmarkedLessons': bookmarkedLessons.toList()..sort(),
       'bookmarkedWords': bookmarkedWords.toList()..sort(),
@@ -302,6 +322,7 @@ class StudyProgress {
     Set<int>? bookmarkedUnits,
     bool? autoBackup,
     bool? fullContent,
+    int? grade2ContentMode,
     Map<int, GradeStudyData>? gradeStates,
   }) =>
       StudyProgress(
@@ -325,6 +346,7 @@ class StudyProgress {
         bookmarkedUnits: bookmarkedUnits ?? this.bookmarkedUnits,
         autoBackup: autoBackup ?? this.autoBackup,
         fullContent: fullContent ?? this.fullContent,
+        grade2ContentMode: grade2ContentMode ?? this.grade2ContentMode,
         gradeStates: gradeStates ?? this.gradeStates,
       );
 
