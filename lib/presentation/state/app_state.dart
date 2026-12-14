@@ -106,8 +106,7 @@ class AppState extends ChangeNotifier {
   Curriculum get curriculum => activeContent.curriculum;
   ExamBank get examBank => activeContent.examBank;
   PlanBook get plans => activeContent.plans;
-  CurriculumSearchEngine get searchEngine =>
-      usesGrade2References ? CurriculumSearchEngine(Curriculum.empty) : _searchEngines[activeGrade]!;
+  CurriculumSearchEngine get searchEngine => _searchEngines[activeGrade]!;
 
   ThemeMode get themeMode => _progress.themeMode;
   double get textScale => _progress.textScale;
@@ -132,8 +131,7 @@ class AppState extends ChangeNotifier {
   List<Unit> unitsOfTerm(int term) =>
       curriculum.units.where((u) => u.term == term).toList(growable: false);
 
-  List<Unit> get termUnits =>
-      activeGrade == 2 && grade2ContentMode != 0 ? const <Unit>[] : unitsOfTerm(activeTerm);
+  List<Unit> get termUnits => unitsOfTerm(activeTerm);
 
   List<int> get termUnitNumbers => termUnits.map((u) => u.number).toList(growable: false);
 
@@ -302,23 +300,17 @@ class AppState extends ChangeNotifier {
     ));
   }
 
-  bool get usesGrade2References => activeGrade == 2 && grade2ContentMode != 0;
+  List<Unit> get studyUnits =>
+      StudyContentScope.units(curriculum, fullContent: fullContent, grade: activeGrade);
 
-  List<Unit> get studyUnits => usesGrade2References
-      ? const <Unit>[]
-      : StudyContentScope.units(curriculum, fullContent: fullContent, grade: activeGrade);
+  Curriculum get studyCurriculum =>
+      StudyContentScope.curriculum(curriculum, fullContent: fullContent, grade: activeGrade);
 
-  Curriculum get studyCurriculum => usesGrade2References
-      ? Curriculum.empty
-      : StudyContentScope.curriculum(curriculum, fullContent: fullContent, grade: activeGrade);
+  ExamBank get studyExamBank =>
+      StudyContentScope.examBank(examBank, fullContent: fullContent, grade: activeGrade);
 
-  ExamBank get studyExamBank => usesGrade2References
-      ? ExamBank.empty
-      : StudyContentScope.examBank(examBank, fullContent: fullContent, grade: activeGrade);
-
-  PlanBook get studyPlans => usesGrade2References
-      ? PlanBook.empty
-      : StudyContentScope.plans(plans, curriculum, fullContent: fullContent, grade: activeGrade);
+  PlanBook get studyPlans =>
+      StudyContentScope.plans(plans, curriculum, fullContent: fullContent, grade: activeGrade);
 
   List<int> studyUnitsOfTerm(int term) =>
       studyUnits.where((unit) => unit.term == term).map((unit) => unit.number).toList(growable: false);

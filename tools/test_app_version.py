@@ -3,8 +3,11 @@ import unittest
 from pathlib import Path
 
 from set_app_version import (
+    bump_patch_release,
     next_release_version,
     parse_version,
+    prepare_bump_patch,
+    prepare_bump_patch_file,
     prepare_file,
     prepare_release,
     update_file,
@@ -101,6 +104,29 @@ class AppVersionTest(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), self.pubspec)
 
             update_file(path, "1.0.0+1", "1.0.1+2")
+            self.assertIn("version: 1.0.1+2\n", path.read_text(encoding="utf-8"))
+
+    def test_auto_bump_patch_increments_patch_and_build_number(self):
+        updated, release = prepare_bump_patch(self.pubspec)
+        self.assertIn("version: 1.0.1+2\n", updated)
+        self.assertEqual(release.app_version.text, "1.0.1+2")
+        self.assertEqual(release.tag, "first-int-v1.0.1")
+
+    def test_auto_bump_patch_from_nonzero_patch(self):
+        updated, release = prepare_bump_patch("name: first_int\nversion: 1.2.9+15\n")
+        self.assertIn("version: 1.2.10+16\n", updated)
+        self.assertEqual(release.app_version.text, "1.2.10+16")
+
+    def test_bump_patch_release_helper(self):
+        self.assertEqual(bump_patch_release("1.0.0+1"), "1.0.1")
+        self.assertEqual(bump_patch_release("1.2.9+15"), "1.2.10")
+
+    def test_prepare_bump_patch_file_persists(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "pubspec.yaml"
+            path.write_text(self.pubspec, encoding="utf-8")
+            release = prepare_bump_patch_file(path)
+            self.assertEqual(release.app_version.text, "1.0.1+2")
             self.assertIn("version: 1.0.1+2\n", path.read_text(encoding="utf-8"))
 
 

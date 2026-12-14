@@ -143,38 +143,6 @@ class _Grade2ReferenceScreenState extends State<Grade2ReferenceScreen> {
       );
 }
 
-class Grade2ReferenceDocInfo {
-  const Grade2ReferenceDocInfo({
-    required this.id,
-    required this.title,
-    required this.source,
-    required this.pageCount,
-  });
-
-  final String id;
-  final String title;
-  final String source;
-  final int pageCount;
-
-  bool get isHandout => id == 'handout';
-}
-
-Future<List<Grade2ReferenceDocInfo>> loadGrade2ReferenceDocs() async {
-  final raw = await rootBundle.loadString('assets/content/grade2_references.json');
-  final root = jsonDecode(raw) as Map<String, dynamic>;
-  return (root['documents'] as List<dynamic>)
-      .map((dynamic entry) {
-        final doc = entry as Map<String, dynamic>;
-        return Grade2ReferenceDocInfo(
-          id: doc['id'] as String,
-          title: (doc['title'] as String?) ?? (doc['id'] as String),
-          source: (doc['source'] as String?) ?? '',
-          pageCount: (doc['pageCount'] as num?)?.toInt() ?? 0,
-        );
-      })
-      .toList(growable: false);
-}
-
 int? _unitFromPage(String text) {
   final english = RegExp(
     r'\bunit\s+(one|two|three|four|five|six|seven|eight|[1-8])\b',

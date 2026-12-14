@@ -116,6 +116,19 @@ def next_release_version(current_version: str, requested_release: str) -> str:
     return f"{requested_release}+{next_build}"
 
 
+def bump_patch_release(current_version: str) -> str:
+    """Return the next patch release version for automatic release builds."""
+    current = parse_version(current_version)
+    next_patch = current.patch + 1
+    return f"{current.major}.{current.minor}.{next_patch}"
+
+
+def prepare_bump_patch(contents: str) -> tuple[str, PreparedRelease]:
+    """Bump the patch version automatically and advance the Android build code."""
+    current = _current_version(contents)
+    return prepare_release(contents, bump_patch_release(current.text))
+
+
 def prepare_release(contents: str, requested_release: str) -> tuple[str, PreparedRelease]:
     current = _current_version(contents)
     new_version_text = next_release_version(current.text, requested_release)
@@ -164,6 +177,14 @@ def prepare_file(pubspec: Path, requested_release: str) -> PreparedRelease:
     return release
 
 
+def prepare_bump_patch_file(pubspec: Path) -> PreparedRelease:
+    original = pubspec.read_text(encoding="utf-8")
+    updated, release = prepare_bump_patch(original)
+    if updated != original:
+        _write_atomically(pubspec, updated)
+    return release
+
+
 def verify_tag_file(pubspec: Path, tag: str) -> PreparedRelease:
     return verify_release_tag(pubspec.read_text(encoding="utf-8"), tag)
 
@@ -191,6 +212,11 @@ def main() -> int:
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--new", help="new full version for the explicit Set app version workflow")
     modes.add_argument("--release-version", help="requested MAJOR.MINOR.PATCH; build code is automatic")
+    modes.add_argument(
+        "--bump-patch",
+        action="store_true",
+        help="auto-increment the patch release version; build code is automatic",
+    )
     modes.add_argument("--tag", help="validate a pushed release tag against pubspec.yaml")
     parser.add_argument("--expected", help="exact current version required with --new")
     parser.add_argument("--github-output", type=Path, help="append prepared version outputs for Actions")
@@ -206,11 +232,12 @@ def main() -> int:
         if args.expected is not None:
             raise ValueError("--expected can only be used with --new")
 
-        release = (
-            prepare_file(args.pubspec, args.release_version)
-            if args.release_version is not None
-            else verify_tag_file(args.pubspec, args.tag)
-        )
+        if args.bump_patch:
+            release = prepare_bump_patch_file(args.pubspec)
+        elif args.release_version is not None:
+            release = prepare_file(args.pubspec, args.release_version)
+        else:
+            release = verify_tag_file(args.pubspec, args.tag)
         if args.github_output is not None:
             _write_github_outputs(args.github_output, release)
         print(
