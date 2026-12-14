@@ -87,7 +87,7 @@ class _Grade2ReferenceScreenState extends State<Grade2ReferenceScreen> {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: _selectedId,
+                  initialValue: _selectedId,
                   decoration: const InputDecoration(labelText: 'المحتوى الدراسي'),
                   items: documents.map((raw) {
                     final doc = raw as Map<String, dynamic>;
@@ -104,7 +104,7 @@ class _Grade2ReferenceScreenState extends State<Grade2ReferenceScreen> {
                 if (widget.bookletOnly) ...<Widget>[
                   const SizedBox(height: 10),
                   DropdownButtonFormField<int>(
-                    value: _selectedUnit,
+                    initialValue: _selectedUnit,
                     decoration: const InputDecoration(labelText: 'القسم حسب الوحدة'),
                     items: <DropdownMenuItem<int>>[
                       const DropdownMenuItem<int>(value: 0, child: Text('كل الوحدات')),
