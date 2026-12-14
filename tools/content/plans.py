@@ -52,7 +52,8 @@ def _presentation(lesson):
 
 def _practice(lesson):
     refs = [f"{s['ref']}: {s['title']}" for s in lesson['sections']
-            if s['kind'] in ('exercise', 'writing', 'pronunciation') and s['ref'].startswith('SB')]
+            if s['kind'] in ('exercise', 'writing', 'pronunciation')
+            and s['ref'].startswith('SB') and not s.get('sourceBook')]
     if lesson['kind'] == 'project':
         return "Groups plan and produce their project using the book stages. Monitor collaboration and support accurate English without taking over the task."
     if refs:

@@ -58,6 +58,17 @@ class _LessonScreenState extends State<LessonScreen> {
     final prev = index > 0 ? unit.lessons[index - 1] : null;
     final next = index < unit.lessons.length - 1 ? unit.lessons[index + 1] : null;
     final hasAnswers = lesson.sections.any((s) => s.answers.isNotEmpty);
+    final answerNotes = lesson.sections
+        .where((section) => section.answers.isNotEmpty && section.answerNote.isNotEmpty)
+        .map((section) => section.answerNote)
+        .toSet();
+    final hasUnlabelledAnswers = lesson.sections.any(
+      (section) => section.answers.isNotEmpty && section.answerNote.isEmpty,
+    );
+    final answerSubtitle = <String>[
+      if (hasUnlabelledAnswers) 'من دليل المدرس وكتاب الطالب',
+      ...answerNotes,
+    ].join(' • ');
     final plan = state.lessonPlan(lesson.id);
 
     return Scaffold(
@@ -146,7 +157,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: const Text('إظهار الأجوبة النموذجية'),
-                    subtitle: const Text('من دليل المدرس وكتاب الطالب'),
+                    subtitle: Text(answerSubtitle),
                     value: _showAnswers,
                     onChanged: (v) => setState(() => _showAnswers = v),
                   ),
