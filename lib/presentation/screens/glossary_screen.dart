@@ -5,6 +5,8 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../domain/services/search_engine.dart';
 import '../state/app_state.dart';
+import '../widgets/study_mode_notice.dart';
+import 'grade2_reference_screen.dart';
 
 class GlossaryScreen extends StatefulWidget {
   const GlossaryScreen({super.key, this.unit, this.initialQuery = ''});
@@ -42,6 +44,29 @@ class _GlossaryScreenState extends State<GlossaryScreen> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final theme = Theme.of(context);
+    if (!state.hasStudyContent) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('المعجم')),
+        body: ListView(
+          padding: const EdgeInsets.only(top: AppSpacing.lg),
+          children: <Widget>[
+            AppPage(
+              maxWidth: AppLayout.readingMaxWidth,
+              child: StudyModeNotice(
+                onOpenReference: state.activeGrade == 2
+                    ? () => Grade2ReferenceScreen.openHandout(context)
+                    : null,
+              ),
+            ),
+            const EmptyState(
+              icon: Icons.translate,
+              title: 'المعجم فارغ في هذا النطاق',
+              message: 'المعجم يعرض مفردات المنهج المهيكل؛ اختر «كل المنهج» أو «المحتوى المخصص» من الإعدادات.',
+            ),
+          ],
+        ),
+      );
+    }
     final q = normalizeForSearch(_query.text);
     final curriculum = state.studyCurriculum;
     final terms = curriculum.glossary.where((t) {

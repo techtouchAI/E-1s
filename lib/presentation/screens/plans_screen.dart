@@ -12,6 +12,8 @@ import '../../data/pdf/plan_pdf.dart';
 import '../../domain/models/curriculum.dart';
 import '../../domain/models/plan.dart';
 import '../../domain/models/plan_sheet.dart';
+import '../../domain/services/plan_search.dart';
+import '../../domain/services/study_content_scope.dart';
 import '../state/app_state.dart';
 import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
@@ -19,7 +21,11 @@ import '../widgets/plan_sheet_composer.dart';
 import '../widgets/plan_sheet_view.dart';
 import '../widgets/sheet_quick_actions.dart';
 import '../widgets/snack.dart';
+import '../widgets/study_mode_notice.dart';
 import '../widgets/synced_text_field.dart';
+import 'grade2_reference_screen.dart';
+import 'lesson_screen.dart';
+import 'unit_screen.dart';
 
 /// The plans area is Arabic like the rest of the application; the *sheet* it
 /// shows and exports is English, which is why only the sheet is left-to-right.
@@ -256,9 +262,16 @@ class _PlansAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: const AppBarTitle(text: 'الخطط'),
       actions: <Widget>[
         IconButton(
+          tooltip: 'البحث في الخطط',
+          icon: const Icon(Icons.search),
+          onPressed: () => PlansSearchScreen.open(context),
+        ),
+        IconButton(
           tooltip: 'معاينة A4 وطباعة',
           icon: const Icon(Icons.print_outlined),
-          onPressed: () => PlanPreviewScreen.openAnnual(context, plan: app.studyPlans.annual),
+          onPressed: app.studyPlans.annual.isEmpty
+              ? null
+              : () => PlanPreviewScreen.openAnnual(context, plan: app.studyPlans.annual),
         ),
         IconButton(
           tooltip: 'إعدادات الورقة',
@@ -380,13 +393,33 @@ class _DailyTabState extends State<_DailyTab> {
     final selectedUnit = studyUnits.any((unit) => unit.number == _unit)
         ? _unit
         : (studyUnits.isEmpty ? -1 : studyUnits.first.number);
-    final Unit? unit = app.curriculum.unit(selectedUnit);
+    final Unit? unit = app.studyCurriculum.unit(selectedUnit);
     final List<Lesson> lessons = unit == null
         ? const <Lesson>[]
         : <Lesson>[
             for (final Lesson lesson in unit.lessons)
               if (app.includesStudyLesson(lesson.id) && app.lessonPlan(lesson.id) != null) lesson,
           ];
+    if (!app.hasStudyContent) {
+      return ListView(
+        padding: const EdgeInsets.only(top: AppSpacing.md),
+        children: <Widget>[
+          AppPage(
+            maxWidth: AppLayout.readingMaxWidth,
+            child: StudyModeNotice(
+              onOpenReference: app.activeGrade == 2
+                  ? () => Grade2ReferenceScreen.openHandout(context)
+                  : null,
+            ),
+          ),
+          const EmptyState(
+            icon: Icons.event_note,
+            title: 'لا توجد خطط في هذا النطاق',
+            message: 'الخطط اليومية والسنوية تعرض محتوى المنهج المهيكل؛ اختر «كل المنهج» أو «المحتوى المخصص» من الإعدادات.',
+          ),
+        ],
+      );
+    }
     final plans = <LessonPlan>[for (final Lesson lesson in lessons) app.lessonPlan(lesson.id)!];
     return ListView(
       padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xxl),
@@ -782,6 +815,26 @@ class _AnnualTabState extends State<_AnnualTab> {
     final app = AppScope.of(context);
     final annual = app.studyPlans.annual;
     if (annual.isEmpty) {
+      if (!app.hasStudyContent) {
+        return ListView(
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          children: <Widget>[
+            AppPage(
+              maxWidth: AppLayout.readingMaxWidth,
+              child: StudyModeNotice(
+                onOpenReference: app.activeGrade == 2
+                    ? () => Grade2ReferenceScreen.openHandout(context)
+                    : null,
+              ),
+            ),
+            const EmptyState(
+              icon: Icons.calendar_month,
+              title: 'لا توجد خطة سنوية في هذا النطاق',
+              message: 'الخطة السنوية تعرض محتوى المنهج المهيكل؛ اختر «كل المنهج» أو «المحتوى المخصص» من الإعدادات.',
+            ),
+          ],
+        );
+      }
       return const EmptyState(
         icon: Icons.calendar_month,
         title: 'لا توجد خطة سنوية',
@@ -930,6 +983,247 @@ class _AnnualSummary extends StatelessWidget {
             child: EnglishText('• $note', style: theme.textTheme.bodySmall),
           ),
       ],
+    );
+  }
+}
+
+
+/// «البحث في الخطط»: searches the annual schedule and the daily plans of the
+/// current study scope (grade and content mode) by unit, annual lesson or
+/// daily-plan section.
+class PlansSearchScreen extends StatefulWidget {
+  const PlansSearchScreen({super.key});
+
+  static Future<void> open(BuildContext context) => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const PlansSearchScreen()),
+      );
+
+  @override
+  State<PlansSearchScreen> createState() => _PlansSearchScreenState();
+}
+
+class _PlansSearchScreenState extends State<PlansSearchScreen> {
+  final TextEditingController _controller = TextEditingController();
+  PlanSearchKind? _kind;
+
+  static const List<String> _suggestionsGrade1 = <String>[
+    'A letter from Australia',
+    'camping',
+    'Round up',
+    'Story time',
+  ];
+
+  static const List<String> _suggestionsGrade2 = <String>[
+    'Stonehenge',
+    'zoologist',
+    'headline',
+    'possessive apostrophe',
+    'Round up',
+  ];
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _suggest(String text) => setState(() => _controller.text = text);
+
+  void _open(PlanSearchHit hit) {
+    final app = AppScope.read(context);
+    switch (hit.kind) {
+      case PlanSearchKind.unit:
+        UnitScreen.open(context, hit.unit);
+      case PlanSearchKind.lesson:
+      case PlanSearchKind.plan:
+        if (hit.lessonId.isEmpty) {
+          showSnack(context, 'لا توجد خطة يومية مرتبطة بهذا السجل');
+          return;
+        }
+        if (app.lessonPlan(hit.lessonId) != null) {
+          DailyPlanScreen.open(context, hit.lessonId);
+        } else if (app.studyLesson(hit.lessonId) != null) {
+          LessonScreen.open(context, hit.lessonId);
+        } else {
+          showSnack(context, 'الخطة خارج نطاق المحتوى الحالي');
+        }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final theme = Theme.of(context);
+    if (!app.hasStudyContent) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('البحث في الخطط')),
+        body: ListView(
+          padding: const EdgeInsets.only(top: AppSpacing.lg),
+          children: <Widget>[
+            AppPage(
+              maxWidth: AppLayout.readingMaxWidth,
+              child: StudyModeNotice(
+                onOpenReference: app.activeGrade == 2
+                    ? () => Grade2ReferenceScreen.openHandout(context)
+                    : null,
+              ),
+            ),
+            const EmptyState(
+              icon: Icons.manage_search,
+              title: 'البحث في الخطط غير متاح في هذا النطاق',
+              message: 'الخطة السنوية والخطط اليومية فارغة في وضع «الملزمة»؛ اختر «كل المنهج» أو «المحتوى المخصص» من الإعدادات.',
+            ),
+          ],
+        ),
+      );
+    }
+    final engine = PlanSearchEngine(annual: app.studyPlans.annual, daily: app.studyPlans.daily);
+    final hits = engine.search(_controller.text, kind: _kind);
+    final query = _controller.text.trim();
+    final suggestions = app.activeGrade == 2 ? _suggestionsGrade2 : _suggestionsGrade1;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('البحث في الخطط'),
+        actions: <Widget>[
+          if (app.activeGrade == 2)
+            IconButton(
+              tooltip: 'فتح المراجع المرفقة',
+              icon: const Icon(Icons.chrome_reader_mode_outlined),
+              onPressed: () => Grade2ReferenceScreen.openForMode(
+                context,
+                includeHandout: app.studyMode == StudyMode.full,
+              ),
+            ),
+        ],
+      ),
+      body: Column(
+        children: <Widget>[
+          AppPage(
+            maxWidth: AppLayout.readingMaxWidth,
+            child: Column(
+              children: <Widget>[
+                TextField(
+                  controller: _controller,
+                  autofocus: false,
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    prefixIcon: const Icon(Icons.search),
+                    hintText: 'ابحث في الخطة السنوية واليومية…',
+                    suffixIcon: _controller.text.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.clear),
+                            onPressed: () => setState(_controller.clear),
+                          ),
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: <Widget>[
+                      ChoiceChip(
+                        label: const Text('الكل'),
+                        selected: _kind == null,
+                        onSelected: (_) => setState(() => _kind = null),
+                      ),
+                      for (final k in PlanSearchKind.values) ...<Widget>[
+                        const SizedBox(width: 6),
+                        ChoiceChip(
+                          label: Text(k.label),
+                          selected: _kind == k,
+                          onSelected: (_) => setState(() => _kind = k),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    'النطاق: ${app.studyMode.label} • ${app.gradeName}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: query.isEmpty
+                      ? const SizedBox.shrink()
+                      : Text('${hits.length} نتيجة', style: theme.textTheme.labelLarge),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
+            ),
+          ),
+          Expanded(
+            child: query.isEmpty
+                ? ListView(
+                    children: <Widget>[
+                      EmptyState(
+                        icon: Icons.manage_search,
+                        title: 'ابحث في الخطط',
+                        message: 'ابحث بعنوان وحدة أو درس في الخطة السنوية، أو بكلمة من عنوان خطة يومية '
+                            'أو أهدافها أو مفرداتها أو خطواتها.',
+                        action: Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: <Widget>[
+                            for (final s in suggestions)
+                              ActionChip(label: Text(s), onPressed: () => _suggest(s)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )
+                : hits.isEmpty
+                    ? const EmptyState(
+                        icon: Icons.search_off,
+                        title: 'لا توجد نتائج',
+                        message: 'جرّب كلمة أقصر أو أزل المرشّح، أو بدّل نطاق المحتوى من الإعدادات.',
+                      )
+                    : ListView.builder(
+                        itemCount: hits.length,
+                        itemBuilder: (context, i) {
+                          final hit = hits[i];
+                          return AppPage(
+                            maxWidth: AppLayout.readingMaxWidth,
+                            child: Card(
+                              margin: const EdgeInsets.only(bottom: 6),
+                              child: ListTile(
+                                leading: CircleAvatar(
+                                  radius: 18,
+                                  child: Icon(
+                                    switch (hit.kind) {
+                                      PlanSearchKind.unit => Icons.menu_book_outlined,
+                                      PlanSearchKind.lesson => Icons.event_note_outlined,
+                                      PlanSearchKind.plan => Icons.description_outlined,
+                                    },
+                                    size: 19,
+                                  ),
+                                ),
+                                title: EnglishText(hit.title,
+                                    style: theme.textTheme.titleSmall, textAlign: TextAlign.right, maxLines: 2),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    if (hit.snippet.isNotEmpty)
+                                      EnglishText(hit.snippet, style: theme.textTheme.bodySmall, maxLines: 2),
+                                    Text('${hit.kind.label} • ${hit.badge}', style: theme.textTheme.labelSmall),
+                                  ],
+                                ),
+                                onTap: () => _open(hit),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/dimens.dart';
 import '../../core/widgets/app_page.dart';
+import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/section_header.dart';
 import '../state/app_state.dart';
 import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
+import '../widgets/study_mode_notice.dart';
 import '../widgets/text_scale_controls.dart';
 import 'glossary_screen.dart';
+import 'grade2_reference_screen.dart';
 import 'grammar_screen.dart';
 import 'lesson_screen.dart';
 import 'unit_screen.dart';
@@ -39,6 +42,32 @@ class _IndexScreenState extends State<IndexScreen> {
     final state = AppScope.of(context);
     final studyCurriculum = state.studyCurriculum;
     final theme = Theme.of(context);
+    if (!state.hasStudyContent) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const AppBarTitle(text: 'الفهرست'),
+          actions: const <Widget>[TextScaleControls()],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.only(top: AppSpacing.lg),
+          children: <Widget>[
+            AppPage(
+              maxWidth: AppLayout.readingMaxWidth,
+              child: StudyModeNotice(
+                onOpenReference: state.activeGrade == 2
+                    ? () => Grade2ReferenceScreen.openHandout(context)
+                    : null,
+              ),
+            ),
+            const EmptyState(
+              icon: Icons.menu_book_outlined,
+              title: 'لا توجد وحدات في هذا النطاق',
+              message: 'الفهرست يعرض محتوى المنهج المهيكل؛ اختر «كل المنهج» أو «المحتوى المخصص» من الإعدادات.',
+            ),
+          ],
+        ),
+      );
+    }
     final terms = <int>[
       if (_filter == _IndexFilter.all || _filter == _IndexFilter.term1) 1,
       if (_filter == _IndexFilter.all || _filter == _IndexFilter.term2) 2,

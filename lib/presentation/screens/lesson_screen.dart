@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/dimens.dart';
 import '../../core/widgets/app_page.dart';
+import '../../core/widgets/empty_state.dart';
 import '../../domain/models/curriculum.dart';
+import '../../domain/services/study_content_scope.dart';
 import '../state/app_state.dart';
 import '../widgets/english_text.dart';
+import '../widgets/study_mode_notice.dart';
+import 'grade2_reference_screen.dart';
 import 'plans_screen.dart';
 
 class LessonScreen extends StatefulWidget {
@@ -27,7 +31,11 @@ class _LessonScreenState extends State<LessonScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) AppScope.read(context).openedLesson(widget.lessonId);
+      if (!mounted) return;
+      final state = AppScope.read(context);
+      // Only a lesson of the current study scope is remembered as the last
+      // opened lesson.
+      if (state.studyLesson(widget.lessonId) != null) state.openedLesson(widget.lessonId);
     });
   }
 
@@ -48,9 +56,52 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final theme = Theme.of(context);
-    final found = state.findLesson(widget.lessonId);
+    final found = state.studyLesson(widget.lessonId);
     if (found == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('الدرس غير موجود')));
+      final exists = state.findLesson(widget.lessonId) != null;
+      final handout = state.studyMode == StudyMode.handout && state.activeGrade == 2;
+      return Scaffold(
+        appBar: AppBar(title: const Text('الدرس')),
+        body: ListView(
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          children: <Widget>[
+            if (exists) ...<Widget>[
+              AppPage(
+                maxWidth: AppLayout.readingMaxWidth,
+                child: StudyModeNotice(
+                  onOpenReference: state.activeGrade == 2
+                      ? () => handout
+                          ? Grade2ReferenceScreen.openHandout(context)
+                          : Grade2ReferenceScreen.openForMode(
+                              context,
+                              includeHandout: state.studyMode == StudyMode.full,
+                            )
+                      : null,
+                ),
+              ),
+              EmptyState(
+                icon: Icons.filter_alt_off_outlined,
+                title: 'الدرس خارج نطاق المحتوى الحالي',
+                message: handout
+                    ? 'وضع «الملزمة» لا يعرض دروس المنهج المهيكل.'
+                    : 'هذا الدرس ليس ضمن نطاق «${state.studyMode.label}».',
+                action: FilledButton.tonalIcon(
+                  onPressed: handout
+                      ? () => Grade2ReferenceScreen.openHandout(context)
+                      : () => state.setStudyMode(StudyMode.full),
+                  icon: Icon(handout ? Icons.library_books_outlined : Icons.menu_book_outlined),
+                  label: Text(handout ? 'فتح الملزمة' : 'عرض «كل المنهج»'),
+                ),
+              ),
+            ] else
+              const EmptyState(
+                icon: Icons.search_off,
+                title: 'الدرس غير موجود',
+                message: 'لا يوجد درس بهذا المعرّف في منهج الصف الحالي.',
+              ),
+          ],
+        ),
+      );
     }
     final unit = found.unit;
     final lesson = found.lesson;

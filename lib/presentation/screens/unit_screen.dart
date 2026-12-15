@@ -3,14 +3,18 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/dimens.dart';
 import '../../core/widgets/app_page.dart';
+import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/models/curriculum.dart';
 import '../../domain/services/print_plans.dart';
+import '../../domain/services/study_content_scope.dart';
 import '../state/app_state.dart';
 import '../widgets/english_text.dart';
 import '../widgets/print_document_export.dart';
+import '../widgets/study_mode_notice.dart';
 import '../widgets/text_scale_controls.dart';
 import 'glossary_screen.dart';
+import 'grade2_reference_screen.dart';
 import 'grammar_screen.dart';
 import 'lesson_screen.dart';
 
@@ -121,9 +125,58 @@ class _UnitScreenState extends State<UnitScreen> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final theme = Theme.of(context);
-    final unit = state.curriculum.unit(widget.unitNumber);
+    final unit = state.studyCurriculum.unit(widget.unitNumber);
     if (unit == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('الوحدة غير موجودة')));
+      final exists = state.curriculum.unit(widget.unitNumber) != null;
+      final action = exists
+          ? FilledButton.tonalIcon(
+              onPressed: state.studyMode == StudyMode.handout && state.activeGrade == 2
+                  ? () => Grade2ReferenceScreen.openHandout(context)
+                  : () => state.setStudyMode(StudyMode.full),
+              icon: Icon(state.studyMode == StudyMode.handout && state.activeGrade == 2
+                  ? Icons.library_books_outlined
+                  : Icons.menu_book_outlined),
+              label: Text(state.studyMode == StudyMode.handout && state.activeGrade == 2
+                  ? 'فتح الملزمة'
+                  : 'عرض «كل المنهج»'),
+            )
+          : null;
+      return Scaffold(
+        appBar: AppBar(title: Text('الوحدة ${widget.unitNumber}')),
+        body: ListView(
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          children: <Widget>[
+            if (exists) ...<Widget>[
+              AppPage(
+                maxWidth: AppLayout.readingMaxWidth,
+                child: StudyModeNotice(
+                  onOpenReference: state.activeGrade == 2
+                      ? () => state.studyMode == StudyMode.handout
+                          ? Grade2ReferenceScreen.openHandout(context)
+                          : Grade2ReferenceScreen.openForMode(
+                              context,
+                              includeHandout: state.studyMode == StudyMode.full,
+                            )
+                      : null,
+                ),
+              ),
+              EmptyState(
+                icon: Icons.filter_alt_off_outlined,
+                title: 'الوحدة خارج نطاق المحتوى الحالي',
+                message: state.studyMode == StudyMode.handout
+                    ? 'وضع «الملزمة» لا يعرض وحدات المنهج المهيكل.'
+                    : 'الوحدة ${widget.unitNumber} ليست ضمن نطاق «${state.studyMode.label}».',
+                action: action,
+              ),
+            ] else
+              const EmptyState(
+                icon: Icons.menu_book_outlined,
+                title: 'الوحدة غير موجودة',
+                message: 'لا توجد وحدة بهذا الرقم في منهج الصف الحالي.',
+              ),
+          ],
+        ),
+      );
     }
     final grammar = state.studyCurriculum.grammarFor(unit.number);
     final words = state.studyCurriculum.glossaryFor(unit.number);
@@ -229,7 +282,9 @@ class _UnitScreenState extends State<UnitScreen> {
                 SectionHeader(
                   key: _anchor('lessons'),
                   title: 'محطات الوحدة',
-                  subtitle: '${unit.lessons.where((l) => state.isCompleted(l.id)).length} من ${unit.lessons.length} منجزة',
+                  subtitle: state.studyMode == StudyMode.full
+                      ? '${unit.lessons.where((l) => state.isCompleted(l.id)).length} من ${unit.lessons.length} منجزة'
+                      : '${unit.lessons.where((l) => state.isCompleted(l.id)).length} من ${unit.lessons.length} منجزة في نطاق «${state.studyMode.label}»',
                 ),
                 for (final lesson in unit.lessons)
                   Padding(

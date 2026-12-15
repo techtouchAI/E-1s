@@ -100,6 +100,30 @@ void main() {
       expect(focusedBank.items.where((item) => item.unit != 0).every((item) => StudyContentScope.unitNumbers.contains(item.unit)), isTrue);
       expect(focusedPlans.daily, hasLength(18));
       expect(focusedPlans.annual.lessonCount, 18);
+      final focusedUnit1 = focusedCurriculum.unit(1)!;
+      expect(focusedUnit1.lessons.map((lesson) => lesson.id), <String>['u1l8', 'u1st']);
+      expect(focusedCurriculum.units.every((unit) =>
+          unit.lessons.every((lesson) => StudyContentScope.includesLesson(unit, lesson, fullContent: false))), isTrue);
+      // Explicit study modes: the booklet mode has no structured content at
+      // all, while «المحتوى المخصص» keeps the focused scope.
+      final handoutCurriculum1 = StudyContentScope.curriculum(curriculum, fullContent: false, mode: StudyMode.handout);
+      expect(handoutCurriculum1.units, isEmpty);
+      expect(handoutCurriculum1.glossary, isEmpty);
+      expect(handoutCurriculum1.grammar, isEmpty);
+      expect(handoutCurriculum1.title, curriculum.title);
+      expect(StudyContentScope.examBank(bank, fullContent: false, mode: StudyMode.handout).items, isEmpty);
+      expect(StudyContentScope.examBank(bank, fullContent: false, mode: StudyMode.handout).templates, isEmpty);
+      expect(StudyContentScope.examBank(bank, fullContent: false, mode: StudyMode.handout).passages, isEmpty);
+      final handoutPlans1 = StudyContentScope.plans(plans, curriculum, fullContent: false, mode: StudyMode.handout);
+      expect(handoutPlans1.daily, isEmpty);
+      expect(handoutPlans1.annual.isEmpty, isTrue);
+      expect(StudyContentScope.units(curriculum, fullContent: false, mode: StudyMode.focused),
+          hasLength(6));
+      expect(StudyContentScope.units(curriculum, fullContent: true), hasLength(8));
+      expect(StudyContentScope.includesUnit(4, fullContent: false), isFalse);
+      expect(StudyContentScope.includesUnit(4, fullContent: true), isTrue);
+      expect(StudyContentScope.includesUnit(4, fullContent: false, mode: StudyMode.handout), isFalse);
+      expect(StudyContentScope.includesUnit(1, fullContent: false, mode: StudyMode.handout), isFalse);
       expect(focusedPlans.daily.every((plan) =>
           StudyContentScope.unitNumbers.contains(plan.unit) &&
           (plan.lessonId.endsWith('st') ||
@@ -256,6 +280,53 @@ void main() {
       expect(focusedPlans.annual.lessonCount, 70);
       expect(StudyContentScope.curriculum(curriculumG2, fullContent: true, grade: 2), same(curriculumG2));
       expect(curriculumG2.units, hasLength(8));
+      // The booklet mode of the 2nd grade exposes no structured content.
+      final handoutCurriculum = StudyContentScope.curriculum(
+        curriculumG2,
+        fullContent: false,
+        grade: 2,
+        mode: StudyMode.handout,
+      );
+      expect(handoutCurriculum.units, isEmpty);
+      expect(handoutCurriculum.glossary, isEmpty);
+      expect(handoutCurriculum.grammar, isEmpty);
+      expect(handoutCurriculum.title, curriculumG2.title);
+      final handoutBank = StudyContentScope.examBank(
+        bankG2,
+        fullContent: false,
+        grade: 2,
+        mode: StudyMode.handout,
+      );
+      expect(handoutBank.items, isEmpty);
+      expect(handoutBank.passages, isEmpty);
+      expect(handoutBank.templates, isEmpty);
+      final handoutPlans = StudyContentScope.plans(
+        plansG2,
+        curriculumG2,
+        fullContent: false,
+        grade: 2,
+        mode: StudyMode.handout,
+      );
+      expect(handoutPlans.daily, isEmpty);
+      expect(handoutPlans.annual.isEmpty, isTrue);
+      expect(handoutPlans.annual.periodsPerWeek, 5);
+      final handoutUnit = StudyContentScope.scopedUnit(
+        curriculumG2.unit(1)!,
+        fullContent: false,
+        grade: 2,
+        mode: StudyMode.handout,
+      );
+      expect(handoutUnit.lessons, isEmpty);
+      expect(
+        StudyContentScope.includesLesson(curriculumG2.unit(1)!, curriculumG2.unit(1)!.lessons.first,
+            fullContent: false, grade: 2, mode: StudyMode.handout),
+        isFalse,
+      );
+      // unitNumbersFor is explicit per mode.
+      expect(StudyContentScope.unitNumbersFor(2, mode: StudyMode.full), isEmpty);
+      expect(StudyContentScope.unitNumbersFor(2, mode: StudyMode.handout), isEmpty);
+      expect(StudyContentScope.unitNumbersFor(2, mode: StudyMode.focused), <int>{1, 2, 3, 5, 6, 7});
+      expect(StudyContentScope.unitNumbersFor(1, mode: StudyMode.focused), StudyContentScope.unitNumbers);
     });
 
     test('second-grade exam generator follows the supplied seven-question layout', () {

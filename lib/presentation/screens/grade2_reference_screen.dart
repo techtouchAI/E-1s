@@ -6,31 +6,55 @@ import 'package:printing/printing.dart';
 
 /// Reader for the complete page-by-page text transcribed from the supplied
 /// second-intermediate PDFs. Pages are retained in source order.
+///
+/// The mode decides which documents are listed:
+/// * «كل المنهج» — the four supplied references (the handout included);
+/// * «المحتوى المخصص» — the three custom references (إنشاءات، Story time،
+///   قطع الكتاب);
+/// * «الملزمة» — the booklet only ([bookletOnly]).
 class Grade2ReferenceScreen extends StatefulWidget {
   const Grade2ReferenceScreen({
     super.key,
     this.initialDocument,
     this.bookletOnly = false,
+    this.includeHandout = false,
     this.initialUnit = 0,
   });
 
   final String? initialDocument;
   final bool bookletOnly;
+
+  /// When [bookletOnly] is false, also list the handout next to the three
+  /// custom references («كل المنهج»).
+  final bool includeHandout;
   final int initialUnit;
 
   static Future<void> open(
     BuildContext context, {
     String? document,
     bool bookletOnly = false,
+    bool includeHandout = false,
     int initialUnit = 0,
   }) =>
       Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => Grade2ReferenceScreen(
           initialDocument: document,
           bookletOnly: bookletOnly,
+          includeHandout: includeHandout,
           initialUnit: initialUnit,
         ),
       ));
+
+  /// Opens the supplied booklet («الملزمة») of the 2nd grade on its own.
+  static Future<void> openHandout(BuildContext context) =>
+      open(context, document: 'handout', bookletOnly: true);
+
+  /// Opens the reader for the current study mode of the 2nd grade.
+  static Future<void> openForMode(BuildContext context, {bool includeHandout = false}) => open(
+        context,
+        bookletOnly: false,
+        includeHandout: includeHandout,
+      );
 
   @override
   State<Grade2ReferenceScreen> createState() => _Grade2ReferenceScreenState();
@@ -63,7 +87,8 @@ class _Grade2ReferenceScreenState extends State<Grade2ReferenceScreen> {
             if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
             final documents = snapshot.data!.where((raw) {
               final doc = raw as Map<String, dynamic>;
-              return widget.bookletOnly ? doc['id'] == 'handout' : doc['id'] != 'handout';
+              if (widget.bookletOnly) return doc['id'] == 'handout';
+              return widget.includeHandout || doc['id'] != 'handout';
             }).toList(growable: false);
             final initial = widget.initialDocument;
             final selected = documents.cast<Map<String, dynamic>>().firstWhere(

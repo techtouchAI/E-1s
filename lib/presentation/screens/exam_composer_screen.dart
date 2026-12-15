@@ -39,9 +39,12 @@ class ExamComposerScreen extends StatefulWidget {
     }
     if (!context.mounted) return;
     if (composer == null) {
-      final templates = app.examBank.templates;
+      final templates = app.studyExamBank.templates;
       if (templates.isEmpty) {
-        showSnack(context, 'لا توجد قوالب أسئلة');
+        showSnack(
+          context,
+          app.hasStudyContent ? 'لا توجد قوالب أسئلة' : 'مولّد الأسئلة غير متاح في وضع «الملزمة»؛ اختر نطاقاً آخر من الإعدادات',
+        );
         return;
       }
       // Start directly in the editor with the official final-exam layout.
@@ -253,7 +256,7 @@ class _Editor extends StatelessWidget {
                       onPressed: () => c.setUnits(app.studyUnitsOfTerm(2)),
                     ),
                     ActionChip(
-                      label: const Text('المنهج كاملاً'),
+                      label: const Text('كل وحدات النطاق'),
                       onPressed: () => c.setUnits(const <int>[]),
                     ),
                   ],
@@ -278,7 +281,7 @@ class _Editor extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   paper.units.isEmpty
-                      ? 'تشمل الورقة كل الوحدات'
+                      ? 'تشمل الورقة كل وحدات النطاق الحالي'
                       : 'الوحدات المختارة: ${(List<int>.of(paper.units)..sort()).join('، ')}',
                   style: theme.textTheme.bodySmall,
                 ),
@@ -300,7 +303,7 @@ class _Editor extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    if (app.examBank.templates.length > 1)
+                    if (app.studyExamBank.templates.length > 1)
                       PopupMenuButton<ExamTemplate>(
                         tooltip: 'تغيير النموذج',
                         icon: const Icon(Icons.dashboard_customize_outlined),
@@ -309,7 +312,7 @@ class _Editor extends StatelessWidget {
                           c.generate();
                         },
                         itemBuilder: (context) => <PopupMenuEntry<ExamTemplate>>[
-                          for (final t in app.examBank.templates)
+                          for (final t in app.studyExamBank.templates)
                             PopupMenuItem<ExamTemplate>(value: t, child: Text(t.label)),
                         ],
                       ),
