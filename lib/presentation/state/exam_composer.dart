@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import '../../domain/models/exam.dart';
 import '../../domain/models/saved_exam.dart';
 import '../../domain/services/exam_generator.dart';
+import '../../domain/services/study_content_scope.dart';
 import 'app_state.dart';
 
 /// Editing session of one exam paper with undo and autosave.
@@ -60,7 +61,13 @@ class ExamComposer extends ChangeNotifier {
   bool get canUndo => _undo.isNotEmpty;
   bool get canRedo => _redo.isNotEmpty;
   bool get hasPendingSave => _dirty;
+  /// The bank of the active grade, already filtered to the study mode.
   ExamBank get bank => _app.studyExamBank;
+
+  /// Whether unscoped writing activities may be drawn. Only «كل المنهج»
+  /// exposes them; «المحتوى المخصص» keeps the verified topics and «الملزمة»
+  /// has no bank at all.
+  bool get _fullContent => _app.studyMode == StudyMode.full;
 
   void _commit(ExamPaper next, {bool recordUndo = true}) {
     if (recordUndo) {
@@ -145,7 +152,7 @@ class ExamComposer extends ChangeNotifier {
       bank: bank,
       units: _paper.units,
       random: _random,
-      fullContent: _app.fullContent,
+      fullContent: _fullContent,
     ));
   }
 
@@ -163,7 +170,7 @@ class ExamComposer extends ChangeNotifier {
       bank: bank,
       units: _paper.units,
       random: _random,
-      fullContent: _app.fullContent,
+      fullContent: _fullContent,
     ));
   }
 
@@ -189,7 +196,7 @@ class ExamComposer extends ChangeNotifier {
       bank: bank,
       units: _paper.units,
       random: _random,
-      fullContent: _app.fullContent,
+      fullContent: _fullContent,
     );
     updatePart(qi, pi, filled.questions.first.parts.first);
   }

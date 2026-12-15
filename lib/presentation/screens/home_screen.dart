@@ -6,11 +6,14 @@ import '../../core/utils/arabic_text.dart';
 import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/models/curriculum.dart';
+import '../../domain/services/study_content_scope.dart';
 import '../state/app_state.dart';
+import '../widgets/study_mode_notice.dart';
 import '../widgets/text_scale_controls.dart';
 import 'curriculum_intro_screen.dart';
 import 'exam_composer_screen.dart';
 import 'glossary_screen.dart';
+import 'grade2_reference_screen.dart';
 import 'grammar_screen.dart';
 import 'settings_screen.dart';
 import 'student_summary_screen.dart';
@@ -54,6 +57,16 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: AppSpacing.sm),
                 _HeroBanner(state: state),
                 const SizedBox(height: AppSpacing.lg),
+                StudyModeNotice(
+                  onOpenReference: state.activeGrade == 2
+                      ? () => state.studyMode == StudyMode.handout
+                          ? Grade2ReferenceScreen.openHandout(context)
+                          : Grade2ReferenceScreen.openForMode(
+                              context,
+                              includeHandout: state.studyMode == StudyMode.full,
+                            )
+                      : null,
+                ),
 
                 SectionHeader(
                   title: 'أدوات المدرس والامتحانات',
@@ -130,70 +143,75 @@ class HomeScreen extends StatelessWidget {
                 ],
 
                 // Units of active term
-                const SizedBox(height: AppSpacing.xl),
-                SectionHeader(
-                  title: 'وحدات ${state.termTitle}',
-                  subtitle:
-                      '${toArabicDigits(termUnits.length)} وحدات متكاملة (الدروس والمراجعة)',
-                  accent: scheme.primary,
-                ),
-                LayoutBuilder(
-                  builder: (BuildContext context, BoxConstraints constraints) {
-                    final cols = constraints.maxWidth >= 900 ? 2 : 1;
-                    if (cols == 1) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          for (final unit in termUnits) ...<Widget>[
-                            _UnitSummaryTile(unit: unit),
-                            const SizedBox(height: AppSpacing.sm),
-                          ],
-                        ],
-                      );
-                    }
-                    final rows = <Widget>[];
-                    for (var i = 0; i < termUnits.length; i += 2) {
-                      rows.add(
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Expanded(child: _UnitSummaryTile(unit: termUnits[i])),
-                              const SizedBox(width: AppSpacing.md),
-                              Expanded(
-                                child: i + 1 < termUnits.length
-                                    ? _UnitSummaryTile(unit: termUnits[i + 1])
-                                    : const SizedBox.shrink(),
-                              ),
+                if (termUnits.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: AppSpacing.xl),
+                  SectionHeader(
+                    title: 'وحدات ${state.termTitle}',
+                    subtitle: state.studyMode == StudyMode.full
+                        ? '${toArabicDigits(termUnits.length)} وحدات متكاملة (الدروس والمراجعة)'
+                        : '${toArabicDigits(termUnits.length)} وحدات داخل نطاق «${state.studyMode.label}»',
+                    accent: scheme.primary,
+                  ),
+                  LayoutBuilder(
+                    builder: (BuildContext context, BoxConstraints constraints) {
+                      final cols = constraints.maxWidth >= 900 ? 2 : 1;
+                      if (cols == 1) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            for (final unit in termUnits) ...<Widget>[
+                              _UnitSummaryTile(unit: unit),
+                              const SizedBox(height: AppSpacing.sm),
                             ],
+                          ],
+                        );
+                      }
+                      final rows = <Widget>[];
+                      for (var i = 0; i < termUnits.length; i += 2) {
+                        rows.add(
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Expanded(child: _UnitSummaryTile(unit: termUnits[i])),
+                                const SizedBox(width: AppSpacing.md),
+                                Expanded(
+                                  child: i + 1 < termUnits.length
+                                      ? _UnitSummaryTile(unit: termUnits[i + 1])
+                                      : const SizedBox.shrink(),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      );
-                    }
-                    return Column(children: rows);
-                  },
-                ),
+                        );
+                      }
+                      return Column(children: rows);
+                    },
+                  ),
+                ],
 
                 // Grammar quick strip
-                const SizedBox(height: AppSpacing.xl),
-                SectionHeader(
-                  title: 'ملخصات القواعد (${state.termTitle})',
-                  subtitle: 'مراجعة سريعة للضوابط النحوية والأمثلة المقررة',
-                  accent: AppColors.resolveAccent('gold', theme.brightness),
-                ),
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: <Widget>[
-                    for (final topic in state.termGrammar)
-                      ActionChip(
-                        avatar: const Icon(Icons.auto_stories_outlined, size: 17),
-                        label: Text(topic.arabicTitle),
-                        onPressed: () => GrammarScreen.openTopic(context, topic),
-                      ),
-                  ],
-                ),
+                if (state.termGrammar.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: AppSpacing.xl),
+                  SectionHeader(
+                    title: 'ملخصات القواعد (${state.termTitle})',
+                    subtitle: 'مراجعة سريعة للضوابط النحوية والأمثلة المقررة',
+                    accent: AppColors.resolveAccent('gold', theme.brightness),
+                  ),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: <Widget>[
+                      for (final topic in state.termGrammar)
+                        ActionChip(
+                          avatar: const Icon(Icons.auto_stories_outlined, size: 17),
+                          label: Text(topic.arabicTitle),
+                          onPressed: () => GrammarScreen.openTopic(context, topic),
+                        ),
+                    ],
+                  ),
+                ],
 
                 // Reference cards: Glossary, Curriculum intro, Quiz
                 const SizedBox(height: AppSpacing.xl),
@@ -282,7 +300,9 @@ class _HeroBanner extends StatelessWidget {
                 },
               ),
               Text(
-                'أنجزت ${toArabicDigits(done)} من ${toArabicDigits(total)} محطة',
+                total == 0
+                    ? 'لا توجد محطات في نطاق «${state.studyMode.label}»'
+                    : 'أنجزت ${toArabicDigits(done)} من ${toArabicDigits(total)} محطة',
                 style: theme.textTheme.labelMedium,
               ),
             ],

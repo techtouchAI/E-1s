@@ -40,9 +40,6 @@ class AppState extends ChangeNotifier {
     }
     examStore = SavedExamStore(_storage, grade: _progress.activeGrade);
     _planStore = StudyPlanStore(_storage, grade: _progress.activeGrade);
-    _searchEngines = <int, CurriculumSearchEngine>{
-      for (final entry in _contents.entries) entry.key: CurriculumSearchEngine(entry.value.curriculum),
-    };
     _savedExams = examStore.read();
     _planState = _planStore.read();
     this.backups.enabled = _progress.autoBackup;
@@ -73,7 +70,7 @@ class AppState extends ChangeNotifier {
   }
 
   final Map<int, GradeContent> _contents;
-  late final Map<int, CurriculumSearchEngine> _searchEngines;
+  final Map<String, CurriculumSearchEngine> _searchEngines = <String, CurriculumSearchEngine>{};
   final ProgressStore _progressStore;
   final KeyValueStore _storage;
   late SavedExamStore examStore;
@@ -103,10 +100,33 @@ class AppState extends ChangeNotifier {
 
   GradeContent get activeContent => _contents[activeGrade]!;
 
+  /// The complete bundled content of the active grade, independent of the
+  /// selected study mode. Screens read the scope-aware getters below.
   Curriculum get curriculum => activeContent.curriculum;
   ExamBank get examBank => activeContent.examBank;
   PlanBook get plans => activeContent.plans;
-  CurriculumSearchEngine get searchEngine => _searchEngines[activeGrade]!;
+
+  /// The curriculum search engine of the active grade, restricted to the
+  /// selected study mode (nothing in «الملزمة»).
+  CurriculumSearchEngine get searchEngine {
+    final key = '$activeGrade:${_progress.grade2ContentMode}:${_progress.fullContent}';
+    return _searchEngines.putIfAbsent(key, () => CurriculumSearchEngine(studyCurriculum));
+  }
+
+  /// Current study-content selection of the active grade.
+  StudyMode get studyMode => StudyMode.resolve(
+        grade: activeGrade,
+        fullContent: _progress.fullContent,
+        grade2ContentMode: _progress.grade2ContentMode,
+      );
+
+  /// Whether the active grade offers the «الملزمة» choice (2nd grade only).
+  bool get supportsHandout => activeGrade == 2;
+
+  /// Whether the active grade has structured study content in the current
+  /// mode. False in the booklet mode («الملزمة»), where the study tools are
+  /// empty and only the supplied booklet pages are available.
+  bool get hasStudyContent => studyMode != StudyMode.handout;
 
   ThemeMode get themeMode => _progress.themeMode;
   double get textScale => _progress.textScale;
@@ -128,8 +148,9 @@ class AppState extends ChangeNotifier {
     return 'الوحدات ${numbers.first} – ${numbers.last}';
   }
 
+  /// Units of [term] inside the current study scope.
   List<Unit> unitsOfTerm(int term) =>
-      curriculum.units.where((u) => u.term == term).toList(growable: false);
+      studyUnits.where((u) => u.term == term).toList(growable: false);
 
   List<Unit> get termUnits => unitsOfTerm(activeTerm);
 
@@ -137,7 +158,7 @@ class AppState extends ChangeNotifier {
 
   /// Grammar topics that belong to the units of the active term, in book
   /// order — used by the home screen's quick-strip.
-  List<GrammarTopic> get termGrammar => curriculum.grammar
+  List<GrammarTopic> get termGrammar => studyCurriculum.grammar
       .where((g) => termUnitNumbers.contains(g.unit))
       .toList(growable: false);
 
@@ -146,15 +167,16 @@ class AppState extends ChangeNotifier {
   Unit? get resumeUnit {
     final lastId = _progress.lastLessonId;
     if (lastId.isNotEmpty) {
-      final found = findLesson(lastId);
+      final found = studyLesson(lastId);
       if (found != null && found.unit.term == activeTerm) return found.unit;
     }
     return termUnits.isEmpty ? null : termUnits.first;
   }
 
-  /// Whether a unit has been read (at least one of its lessons completed).
+  /// Whether a unit has been read (at least one of its in-scope lessons
+  /// completed).
   bool isUnitRead(int unitNumber) {
-    final unit = curriculum.unit(unitNumber);
+    final unit = studyCurriculum.unit(unitNumber);
     if (unit == null || unit.lessons.isEmpty) return false;
     return unit.lessons.any((l) => isCompleted(l.id));
   }
@@ -193,8 +215,21 @@ class AppState extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------- lessons
+  /// Finds a lesson in the full curriculum of the active grade, ignoring the
+  /// selected study mode.
   ({Unit unit, Lesson lesson})? findLesson(String id) {
     for (final unit in curriculum.units) {
+      final lesson = unit.lesson(id);
+      if (lesson != null) return (unit: unit, lesson: lesson);
+    }
+    return null;
+  }
+
+  /// Finds a lesson inside the current study scope; null when the lesson is
+  /// outside it (focused scope) or the mode has no structured content
+  /// («الملزمة»).
+  ({Unit unit, Lesson lesson})? studyLesson(String id) {
+    for (final unit in studyUnits) {
       final lesson = unit.lesson(id);
       if (lesson != null) return (unit: unit, lesson: lesson);
     }
@@ -245,13 +280,18 @@ class AppState extends ChangeNotifier {
     _update(_progress.copyWith(lastLessonId: lessonId));
   }
 
+  /// Progress of [unit] over its lessons that belong to the current study
+  /// scope.
   double unitProgress(Unit unit) {
-    if (unit.lessons.isEmpty) return 0;
-    final done = unit.lessons.where((l) => isCompleted(l.id)).length;
-    return done / unit.lessons.length;
+    final lessons = unit.lessons.where((l) => includesStudyLesson(l.id)).toList(growable: false);
+    if (lessons.isEmpty) return 0;
+    final done = lessons.where((l) => isCompleted(l.id)).length;
+    return done / lessons.length;
   }
 
-  int get totalLessons => curriculum.units.fold<int>(0, (s, u) => s + u.lessons.length);
+  /// Lessons in the current study scope (74/80 in «كل المنهج», 18/70 in
+  /// «المحتوى المخصص», 0 in «الملزمة»).
+  int get totalLessons => studyUnits.fold<int>(0, (s, u) => s + u.lessons.length);
 
   void recordQuiz(String key, int percent) {
     final best = Map<String, int>.of(_progress.quizBest);
@@ -291,6 +331,22 @@ class AppState extends ChangeNotifier {
   /// Grade 2's third study choice is the supplied English booklet.
   int get grade2ContentMode => _progress.grade2ContentMode;
 
+  /// Selects one of the grade's study modes.
+  ///
+  /// * 2nd grade: [StudyMode.full] = all curriculum + all references,
+  ///   [StudyMode.focused] = units 1, 2, 3, 5, 6, 7 + the three custom
+  ///   references, [StudyMode.handout] = the supplied booklet only.
+  /// * 1st grade: [StudyMode.full] or [StudyMode.focused] (the exam scope);
+  ///   the booklet mode does not exist for this grade.
+  void setStudyMode(StudyMode mode) {
+    if (activeGrade == 2) {
+      setGrade2ContentMode(mode.index);
+      return;
+    }
+    if (mode == StudyMode.handout) return;
+    setFullContent(mode == StudyMode.full);
+  }
+
   void setGrade2ContentMode(int mode) {
     if (activeGrade != 2) return;
     final safeMode = mode.clamp(0, 2).toInt();
@@ -300,32 +356,58 @@ class AppState extends ChangeNotifier {
     ));
   }
 
-  List<Unit> get studyUnits =>
-      StudyContentScope.units(curriculum, fullContent: fullContent, grade: activeGrade);
+  /// Units of the active grade in the current study mode, with their lessons
+  /// already filtered to the mode (empty in «الملزمة»).
+  List<Unit> get studyUnits => StudyContentScope.units(
+        curriculum,
+        fullContent: fullContent,
+        grade: activeGrade,
+        grade2ContentMode: grade2ContentMode,
+      );
 
-  Curriculum get studyCurriculum =>
-      StudyContentScope.curriculum(curriculum, fullContent: fullContent, grade: activeGrade);
+  Curriculum get studyCurriculum => StudyContentScope.curriculum(
+        curriculum,
+        fullContent: fullContent,
+        grade: activeGrade,
+        grade2ContentMode: grade2ContentMode,
+      );
 
-  ExamBank get studyExamBank =>
-      StudyContentScope.examBank(examBank, fullContent: fullContent, grade: activeGrade);
+  ExamBank get studyExamBank => StudyContentScope.examBank(
+        examBank,
+        fullContent: fullContent,
+        grade: activeGrade,
+        grade2ContentMode: grade2ContentMode,
+      );
 
-  PlanBook get studyPlans =>
-      StudyContentScope.plans(plans, curriculum, fullContent: fullContent, grade: activeGrade);
+  PlanBook get studyPlans => StudyContentScope.plans(
+        plans,
+        curriculum,
+        fullContent: fullContent,
+        grade: activeGrade,
+        grade2ContentMode: grade2ContentMode,
+      );
 
   List<int> studyUnitsOfTerm(int term) =>
       studyUnits.where((unit) => unit.term == term).map((unit) => unit.number).toList(growable: false);
 
   bool includesStudyLesson(String lessonId) {
-    if (fullContent) return true;
+    final mode = studyMode;
+    if (mode == StudyMode.full) return findLesson(lessonId) != null;
+    if (mode == StudyMode.handout) return false;
     final found = findLesson(lessonId);
-    return found != null && StudyContentScope.includesLesson(
-      found.unit,
-      found.lesson,
-      fullContent: false,
-      grade: activeGrade,
-    );
+    return found != null &&
+        StudyContentScope.includesLesson(
+          found.unit,
+          found.lesson,
+          fullContent: false,
+          grade: activeGrade,
+          grade2ContentMode: grade2ContentMode,
+        );
   }
 
+  /// Kept for older callers and stored data: on the 2nd grade [value] still
+  /// selects between «كل المنهج» and «المحتوى المخصص»; the booklet mode is
+  /// chosen with [setStudyMode] or [setGrade2ContentMode].
   void setFullContent(bool value) => _update(_progress.copyWith(
         fullContent: value,
         grade2ContentMode: activeGrade == 2 ? (value ? 0 : 1) : _progress.grade2ContentMode,
@@ -450,7 +532,7 @@ class AppState extends ChangeNotifier {
   // ----------------------------------------------------------------- plans
   LessonPlan? lessonPlan(String lessonId) {
     if (!includesStudyLesson(lessonId)) return null;
-    final original = plans.dailyFor(lessonId);
+    final original = studyPlans.dailyFor(lessonId);
     final edited = _planState.edited[lessonId];
     if (edited == null || original == null) return edited ?? original;
 

@@ -56,7 +56,9 @@ abstract final class PrintPlans {
         sections.add(PrintSection(heading: unitHeading(unit), entries: entries));
       }
     }
-    // Items that belong to every unit (unit 0), e.g. the spelling bank.
+    // Items that belong to every unit (unit 0), e.g. the spelling bank, are
+    // printed only when at least one selected unit exists in [curriculum].
+    final hasSelectedUnit = curriculum.units.any((u) => units.contains(u.number));
     final general = <PrintEntry>[];
     for (final source in printableSources.where(wanted.contains)) {
       final items = bank.items.where((i) => i.source == source && i.unit == 0).toList();
@@ -65,7 +67,7 @@ abstract final class PrintPlans {
         ..add(PrintEntry.subtitle(_sourceTitle(source), note: source.label))
         ..addAll(items.map((i) => PrintEntry.item(i.text, answer: i.answer)));
     }
-    if (general.isNotEmpty && units.isNotEmpty) {
+    if (general.isNotEmpty && hasSelectedUnit) {
       sections.add(PrintSection(heading: 'أسئلة عامة لكل الوحدات', entries: general));
     }
     return PrintDocument(
@@ -147,7 +149,9 @@ abstract final class PrintPlans {
   }
 
   /// Review questions shown on the unit screen («أسئلة المراجعة والاختبار
-  /// الذاتي»): textbook, grammar, vocabulary, required reading and story items.
+  /// الذاتي»): textbook, grammar, vocabulary, required reading and story items
+  /// of [unit], read from a bank that is already filtered to the study scope.
+  /// In «الملزمة» the bank is empty, so the result is empty.
   static List<BankItem> reviewQuestions(ExamBank bank, int unit) => <BankItem>[
         ...bank.items.where((i) =>
             i.unit == unit &&

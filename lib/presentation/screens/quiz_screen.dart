@@ -6,9 +6,12 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/section_header.dart';
 import '../../domain/services/quiz_builder.dart';
+import '../../domain/services/study_content_scope.dart';
 import '../state/app_state.dart';
 import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
+import '../widgets/study_mode_notice.dart';
+import 'grade2_reference_screen.dart';
 
 /// «الاختبار»: short self-check quizzes built from the glossary and the
 /// question bank.
@@ -37,9 +40,31 @@ class _QuizScreenState extends State<QuizScreen> {
     _units.addAll(app.studyUnitsOfTerm(app.activeTerm));
   }
 
-  String get _key {
+  /// Best-score key of the selected units and study mode. «كل المنهج» keeps
+  /// the original keys (`all`, `u1-2`) so earlier results still match; the
+  /// other modes are prefixed with the mode name.
+  String _keyFor(StudyMode mode) {
     final units = _units.toList()..sort();
-    return units.isEmpty ? 'all' : 'u${units.join('-')}';
+    final body = units.isEmpty ? 'all' : 'u${units.join('-')}';
+    return mode == StudyMode.full ? body : '${mode.name}:$body';
+  }
+
+  String get _key => _keyFor(AppScope.read(context).studyMode);
+
+  static String _resultLabel(String key) {
+    var body = key;
+    var scope = '';
+    final separator = key.indexOf(':');
+    if (separator >= 0) {
+      scope = key.substring(0, separator);
+      body = key.substring(separator + 1);
+    }
+    final base = body == 'all' || body.isEmpty
+        ? 'كل الوحدات'
+        : 'الوحدات ${body.substring(1).replaceAll('-', '، ')}';
+    if (scope == StudyMode.focused.name) return '$base • المحتوى المخصص';
+    if (scope == StudyMode.handout.name) return '$base • الملزمة';
+    return base;
   }
 
   void _start() {
@@ -83,6 +108,7 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     final questions = _questions;
+    final state = AppScope.of(context);
     return Scaffold(
       appBar: AppBar(
         title: const AppBarTitle(text: 'الاختبار'),
@@ -95,7 +121,26 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
       ),
       body: questions == null
-          ? _setup(context)
+          ? state.hasStudyContent
+              ? _setup(context)
+              : ListView(
+                  padding: const EdgeInsets.only(top: AppSpacing.lg),
+                  children: <Widget>[
+                    AppPage(
+                      maxWidth: AppLayout.readingMaxWidth,
+                      child: StudyModeNotice(
+                        onOpenReference: state.activeGrade == 2
+                            ? () => Grade2ReferenceScreen.openHandout(context)
+                            : null,
+                      ),
+                    ),
+                    const EmptyState(
+                      icon: Icons.quiz_outlined,
+                      title: 'الاختبار غير متاح في هذا النطاق',
+                      message: 'الاختبار التفاعلي يبني أسئلته من المنهج المهيكل؛ اختر «كل المنهج» أو «المحتوى المخصص» من الإعدادات.',
+                    ),
+                  ],
+                )
           : questions.isEmpty
               ? EmptyState(
                   icon: Icons.quiz_outlined,
@@ -199,7 +244,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   ListTile(
                     dense: true,
                     leading: const Icon(Icons.emoji_events_outlined),
-                    title: Text(e.key == 'all' ? 'كل الوحدات' : 'الوحدات ${e.key.substring(1).replaceAll('-', '، ')}'),
+                    title: Text(_resultLabel(e.key)),
                     trailing: Text('${e.value}%', style: theme.textTheme.titleSmall),
                   ),
               ],

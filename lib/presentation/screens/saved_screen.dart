@@ -13,8 +13,10 @@ import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
 import '../widgets/exam_export.dart';
 import '../widgets/snack.dart';
+import '../widgets/study_mode_notice.dart';
 import 'exam_composer_screen.dart';
 import 'glossary_screen.dart';
+import 'grade2_reference_screen.dart';
 import 'lesson_screen.dart';
 import 'unit_screen.dart';
 
@@ -142,6 +144,19 @@ class SavedScreen extends StatelessWidget {
   }
 }
 
+/// The booklet mode has no bookmarked units, lessons or words to list.
+Widget _handoutNotice(BuildContext context) => ListView(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      children: <Widget>[
+        AppPage(
+          maxWidth: AppLayout.readingMaxWidth,
+          child: StudyModeNotice(
+            onOpenReference: () => Grade2ReferenceScreen.openHandout(context),
+          ),
+        ),
+      ],
+    );
+
 class _ExamsTab extends StatelessWidget {
   const _ExamsTab();
 
@@ -250,12 +265,16 @@ class _LessonsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
+    if (!app.hasStudyContent) return _handoutNotice(context);
+    // Bookmarks are kept per grade; only the ones inside the current study
+    // scope are listed (a focused scope or the booklet mode hides the rest).
+    final scopedUnits = app.studyUnits;
     final lessons = <({String id, String title, int unit})>[
-      for (final unit in app.curriculum.units)
+      for (final unit in scopedUnits)
         for (final lesson in unit.lessons)
           if (app.isBookmarked(lesson.id)) (id: lesson.id, title: lesson.displayTitle, unit: unit.number),
     ];
-    final units = app.curriculum.units.where((u) => app.isUnitBookmarked(u.number)).toList();
+    final units = scopedUnits.where((u) => app.isUnitBookmarked(u.number)).toList();
     if (lessons.isEmpty && units.isEmpty) {
       return const EmptyState(
         icon: Icons.bookmark_border,
@@ -313,7 +332,8 @@ class _WordsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final words = app.curriculum.glossary.where((t) => app.isWordBookmarked(t.word)).toList();
+    if (!app.hasStudyContent) return _handoutNotice(context);
+    final words = app.studyCurriculum.glossary.where((t) => app.isWordBookmarked(t.word)).toList();
     if (words.isEmpty) {
       return EmptyState(
         icon: Icons.star_border,

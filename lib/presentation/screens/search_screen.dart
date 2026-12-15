@@ -7,8 +7,10 @@ import '../../domain/services/search_engine.dart';
 import '../state/app_state.dart';
 import '../widgets/app_bar_title.dart';
 import '../widgets/english_text.dart';
+import '../widgets/study_mode_notice.dart';
 import '../widgets/text_scale_controls.dart';
 import 'glossary_screen.dart';
+import 'grade2_reference_screen.dart';
 import 'grammar_screen.dart';
 import 'lesson_screen.dart';
 import 'unit_screen.dart';
@@ -55,8 +57,9 @@ class _SearchScreenState extends State<SearchScreen> {
       case SearchKind.content:
         LessonScreen.open(context, hit.lessonId);
       case SearchKind.grammar:
-        final topic = state.curriculum.grammar.firstWhere((g) => g.id == hit.grammarId);
-        GrammarScreen.openTopic(context, topic);
+        final matches = state.studyCurriculum.grammar.where((g) => g.id == hit.grammarId).toList();
+        if (matches.isEmpty) return;
+        GrammarScreen.openTopic(context, matches.first);
       case SearchKind.word:
         GlossaryScreen.open(context, query: hit.word);
     }
@@ -66,6 +69,32 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final theme = Theme.of(context);
+    if (!state.hasStudyContent) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const AppBarTitle(text: 'البحث'),
+          actions: const <Widget>[TextScaleControls()],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.only(top: AppSpacing.lg),
+          children: <Widget>[
+            AppPage(
+              maxWidth: AppLayout.readingMaxWidth,
+              child: StudyModeNotice(
+                onOpenReference: state.activeGrade == 2
+                    ? () => Grade2ReferenceScreen.openHandout(context)
+                    : null,
+              ),
+            ),
+            const EmptyState(
+              icon: Icons.manage_search,
+              title: 'البحث غير متاح في هذا النطاق',
+              message: 'البحث يعمل على محتوى المنهج المهيكل؛ اختر «كل المنهج» أو «المحتوى المخصص» من الإعدادات.',
+            ),
+          ],
+        ),
+      );
+    }
     final terms = state.termUnitNumbers;
     final all = state.searchEngine.search(_controller.text, kind: _kind);
     final hits = _termOnly ? all.where((h) => h.unit == 0 || terms.contains(h.unit)).toList() : all;

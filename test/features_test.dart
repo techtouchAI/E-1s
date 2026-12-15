@@ -15,6 +15,7 @@ import 'package:first_int/domain/models/progress.dart';
 import 'package:first_int/domain/models/saved_exam.dart';
 import 'package:first_int/domain/models/sheet_insert.dart';
 import 'package:first_int/domain/services/print_plans.dart';
+import 'package:first_int/domain/services/study_content_scope.dart';
 import 'package:first_int/presentation/state/app_state.dart';
 import 'package:first_int/presentation/state/exam_composer.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -92,8 +93,20 @@ void main() {
       expect(app.lessonPlan('u1l8'), isNotNull);
       expect(app.curriculum.units, hasLength(8));
 
+      // «المحتوى المخصص» filters each unit's lessons too (passages, writing,
+      // stories only).
+      expect(app.studyUnits.first.lessons.map((lesson) => lesson.id), <String>['u1l8', 'u1st']);
+      expect(app.totalLessons, 18);
+      expect(app.termUnitNumbers, <int>[1, 2, 3]);
+      expect(app.studyExamBank.items.where((item) => item.source == ExamSource.writing), hasLength(6));
+      expect(app.studyCurriculum.glossary.where((term) => term.unit == 1), isNotEmpty);
+      expect(app.studyCurriculum.glossary.any((term) => term.unit == 4), isFalse);
+      expect(app.termGrammar.every((topic) => const <int>{1, 2, 3}.contains(topic.unit)), isTrue);
+
       app.setFullContent(true);
       expect(app.studyUnits, hasLength(8));
+      expect(app.studyUnits.first.lessons, hasLength(11));
+      expect(app.totalLessons, 74);
       expect(app.studyPlans.daily, hasLength(74));
       expect(app.studyPlans.annual.lessonCount, 74);
       expect(app.lessonPlan('u1l1'), isNotNull);
@@ -369,6 +382,20 @@ void main() {
           curriculum: curriculum, bank: bank, units: <int>[1], sources: <ExamSource>{ExamSource.grammar});
       expect(grammarOnly.itemCount, greaterThan(0));
       expect(grammarOnly.itemCount, lessThan(doc.itemCount));
+
+      // The unit-0 general section is printed only when a selected unit exists
+      // in the curriculum: a focused summary for the excluded unit 4 has no
+      // unit section and no orphan general section.
+      final focused = StudyContentScope.curriculum(curriculum, fullContent: false);
+      final focusedBank = StudyContentScope.examBank(bank, fullContent: false);
+      final orphan = PrintPlans.studentQuestions(
+          curriculum: focused, bank: focusedBank, units: <int>[4]);
+      expect(orphan.isEmpty, isTrue);
+      final focusedOne = PrintPlans.studentQuestions(
+          curriculum: focused, bank: focusedBank, units: <int>[1]);
+      expect(focusedOne.sections.map((section) => section.heading),
+          contains(contains('الوحدة 1')));
+      expect(focusedOne.sections.last.heading, 'أسئلة عامة لكل الوحدات');
     });
 
     test('grammar summary and textbook solutions', () async {

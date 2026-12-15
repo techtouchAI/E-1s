@@ -9,9 +9,12 @@ import '../../domain/models/exam.dart';
 import '../../domain/models/print_document.dart';
 import '../../domain/models/question_print_settings.dart';
 import '../../domain/services/print_plans.dart';
+import '../../domain/services/study_content_scope.dart';
 import '../state/app_state.dart';
 import '../widgets/print_document_export.dart';
+import '../widgets/study_mode_notice.dart';
 import '../widgets/text_scale_controls.dart';
+import 'grade2_reference_screen.dart';
 
 /// «ملخص للطالب»: pick units, question patterns and print options, then
 /// print or export a revision sheet (questions with model answers, or the
@@ -125,6 +128,16 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
+                StudyModeNotice(
+                  onOpenReference: app.activeGrade == 2
+                      ? () => app.studyMode == StudyMode.handout
+                          ? Grade2ReferenceScreen.openHandout(context)
+                          : Grade2ReferenceScreen.openForMode(
+                              context,
+                              includeHandout: app.studyMode == StudyMode.full,
+                            )
+                      : null,
+                ),
                 SegmentedButton<QuestionPrintMode>(
                   segments: const <ButtonSegment<QuestionPrintMode>>[
                     ButtonSegment<QuestionPrintMode>(
@@ -325,7 +338,9 @@ class _StudentSummaryScreenState extends State<StudentSummaryScreen> {
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   doc.isEmpty
-                      ? 'لا يوجد محتوى بهذه الاختيارات'
+                      ? !app.hasStudyContent
+                          ? 'لا يوجد محتوى مهيكل في وضع «الملزمة»؛ الملزمة المرفقة هي مصدر الدراسة.'
+                          : 'لا يوجد محتوى بهذه الاختيارات'
                       : 'سيحتوي الملخص على ${doc.sections.length} وحدة'
                           '${isQuestions ? ' و${doc.itemCount} سؤالاً' : ''}',
                   style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary),

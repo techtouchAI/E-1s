@@ -5,6 +5,7 @@ import '../../core/widgets/app_page.dart';
 import '../../core/widgets/section_header.dart';
 import '../../data/updates/app_update_service.dart';
 import '../../domain/models/progress.dart';
+import '../../domain/services/study_content_scope.dart';
 import '../state/app_state.dart';
 import '../widgets/app_update_prompt.dart';
 import '../widgets/developer_info.dart';
@@ -138,7 +139,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Text('يُحفظ التقدم والأوراق والخطط بشكل مستقل لكل صف.',
                     style: theme.textTheme.bodySmall),
                 const SizedBox(height: AppSpacing.lg),
-                SectionHeader(title: 'الفصل الدراسي الحالي', subtitle: app.termRange(app.activeTerm)),
+                SectionHeader(
+                  title: 'الفصل الدراسي الحالي',
+                  subtitle: app.termRange(app.activeTerm).isEmpty
+                      ? 'لا توجد وحدات في النطاق الحالي'
+                      : app.termRange(app.activeTerm),
+                ),
                 SegmentedButton<int>(
                   segments: const <ButtonSegment<int>>[
                     ButtonSegment<int>(value: 1, label: Text('الفصل الأول')),
@@ -154,53 +160,59 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 SectionHeader(
                   title: 'المحتوى الدراسي',
                   subtitle: isSecondGrade
-                      ? 'يحدد أحد مصادر محتوى الثاني المتوسط؛ في وضع المراجع تُخفى وحدات المنهج الأخرى وتُعرض الملفات المختارة كاملة.'
-                      : 'يُطبّق الاختيار على بنك الأسئلة والاختبارات والملخص والخطط اليومية والسنوية.',
+                      ? 'يحدد مصدر الدراسة للثاني المتوسط: المنهج الكامل مع مراجعه، أو الوحدات الست مع المراجع المخصصة، أو الملزمة وحدها.'
+                      : 'يُطبّق الاختيار على الوحدات والفهرست والبحث والاختبار وبنك الأسئلة والملخص والخطط اليومية والسنوية.',
                 ),
-                if (isSecondGrade)
-                  SegmentedButton<int>(
-                    segments: const <ButtonSegment<int>>[
-                      ButtonSegment<int>(value: 0, icon: Icon(Icons.menu_book_outlined), label: Text('كل المنهج')),
-                      ButtonSegment<int>(value: 1, icon: Icon(Icons.fact_check_outlined), label: Text('المحتوى المخصص')),
-                      ButtonSegment<int>(value: 2, icon: Icon(Icons.library_books_outlined), label: Text('الملزمة')),
-                    ],
-                    selected: <int>{app.grade2ContentMode},
-                    onSelectionChanged: (selection) => app.setGrade2ContentMode(selection.first),
-                  )
-                else
-                  SegmentedButton<bool>(
-                    segments: const <ButtonSegment<bool>>[
-                      ButtonSegment<bool>(value: true, icon: Icon(Icons.menu_book_outlined), label: Text('كل المنهج')),
-                      ButtonSegment<bool>(value: false, icon: Icon(Icons.fact_check_outlined), label: Text('المحتوى المخصص')),
-                    ],
-                    selected: <bool>{p.fullContent},
-                    onSelectionChanged: (selection) => app.setFullContent(selection.first),
-                  ),
+                SegmentedButton<StudyMode>(
+                  segments: <ButtonSegment<StudyMode>>[
+                    for (final mode in StudyMode.forGrade(app.activeGrade))
+                      ButtonSegment<StudyMode>(
+                        value: mode,
+                        icon: Icon(switch (mode) {
+                          StudyMode.full => Icons.menu_book_outlined,
+                          StudyMode.focused => Icons.fact_check_outlined,
+                          StudyMode.handout => Icons.library_books_outlined,
+                        }),
+                        label: Text(mode.label),
+                      ),
+                  ],
+                  selected: <StudyMode>{app.studyMode},
+                  onSelectionChanged: (selection) => app.setStudyMode(selection.first),
+                ),
                 if (isSecondGrade) ...<Widget>[
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
-                    onPressed: () => Grade2ReferenceScreen.open(
-                      context,
-                      document: app.grade2ContentMode == 2 ? 'handout' : null,
-                      bookletOnly: app.grade2ContentMode == 2,
-                    ),
+                    onPressed: () {
+                      final mode = app.studyMode;
+                      if (mode == StudyMode.handout) {
+                        Grade2ReferenceScreen.openHandout(context);
+                      } else {
+                        Grade2ReferenceScreen.openForMode(
+                          context,
+                          includeHandout: mode == StudyMode.full,
+                        );
+                      }
+                    },
                     icon: const Icon(Icons.chrome_reader_mode_outlined),
-                    label: Text(app.grade2ContentMode == 2
-                        ? 'فتح الملزمة كاملة حسب الوحدات والصفحات'
-                        : 'فتح الإنشاءات والقصص وقطع الكتاب كاملة'),
+                    label: Text(switch (app.studyMode) {
+                      StudyMode.handout => 'فتح الملزمة كاملة حسب الوحدات والصفحات',
+                      StudyMode.full => 'فتح المراجع المرفقة كاملة (بما فيها الملزمة)',
+                      StudyMode.focused => 'فتح الإنشاءات والقصص وقطع الكتاب كاملة',
+                    }),
                   ),
                 ],
                 const SizedBox(height: 4),
                 Text(
-                  isSecondGrade
-                      ? switch (app.grade2ContentMode) {
-                          0 => 'كل المنهج: محتوى المنهج المهيكل المتاح، إضافة إلى المراجع المرفقة.',
-                          1 => 'المحتوى المخصص: الإنشاءات وStory time وقطع الكتاب المرفقة فقط. افتح المرجع لقراءة النص الكامل صفحةً بصفحة.',
-                          _ => 'الملزمة: خيار دراسي مستقل؛ افتحها لعرض صفحاتها كاملة بترتيبها الأصلي.',
-                        }
-                      : p.fullContent
-                          ? 'يعرض جميع الوحدات والموضوعات المتاحة في المنهج.'
-                          : 'يعرض وحدات 1 و2 و3 و5 و6 و7، والقطع والقصص وموضوعات الكتابة المحددة في نطاق الامتحان. تبقى بقية مواد المنهج محفوظة عند الرجوع إلى «كل المنهج».',
+                  switch (app.studyMode) {
+                    StudyMode.full => isSecondGrade
+                        ? 'كل المنهج: المادة المهيكلة للوحدات الثماني، والبحث عنها، إضافة إلى المراجع الأربعة المرفقة (الإنشاءات وStory time وقطع الكتاب والملزمة).'
+                        : 'يعرض جميع الوحدات والموضوعات المتاحة في المنهج.',
+                    StudyMode.focused => isSecondGrade
+                        ? 'المحتوى المخصص: وحدات 1 و2 و3 و5 و6 و7 من الكتابين دون وحدتي المراجعة 4 و8، مع مراجع الإنشاءات وStory time وقطع الكتاب.'
+                        : 'يعرض وحدات 1 و2 و3 و5 و6 و7، والقطع والقصص وموضوعات الكتابة المحددة في نطاق الامتحان. تبقى بقية مواد المنهج محفوظة عند الرجوع إلى «كل المنهج».',
+                    StudyMode.handout =>
+                      'الملزمة: الملزمة المرفقة وحدها. تُفرغ الوحدات والبحث والاختبار والمولّد والملخصات والخطط في هذا الوضع، وتُقرأ صفحات الملزمة كاملة حسب الوحدات والصفحات.',
+                  },
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: AppSpacing.lg),
